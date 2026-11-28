@@ -1,0 +1,24 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Luvarek Themes
+Comment: 3.0.1 — global themes shipped with luvarek-desktop 0.1.0~dev33 (luvarek-artwork).
+ 3.0.0 came with 0.1.0~dev32; 3.0.1 only makes Marge use the Neon-Marge cursors.
+
+Files: *
+Copyright: 2026 Essora Project
+License: GPL-3.0-only
+
+Files: upstream/aquarelle/*
+Copyright: kr0s (original Aquarelle Dyno)
+License: GPL-3.0
+
+Files: upstream/marge/* upstream/ned/*
+Copyright: jomada (original Marge and Ned)
+License: GPL-3.0
+
+License: GPL-3.0-only
+ The native adaptations are distributed under version 3 of the GNU General
+ Public License. The complete license is in /usr/share/luvarek/global-themes/*/LICENSE (also /usr/share/common-licenses/GPL-3).
+
+License: GPL-3.0
+ The upstream archives declare GPL version 3. See the preserved original
+ LICENSE files and metadata in /usr/share/doc/luvarek-artwork/global-themes/upstream/.

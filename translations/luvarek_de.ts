@@ -1,0 +1,2307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="de">
+<context>
+    <name>Luvarek</name>
+    <message>
+        <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
+        <translation>  (nicht GPL-3: kann nicht in den Luvarek-Katalog)</translation>
+    </message>
+    <message>
+        <source>  (recommended)</source>
+        <translation>  (empfohlen)</translation>
+    </message>
+    <message>
+        <source> (not installed)</source>
+        <translation> (nicht installiert)</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> und </translation>
+    </message>
+    <message>
+        <source> minutes</source>
+        <translation> Minuten</translation>
+    </message>
+    <message>
+        <source> seconds</source>
+        <translation> Sekunden</translation>
+    </message>
+    <message>
+        <source>%1 (already there)</source>
+        <translation>%1 (bereits vorhanden)</translation>
+    </message>
+    <message>
+        <source>%1 (minimized)</source>
+        <translation>%1 (minimiert)</translation>
+    </message>
+    <message>
+        <source>%1 applied.</source>
+        <translation>%1 angewendet.</translation>
+    </message>
+    <message>
+        <source>%1 applied. Luvarek and Qt programs change now; GTK programs when restarted (install xsettingsd to change them at once too).</source>
+        <translation>%1 angewendet. Luvarek und Qt-Programme ändern sich sofort; GTK-Programme nach einem Neustart (installieren Sie xsettingsd, damit auch sie sich sofort ändern).</translation>
+    </message>
+    <message>
+        <source>%1 is not installed</source>
+        <translation>%1 ist nicht installiert</translation>
+    </message>
+    <message>
+        <source>%1 is used by %2</source>
+        <translation>%1 wird von %2 verwendet</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>%1 verbleibend</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 Min.</translation>
+    </message>
+    <message>
+        <source>%1 until full</source>
+        <translation>%1 bis voll</translation>
+    </message>
+    <message>
+        <source>%1% left. Connect the charger.</source>
+        <translation>%1% verbleibend. Schließen Sie das Ladegerät an.</translation>
+    </message>
+    <message>
+        <source>&amp;Close</source>
+        <translation>&amp;Schließen</translation>
+    </message>
+    <message>
+        <source>&amp;Move</source>
+        <translation>&amp;Verschieben</translation>
+    </message>
+    <message>
+        <source>&amp;Restore</source>
+        <translation>&amp;Wiederherstellen</translation>
+    </message>
+    <message>
+        <source>(none)</source>
+        <translation>(keine)</translation>
+    </message>
+    <message>
+        <source>(the current colours come from a GPL-3.0-only theme, so this one is too)</source>
+        <translation>(die aktuellen Farben stammen aus einem GPL-3.0-only-Design, daher ist es dieses auch)</translation>
+    </message>
+    <message>
+        <source>3 updates available</source>
+        <translation>3 Aktualisierungen verfügbar</translation>
+    </message>
+    <message>
+        <source>90° to the left</source>
+        <translation>90° nach links</translation>
+    </message>
+    <message>
+        <source>90° to the right</source>
+        <translation>90° nach rechts</translation>
+    </message>
+    <message>
+        <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
+        <translation>Ein globales Design ändert alles auf einmal: Farben (Qt und ein passendes GTK3-Design), Fensterrahmen, Menü, Symbole, Mauszeiger und Benachrichtigungen. Mit Luvarek erstellte Designs stehen unter GPL-3 und können als .luvarek-theme-Dateien weitergegeben werden.</translation>
+    </message>
+    <message>
+        <source>A launcher needs a command.</source>
+        <translation>Ein Starter braucht einen Befehl.</translation>
+    </message>
+    <message>
+        <source>A theme called %1 exists. Replace your copy?</source>
+        <translation>Es gibt bereits ein Design namens %1. Ihre Kopie ersetzen?</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Über</translation>
+    </message>
+    <message>
+        <source>About LUVAREK</source>
+        <translation>Über LUVAREK</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Aktion</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Add a command shortcut…</source>
+        <translation>Ein Befehlskürzel hinzufügen…</translation>
+    </message>
+    <message>
+        <source>Add launcher</source>
+        <translation>Starter hinzufügen</translation>
+    </message>
+    <message>
+        <source>Add piece</source>
+        <translation>Element hinzufügen</translation>
+    </message>
+    <message>
+        <source>Add to panel</source>
+        <translation>Zum Panel hinzufügen</translation>
+    </message>
+    <message>
+        <source>After</source>
+        <translation>Nach</translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation>Ausrichtung</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>All desktops</source>
+        <translation>Alle Arbeitsflächen</translation>
+    </message>
+    <message>
+        <source>All screens</source>
+        <translation>Alle Bildschirme</translation>
+    </message>
+    <message>
+        <source>Already used by “%1”: accepting takes it from there.</source>
+        <translation>Bereits von „%1“ verwendet: Übernehmen nimmt es dort weg.</translation>
+    </message>
+    <message>
+        <source>Also copied to the clipboard.</source>
+        <translation>Auch in die Zwischenablage kopiert.</translation>
+    </message>
+    <message>
+        <source>Also every day from</source>
+        <translation>Außerdem täglich von</translation>
+    </message>
+    <message>
+        <source>Alternative</source>
+        <translation>Alternative</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Immer</translation>
+    </message>
+    <message>
+        <source>An independent desktop environment</source>
+        <translation>Eine unabhängige Desktop-Umgebung</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Erscheinungsbild</translation>
+    </message>
+    <message>
+        <source>Appearance is not limited to a single theme. Choose independent Qt and GTK themes, fonts, icon and cursor themes, cursor size and menu presets. The Follow GTK3 colors mode derives a Qt palette from GTK colors rather than interpreting all GTK CSS. Luvarek&apos;s matching GTK3 themes and Neon-Luvarek / Neon-Marge artwork retain upstream credits. Global themes do not change the ROX wallpaper automatically.</source>
+        <translation>Das Aussehen ist nicht auf ein Thema beschränkt. Qt- und GTK-Themen, Schriften, Symbole, Zeiger, Zeigergröße und Menüvorlagen sind unabhängig wählbar. GTK3-Farben folgen erzeugt eine Qt-Palette, ohne das gesamte GTK-CSS zu interpretieren. Eigene GTK3-Themen und Neon-Luvarek / Neon-Marge bewahren die Originalurheberangaben. Globale Themen ändern den ROX-Hintergrund nicht automatisch.</translation>
+    </message>
+    <message>
+        <source>Application</source>
+        <translation>Anwendung</translation>
+    </message>
+    <message>
+        <source>Application not installed</source>
+        <translation>Anwendung nicht installiert</translation>
+    </message>
+    <message>
+        <source>Application style</source>
+        <translation>Anwendungsstil</translation>
+    </message>
+    <message>
+        <source>Applications</source>
+        <translation>Anwendungen</translation>
+    </message>
+    <message>
+        <source>Applies at next login.</source>
+        <translation>Gilt ab der nächsten Anmeldung.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Anwenden</translation>
+    </message>
+    <message>
+        <source>Apply and send a test notification</source>
+        <translation>Anwenden und eine Testbenachrichtigung senden</translation>
+    </message>
+    <message>
+        <source>As the scale (sharp)</source>
+        <translation>Wie die Skalierung (scharf)</translation>
+    </message>
+    <message>
+        <source>At least one screen has to stay on.</source>
+        <translation>Mindestens ein Bildschirm muss eingeschaltet bleiben.</translation>
+    </message>
+    <message>
+        <source>Audio mixer</source>
+        <translation>Audiomixer</translation>
+    </message>
+    <message>
+        <source>Authenticate</source>
+        <translation>Legitimieren</translation>
+    </message>
+    <message>
+        <source>Authentication failed. Select Authenticate to try again.</source>
+        <translation>Legitimierung fehlgeschlagen. Wählen Sie Legitimieren, um es erneut zu versuchen.</translation>
+    </message>
+    <message>
+        <source>Authentication required</source>
+        <translation>Legitimierung erforderlich</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Autor</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <comment>refresh rate</comment>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>Automatic (system language)</source>
+        <translation>Automatisch (Systemsprache)</translation>
+    </message>
+    <message>
+        <source>Automatic: xsecurelock, i3lock or slock</source>
+        <translation>Automatisch: xsecurelock, i3lock oder slock</translation>
+    </message>
+    <message>
+        <source>Autostart</source>
+        <translation>Autostart</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Back to the previous screen setup.</source>
+        <translation>Zurück zur vorherigen Bildschirmeinrichtung.</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Hintergrund</translation>
+    </message>
+    <message>
+        <source>Based on: </source>
+        <translation>Basiert auf: </translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>Akku</translation>
+    </message>
+    <message>
+        <source>Battery low</source>
+        <translation>Akku schwach</translation>
+    </message>
+    <message>
+        <source>Battery: </source>
+        <translation>Akku: </translation>
+    </message>
+    <message>
+        <source>Behaviour</source>
+        <translation>Verhalten</translation>
+    </message>
+    <message>
+        <source>Both</source>
+        <translation>Beides</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Unten</translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation>Unten links</translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
+        <translation>Unten rechts</translation>
+    </message>
+    <message>
+        <source>Bright</source>
+        <translation>Hell</translation>
+    </message>
+    <message>
+        <source>buttons on the left</source>
+        <translation>Knöpfe links</translation>
+    </message>
+    <message>
+        <source>buttons on the right</source>
+        <translation>Knöpfe rechts</translation>
+    </message>
+    <message>
+        <source>By schedule</source>
+        <translation>Nach Zeitplan</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Caps Lock</source>
+        <translation>Feststelltaste</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>Mitte</translation>
+    </message>
+    <message>
+        <source>Change icon…</source>
+        <translation>Symbol ändern…</translation>
+    </message>
+    <message>
+        <source>charging</source>
+        <translation>wird geladen</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Datei wählen…</translation>
+    </message>
+    <message>
+        <source>Choose icon</source>
+        <translation>Symbol wählen</translation>
+    </message>
+    <message>
+        <source>Choose icon…</source>
+        <translation>Symbol wählen…</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>Bild wählen…</translation>
+    </message>
+    <message>
+        <source>Choose mixer…</source>
+        <translation>Mixer wählen…</translation>
+    </message>
+    <message>
+        <source>Choose wallpaper</source>
+        <translation>Hintergrundbild wählen</translation>
+    </message>
+    <message>
+        <source>Choose…</source>
+        <translation>Auswählen…</translation>
+    </message>
+    <message>
+        <source>City</source>
+        <translation>Stadt</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Leeren</translation>
+    </message>
+    <message>
+        <source>Clear saved history…</source>
+        <translation>Gespeicherten Verlauf löschen…</translation>
+    </message>
+    <message>
+        <source>Clear the history (pinned entries stay)</source>
+        <translation>Den Verlauf leeren (angeheftete bleiben)</translation>
+    </message>
+    <message>
+        <source>Clear the list</source>
+        <translation>Die Liste leeren</translation>
+    </message>
+    <message>
+        <source>Click the clock for the calendar, recent notifications and optional Google News headlines by region. Scroll over the volume icon to adjust sound by five percent per step, middle-click to mute, or open the mixer and select an output. Battery information, brightness, keyboard layouts and hardware media keys appear or work when the relevant services and tools are available.</source>
+        <translation>Ein Klick auf die Uhr öffnet Kalender, letzte Benachrichtigungen und optionale Google-News-Schlagzeilen nach Region. Das Mausrad über dem Tonsymbol ändert die Lautstärke in Fünf-Prozent-Schritten, die mittlere Taste schaltet stumm, im Mixer lässt sich die Ausgabe wählen. Akku, Helligkeit, Tastaturlayouts und Medientasten benötigen die jeweiligen Dienste und Werkzeuge.</translation>
+    </message>
+    <message>
+        <source>Clipboard</source>
+        <translation>Zwischenablage</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>Verlauf der Zwischenablage</translation>
+    </message>
+    <message>
+        <source>Clipboard history (Super+V)</source>
+        <translation>Verlauf der Zwischenablage (Super+V)</translation>
+    </message>
+    <message>
+        <source>Clipboard history deleted.</source>
+        <translation>Verlauf der Zwischenablage gelöscht.</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Uhr</translation>
+    </message>
+    <message>
+        <source>Clock calendar</source>
+        <translation>Kalender der Uhr</translation>
+    </message>
+    <message>
+        <source>Clock updates once per minute. CPU and RAM are read only when visible. Weather is optional and asynchronous.</source>
+        <translation>Die Uhr aktualisiert sich einmal pro Minute. CPU und RAM werden nur gelesen, wenn sichtbar. Das Wetter ist optional und asynchron.</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Close all</source>
+        <translation>Alle schließen</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Fenster schließen</translation>
+    </message>
+    <message>
+        <source>Colours and GTK</source>
+        <translation>Farben und GTK</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Befehl</translation>
+    </message>
+    <message>
+        <source>Command shortcut</source>
+        <translation>Befehlskürzel</translation>
+    </message>
+    <message>
+        <source>Configure panel</source>
+        <translation>Leiste einrichten</translation>
+    </message>
+    <message>
+        <source>Conflicts: </source>
+        <translation>Konflikte: </translation>
+    </message>
+    <message>
+        <source>Conversion — Enter copies the result</source>
+        <translation>Umrechnung — Eingabe kopiert das Ergebnis</translation>
+    </message>
+    <message>
+        <source>Cooler</source>
+        <translation>Kühler</translation>
+    </message>
+    <message>
+        <source>Corner radius</source>
+        <translation>Eckenradius</translation>
+    </message>
+    <message>
+        <source>Could not be started</source>
+        <translation>Konnte nicht gestartet werden</translation>
+    </message>
+    <message>
+        <source>Could not contact Luvarek Session.</source>
+        <translation>Luvarek Session ist nicht erreichbar.</translation>
+    </message>
+    <message>
+        <source>Could not delete the clipboard history</source>
+        <translation>Der Verlauf der Zwischenablage konnte nicht gelöscht werden</translation>
+    </message>
+    <message>
+        <source>Could not save autostart settings</source>
+        <translation>Die Autostart-Einstellungen konnten nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <source>Could not save desktop settings</source>
+        <translation>Die Arbeitsflächeneinstellungen konnten nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <source>Could not save GTK settings: </source>
+        <translation>Die GTK-Einstellungen konnten nicht gespeichert werden: </translation>
+    </message>
+    <message>
+        <source>Could not save launcher</source>
+        <translation>Starter konnte nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <source>Could not save menu settings</source>
+        <translation>Die Menüeinstellungen konnten nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <source>Could not save the lock, power and keyboard settings</source>
+        <translation>Die Einstellungen für Sperre, Energie und Tastatur konnten nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <source>Could not save the notification settings</source>
+        <translation>Die Benachrichtigungseinstellungen konnten nicht gespeichert werden</translation>
+    </message>
+    <message>
+        <source>CPU and memory</source>
+        <translation>CPU und Speicher</translation>
+    </message>
+    <message>
+        <source>CPU monitor</source>
+        <translation>CPU-Monitor</translation>
+    </message>
+    <message>
+        <source>CPU: %1 %</source>
+        <translation>CPU: %1 %</translation>
+    </message>
+    <message>
+        <source>Create a global theme</source>
+        <translation>Ein globales Design erstellen</translation>
+    </message>
+    <message>
+        <source>Create from my desktop…</source>
+        <translation>Aus meiner Arbeitsfläche erstellen…</translation>
+    </message>
+    <message>
+        <source>Current desktop wallpaper</source>
+        <translation>Aktuelles Hintergrundbild der Arbeitsfläche</translation>
+    </message>
+    <message>
+        <source>Cursor and fonts</source>
+        <translation>Mauszeiger und Schriften</translation>
+    </message>
+    <message>
+        <source>Cursor size</source>
+        <translation>Mauszeigergröße</translation>
+    </message>
+    <message>
+        <source>Cursor theme</source>
+        <translation>Mauszeigerdesign</translation>
+    </message>
+    <message>
+        <source>Custom application</source>
+        <translation>Eigene Anwendung</translation>
+    </message>
+    <message>
+        <source>Custom icon</source>
+        <translation>Eigenes Symbol</translation>
+    </message>
+    <message>
+        <source>Custom image</source>
+        <translation>Eigenes Bild</translation>
+    </message>
+    <message>
+        <source>Custom text</source>
+        <translation>Eigener Text</translation>
+    </message>
+    <message>
+        <source>Darken background</source>
+        <translation>Hintergrund abdunkeln</translation>
+    </message>
+    <message>
+        <source>Date under the clock</source>
+        <translation>Datum unter der Uhr</translation>
+    </message>
+    <message>
+        <source>Default cursor (default)</source>
+        <translation>Standardzeiger (default)</translation>
+    </message>
+    <message>
+        <source>Default panel</source>
+        <translation>Standardleiste</translation>
+    </message>
+    <message>
+        <source>Default: lime yellow</source>
+        <translation>Standard: Limettengelb</translation>
+    </message>
+    <message>
+        <source>Delete the whole clipboard history, pinned entries included? This cannot be undone.</source>
+        <translation>Den gesamten Verlauf der Zwischenablage löschen, auch angeheftete Einträge? Das kann nicht rückgängig gemacht werden.</translation>
+    </message>
+    <message>
+        <source>Deletes every entry of the clipboard history, pinned ones included, from the panel and from disk. Works with the history on or off.</source>
+        <translation>Löscht alle Einträge des Zwischenablage-Verlaufs, auch die angehefteten, aus der Leiste und von der Festplatte. Funktioniert mit ein- oder ausgeschaltetem Verlauf.</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beschreibung</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>Arbeitsfläche</translation>
+    </message>
+    <message>
+        <source>Desktop %1</source>
+        <translation>Arbeitsfläche %1</translation>
+    </message>
+    <message>
+        <source>Desktop Settings</source>
+        <translation>Desktop-Einstellungen</translation>
+    </message>
+    <message>
+        <source>Detect screens</source>
+        <translation>Bildschirme erkennen</translation>
+    </message>
+    <message>
+        <source>Dimensions and position</source>
+        <translation>Abmessungen und Position</translation>
+    </message>
+    <message>
+        <source>Do not disturb</source>
+        <translation>Nicht stören</translation>
+    </message>
+    <message>
+        <source>Do not disturb (only critical notifications are shown)</source>
+        <translation>Nicht stören (nur kritische Benachrichtigungen werden angezeigt)</translation>
+    </message>
+    <message>
+        <source>Do not disturb by schedule until %1.</source>
+        <translation>Nicht stören nach Zeitplan bis %1.</translation>
+    </message>
+    <message>
+        <source>Do not disturb: only critical notifications pop up; the rest stay here.</source>
+        <translation>Nicht stören: Nur kritische Benachrichtigungen erscheinen; der Rest bleibt hier.</translation>
+    </message>
+    <message>
+        <source>Do nothing</source>
+        <translation>Nichts tun</translation>
+    </message>
+    <message>
+        <source>Documents</source>
+        <translation>Dokumente</translation>
+    </message>
+    <message>
+        <source>Documents — ROX</source>
+        <translation>Dokumente — ROX</translation>
+    </message>
+    <message>
+        <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
+        <translation>Doppelklicken Sie auf ein Tastenkürzel, um es zu ändern. Änderungen wirken, sobald Sie auf Anwenden drücken, ohne Abmeldung.</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <source>Drag the screens to arrange them. Luvarek remembers the setup for each set of monitors and applies it when you connect them again.</source>
+        <translation>Ziehen Sie die Bildschirme, um sie anzuordnen. Luvarek merkt sich die Einrichtung für jede Kombination von Monitoren und wendet sie an, wenn Sie sie wieder anschließen.</translation>
+    </message>
+    <message>
+        <source>Drag to select an area · Esc cancels</source>
+        <translation>Ziehen, um einen Bereich zu wählen · Esc bricht ab</translation>
+    </message>
+    <message>
+        <source>e.g. es,us — empty: keep the system&apos;s layout</source>
+        <translation>z. B. es,us — leer: die Belegung des Systems behalten</translation>
+    </message>
+    <message>
+        <source>Each monitor lists its own windows</source>
+        <translation>Jeder Monitor zeigt seine eigenen Fenster</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Edit launcher</source>
+        <translation>Starter bearbeiten</translation>
+    </message>
+    <message>
+        <source>Editor</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>Empty: just NEWS</source>
+        <translation>Leer: nur NEWS</translation>
+    </message>
+    <message>
+        <source>Enable compositor</source>
+        <translation>Compositor aktivieren</translation>
+    </message>
+    <message>
+        <source>Enable or disable XDG entries for the next login. System files are not modified.</source>
+        <translation>XDG-Einträge für die nächste Anmeldung aktivieren oder deaktivieren. Systemdateien werden nicht verändert.</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
+        <translation>Englisch, Spanisch, Portugiesisch, Französisch, Deutsch, Italienisch, Katalanisch, Ungarisch, Russisch, Arabisch, Japanisch und Chinesisch. Englisch ist die Standardsprache. Die vollständige Rechts-nach-links-Anordnung für Arabisch ist noch nicht fertig.</translation>
+    </message>
+    <message>
+        <source>Enter a city for weather</source>
+        <translation>Geben Sie eine Stadt für das Wetter ein</translation>
+    </message>
+    <message>
+        <source>Enter a program and its arguments:</source>
+        <translation>Programm und Argumente eingeben:</translation>
+    </message>
+    <message>
+        <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
+        <translation>Eingabe oder Klick: kopieren · Strg+P: anheften · Entf: entfernen</translation>
+    </message>
+    <message>
+        <source>Entries in the history</source>
+        <translation>Einträge im Verlauf</translation>
+    </message>
+    <message>
+        <source>Essora</source>
+        <translation>Essora</translation>
+    </message>
+    <message>
+        <source>Export the theme</source>
+        <translation>Das Design exportieren</translation>
+    </message>
+    <message>
+        <source>Exported to %1</source>
+        <translation>Nach %1 exportiert</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>Exportieren…</translation>
+    </message>
+    <message>
+        <source>Extend all</source>
+        <translation>Alle erweitern</translation>
+    </message>
+    <message>
+        <source>Extend the desktop to it</source>
+        <translation>Arbeitsfläche darauf erweitern</translation>
+    </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoriten</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>Dateien</translation>
+    </message>
+    <message>
+        <source>Fixed: the window switcher ends when Alt is released.</source>
+        <translation>Fest: Der Fensterwechsler endet, wenn Alt losgelassen wird.</translation>
+    </message>
+    <message>
+        <source>Fixed: volume, brightness and media keys (panel) · Super+drag moves or resizes a window · double click on a title maximizes.</source>
+        <translation>Fest: Lautstärke-, Helligkeits- und Medientasten (Leiste) · Super+Ziehen verschiebt ein Fenster oder ändert seine Größe · Doppelklick auf einen Titel maximiert.</translation>
+    </message>
+    <message>
+        <source>Flexible space</source>
+        <translation>Flexibler Abstand</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Ordner</translation>
+    </message>
+    <message>
+        <source>Follow GTK3 colors</source>
+        <translation>GTK3-Farben folgen</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>Schrift</translation>
+    </message>
+    <message>
+        <source>For screens of different density: how big things look on this one. Other than the scale it is drawn larger or smaller and resized, so it looks a little less sharp.</source>
+        <translation>Für Bildschirme unterschiedlicher Dichte: wie groß die Dinge auf diesem aussehen. Anders als bei der Skalierung wird größer oder kleiner gezeichnet und umgerechnet, daher etwas weniger scharf.</translation>
+    </message>
+    <message>
+        <source>For snapping, drag a window by its title bar. Left and right edges occupy half the available screen; the four corners occupy quarters; the top edge maximizes. An outline shows the target before release. Pull a tiled window away to restore it, or resize a shared edge to adjust neighboring tiled windows together. Alt+Tab switches windows, Super+D shows the desktop, and Super+Shift+Left/Right moves a window between monitors.</source>
+        <translation>Zum Einrasten ziehen Sie ein Fenster an der Titelleiste. Links und rechts belegt es die halbe Fläche, in den vier Ecken ein Viertel, oben wird es maximiert. Ein Umriss zeigt das Ziel. Ziehen Sie es weg, um es wiederherzustellen, oder ändern Sie eine gemeinsame Kante, um benachbarte Fenster zusammen anzupassen. Alt+Tab wechselt Fenster, Super+D zeigt den Desktop, Super+Umschalt+Links/Rechts verschiebt Fenster zwischen Monitoren.</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
+        <translation>Rahmenänderungen gelten ab der nächsten Anmeldung. Abgerundete Ecken und Schatten finden Sie unter Picom.</translation>
+    </message>
+    <message>
+        <source>Frame width</source>
+        <translation>Rahmenbreite</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
+        <source>fully charged</source>
+        <translation>vollständig geladen</translation>
+    </message>
+    <message>
+        <source>Global themes</source>
+        <translation>Globale Designs</translation>
+    </message>
+    <message>
+        <source>Global themes coordinate Qt6 colors, matching GTK3 styles, window decorations, menu, icons, cursors, notifications and optionally the panel. Luvarek is the default for new users; Marge, Ned, four Aquarelle Dyno variants and Dark Teal Collection are also included. Existing preferences are preserved. Preview changes in Config, create a theme from your desktop, and import or export .luvarek-theme files with author credits and licenses. GTK4/libadwaita is not fully themed.</source>
+        <translation>Globale Themen verbinden Qt6-Farben, GTK3-Stile, Fensterdekorationen, Menü, Symbole, Zeiger, Benachrichtigungen und optional die Leiste. Luvarek ist Standard für neue Nutzer; Marge, Ned, vier Aquarelle-Dyno-Varianten und Dark Teal Collection sind enthalten. Bestehende Einstellungen bleiben erhalten. Vorschau in Config, Themen aus dem Desktop erstellen, .luvarek-theme-Dateien mit Urheberangaben und Lizenzen importieren oder exportieren. GTK4/libadwaita wird nicht vollständig gestaltet.</translation>
+    </message>
+    <message>
+        <source>Go back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Google News headlines under the calendar</source>
+        <translation>Schlagzeilen von Google News unter dem Kalender</translation>
+    </message>
+    <message>
+        <source>GTK animations</source>
+        <translation>GTK-Animationen</translation>
+    </message>
+    <message>
+        <source>GTK app</source>
+        <translation>GTK-Anwendung</translation>
+    </message>
+    <message>
+        <source>GTK theme</source>
+        <translation>GTK-Design</translation>
+    </message>
+    <message>
+        <source>GTK3 mode samples theme colors when GTK3 is available. Qt keeps its own widget rendering; GTK CSS is not a Qt style. A compatible platform plugin is optional.</source>
+        <translation>Der GTK3-Modus übernimmt die Designfarben, wenn GTK3 verfügbar ist. Qt behält seine eigene Darstellung der Bedienelemente; GTK-CSS ist kein Qt-Stil. Ein kompatibles Plattform-Plugin ist optional.</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
+        <translation>Die Schlagzeilen werden nur beim Öffnen des Kalenders von news.google.com geladen, höchstens alle 30 Minuten, und für die Offline-Nutzung aufbewahrt. Schalten Sie dies aus, und die Uhr greift nicht auf das Netz zu.</translation>
+    </message>
+    <message>
+        <source>Hidden files</source>
+        <translation>Versteckte Dateien</translation>
+    </message>
+    <message>
+        <source>Hide after</source>
+        <translation>Ausblenden nach</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>Hoher Kontrast</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>Persönlicher Ordner</translation>
+    </message>
+    <message>
+        <source>Icon</source>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Icon and text</source>
+        <translation>Symbol und Text</translation>
+    </message>
+    <message>
+        <source>Icon and text</source>
+        <comment>open windows</comment>
+        <translation>Symbole und Text</translation>
+    </message>
+    <message>
+        <source>Icon name or file</source>
+        <translation>Symbolname oder Datei</translation>
+    </message>
+    <message>
+        <source>Icon not found or unsupported image.</source>
+        <translation>Symbol nicht gefunden oder Bild nicht unterstützt.</translation>
+    </message>
+    <message>
+        <source>Icon only</source>
+        <translation>Nur Symbol</translation>
+    </message>
+    <message>
+        <source>Icon only</source>
+        <comment>open windows</comment>
+        <translation>Nur Symbole</translation>
+    </message>
+    <message>
+        <source>Icon theme</source>
+        <translation>Symboldesign</translation>
+    </message>
+    <message>
+        <source>Icons</source>
+        <translation>Symbole</translation>
+    </message>
+    <message>
+        <source>icons </source>
+        <translation>Symbole </translation>
+    </message>
+    <message>
+        <source>Icons and cursor</source>
+        <translation>Symbole und Mauszeiger</translation>
+    </message>
+    <message>
+        <source>Icons and system tray</source>
+        <translation>Symbole und Systemabschnitt</translation>
+    </message>
+    <message>
+        <source>Identify</source>
+        <translation>Identifizieren</translation>
+    </message>
+    <message>
+        <source>If the icons need more space, the panel height increases automatically.</source>
+        <translation>Wenn die Symbole mehr Platz brauchen, wird die Leiste automatisch höher.</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>Bild</translation>
+    </message>
+    <message>
+        <source>Image </source>
+        <translation>Bild </translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</source>
+        <translation>Bilder (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</translation>
+    </message>
+    <message>
+        <source>Inactive opacity</source>
+        <translation>Deckkraft inaktiver Fenster</translation>
+    </message>
+    <message>
+        <source>Include the panel layout</source>
+        <translation>Die Leistenanordnung einbeziehen</translation>
+    </message>
+    <message>
+        <source>Includes: </source>
+        <translation>Enthält: </translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Installieren</translation>
+    </message>
+    <message>
+        <source>Install a global theme</source>
+        <translation>Ein globales Design installieren</translation>
+    </message>
+    <message>
+        <source>Install from file…</source>
+        <translation>Aus Datei installieren…</translation>
+    </message>
+    <message>
+        <source>Installed application</source>
+        <translation>Installierte Anwendung</translation>
+    </message>
+    <message>
+        <source>Installed by a package</source>
+        <translation>Von einem Paket installiert</translation>
+    </message>
+    <message>
+        <source>Installed: </source>
+        <translation>Installiert: </translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>Integration</translation>
+    </message>
+    <message>
+        <source>Invalid logout background image</source>
+        <translation>Ungültiges Hintergrundbild für die Abmeldung</translation>
+    </message>
+    <message>
+        <source>Invalid menu icon</source>
+        <translation>Ungültiges Menüsymbol</translation>
+    </message>
+    <message>
+        <source>It contains your colours, window frame, menu design, icon and cursor names and notification theme — not the icons themselves, nor your wallpaper.</source>
+        <translation>Es enthält Ihre Farben, den Fensterrahmen, die Menügestaltung, die Namen von Symbolen und Mauszeiger und das Benachrichtigungsdesign — nicht die Symbole selbst und nicht Ihr Hintergrundbild.</translation>
+    </message>
+    <message>
+        <source>Its own part of the desktop</source>
+        <translation>Ein eigener Teil der Arbeitsfläche</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation>Behalten</translation>
+    </message>
+    <message>
+        <source>Keep &amp;above others</source>
+        <translation>&amp;Über anderen halten</translation>
+    </message>
+    <message>
+        <source>Keep above others</source>
+        <translation>Über anderen halten</translation>
+    </message>
+    <message>
+        <source>Keep the clipboard history after logging out (pinned entries are always kept)</source>
+        <translation>Den Verlauf der Zwischenablage nach der Abmeldung behalten (angeheftete Einträge bleiben immer)</translation>
+    </message>
+    <message>
+        <source>Keep this screen setup? Going back in %1 s.</source>
+        <translation>Diese Bildschirmeinrichtung behalten? Zurück in %1 s.</translation>
+    </message>
+    <message>
+        <source>Keyboard</source>
+        <translation>Tastatur</translation>
+    </message>
+    <message>
+        <source>Keyboard layouts…</source>
+        <translation>Tastaturbelegungen…</translation>
+    </message>
+    <message>
+        <source>Keyboard: %1 — click for the next layout</source>
+        <translation>Tastatur: %1 — klicken für die nächste Belegung</translation>
+    </message>
+    <message>
+        <source>L — Liberty
+U — Unity
+V — Vision
+A — Autonomy
+R — Respect
+E — Exploration
+K — Knowledge</source>
+        <translation>L — Liberty (Freiheit)
+U — Unity (Einheit)
+V — Vision (Vision)
+A — Autonomy (Autonomie)
+R — Respect (Respekt)
+E — Exploration (Erkundung)
+K — Knowledge (Wissen)</translation>
+    </message>
+    <message>
+        <source>Languages and future</source>
+        <translation>Sprachen und Zukunft</translation>
+    </message>
+    <message>
+        <source>Last 50, kept only until logout.</source>
+        <translation>Die letzten 50, nur bis zur Abmeldung aufbewahrt.</translation>
+    </message>
+    <message>
+        <source>Launcher</source>
+        <translation>Starter</translation>
+    </message>
+    <message>
+        <source>Launchers</source>
+        <translation>Starter</translation>
+    </message>
+    <message>
+        <source>Launchers were changed outside this window. Replace them with your pending list?</source>
+        <translation>Die Starter wurden außerhalb dieses Fensters geändert. Durch Ihre noch nicht angewendete Liste ersetzen?</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Anordnung</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>Belegungen</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Links</translation>
+    </message>
+    <message>
+        <source>Left half</source>
+        <translation>Linke Hälfte</translation>
+    </message>
+    <message>
+        <source>Left to right, as on the panel. Drag them to change the order.</source>
+        <translation>Von links nach rechts, wie auf der Leiste. Ziehen Sie sie, um die Reihenfolge zu ändern.</translation>
+    </message>
+    <message>
+        <source>Liberty means choosing how your desktop works; Unity means making its components feel consistent. Vision is the direction of the project, Autonomy is avoiding unnecessary dependencies, and Respect means honoring user choices and upstream authors. Exploration and Knowledge describe the freedom to experiment, learn and share improvements.</source>
+        <translation>Freiheit bedeutet, die Arbeitsweise des Desktops selbst zu wählen; Einheit steht für stimmige Komponenten. Vision beschreibt die Richtung des Projekts, Autonomie den Verzicht auf unnötige Abhängigkeiten und Respekt die Achtung von Nutzerentscheidungen und Originalautoren. Erkundung und Wissen stehen für die Freiheit, zu experimentieren, zu lernen und Verbesserungen zu teilen.</translation>
+    </message>
+    <message>
+        <source>Licence</source>
+        <translation>Lizenz</translation>
+    </message>
+    <message>
+        <source>Licence: </source>
+        <translation>Lizenz: </translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Ort</translation>
+    </message>
+    <message>
+        <source>Lock &amp; power</source>
+        <translation>Sperre und Energie</translation>
+    </message>
+    <message>
+        <source>Lock before suspending</source>
+        <translation>Vor dem Bereitschaftsmodus sperren</translation>
+    </message>
+    <message>
+        <source>Lock program</source>
+        <translation>Sperrprogramm</translation>
+    </message>
+    <message>
+        <source>Lock the screen</source>
+        <translation>Den Bildschirm sperren</translation>
+    </message>
+    <message>
+        <source>Lock the screen when the computer is idle</source>
+        <translation>Den Bildschirm sperren, wenn der Computer untätig ist</translation>
+    </message>
+    <message>
+        <source>Lock, power &amp; keyboard</source>
+        <translation>Sperre, Energie und Tastatur</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Abmelden</translation>
+    </message>
+    <message>
+        <source>Log out and sign in again to apply the theme.</source>
+        <translation>Abmelden und erneut anmelden, um das Design anzuwenden.</translation>
+    </message>
+    <message>
+        <source>Log out of this session?</source>
+        <translation>Diese Sitzung beenden?</translation>
+    </message>
+    <message>
+        <source>Logout</source>
+        <translation>Abmelden</translation>
+    </message>
+    <message>
+        <source>Logout dialog</source>
+        <translation>Abmeldedialog</translation>
+    </message>
+    <message>
+        <source>Luvarek (desktop theme colours)</source>
+        <translation>Luvarek (Farben des Designs)</translation>
+    </message>
+    <message>
+        <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
+        <translation>LUVAREK entstand in den Anfängen von Essora aus der Idee einer eigenen Desktop-Umgebung. Das Projekt blieb unveröffentlicht, da die Desktop-Ebene noch nicht fertig war. Die Fortschritte von ROX-Filer2-Qt ermöglichten diese Veröffentlichung: Das eigenständige Projekt verwaltet Hintergrundbild, Desktop-Symbole und Dateien.</translation>
+    </message>
+    <message>
+        <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
+        <translation>LUVAREK läuft derzeit unter X11. Native Wayland-Unterstützung ist noch nicht verfügbar; sie wird für die Zukunft erwogen. Unsere Priorität sind Stabilität, Leistung, Barrierefreiheit und Anpassbarkeit, ohne die Einfachheit des Desktops zu verlieren.</translation>
+    </message>
+    <message>
+        <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
+        <translation>LUVAREK hat einen eigenen Fenstermanager, Sitzungsüberwachung, Leiste, Menü, Einstellungsdienst, Konfigurationszentrum, Benachrichtigungsdienst und Authentifizierungsagenten. Es ist kein Fork eines größeren Desktops. Kleine native Komponenten und ereignisgesteuerte Aktualisierung statt ständiger Abfragen stehen im Vordergrund. Compositing, Sperren und Audio nutzen optionale Werkzeuge.</translation>
+    </message>
+    <message>
+        <source>Luvarek icons</source>
+        <translation>Luvarek-Symbole</translation>
+    </message>
+    <message>
+        <source>LUVAREK is a coined name, not a historical word. Its seven letters express our philosophy:</source>
+        <translation>LUVAREK ist ein erfundener Name, kein historisches Wort. Seine sieben Buchstaben stehen für unsere Philosophie:</translation>
+    </message>
+    <message>
+        <source>LUVAREK is developed on Essora GNU/Linux but is not restricted to it. Build with Qt 6.4 or later, using Essora&apos;s /opt/essora/qt6, system Qt or a custom prefix. X11 is the present architecture; support for native Wayland would require a new compositor and integration work, so no date is promised. Testing, translations, accessibility, efficient operation and community themes are important directions for the project.</source>
+        <translation>LUVAREK wird auf Essora GNU/Linux entwickelt, ist aber nicht darauf beschränkt. Kompilieren mit Qt 6.4 oder neuer aus /opt/essora/qt6, System-Qt oder eigenem Präfix. X11 ist die aktuelle Architektur; natives Wayland würde einen neuen Compositor und Integrationsarbeit erfordern, ohne zugesagten Termin. Tests, Übersetzungen, Barrierefreiheit, Effizienz und Community-Themen sind wichtige Ziele.</translation>
+    </message>
+    <message>
+        <source>Luvarek settings</source>
+        <translation>Luvarek-Einstellungen</translation>
+    </message>
+    <message>
+        <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
+        <translation>Luvarek-Designs (*.luvarek-theme *.tar.gz)</translation>
+    </message>
+    <message>
+        <source>Luvarek themes (*.luvarek-theme)</source>
+        <translation>Luvarek-Designs (*.luvarek-theme)</translation>
+    </message>
+    <message>
+        <source>Ma&amp;ximize</source>
+        <translation>Ma&amp;ximieren</translation>
+    </message>
+    <message>
+        <source>Main menu button</source>
+        <translation>Hauptmenü-Knopf</translation>
+    </message>
+    <message>
+        <source>Maximize</source>
+        <translation>Maximieren</translation>
+    </message>
+    <message>
+        <source>Maximize / top quarter</source>
+        <translation>Maximieren / oberes Viertel</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+    <message>
+        <source>Menu button</source>
+        <translation>Menüknopf</translation>
+    </message>
+    <message>
+        <source>Menu design</source>
+        <translation>Menügestaltung</translation>
+    </message>
+    <message>
+        <source>menu design</source>
+        <translation>Menügestaltung</translation>
+    </message>
+    <message>
+        <source>Menu height</source>
+        <translation>Menühöhe</translation>
+    </message>
+    <message>
+        <source>Menu icon size</source>
+        <translation>Größe des Menüsymbols</translation>
+    </message>
+    <message>
+        <source>Menu icons</source>
+        <translation>Menüsymbole</translation>
+    </message>
+    <message>
+        <source>Menu width</source>
+        <translation>Menübreite</translation>
+    </message>
+    <message>
+        <source>Menu, launchers, taskbar, tray and clock, in that order. Apply to keep it.</source>
+        <translation>Menü, Starter, Fensterleiste, Systemabschnitt und Uhr, in dieser Reihenfolge. Zum Behalten anwenden.</translation>
+    </message>
+    <message>
+        <source>Mi&amp;nimize</source>
+        <translation>Mi&amp;nimieren</translation>
+    </message>
+    <message>
+        <source>Mini clock</source>
+        <translation>Mini-Uhr</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>Minimieren</translation>
+    </message>
+    <message>
+        <source>Minimize all</source>
+        <translation>Alle minimieren</translation>
+    </message>
+    <message>
+        <source>Mirror all</source>
+        <translation>Alle spiegeln</translation>
+    </message>
+    <message>
+        <source>Mirrored left–right</source>
+        <translation>Gespiegelt links–rechts</translation>
+    </message>
+    <message>
+        <source>Mirrored top–bottom</source>
+        <translation>Gespiegelt oben–unten</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>Monitor</translation>
+    </message>
+    <message>
+        <source>Monitor with the mouse pointer</source>
+        <translation>Monitor mit dem Mauszeiger</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Nach unten</translation>
+    </message>
+    <message>
+        <source>Move left</source>
+        <translation>Nach links</translation>
+    </message>
+    <message>
+        <source>Move right</source>
+        <translation>Nach rechts</translation>
+    </message>
+    <message>
+        <source>Move to &amp;desktop</source>
+        <translation>Auf Arbeits&amp;fläche verschieben</translation>
+    </message>
+    <message>
+        <source>Move to desktop</source>
+        <translation>Auf Arbeitsfläche verschieben</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Stummschalten</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Name in the header</source>
+        <translation>Name in der Kopfzeile</translation>
+    </message>
+    <message>
+        <source>Needs a compositor (Picom).</source>
+        <translation>Benötigt einen Compositor (Picom).</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>New instance</source>
+        <translation>Neue Instanz</translation>
+    </message>
+    <message>
+        <source>New monitor connected</source>
+        <translation>Neuer Monitor angeschlossen</translation>
+    </message>
+    <message>
+        <source>News region</source>
+        <translation>Nachrichtenregion</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Weiter</translation>
+    </message>
+    <message>
+        <source>Next workspace</source>
+        <translation>Nächste Arbeitsfläche</translation>
+    </message>
+    <message>
+        <source>Night light</source>
+        <translation>Nachtlicht</translation>
+    </message>
+    <message>
+        <source>No applications found</source>
+        <translation>Keine Anwendungen</translation>
+    </message>
+    <message>
+        <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
+        <translation>Noch keine globalen Designs installiert. Erstellen Sie eines aus Ihrer Arbeitsfläche, installieren Sie eine .luvarek-theme-Datei oder das Paket luvarek-extra-themes.</translation>
+    </message>
+    <message>
+        <source>No notification daemon is running.</source>
+        <translation>Es läuft kein Benachrichtigungsdienst.</translation>
+    </message>
+    <message>
+        <source>No notifications since login.</source>
+        <translation>Keine Benachrichtigungen seit der Anmeldung.</translation>
+    </message>
+    <message>
+        <source>No notifications.</source>
+        <translation>Keine Benachrichtigungen.</translation>
+    </message>
+    <message>
+        <source>No screen locker is installed: install i3lock or xsecurelock.</source>
+        <translation>Es ist kein Sperrprogramm installiert: Installieren Sie i3lock oder xsecurelock.</translation>
+    </message>
+    <message>
+        <source>No window matches. Enter searches “%1” in the launcher.</source>
+        <translation>Kein Fenster passt. Eingabe sucht „%1“ im Starter.</translation>
+    </message>
+    <message>
+        <source>No windows on this desktop.</source>
+        <translation>Keine Fenster auf dieser Arbeitsfläche.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Keine</translation>
+    </message>
+    <message>
+        <source>None (panel only)</source>
+        <translation>Keine (nur die Leiste)</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Nothing copied yet.</source>
+        <translation>Noch nichts kopiert.</translation>
+    </message>
+    <message>
+        <source>Nothing matches.</source>
+        <translation>Keine Treffer.</translation>
+    </message>
+    <message>
+        <source>Notification bubbles, like xfce4-notifyd: theme, corner, monitor and how long they stay. Changes apply to the next notification after Apply.</source>
+        <translation>Benachrichtigungsblasen, wie bei xfce4-notifyd: Design, Ecke, Monitor und Anzeigedauer. Änderungen gelten nach Anwenden für die nächste Benachrichtigung.</translation>
+    </message>
+    <message>
+        <source>Notification settings…</source>
+        <translation>Benachrichtigungseinstellungen…</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Benachrichtigungen</translation>
+    </message>
+    <message>
+        <source>Notifications (%1)</source>
+        <translation>Benachrichtigungen (%1)</translation>
+    </message>
+    <message>
+        <source>Notifications have configurable position, monitor, duration, opacity and styles, with recent history and scheduled Do Not Disturb; critical alerts still appear. Super+V opens searchable clipboard history: restore, pin or delete entries and choose whether text is retained across sessions. Images stay in memory, and copies marked as secret by supported password managers are excluded. Clear saved history also removes pinned entries.</source>
+        <translation>Benachrichtigungen haben einstellbare Position, Bildschirm, Dauer, Deckkraft und Stile, Verlauf und zeitgesteuertes Nicht stören; kritische Meldungen erscheinen weiterhin. Super+V öffnet den durchsuchbaren Zwischenablageverlauf: Einträge wiederherstellen, anheften, löschen und Text sitzungsübergreifend speichern. Bilder bleiben im Speicher, von unterstützten Passwortmanagern als geheim markierte Kopien werden ausgeschlossen. Löschen des gespeicherten Verlaufs entfernt auch angeheftete Einträge.</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>jetzt</translation>
+    </message>
+    <message>
+        <source>Number of workspaces</source>
+        <translation>Anzahl der Arbeitsflächen</translation>
+    </message>
+    <message>
+        <source>Office</source>
+        <translation>Büro</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ein</translation>
+    </message>
+    <message>
+        <source>On &amp;all desktops</source>
+        <translation>Auf &amp;allen Arbeitsflächen</translation>
+    </message>
+    <message>
+        <source>on battery</source>
+        <translation>im Akkubetrieb</translation>
+    </message>
+    <message>
+        <source>Opacity</source>
+        <translation>Deckkraft</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Öffnen</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>%1 öffnen</translation>
+    </message>
+    <message>
+        <source>Open autostart folder</source>
+        <translation>Autostart-Ordner öffnen</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Ordner öffnen</translation>
+    </message>
+    <message>
+        <source>Open ROX-Filer2-Qt</source>
+        <translation>ROX-Filer2-Qt öffnen</translation>
+    </message>
+    <message>
+        <source>Open the menu</source>
+        <translation>Das Menü öffnen</translation>
+    </message>
+    <message>
+        <source>Open the package manager to install them.</source>
+        <translation>Öffnen Sie die Paketverwaltung, um sie zu installieren.</translation>
+    </message>
+    <message>
+        <source>Open windows</source>
+        <translation>Offene Fenster</translation>
+    </message>
+    <message>
+        <source>Opened from the volume icon (right click, or the button in its popup). Empty: essora-audio; if it is not installed, pavucontrol-qt or pavucontrol.</source>
+        <translation>Wird über das Lautstärkesymbol geöffnet (Rechtsklick oder der Knopf in seinem Fenster). Leer: essora-audio; falls nicht installiert, pavucontrol-qt oder pavucontrol.</translation>
+    </message>
+    <message>
+        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
+        <translation>Optionale Picom-Programmdatei. Aktive Fenster bleiben deckend; die Standard-Deckkraft inaktiver Fenster ist 100 %. Keine Unschärfe, keine Animationen.</translation>
+    </message>
+    <message>
+        <source>Original Luvarek background</source>
+        <translation>Originalhintergrund von Luvarek</translation>
+    </message>
+    <message>
+        <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
+        <translation>Unser Ziel ist ein moderner, schlanker und konfigurierbarer GNU/Linux-Desktop in C++20, Qt6 und XCB. Er ist für Essora und andere Distributionen gedacht, ohne KDE Frameworks oder systemd vorauszusetzen.</translation>
+    </message>
+    <message>
+        <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
+        <translation>Outline zeigt drei sichtbare Kategorien mit Pfeilen, einem horizontalen Schieberegler und dem Mausrad. Der vorhandene XDG-Katalog bleibt erhalten.</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>Ausgabe</translation>
+    </message>
+    <message>
+        <source>Overview of windows and desktops</source>
+        <translation>Übersicht über Fenster und Arbeitsflächen</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>Leiste</translation>
+    </message>
+    <message>
+        <source>Panel height</source>
+        <translation>Leistenhöhe</translation>
+    </message>
+    <message>
+        <source>Panel icons</source>
+        <translation>Symbole der Leiste</translation>
+    </message>
+    <message>
+        <source>Panel launchers</source>
+        <translation>Starter der Leiste</translation>
+    </message>
+    <message>
+        <source>Panel layout</source>
+        <translation>Leistenanordnung</translation>
+    </message>
+    <message>
+        <source>panel layout</source>
+        <translation>Leistenanordnung</translation>
+    </message>
+    <message>
+        <source>Panel on every monitor</source>
+        <translation>Leiste auf jedem Monitor</translation>
+    </message>
+    <message>
+        <source>Panel pieces</source>
+        <translation>Leistenelemente</translation>
+    </message>
+    <message>
+        <source>Panel settings</source>
+        <translation>Leisteneinstellungen</translation>
+    </message>
+    <message>
+        <source>Panel width</source>
+        <translation>Leistenbreite</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Passwort</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Pictures</source>
+        <translation>Bilder</translation>
+    </message>
+    <message>
+        <source>Pin to panel</source>
+        <translation>An die Leiste anheften</translation>
+    </message>
+    <message>
+        <source>Pinned</source>
+        <translation>Angeheftet</translation>
+    </message>
+    <message>
+        <source>Pinned launchers show their windows</source>
+        <translation>Angeheftete Starter zeigen ihre Fenster</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Wiedergabe</translation>
+    </message>
+    <message>
+        <source>Please wait…</source>
+        <translation>Bitte warten…</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>Position, height and icon size of the panel, if the theme has them.</source>
+        <translation>Position, Höhe und Symbolgröße der Leiste, falls das Design sie enthält.</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Energie</translation>
+    </message>
+    <message>
+        <source>Power actions are disabled in the test session.</source>
+        <translation>Energieaktionen sind in der Testsitzung deaktiviert.</translation>
+    </message>
+    <message>
+        <source>Press Apply to try it.</source>
+        <translation>Zum Testen auf Anwenden drücken.</translation>
+    </message>
+    <message>
+        <source>Press the key combination; Super alone counts too. Esc cancels.</source>
+        <translation>Drücken Sie die Tastenkombination; auch Super allein zählt. Esc bricht ab.</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>Vorschau</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Previous workspace</source>
+        <translation>Vorherige Arbeitsfläche</translation>
+    </message>
+    <message>
+        <source>Primary monitor</source>
+        <translation>Hauptmonitor</translation>
+    </message>
+    <message>
+        <source>Primary screen (panel and new windows)</source>
+        <translation>Hauptbildschirm (Leiste und neue Fenster)</translation>
+    </message>
+    <message>
+        <source>Print captures the whole screen, Alt+Print the active window and Shift+Print a selected area. Screenshots are saved as PNG and copied to the clipboard. In Shortcuts you can edit bindings and add commands. Autostart follows XDG entries. The session includes a Polkit authentication agent, configurable keyboard layouts, screen locking through an external locker, idle suspend and logout, restart or shutdown through supported system services.</source>
+        <translation>Print erfasst den gesamten Bildschirm, Alt+Print das aktive Fenster, Shift+Print einen Bereich. Screenshots werden als PNG gespeichert und in die Zwischenablage kopiert. Unter Tastenkürzel lassen sich Belegungen ändern und Befehle hinzufügen. Autostart folgt XDG. Die Sitzung enthält einen Polkit-Agenten, Tastaturlayouts, externes Sperrprogramm, Ruhezustand bei Inaktivität sowie Abmelden, Neustart und Ausschalten über unterstützte Dienste.</translation>
+    </message>
+    <message>
+        <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
+        <translation>Druck — ganzer Bildschirm · Alt+Druck — aktives Fenster · Umschalt+Druck — Bereich wählen. Das Bild wird auch in die Zwischenablage kopiert.</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Programs that ask for their own duration keep it; critical ones stay until you close them. The pointer over a bubble pauses it; a right click closes it.</source>
+        <translation>Programme, die eine eigene Anzeigedauer verlangen, behalten sie; kritische bleiben, bis Sie sie schließen. Der Zeiger über einer Blase hält sie an; ein Rechtsklick schließt sie.</translation>
+    </message>
+    <message>
+        <source>Project overview</source>
+        <translation>Projektübersicht</translation>
+    </message>
+    <message>
+        <source>Projects</source>
+        <translation>Projekte</translation>
+    </message>
+    <message>
+        <source>Qt appearance and cursor changes apply at the next login. GTK settings are saved for this user only; GTK4/libadwaita may not honor all themes.</source>
+        <translation>Änderungen an Qt-Erscheinungsbild und Mauszeiger gelten ab der nächsten Anmeldung. GTK-Einstellungen werden nur für diesen Benutzer gespeichert; GTK4/libadwaita beachtet eventuell nicht alle Designs.</translation>
+    </message>
+    <message>
+        <source>Qt theme</source>
+        <translation>Qt-Design</translation>
+    </message>
+    <message>
+        <source>Re&amp;size</source>
+        <translation>&amp;Größe ändern</translation>
+    </message>
+    <message>
+        <source>Recent notifications</source>
+        <translation>Letzte Benachrichtigungen</translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation>Empfohlen</translation>
+    </message>
+    <message>
+        <source>Reflection</source>
+        <translation>Spiegelung</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Aktualisieren</translation>
+    </message>
+    <message>
+        <source>Refresh GTK using xsettingsd (optional)</source>
+        <translation>GTK mit xsettingsd aktualisieren (optional)</translation>
+    </message>
+    <message>
+        <source>Refresh rate</source>
+        <translation>Bildwiederholrate</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <comment>delete files</comment>
+        <translation>Löschen</translation>
+    </message>
+    <message>
+        <source>Remove %1?</source>
+        <translation>%1 löschen?</translation>
+    </message>
+    <message>
+        <source>Remove from panel</source>
+        <translation>Vom Panel entfernen</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Auflösung</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Neustart</translation>
+    </message>
+    <message>
+        <source>Restart the computer?</source>
+        <translation>Computer neu starten?</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Restore the default shortcuts? Your command shortcuts stay.</source>
+        <translation>Die Standard-Tastenkürzel wiederherstellen? Ihre Befehlskürzel bleiben.</translation>
+    </message>
+    <message>
+        <source>Restore the defaults</source>
+        <translation>Standardwerte wiederherstellen</translation>
+    </message>
+    <message>
+        <source>Restore, minimize / bottom quarter</source>
+        <translation>Wiederherstellen, minimieren / unteres Viertel</translation>
+    </message>
+    <message>
+        <source>Result — Enter copies it</source>
+        <translation>Ergebnis — Eingabe kopiert es</translation>
+    </message>
+    <message>
+        <source>Retro</source>
+        <translation>Retro</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Rechts</translation>
+    </message>
+    <message>
+        <source>Right half</source>
+        <translation>Rechte Hälfte</translation>
+    </message>
+    <message>
+        <source>Rotation</source>
+        <translation>Drehung</translation>
+    </message>
+    <message>
+        <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
+        <translation>ROX-Filer2-Qt verwaltet Hintergrundbild und Arbeitsflächensymbole. Seine eigenen Arbeitsflächeneinstellungen bleiben maßgeblich.</translation>
+    </message>
+    <message>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>ROX-Filer2-Qt liefert Hintergrund und Laufwerkssymbole. LUVAREK ergänzt eine leichte Uhr oder Systemanzeige über dem Hintergrund und unter normalen Fenstern. Position, Breite, Aktualisierungsintervall, CPU und Speicher, optionales Wetter und einzelne Farben sind einstellbar. Picom bietet abgerundete Ecken, weiche Schatten und Transparenz; es ist optional, Fenster sind standardmäßig undurchsichtig.</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Ausführen</translation>
+    </message>
+    <message>
+        <source>Run command</source>
+        <translation>Befehl ausführen</translation>
+    </message>
+    <message>
+        <source>Run “%1”</source>
+        <translation>„%1“ ausführen</translation>
+    </message>
+    <message>
+        <source>Save your work before continuing.</source>
+        <translation>Speichern Sie Ihre Arbeit, bevor Sie fortfahren.</translation>
+    </message>
+    <message>
+        <source>Saved, but Picom is not installed.</source>
+        <translation>Gespeichert, aber Picom ist nicht installiert.</translation>
+    </message>
+    <message>
+        <source>Saved. Appearance and window changes need a new login.</source>
+        <translation>Gespeichert. Änderungen an Erscheinungsbild und Fenstern brauchen eine neue Anmeldung.</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Skalierung</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Bildschirm</translation>
+    </message>
+    <message>
+        <source>Screen lock</source>
+        <translation>Bildschirmsperre</translation>
+    </message>
+    <message>
+        <source>Screens</source>
+        <translation>Bildschirme</translation>
+    </message>
+    <message>
+        <source>Screens cannot be read here: </source>
+        <translation>Die Bildschirme können hier nicht gelesen werden: </translation>
+    </message>
+    <message>
+        <source>Screenshot</source>
+        <translation>Bildschirmfoto</translation>
+    </message>
+    <message>
+        <source>Screenshot folder</source>
+        <translation>Ordner für Bildschirmfotos</translation>
+    </message>
+    <message>
+        <source>Screenshot not saved</source>
+        <translation>Bildschirmfoto nicht gespeichert</translation>
+    </message>
+    <message>
+        <source>Screenshot of an area</source>
+        <translation>Bildschirmfoto eines Bereichs</translation>
+    </message>
+    <message>
+        <source>Screenshot of the screen</source>
+        <translation>Bildschirmfoto des Bildschirms</translation>
+    </message>
+    <message>
+        <source>Screenshot of the window</source>
+        <translation>Bildschirmfoto des Fensters</translation>
+    </message>
+    <message>
+        <source>Screenshot saved</source>
+        <translation>Bildschirmfoto gespeichert</translation>
+    </message>
+    <message>
+        <source>Screenshots</source>
+        <translation>Bildschirmfotos</translation>
+    </message>
+    <message>
+        <source>Search applications…</source>
+        <translation>Anwendungen suchen…</translation>
+    </message>
+    <message>
+        <source>Search installed icon names…</source>
+        <translation>Installierte Symbolnamen durchsuchen…</translation>
+    </message>
+    <message>
+        <source>Search programs, files, settings… or type a sum or a command</source>
+        <translation>Programme, Dateien, Einstellungen suchen… oder eine Rechnung oder einen Befehl eingeben</translation>
+    </message>
+    <message>
+        <source>Search…</source>
+        <translation>Suchen…</translation>
+    </message>
+    <message>
+        <source>See all (%1)…</source>
+        <translation>Alle anzeigen (%1)…</translation>
+    </message>
+    <message>
+        <source>Select a launcher and change its icon, or double-click to edit its properties.</source>
+        <translation>Wählen Sie einen Starter und ändern Sie sein Symbol, oder doppelklicken Sie, um seine Eigenschaften zu bearbeiten.</translation>
+    </message>
+    <message>
+        <source>Select font…</source>
+        <translation>Schrift wählen…</translation>
+    </message>
+    <message>
+        <source>Select icon</source>
+        <translation>Symbol auswählen</translation>
+    </message>
+    <message>
+        <source>Separator</source>
+        <translation>Trenner</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Einstellungen</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>Tastenkürzel</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>Tastenkürzel</translation>
+    </message>
+    <message>
+        <source>Show a picture of the window (and playback controls) when the pointer rests on a task</source>
+        <translation>Ein Bild des Fensters (und Wiedergabesteuerung) zeigen, wenn der Zeiger auf einer Aufgabe ruht</translation>
+    </message>
+    <message>
+        <source>Show desktop widget</source>
+        <translation>Arbeitsflächen-Widget zeigen</translation>
+    </message>
+    <message>
+        <source>Show hidden files</source>
+        <translation>Versteckte Dateien zeigen</translation>
+    </message>
+    <message>
+        <source>Show on</source>
+        <translation>Anzeigen auf</translation>
+    </message>
+    <message>
+        <source>Show the desktop</source>
+        <translation>Die Arbeitsfläche zeigen</translation>
+    </message>
+    <message>
+        <source>Show the same as the primary</source>
+        <translation>Dasselbe wie der Hauptbildschirm zeigen</translation>
+    </message>
+    <message>
+        <source>Shown in capitals before / NEWS at the top of the calendar</source>
+        <translation>In Großbuchstaben vor / NEWS oben im Kalender angezeigt</translation>
+    </message>
+    <message>
+        <source>Shows</source>
+        <translation>Zeigt</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <source>Shut down the computer?</source>
+        <translation>Computer ausschalten?</translation>
+    </message>
+    <message>
+        <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
+        <translation>Größe von Text und Bedienelementen auf allen Bildschirmen. Danach geöffnete Programme verwenden sie.</translation>
+    </message>
+    <message>
+        <source>Size on this screen</source>
+        <translation>Größe auf diesem Bildschirm</translation>
+    </message>
+    <message>
+        <source>Smoke (dark, translucent)</source>
+        <translation>Rauch (dunkel, durchscheinend)</translation>
+    </message>
+    <message>
+        <source>Soft blur</source>
+        <translation>Sanfte Unschärfe</translation>
+    </message>
+    <message>
+        <source>Soft shadows</source>
+        <translation>Weiche Schatten</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Store</source>
+        <translation>Store</translation>
+    </message>
+    <message>
+        <source>Subtle active window accent</source>
+        <translation>Dezente Hervorhebung des aktiven Fensters</translation>
+    </message>
+    <message>
+        <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
+        <translation>Super+L sperrt sofort. Luvarek verwendet ein bewährtes Sperrprogramm, statt ein eigenes zu zeichnen, und xss-lock, um bei Untätigkeit und vor dem Bereitschaftsmodus zu sperren (mit elogind). Ein eigenes Programm darf sich nicht abspalten (i3lock --nofork).</translation>
+    </message>
+    <message>
+        <source>Supported languages</source>
+        <translation>Unterstützte Sprachen</translation>
+    </message>
+    <message>
+        <source>Suspend goes through elogind (login1). Video players and browsers that ask the desktop to keep the screen on (org.freedesktop.ScreenSaver) prevent both locking and suspending while they play.</source>
+        <translation>Der Bereitschaftsmodus läuft über elogind (login1). Videoplayer und Browser, die die Arbeitsfläche bitten, den Bildschirm eingeschaltet zu lassen (org.freedesktop.ScreenSaver), verhindern während der Wiedergabe Sperre und Bereitschaft.</translation>
+    </message>
+    <message>
+        <source>Suspend when idle, on battery</source>
+        <translation>Bereitschaft bei Untätigkeit, im Akkubetrieb</translation>
+    </message>
+    <message>
+        <source>Suspend when idle, plugged in</source>
+        <translation>Bereitschaft bei Untätigkeit, am Netz</translation>
+    </message>
+    <message>
+        <source>Switch windows</source>
+        <translation>Fenster wechseln</translation>
+    </message>
+    <message>
+        <source>Switch windows backwards</source>
+        <translation>Fenster rückwärts wechseln</translation>
+    </message>
+    <message>
+        <source>Switch with</source>
+        <translation>Wechseln mit</translation>
+    </message>
+    <message>
+        <source>Synchronize GTK2, GTK3 and GTK4</source>
+        <translation>GTK2, GTK3 und GTK4 abgleichen</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>System</translation>
+    </message>
+    <message>
+        <source>System monitor</source>
+        <translation>Systemmonitor</translation>
+    </message>
+    <message>
+        <source>System refresh (seconds)</source>
+        <translation>Systemaktualisierung (Sekunden)</translation>
+    </message>
+    <message>
+        <source>System theme</source>
+        <translation>Systemdesign</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>Systemabschnitt</translation>
+    </message>
+    <message>
+        <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
+        <translation>Aufgaben zeigen Symbole allein oder mit Text. Fenster sind je Arbeitsfläche nach Anwendung gruppiert; angeheftete Starter können mit laufenden Aufgaben zusammengeführt werden. Beim Überfahren erscheinen Miniaturen, die Fenster aktivieren oder schließen können. Jeder Monitor kann eine eigene Leiste und Aufgabenliste haben; der Systembereich liegt auf der Hauptleiste.</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Fensterleiste</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>Terminal</translation>
+    </message>
+    <message>
+        <source>Test notification</source>
+        <translation>Testbenachrichtigung</translation>
+    </message>
+    <message>
+        <source>Text only</source>
+        <translation>Nur Text</translation>
+    </message>
+    <message>
+        <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
+        <translation>Der Verlauf wird vom Benachrichtigungsdienst von Luvarek geführt, der nicht läuft (vielleicht läuft ein anderer, etwa dunst).</translation>
+    </message>
+    <message>
+        <source>The logout dialog has its own identity and confirms power actions in the same window. It can use the current ROX wallpaper, a custom image or the original Luvarek background, with adjustable dimming and soft blur. Screen lock and suspend depend on the installed locker and power services; compatible media applications can inhibit idle locking or suspend during playback.</source>
+        <translation>Der Abmeldedialog hat eine eigene Gestaltung und bestätigt Energieaktionen im selben Fenster. Er kann den ROX-Hintergrund, ein eigenes Bild oder das Luvarek-Original mit einstellbarer Abdunklung und Unschärfe nutzen. Sperre und Suspend hängen von den installierten Diensten ab; kompatible Medienanwendungen können das Sperren oder Suspendieren bei Wiedergabe verhindern.</translation>
+    </message>
+    <message>
+        <source>The menu groups applications by category and offers favorites, recommendations, search and alternative layouts. The resident menu refreshes when applications are installed or removed. Alt+Space or Alt+F2 opens the command launcher: search programs, recent files and configuration pages, calculate expressions, convert units, or run a command. The task previews show media playback controls when the application provides MPRIS.</source>
+        <translation>Das Menü bietet Kategorien, Favoriten, Empfehlungen, Suche und alternative Layouts. Es aktualisiert sich beim Installieren oder Entfernen von Anwendungen. Alt+Leertaste oder Alt+F2 öffnet den Starter: Programme, zuletzt verwendete Dateien und Einstellungen suchen, rechnen, Einheiten umrechnen oder Befehle ausführen. Aufgabenvorschauen zeigen Mediensteuerungen, wenn die Anwendung MPRIS anbietet.</translation>
+    </message>
+    <message>
+        <source>The notification service is not running.</source>
+        <translation>Der Benachrichtigungsdienst läuft nicht.</translation>
+    </message>
+    <message>
+        <source>The operation could not be completed.</source>
+        <translation>Der Vorgang konnte nicht abgeschlossen werden.</translation>
+    </message>
+    <message>
+        <source>The overview also opens with Super alone or Super+W (Shortcuts page).</source>
+        <translation>Die Übersicht öffnet sich auch mit Super allein oder Super+W (Seite Tastenkürzel).</translation>
+    </message>
+    <message>
+        <source>The overview is different from snapping. Rest the pointer briefly in the upper-left outer corner without pressing a mouse button. A view of the current workspace opens with window thumbnails and a row of workspaces. Click a window to activate it, drag it to another workspace, type to search, or press Esc to return. The corner can be disabled in Panel settings and is ignored during fullscreen use.</source>
+        <translation>Die Übersicht ist etwas anderes als das Einrasten. Halten Sie den Zeiger kurz ohne Maustaste in die äußere linke obere Ecke. Fensterbilder und eine Reihe von Arbeitsflächen erscheinen. Klicken Sie zum Aktivieren, ziehen Sie ein Fenster auf eine andere Arbeitsfläche, tippen Sie zum Suchen oder drücken Sie Esc. Die Ecke lässt sich in den Leisteneinstellungen abschalten und bleibt im Vollbild inaktiv.</translation>
+    </message>
+    <message>
+        <source>The panel can be arranged in Config: choose its position, width, height, icon sizes and the order of menu, launchers, tasks, tray, clock, CPU meter, separators and flexible spaces. Workspace sections show their own tasks. Right-click a launcher to edit, move or remove it; right-click an application in the menu to pin it. Drop local desktop files or executables to add them without an editing mode.</source>
+        <translation>Die Leiste wird in Config eingerichtet: Position, Breite, Höhe, Symbolgrößen und Reihenfolge von Menü, Startern, Aufgaben, Systembereich, Uhr, CPU-Anzeige, Trennern und flexiblen Abständen. Jede Arbeitsfläche zeigt ihre Aufgaben. Rechtsklick bearbeitet, verschiebt oder entfernt Starter bzw. heftet Anwendungen im Menü an. Lokale Desktop-Dateien oder Programme lassen sich ohne Bearbeitungsmodus hineinziehen.</translation>
+    </message>
+    <message>
+        <source>The panel layout changed outside this window. Replace it with your pending layout?</source>
+        <translation>Die Leistenanordnung wurde außerhalb dieses Fensters geändert. Durch Ihre noch nicht angewendete Anordnung ersetzen?</translation>
+    </message>
+    <message>
+        <source>The project was not abandoned: the idea needed a desktop surface, not just a window manager. By giving ROX-Filer2-Qt responsibility for wallpaper, drive icons and file management, LUVAREK could concentrate on managing windows, workspaces, panels and the session. Both projects retain their own development and releases.</source>
+        <translation>Das Projekt wurde nicht aufgegeben: Es brauchte eine Desktop-Oberfläche, nicht nur einen Fenstermanager. Da ROX-Filer2-Qt Hintergrundbild, Laufwerkssymbole und Dateiverwaltung übernimmt, kann sich LUVAREK auf Fenster, Arbeitsflächen, Leisten und die Sitzung konzentrieren. Beide Projekte werden unabhängig entwickelt und veröffentlicht.</translation>
+    </message>
+    <message>
+        <source>The same as %1</source>
+        <translation>Dasselbe wie %1</translation>
+    </message>
+    <message>
+        <source>The screens could not be changed: </source>
+        <translation>Die Bildschirme konnten nicht geändert werden: </translation>
+    </message>
+    <message>
+        <source>The Screens page arranges monitors graphically and sets resolution, refresh rate, rotation, reflection, mirroring, extension and scaling where the driver supports them. Profiles remember connected monitor sets, and an unconfirmed change reverts. Night light uses XRandR gamma to warm the colors on a schedule or permanently; hardware and virtual machine support may vary.</source>
+        <translation>Die Bildschirmseite ordnet Monitore grafisch an und stellt Auflösung, Bildrate, Drehung, Spiegelung, Klonen, Erweiterung und Skalierung ein, soweit der Treiber dies unterstützt. Profile merken sich Monitorgruppen, unbestätigte Änderungen werden zurückgesetzt. Nachtlicht nutzt XRandR-Gamma für wärmere Farben nach Zeitplan oder dauerhaft; die Unterstützung hängt von Hardware und virtuellen Maschinen ab.</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Design</translation>
+    </message>
+    <message>
+        <source>Theme created. Use Export… to share it.</source>
+        <translation>Design erstellt. Mit Exportieren… können Sie es weitergeben.</translation>
+    </message>
+    <message>
+        <source>Theme installed.</source>
+        <translation>Design installiert.</translation>
+    </message>
+    <message>
+        <source>Themes made with Luvarek are always GPL-3.</source>
+        <translation>Mit Luvarek erstellte Designs stehen immer unter GPL-3.</translation>
+    </message>
+    <message>
+        <source>Third-party credits and licenses</source>
+        <translation>Danksagungen und Lizenzen Dritter</translation>
+    </message>
+    <message>
+        <source>This is how notifications look now.</source>
+        <translation>So sehen Benachrichtigungen jetzt aus.</translation>
+    </message>
+    <message>
+        <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
+        <translation>Dieser Bildschirm in seinem empfohlenen Modus, nicht gedreht, gespiegelt oder skaliert.</translation>
+    </message>
+    <message>
+        <source>This screen does not accept colour changes.</source>
+        <translation>Dieser Bildschirm unterstützt keine Farbänderungen.</translation>
+    </message>
+    <message>
+        <source>Title bar buttons on the left</source>
+        <translation>Knöpfe der Titelleiste links</translation>
+    </message>
+    <message>
+        <source>Title bar height</source>
+        <translation>Höhe der Titelleiste</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>bis</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Oben</translation>
+    </message>
+    <message>
+        <source>Top left</source>
+        <translation>Oben links</translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation>Oben rechts</translation>
+    </message>
+    <message>
+        <source>Top-left corner of the screen opens the overview of windows and desktops</source>
+        <translation>Die linke obere Bildschirmecke öffnet die Übersicht über Fenster und Arbeitsflächen</translation>
+    </message>
+    <message>
+        <source>Transparent background (requires compositor)</source>
+        <translation>Transparenter Hintergrund (benötigt Compositor)</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>Papierkorb</translation>
+    </message>
+    <message>
+        <source>Try 5 s</source>
+        <translation>5 s testen</translation>
+    </message>
+    <message>
+        <source>Type to search windows…</source>
+        <translation>Tippen, um Fenster zu suchen…</translation>
+    </message>
+    <message>
+        <source>Unable to start application</source>
+        <translation>Anwendung konnte nicht starten</translation>
+    </message>
+    <message>
+        <source>Unable to start the program.</source>
+        <translation>Das Programm konnte nicht gestartet werden.</translation>
+    </message>
+    <message>
+        <source>unknown author</source>
+        <translation>unbekannter Autor</translation>
+    </message>
+    <message>
+        <source>Unmaximize</source>
+        <translation>Maximierung aufheben</translation>
+    </message>
+    <message>
+        <source>Unmute</source>
+        <translation>Ton einschalten</translation>
+    </message>
+    <message>
+        <source>Upside down</source>
+        <translation>Auf dem Kopf</translation>
+    </message>
+    <message>
+        <source>Use matching external themes</source>
+        <translation>Passende externe Designs verwenden</translation>
+    </message>
+    <message>
+        <source>Use the matching Luvarek GTK and icon themes</source>
+        <translation>Die passenden GTK- und Symbol-Designs von Luvarek verwenden</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Benutzer</translation>
+    </message>
+    <message>
+        <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
+        <translation>Verwendet beim Öffnen das aktuelle Hintergrundbild von ROX-Filer2-Qt. Ist kein Bild verfügbar, wird das Originalbild verwendet.</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>Visible elements</source>
+        <translation>Sichtbare Elemente</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Lautstärke</translation>
+    </message>
+    <message>
+        <source>Volume and brightness keys with on-screen display</source>
+        <translation>Lautstärke- und Helligkeitstasten mit Bildschirmanzeige</translation>
+    </message>
+    <message>
+        <source>Volume uses pactl (PulseAudio or PipeWire), brightness uses brightnessctl, battery uses UPower. Each applet appears only when its service is available. Turn the keys off if another program handles them.</source>
+        <translation>Die Lautstärke verwendet pactl (PulseAudio oder PipeWire), die Helligkeit brightnessctl und der Akku UPower. Jede Anzeige erscheint nur, wenn ihr Dienst verfügbar ist. Schalten Sie die Tasten aus, wenn ein anderes Programm sie behandelt.</translation>
+    </message>
+    <message>
+        <source>Volume: %1%</source>
+        <translation>Lautstärke: %1%</translation>
+    </message>
+    <message>
+        <source>Volume: muted</source>
+        <translation>Lautstärke: stumm</translation>
+    </message>
+    <message>
+        <source>Warmer</source>
+        <translation>Wärmer</translation>
+    </message>
+    <message>
+        <source>Warmer colours to rest the eyes</source>
+        <translation>Wärmere Farben zur Schonung der Augen</translation>
+    </message>
+    <message>
+        <source>Warmth</source>
+        <translation>Farbwärme</translation>
+    </message>
+    <message>
+        <source>Weather (wttr.in)</source>
+        <translation>Wetter (wttr.in)</translation>
+    </message>
+    <message>
+        <source>Web browser</source>
+        <translation>Webbrowser</translation>
+    </message>
+    <message>
+        <source>What does LUVAREK mean?</source>
+        <translation>Was bedeutet LUVAREK?</translation>
+    </message>
+    <message>
+        <source>What would you like to do?</source>
+        <translation>Was möchten Sie tun?</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wann</translation>
+    </message>
+    <message>
+        <source>Widgets</source>
+        <translation>Widgets</translation>
+    </message>
+    <message>
+        <source>Width (px)</source>
+        <translation>Breite (px)</translation>
+    </message>
+    <message>
+        <source>Window controls include minimize, maximize, fullscreen, keep above, moving windows to another workspace and showing them on every workspace. Right-click the title bar for the window menu. Super+arrow shortcuts move between halves, quarters and maximized states. Set frame width, title bar height, accent and left or right buttons in Config; window placement and resizing respect the monitor and application size hints.</source>
+        <translation>Fenster lassen sich minimieren, maximieren, im Vollbild anzeigen, oben halten, auf andere oder alle Arbeitsflächen verschieben. Rechtsklick auf die Titelleiste öffnet das Fenstermenü. Super+Pfeiltasten wechseln zwischen Hälften, Vierteln und Maximierung. Rahmenbreite, Titelhöhe, Akzent und Knopfseite sind in Config einstellbar. Position und Größe berücksichtigen Monitor und Größenangaben der Anwendung.</translation>
+    </message>
+    <message>
+        <source>Window frames</source>
+        <translation>Fensterrahmen</translation>
+    </message>
+    <message>
+        <source>Window menu</source>
+        <translation>Fenstermenü</translation>
+    </message>
+    <message>
+        <source>Window snapping</source>
+        <translation>Fenster einrasten</translation>
+    </message>
+    <message>
+        <source>Window to the next monitor</source>
+        <translation>Fenster auf den nächsten Monitor</translation>
+    </message>
+    <message>
+        <source>Window to the previous monitor</source>
+        <translation>Fenster auf den vorherigen Monitor</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>Fenster</translation>
+    </message>
+    <message>
+        <source>With two or more layouts the panel shows the current one (ES, US…); click it for the next one.</source>
+        <translation>Bei zwei oder mehr Belegungen zeigt die Leiste die aktuelle (ES, US…); ein Klick darauf wechselt zur nächsten.</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>Arbeitsflächen</translation>
+    </message>
+    <message>
+        <source>X (-1: right)</source>
+        <translation>X (-1: rechts)</translation>
+    </message>
+    <message>
+        <source>xrandr is not installed (package x11-xserver-utils): screens can be shown but not changed.</source>
+        <translation>xrandr ist nicht installiert (Paket x11-xserver-utils): Die Bildschirme können angezeigt, aber nicht geändert werden.</translation>
+    </message>
+    <message>
+        <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
+        <translation>xss-lock ist nicht installiert: Der Bildschirm sperrt bei Untätigkeit, aber nicht vor dem Bereitschaftsmodus.</translation>
+    </message>
+    <message>
+        <source>Yours: </source>
+        <translation>Eigenes: </translation>
+    </message>
+</context>
+</TS>

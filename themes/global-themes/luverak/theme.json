@@ -1,0 +1,79 @@
+{
+  "author": "essora-project",
+  "based_on": {
+    "author": "PapirusDevelopmentTeam",
+    "license": "gpl3",
+    "name": "Adwaita",
+    "url": "https://github.com/PapirusDevelopmentTeam"
+  },
+  "colors": {
+    "AlternateBase": "#333f50",
+    "Base": "#2c3746",
+    "BrightText": "#ffffff",
+    "Button": "#323e50",
+    "ButtonText": "#e1e6ec",
+    "Dark": "#293342",
+    "DisabledText": "#e1e6ec",
+    "Highlight": "#1e9ab0",
+    "HighlightedText": "#ffffff",
+    "Light": "#3b485e",
+    "Link": "#964425",
+    "LinkVisited": "#ff00ff",
+    "Mid": "#181e27",
+    "Midlight": "#354255",
+    "PlaceholderText": "#7d8288",
+    "Shadow": "#020304",
+    "Text": "#e1e6ec",
+    "ToolTipBase": "#323e50",
+    "ToolTipText": "#e1e6ec",
+    "Window": "#323e50",
+    "WindowText": "#e1e6ec"
+  },
+  "cursor": "Neon-Marge",
+  "decoration": {
+    "border": 2,
+    "buttons": "right",
+    "corner_radius": 12,
+    "title_height": 36
+  },
+  "description": "Official Luvarek appearance, based on the theme exported by Essora Project.",
+  "format": 2,
+  "icons": "Luvarek-Dark-Teal",
+  "id": "luverak",
+  "license": "GPL-3.0-or-later",
+  "menu": {
+    "colors": {
+      "background": "#323e50",
+      "button_normal_background": "#323e50",
+      "button_text": "#e1e6ec",
+      "categories_background": "#333f50",
+      "selected_background": "#1e9ab0",
+      "selected_text": "#ffffff",
+      "text_normal": "#e1e6ec",
+      "use_gtk_theme": false
+    },
+    "layout": {
+      "mode": "luvarek-outline"
+    },
+    "name": "Luvarek",
+    "window": {
+      "height": 540,
+      "icon_size": 32,
+      "width": 600
+    }
+  },
+  "name": "Luvarek",
+  "notifications": "luvarek",
+  "panel": {
+    "height": 48,
+    "icon_size": 32,
+    "position": "bottom"
+  },
+  "version": "1.0.0",
+  "gtk_theme": "essora-outline-teal",
+  "translations": {
+    "es": {
+      "description": "Apariencia oficial de Luvarek, basada en el tema exportado por Essora Project."
+    }
+  }
+}

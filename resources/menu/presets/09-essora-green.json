@@ -1,0 +1,35 @@
+{
+  "name": "Essora · Steel Green",
+  "layout": {
+    "mode": "grid"
+  },
+  "window": {
+    "width": 750,
+    "height": 560,
+    "icon_size": 38,
+    "category_icon_size": 26,
+    "hide_header": false,
+    "hide_places": false,
+    "hide_favorites": true,
+    "profile_in_places": true,
+    "hide_category_text": false,
+    "search_bar_position": "top",
+    "search_bar_container": "window"
+  },
+  "colors": {
+    "background": "#14251D",
+    "categories_background": "#0D2018",
+    "text_normal": "#EDF9F2",
+    "border": "#236648",
+    "hover_background": "#2A4638",
+    "selected_background": "#236648",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#193C2A",
+    "button_text": "#EDF9F2",
+    "text_header_os": "#84CCAA",
+    "text_header_hostname": "#EDF9F2",
+    "text_header_kernel": "#EDF9F2",
+    "use_gtk_theme": false,
+    "background_opacity": 1.0
+  }
+}

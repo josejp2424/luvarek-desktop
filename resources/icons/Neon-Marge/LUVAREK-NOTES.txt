@@ -1,0 +1,21 @@
+Neon-Marge — modification notice (GPL-3.0, section 5a)
+
+Origin
+  Neon-Luvarek (resources/icons/Neon-Luvarek), itself derived from Neon Icon
+  Theme by Akrata (Akr4ta), https://github.com/Akr4ta/neon-icon-theme, GPL-3.0
+  (LICENSE and AUTHORS in this directory, unchanged).
+
+Modified by Essora Project, November 2026, with tools/neon-variant.py
+  - The 16 icons of Neon-Luvarek that use Luvarek green (#a1c124 and its
+    darker shades) recoloured to #1e9ab0: each shade keeps its lightness relative
+    to #a1c124 and takes the hue and saturation of #1e9ab0. Shapes unchanged.
+  - 14 aliases (symbolic links) that point to them, as in Neon-Luvarek.
+  - symbolic: the 1088 symbolic icons of Neon-Luvarek drawn in #edf1f6, with
+    #1e9ab0 instead, and 1029 aliases among them, as in Neon-Luvarek. Multicolour
+    symbolic icons and aliases to icons this theme does not have are inherited.
+  - cursors: Neon-Luvarek's 47 cursors (Breeze, black) made light with
+    tools/xcursor-light.py: body #EDF1F6, outline #232629; colour badges, the
+    drop shadow and the white discs behind them unchanged. Same names and
+    symbolic links as Neon-Luvarek.
+  - index.theme: only these directories; everything else is inherited from
+    Neon-Luvarek (Inherits=Neon-Luvarek,...).

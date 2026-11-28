@@ -1,0 +1,35 @@
+{
+  "name": "Essora · GTK3 compact grid",
+  "layout": {
+    "mode": "grid"
+  },
+  "window": {
+    "width": 670,
+    "height": 520,
+    "icon_size": 34,
+    "category_icon_size": 24,
+    "hide_header": true,
+    "hide_places": true,
+    "hide_favorites": true,
+    "profile_in_places": false,
+    "hide_category_text": false,
+    "search_bar_position": "top",
+    "search_bar_container": "window"
+  },
+  "colors": {
+    "background": "#FAFBFA",
+    "categories_background": "#E7EDE9",
+    "text_normal": "#1E2923",
+    "border": "#C1D3CA",
+    "hover_background": "#D9E5DC",
+    "selected_background": "#236648",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#F2F5F2",
+    "button_text": "#1E2923",
+    "text_header_os": "#236648",
+    "text_header_hostname": "#236648",
+    "text_header_kernel": "#236648",
+    "use_gtk_theme": true,
+    "background_opacity": 1.0
+  }
+}

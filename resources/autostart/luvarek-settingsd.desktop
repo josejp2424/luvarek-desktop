@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Luvarek settings daemon
+Name[es]=Servicio de ajustes de Luvarek
+Comment=Screen lock, idle suspend and keyboard layouts
+Comment[es]=Bloqueo de pantalla, suspensión por inactividad y distribución del teclado
+Exec=luvarek-settingsd
+OnlyShowIn=Luvarek;
+NoDisplay=true

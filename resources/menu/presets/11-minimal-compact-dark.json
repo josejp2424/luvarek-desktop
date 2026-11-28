@@ -1,0 +1,35 @@
+{
+  "name": "Compact · Dark",
+  "layout": {
+    "mode": "compact"
+  },
+  "window": {
+    "width": 480,
+    "height": 540,
+    "icon_size": 24,
+    "category_icon_size": 24,
+    "hide_header": true,
+    "hide_places": true,
+    "hide_favorites": true,
+    "profile_in_places": false,
+    "hide_category_text": false,
+    "search_bar_position": "top",
+    "search_bar_container": "window"
+  },
+  "colors": {
+    "background": "#22292A",
+    "categories_background": "#232A2C",
+    "text_normal": "#E6EAEA",
+    "border": "#4D5D60",
+    "hover_background": "#3A494B",
+    "selected_background": "#455458",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#263132",
+    "button_text": "#F0F4F4",
+    "text_header_os": "#E6EAEA",
+    "text_header_hostname": "#E6EAEA",
+    "text_header_kernel": "#E6EAEA",
+    "use_gtk_theme": false,
+    "background_opacity": 1.0
+  }
+}

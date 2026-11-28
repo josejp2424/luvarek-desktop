@@ -1,0 +1,35 @@
+{
+  "name": "Windows 11 · GTK3 Start",
+  "layout": {
+    "mode": "win11"
+  },
+  "window": {
+    "width": 650,
+    "height": 680,
+    "icon_size": 42,
+    "category_icon_size": 28,
+    "hide_header": true,
+    "hide_places": true,
+    "hide_favorites": false,
+    "profile_in_places": false,
+    "hide_category_text": false,
+    "search_bar_position": "top",
+    "search_bar_container": "window"
+  },
+  "colors": {
+    "background": "#242426",
+    "categories_background": "#202023",
+    "text_normal": "#F4F4F5",
+    "border": "#424246",
+    "hover_background": "#38383C",
+    "selected_background": "#45434D",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#313136",
+    "button_text": "#F4F4F5",
+    "text_header_os": "#FFFFFF",
+    "text_header_hostname": "#FFFFFF",
+    "text_header_kernel": "#FFFFFF",
+    "use_gtk_theme": true,
+    "background_opacity": 1.0
+  }
+}

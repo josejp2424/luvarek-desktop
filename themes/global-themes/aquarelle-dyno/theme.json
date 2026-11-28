@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "aquarelle-dyno",
+  "name": "Aquarelle Dyno",
+  "version": "3.0.1",
+  "author": "Essora Project",
+  "license": "GPL-3.0-only",
+  "description": "Dark colours inspired by the Aquarelle Dyno window decoration; buttons on the left as in the original.",
+  "colors": {
+    "Window": "#27292b",
+    "WindowText": "#fcfcfc",
+    "Base": "#20262e",
+    "AlternateBase": "#2b3138",
+    "Text": "#fcfcfc",
+    "Button": "#1f3448",
+    "ButtonText": "#fcfcfc",
+    "Highlight": "#3d678d",
+    "HighlightedText": "#ffffff",
+    "ToolTipBase": "#1f3448",
+    "ToolTipText": "#fcfcfc",
+    "Link": "#8fc9f3",
+    "LinkVisited": "#c3a7e4",
+    "BrightText": "#ffffff",
+    "Light": "#565759",
+    "Midlight": "#4b4d4f",
+    "Mid": "#616263",
+    "Dark": "#1b1d1e",
+    "Shadow": "#0e0e0f",
+    "PlaceholderText": "#9c9d9e",
+    "DisabledText": "#7c7d7f"
+  },
+  "decoration": {
+    "buttons": "left"
+  },
+  "menu": {
+    "name": "Aquarelle Dyno",
+    "layout": {
+      "mode": "luvarek-outline"
+    },
+    "window": {
+      "width": 544,
+      "height": 512,
+      "icon_size": 42,
+      "hide_header": true,
+      "hide_favorites": false,
+      "search_bar_position": "top"
+    },
+    "colors": {
+      "use_gtk_theme": false,
+      "background": "#27292b",
+      "categories_background": "#1f3448",
+      "text_normal": "#fcfcfc",
+      "button_normal_background": "#1f3448",
+      "button_text": "#fcfcfc",
+      "selected_background": "#3d678d",
+      "selected_text": "#ffffff",
+      "background_opacity": 1.0
+    }
+  },
+  "icons": "Neon-Luvarek",
+  "cursor": "Neon-Luvarek",
+  "notifications": "luvarek",
+  "based_on": {
+    "name": "Aquarelle Dyno 2.0",
+    "author": "kr0s",
+    "license": "GPL-3.0-only"
+  },
+  "translations": {
+    "es": {
+      "description": "Colores oscuros inspirados en la decoración de ventanas Aquarelle Dyno; botones a la izquierda como en el original."
+    }
+  }
+}

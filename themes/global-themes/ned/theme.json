@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "ned",
+  "name": "Ned",
+  "version": "3.0.1",
+  "author": "Essora Project",
+  "license": "GPL-3.0-only",
+  "description": "Colours derived from the original Ned.colors by jomada.",
+  "colors": {
+    "Window": "#191d13",
+    "WindowText": "#b7bac3",
+    "Base": "#191d13",
+    "AlternateBase": "#24281e",
+    "Text": "#edf0f2",
+    "Button": "#343c27",
+    "ButtonText": "#c9d4e6",
+    "Highlight": "#6b7400",
+    "HighlightedText": "#ffffff",
+    "ToolTipBase": "#191d13",
+    "ToolTipText": "#edf0f2",
+    "Link": "#1f8cec",
+    "LinkVisited": "#7f8c8d",
+    "BrightText": "#ffffff",
+    "Light": "#3c403a",
+    "Midlight": "#343831",
+    "Mid": "#444743",
+    "Dark": "#12140d",
+    "Shadow": "#090a07",
+    "PlaceholderText": "#707374",
+    "DisabledText": "#585c59"
+  },
+  "decoration": {
+    "buttons": "right"
+  },
+  "menu": {
+    "name": "Ned",
+    "layout": {
+      "mode": "luvarek-outline"
+    },
+    "window": {
+      "width": 544,
+      "height": 512,
+      "icon_size": 42,
+      "hide_header": true,
+      "hide_favorites": false,
+      "search_bar_position": "top"
+    },
+    "colors": {
+      "use_gtk_theme": false,
+      "background": "#191d13",
+      "categories_background": "#343c27",
+      "text_normal": "#b7bac3",
+      "button_normal_background": "#343c27",
+      "button_text": "#c9d4e6",
+      "selected_background": "#6b7400",
+      "selected_text": "#ffffff",
+      "background_opacity": 1.0
+    }
+  },
+  "icons": "Neon-Luvarek",
+  "cursor": "Neon-Luvarek",
+  "notifications": "luvarek",
+  "based_on": {
+    "name": "Ned 1.1",
+    "author": "jomada",
+    "license": "GPL-3.0-only"
+  },
+  "translations": {
+    "es": {
+      "description": "Colores derivados del Ned.colors original de jomada."
+    }
+  }
+}

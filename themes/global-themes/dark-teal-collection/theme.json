@@ -1,0 +1,68 @@
+{
+  "format": 2,
+  "id": "dark-teal-collection",
+  "name": "Dark Teal Collection",
+  "version": "3.0.1",
+  "author": "Essora Project",
+  "license": "GPL-3.0-only",
+  "description": "Dark teal palette of the Essora/Luvarek documentation; a new adaptation, not the older Dark Teal 1.1.",
+  "colors": {
+    "Window": "#112333",
+    "WindowText": "#c8dbec",
+    "Base": "#0e1b28",
+    "AlternateBase": "#172532",
+    "Text": "#c8dbec",
+    "Button": "#13324d",
+    "ButtonText": "#c8dbec",
+    "Highlight": "#1f7a52",
+    "HighlightedText": "#ffffff",
+    "ToolTipBase": "#13324d",
+    "ToolTipText": "#c8dbec",
+    "Link": "#8bcfb0",
+    "LinkVisited": "#c7addf",
+    "BrightText": "#ffffff",
+    "Light": "#394b5c",
+    "Midlight": "#304252",
+    "Mid": "#425565",
+    "Dark": "#0c1824",
+    "Shadow": "#060c12",
+    "PlaceholderText": "#768899",
+    "DisabledText": "#5a6d7d"
+  },
+  "decoration": {
+    "buttons": "right"
+  },
+  "menu": {
+    "name": "Dark Teal Collection",
+    "layout": {
+      "mode": "luvarek-outline"
+    },
+    "window": {
+      "width": 544,
+      "height": 512,
+      "icon_size": 42,
+      "hide_header": true,
+      "hide_favorites": false,
+      "search_bar_position": "top"
+    },
+    "colors": {
+      "use_gtk_theme": false,
+      "background": "#112333",
+      "categories_background": "#13324d",
+      "text_normal": "#c8dbec",
+      "button_normal_background": "#13324d",
+      "button_text": "#c8dbec",
+      "selected_background": "#1f7a52",
+      "selected_text": "#ffffff",
+      "background_opacity": 1.0
+    }
+  },
+  "icons": "Neon-Luvarek",
+  "cursor": "Neon-Luvarek",
+  "notifications": "luvarek",
+  "translations": {
+    "es": {
+      "description": "Paleta verde azulado oscuro de la documentación de Essora/Luvarek; una adaptación nueva, no el Dark Teal 1.1 anterior."
+    }
+  }
+}

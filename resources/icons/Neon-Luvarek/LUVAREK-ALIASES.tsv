@@ -1,0 +1,157 @@
+status	alias	original_target	replacement
+repaired	scalable/mimetypes/application-vnd.cryptomator.encrypted.svg	../../apps/scalable/org.cryptomator.Cryptomator.svg	../apps/org.cryptomator.Cryptomator.svg
+repaired	scalable/mimetypes/application-vnd.cryptomator.vault.svg	../../apps/scalable/org.cryptomator.Cryptomator.svg	../apps/org.cryptomator.Cryptomator.svg
+repaired	scalable/apps/preferences-system-windows-effect-logout.svg	../../actions/scalable/system-log-out.svg	system-log-out.svg
+repaired	scalable/apps/freeciv-server.svg	gnome-control-center-symbolic.svg	../../symbolic/apps/gnome-control-center-symbolic.svg
+repaired	scalable/apps/org.kde.plasma.folder.svg	../../places/48/folder.svg	../places/folder.svg
+repaired	scalable/apps/gnome-logout.svg	../../actions/scalable/system-log-out.svg	system-log-out.svg
+repaired	scalable/apps/org.xfce.panel.directorymenu.svg	../../places/48/folder.svg	../places/folder.svg
+repaired	scalable/apps/org.gnome.Settings-about.svg	preferences-system-details-symbolic.svg	../../symbolic/apps/preferences-system-details-symbolic.svg
+repaired	scalable/apps/org.gnome.Settings-display.svg	preferences-desktop-display-symbolic.svg	../../symbolic/apps/preferences-desktop-display-symbolic.svg
+repaired	scalable/devices/nm-signal-0-secure-symbolic.svg	network-wireless-signal-weak-secure-symbolic.svg	../../symbolic/status/network-wireless-signal-weak-secure-symbolic.svg
+repaired	scalable/devices/nm-signal-25-symbolic.svg	network-wireless-signal-weak-symbolic.svg	../../symbolic/status/network-wireless-signal-weak-symbolic.svg
+repaired	scalable/devices/preferences-system-network-ethernet.svg	network-wired.svg	../apps/network-wired.svg
+repaired	scalable/devices/gnome-dev-battery.svg	battery.svg	../apps/battery.svg
+repaired	scalable/devices/nm-signal-50-secure-symbolic.svg	network-wireless-signal-ok-secure-symbolic.svg	../../symbolic/status/network-wireless-signal-ok-secure-symbolic.svg
+repaired	scalable/devices/nm-signal-50-symbolic.svg	network-wireless-signal-ok-symbolic.svg	../../symbolic/status/network-wireless-signal-ok-symbolic.svg
+repaired	scalable/devices/nm-signal-75-symbolic.svg	network-wireless-signal-good-symbolic.svg	../../symbolic/status/network-wireless-signal-good-symbolic.svg
+repaired	scalable/devices/nm-signal-25-secure-symbolic.svg	network-wireless-signal-weak-secure-symbolic.svg	../../symbolic/status/network-wireless-signal-weak-secure-symbolic.svg
+repaired	scalable/devices/nm-signal-100-secure-symbolic.svg	network-wireless-signal-excellent-secure-symbolic.svg	../../symbolic/status/network-wireless-signal-excellent-secure-symbolic.svg
+repaired	scalable/devices/nm-signal-75-secure-symbolic.svg	network-wireless-signal-good-secure-symbolic.svg	../../symbolic/status/network-wireless-signal-good-secure-symbolic.svg
+repaired	symbolic/actions/special-effects-symbolic.svg	../../16/actions/tools-wizard.svg	../../scalable/apps/tools-wizard.svg
+repaired	symbolic/actions/call-end-symbolic.svg	../../16/actions/call-stop.svg	../../scalable/devices/call-stop.svg
+repaired	symbolic/actions/map-symbolic.svg	../../16/actions/gps.svg	../../scalable/apps/gps.svg
+repaired	symbolic/actions/extension-symbolic.svg	../../16/actions/plugins.svg	../../scalable/apps/plugins.svg
+repaired	symbolic/actions/color-profile-symbolic.svg	../../16/actions/color-management.svg	../../scalable/apps/color-management.svg
+repaired	symbolic/actions/file-search-symbolic.svg	../../16/actions/edit-find.svg	../../scalable/apps/edit-find.svg
+repaired	symbolic/apps/xsi-addon-symbolic.svg	application-x-addon-symbolic.svg	../mimetypes/application-x-addon-symbolic.svg
+unresolved-omitted	scalable/apps/eu.tiliado.NuvolaAppDeezer.svg	multimedia-equalizer-symbolic.svg	
+unresolved-omitted	scalable/apps/equaliser.svg	multimedia-equalizer-symbolic.svg	
+unresolved-omitted	scalable/apps/package_multimedia_sequencer.svg	multimedia-equalizer-symbolic.svg	
+unresolved-omitted	scalable/apps/media-eq.svg	multimedia-equalizer-symbolic.svg	
+unresolved-omitted	scalable/apps/multimedia-equalizer.svg	multimedia-equalizer-symbolic.svg	
+unresolved-omitted	scalable/apps/deezer.svg	multimedia-equalizer-symbolic.svg	
+unresolved-omitted	scalable/devices/nm-device-wired-secure.svg	network-wired-secure.svg	
+unresolved-omitted	scalable/devices/gpm-primary-060-charging.svg	battery-medium-charging.svg	
+unresolved-omitted	scalable/devices/notification-gsm-h-none.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/gpm-primary-020-charging.svg	battery-caution-charging.svg	
+unresolved-omitted	scalable/devices/transmitting-high-signal-lock.svg	network-wireless-secure-signal-excellent.svg	
+unresolved-omitted	scalable/devices/nm-signal-00-secure.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/nm-signal-50-secure.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/signal-75.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/nm-nm-signal-25.svg	network-wireless-connected-25.svg	
+unresolved-omitted	scalable/devices/receiving-good-signal-lock.svg	network-wireless-secure-signal-good.svg	
+unresolved-omitted	scalable/devices/network-wireless-offline-symbolic.symbolic.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/gpm-ups-080-charging.svg	battery-good-charging.svg	
+unresolved-omitted	scalable/devices/transmitting-good-signal-lock.svg	network-wireless-secure-signal-good.svg	
+unresolved-omitted	scalable/devices/gpm-primary-000-charging.svg	battery-empty-charging.svg	
+unresolved-omitted	scalable/devices/receiving-bad-signal-lock.svg	network-wireless-secure-signal-low.svg	
+unresolved-omitted	scalable/devices/battery-unknow-symbolic-dark.svg	battery-missing.svg	
+unresolved-omitted	scalable/devices/notification-battery-040.svg	gpm-battery-040.svg	
+unresolved-omitted	scalable/devices/gpm-ups-100-charging.svg	battery-full-charging.svg	
+unresolved-omitted	scalable/devices/notification-network-wireless-disconnected-symbolic.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/gpm-ups-020-charging.svg	battery-caution-charging.svg	
+unresolved-omitted	scalable/devices/gpm-battery-100-charging.svg	battery-full-charging.svg	
+unresolved-omitted	scalable/devices/gpm-ups-000-charging.svg	battery-empty-charging.svg	
+unresolved-omitted	scalable/devices/nm-signal-75-secure.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/gpm-battery-040.svg	battery-low.svg	
+unresolved-omitted	scalable/devices/notification-gsm-low.svg	nm-signal-0.svg	
+unresolved-omitted	scalable/devices/notification-gsm-edge-low.svg	nm-signal-0.svg	
+unresolved-omitted	scalable/devices/transmitting-high-signal.svg	network-wireless-signal-excellent.svg	
+unresolved-omitted	scalable/devices/gpm-battery-100.svg	battery-full.svg	
+unresolved-omitted	scalable/devices/gpm-ups-080.svg	battery-good.svg	
+unresolved-omitted	scalable/devices/notification-gsm-full.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/gpm-ups-000.svg	battery-empty.svg	
+unresolved-omitted	scalable/devices/notification-power.svg	notification-battery-low.svg	
+unresolved-omitted	scalable/devices/gpm-primary-020.svg	battery-caution.svg	
+unresolved-omitted	scalable/devices/signal-25.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/gpm-ups-020.svg	battery-caution.svg	
+unresolved-omitted	scalable/devices/notification-gsm-edge-medium.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/gpm-primary-charged.svg	battery-full-charged.svg	
+unresolved-omitted	scalable/devices/notification-gsm-edge-none.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/notification-gsm-h-high.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/notification-gsm-edge-full.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/network-wireless-offline-symbolic.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/gpm-ups-040.svg	battery-low.svg	
+unresolved-omitted	scalable/devices/transmitting-bad-signal.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/gpm-battery-000.svg	battery-empty.svg	
+unresolved-omitted	scalable/devices/notification-network-disconnected.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/network-wireless-offline.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/signal-50.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/mate-sensors-applet-battery.svg	indicator-sensors-battery.svg	
+unresolved-omitted	scalable/devices/nm-signal-0-symbolic.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/gpm-primary-080-charging.svg	battery-good-charging.svg	
+unresolved-omitted	scalable/devices/nm-signal-100-secure.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/gpm-ups-charged.svg	battery-full-charged.svg	
+unresolved-omitted	scalable/devices/notification-gsm-h-medium.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/battery-unknow-symbolic.svg	battery-missing.svg	
+unresolved-omitted	scalable/devices/notification-network-wireless-disconnected.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/nm-signal-25-secure.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/notification-gsm-3g-high.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/indicator-sensors-battery.svg	gpm-battery-100.svg	
+unresolved-omitted	scalable/devices/notification-gsm-3g-low.svg	nm-signal-0.svg	
+unresolved-omitted	scalable/devices/notification-gsm-h-low.svg	nm-signal-0.svg	
+unresolved-omitted	scalable/devices/receiving-high-signal.svg	network-wireless-signal-excellent.svg	
+unresolved-omitted	scalable/devices/gpm-ups-040-charging.svg	battery-low-charging.svg	
+unresolved-omitted	scalable/devices/gpm-ups-missing.svg	battery-missing.svg	
+unresolved-omitted	scalable/devices/receiving-high-signal-lock.svg	network-wireless-secure-signal-excellent.svg	
+unresolved-omitted	scalable/devices/gpm-primary-000.svg	battery-empty.svg	
+unresolved-omitted	scalable/devices/gpm-primary-080.svg	battery-good.svg	
+unresolved-omitted	scalable/devices/notification-gsm-h-full.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/notification-battery-080.svg	gpm-battery-080.svg	
+unresolved-omitted	scalable/devices/notification-battery-060.svg	gpm-battery-060.svg	
+unresolved-omitted	scalable/devices/nm-signal-00.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/gpm-ups-060-charging.svg	battery-good-charging.svg	
+unresolved-omitted	scalable/devices/notification-gsm-3g-none.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/gpm-primary-missing.svg	battery-missing.svg	
+unresolved-omitted	scalable/devices/gpm-battery-charged.svg	battery-full.svg	
+unresolved-omitted	scalable/devices/nm-device-wireless.svg	network-wireless.svg	
+unresolved-omitted	scalable/devices/receiving-low-signal.svg	network-wireless-signal-ok.svg	
+unresolved-omitted	scalable/devices/notification-gsm-3g-medium.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/receiving-bad-signal.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/notification-gsm-none.svg	nm-signal-0.svg	
+unresolved-omitted	scalable/devices/gpm-primary-060.svg	battery-medium.svg	
+unresolved-omitted	scalable/devices/gpm-ups-100.svg	battery-full.svg	
+unresolved-omitted	scalable/devices/transmitting-good-signal.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/gpm-primary-100.svg	battery-full.svg	
+unresolved-omitted	scalable/devices/gpm-primary-100-charging.svg	battery-full-charging.svg	
+unresolved-omitted	scalable/devices/transmitting-bad-signal-lock.svg	network-wireless-secure-signal-low.svg	
+unresolved-omitted	scalable/devices/notification-network-wireless-disabled.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/receiving-good-signal.svg	network-wireless-signal-good.svg	
+unresolved-omitted	scalable/devices/nm-nm-signal-00.svg	network-wireless-connected-00.svg	
+unresolved-omitted	scalable/devices/battery-symbolic.symbolic.svg	battery-full.svg	
+unresolved-omitted	scalable/devices/transmitting-low-signal.svg	network-wireless-signal-ok.svg	
+unresolved-omitted	scalable/devices/battery-unknow.svg	battery-missing.svg	
+unresolved-omitted	scalable/devices/signal-100.svg	network-wireless-signal-excellent.svg	
+unresolved-omitted	scalable/devices/notification-gsm-medium.svg	network-wireless-signal-low.svg	
+unresolved-omitted	scalable/devices/network-wireless-offline-secure-symbolic.svg	network-wireless-disconnected.svg	
+unresolved-omitted	scalable/devices/gpm-primary-040-charging.svg	battery-low-charging.svg	
+unresolved-omitted	scalable/devices/gpm-ups-060.svg	battery-good.svg	
+unresolved-omitted	scalable/devices/receiving-low-signal-lock.svg	network-wireless-secure-signal-ok.svg	
+unresolved-omitted	scalable/devices/transmitting-low-signal-lock.svg	network-wireless-secure-signal-ok.svg	
+unresolved-omitted	scalable/devices/gpm-battery-missing.svg	battery-missing.svg	
+unresolved-omitted	scalable/devices/gpm-primary-040.svg	battery-low.svg	
+unresolved-omitted	symbolic/actions/view-zoom-fit-height-symbolic.svg	../../16/actions/zoom-fit-height.svg	
+unresolved-omitted	symbolic/actions/image-rotate-right-symbolic.svg	../../16/actions/object-rotate-right.svg	
+unresolved-omitted	symbolic/actions/histogram-symbolic.svg	../../16/actions/view-object-histogram-linear.svg	
+unresolved-omitted	symbolic/actions/view-zoom-fit-width-symbolic.svg	../../16/actions/zoom-fit-width.svg	
+unresolved-omitted	symbolic/actions/view-zoom-out-symbolic.svg	../../16/actions/zoom-out.svg	
+unresolved-omitted	symbolic/actions/comment-symbolic.svg	../../16/actions/dialog-messages.svg	
+unresolved-omitted	symbolic/actions/export-symbolic.svg	../../16/actions/document-export.svg	
+unresolved-omitted	symbolic/actions/view-zoom-fit-symbolic.svg	../../16/actions/zoom-fit-best.svg	
+unresolved-omitted	symbolic/actions/change-date-symbolic.svg	../../16/actions/accept_time_event.svg	
+unresolved-omitted	symbolic/actions/image-rotate-left-symbolic.svg	../../16/actions/object-rotate-left.svg	
+unresolved-omitted	symbolic/actions/window-pin-symbolic.svg	../../16/actions/window-pin.svg	
+unresolved-omitted	symbolic/actions/file-catalog-symbolic.svg	../../16/actions/tag-addressbook.svg	
+unresolved-omitted	symbolic/actions/window-unpin-symbolic.svg	../../16/actions/window-unpin.svg	
+unresolved-omitted	symbolic/actions/view-presentation-symbolic.svg	../../16/actions/view-presentation.svg	
+unresolved-omitted	symbolic/actions/image-navigator-symbolic.svg	../../16/actions/transform-move.svg	
+unresolved-omitted	symbolic/actions/image-invert-symbolic.svg	../../16/actions/edit-select-invert.svg	
+unresolved-omitted	symbolic/actions/image-rotate-symbolic.svg	../../16/actions/transform-rotate.svg	
+unresolved-omitted	symbolic/actions/image-flip-vertical-symbolic.svg	../../16/actions/object-flip-vertical.svg	
+unresolved-omitted	symbolic/actions/image-resize-symbolic.svg	../../16/actions/transform-scale.svg	
+unresolved-omitted	symbolic/actions/palette-symbolic.svg	../../16/actions/draw-brush.svg	
+unresolved-omitted	symbolic/actions/filter-symbolic.svg	../../16/actions/view-filter.svg	
+unresolved-omitted	symbolic/actions/file-library-symbolic.svg	../../16/actions/bookmarks.svg	
+unresolved-omitted	symbolic/actions/bookmark-add-symbolic.svg	../../16/actions/bookmark-add-folder.svg	
+unresolved-omitted	symbolic/actions/image-flip-horizontal-symbolic.svg	../../16/actions/object-flip-horizontal.svg	

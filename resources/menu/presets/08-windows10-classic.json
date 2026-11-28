@@ -1,0 +1,35 @@
+{
+  "name": "Windows classic · GTK3",
+  "layout": {
+    "mode": "windows"
+  },
+  "window": {
+    "width": 725,
+    "height": 560,
+    "icon_size": 26,
+    "category_icon_size": 24,
+    "hide_header": true,
+    "hide_places": false,
+    "hide_favorites": true,
+    "profile_in_places": true,
+    "hide_category_text": false,
+    "search_bar_position": "bottom",
+    "search_bar_container": "window"
+  },
+  "colors": {
+    "background": "#242426",
+    "categories_background": "#202023",
+    "text_normal": "#F4F4F5",
+    "border": "#424246",
+    "hover_background": "#38383C",
+    "selected_background": "#45434D",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#313136",
+    "button_text": "#F4F4F5",
+    "text_header_os": "#FFFFFF",
+    "text_header_hostname": "#FFFFFF",
+    "text_header_kernel": "#FFFFFF",
+    "use_gtk_theme": true,
+    "background_opacity": 1.0
+  }
+}

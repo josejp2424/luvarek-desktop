@@ -1,0 +1,38 @@
+Neon-Luvarek — modification notice (GPL-3.0, section 5a)
+
+Origin
+  Neon Icon Theme by Akrata (Akr4ta), "neon" variant.
+  https://github.com/Akr4ta/neon-icon-theme
+  Licensed under the GNU General Public License version 3 (LICENSE in this
+  directory). Neon combines BeautyLine, Candy, Sweet and Tela; see AUTHORS and
+  README.md, kept unchanged from upstream.
+
+Modified by Essora Project, November 2026
+  - scalable/places: 13 colour folder icons recoloured from #7287fd
+    (Catppuccin lavender) to #A1C124 (Luvarek green). Shapes unchanged.
+  - symbolic/places: 27 symbolic icons edited and re-saved with Inkscape 1.4,
+    using #A1C124 and #7a9900. Inkscape rewrote these files, so their path data
+    differs textually from upstream.
+  - Added in scalable/places: user-home-symbolic.svg, user-trash-symbolic.svg
+    and user-trash-full-symbolic.svg (Inkscape 1.4, green), plus aliases
+    user-trash.svg, user-trash-full.svg, xsi-user-trash-symbolic.svg and
+    xsi-user-trash-full-symbolic.svg pointing to them; in symbolic/places the
+    aliases user-trash.svg and user-trash-full.svg.
+  - 26 broken aliases repaired and 132 dangling aliases removed
+    (upstream ships 158 broken links). Details: LUVAREK-ALIASES.tsv.
+  - index.theme: Name changed to "Neon Luvarek"; directories that do not exist
+    removed from Directories. Inherits is unchanged from upstream.
+  - dev34 (luvarek-desktop 0.1.0~dev34): the 1088 symbolic icons drawn in grey,
+    black or green recoloured to #EDF1F6 (light grey-white): the neutral greys
+    (#565656, #bebebe, #363636, #6e6e6e), black used as the icon colour, and the
+    Luvarek greens of symbolic/places (#A1C124, #7a9900 and darker shades).
+    Colour accents (red, blue, green and yellow status marks) unchanged; shapes
+    unchanged. The 24 dangling aliases that came back with that set are removed
+    again (see LUVAREK-ALIASES.tsv for the policy).
+  All other artwork and the cursors are unchanged.
+
+Coverage
+  This theme provides colour icons for applications, devices, file types and
+  folders, and symbolic icons for actions and status. Colour action and status
+  icons are looked up in the inherited themes (Papirus-Dark, Papirus, ...).
+  Install papirus-icon-theme for complete coverage.

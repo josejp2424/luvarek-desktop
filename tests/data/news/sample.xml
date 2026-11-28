@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<channel>
+<generator>NFE/5.0</generator>
+<title>Principales noticias - Google Noticias</title>
+<link>https://news.google.com/?hl=es-419&amp;gl=AR&amp;ceid=AR:es-419</link>
+<language>es-419</language>
+<item>
+<title>El Gobierno anunció cambios en el transporte público - Diario Ejemplo</title>
+<link>https://news.google.com/rss/articles/CBMiAAA?oc=5</link>
+<guid isPermaLink="false">CBMiAAA</guid>
+<pubDate>Wed, 25 Nov 2026 21:14:00 GMT</pubDate>
+<description>&lt;a href="https://news.google.com/rss/articles/CBMiAAA"&gt;...&lt;/a&gt;</description>
+<source url="https://www.ejemplo.com.ar">Diario Ejemplo</source>
+</item>
+<item>
+<title><![CDATA[Ciencia & tecnología: nuevo satélite argentino en órbita - Agencia Uno]]></title>
+<link>https://news.google.com/rss/articles/CBMiBBB?oc=5</link>
+<pubDate>Wed, 25 Nov 2026 19:02:00 GMT</pubDate>
+<source url="https://agencia-uno.example">Agencia Uno</source>
+</item>
+<item>
+<title>Un título sin fuente al final</title>
+<link>javascript:alert(1)</link>
+<pubDate>not a date</pubDate>
+<source url="https://otra.example">Otra Fuente</source>
+</item>
+<item>
+<title>Enlace local peligroso - Portal</title>
+<link>file:///etc/passwd</link>
+<source url="https://portal.example">Portal</source>
+</item>
+<item>
+<title>   </title>
+<link>https://news.google.com/rss/articles/empty</link>
+</item>
+<item>
+<title>Fuente - Fuente</title>
+<link>http://news.google.com/rss/articles/CBMiCCC</link>
+<source>Fuente</source>
+</item>
+</channel>
+</rss>

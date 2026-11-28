@@ -1,0 +1,18 @@
+Essora Appearance
+=================
+
+C/GTK3 rewrite and Essora integration:
+  josejp2424
+
+Based on the behavior and configuration formats of Puppy Linux ptheme:
+  Sigmund Berglund
+  Michael Amadio
+
+Original notices preserved from the supplied scripts:
+  ptheme_gtk:
+    Copyright 2010, 2014, 2015, 2016, 2017, 2021
+    Sigmund Berglund and Michael Amadio
+
+  ptheme_roxpin:
+    Copyright 2014, 2015, 2016
+    Sigmund Berglund

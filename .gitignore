@@ -1,0 +1,13 @@
+/build*/
+/output/
+*.o
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+*.deb
+*.qm
+*.pyc
+__pycache__/
+*~

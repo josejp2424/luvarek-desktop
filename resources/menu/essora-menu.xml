@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- essora-menu.xml — Generado por essora-menu-gen C -->
+<!-- Para regenerar: ShowMenu usa el generador privado de Fluxbox2-Essora -->
+
+<EssoraMenu>
+
+  <IconPaths>
+    <Path>@FLUXBOX_PRIVATE_DIR@/icons</Path>
+    <Path>/usr/share/icons/Tela</Path>
+    <Path>/usr/share/icons/Tela-black</Path>
+    <Path>/usr/share/icons/TokyoNight-SE</Path>
+    <Path>/usr/share/icons/Adwaita</Path>
+    <Path>/usr/share/pixmaps/essora</Path>
+    <Path>/usr/share/pixmaps</Path>
+    <Path>/usr/share/icons/hicolor/48x48/apps</Path>
+    <Path>/usr/share/icons/hicolor/32x32/apps</Path>
+    <Path>/usr/share/icons/hicolor/64x64/apps</Path>
+  </IconPaths>
+
+  <Category label="Favoritos" icon="/usr/share/pixmaps/favourite.png">
+    <App label="Acerca de mí" icon="/usr/share/icons/essora.png" exec="/usr/local/bin/about.sh" comment="Acerca de mí"/>
+    <App label="Autologin EssoraDM" icon="/usr/local/autologin/user.svg" exec="/usr/local/bin/autologin-slim" comment="Configura el inicio de sesión automático para EssoraDM"/>
+    <App label="Bienvenida de Essora" icon="@FLUXBOX_PRIVATE_DIR@/essora-center.png" exec="python3 /usr/local/bin/welcome-essora.py" comment="Pantalla de bienvenida para Essora Eos"/>
+    <App label="cambiar idioma, teclado y sistema" icon="/usr/local/locale-essora/essora-locale.png" exec="/usr/local/bin/locale-essora" comment="cambiar idioma, teclado y sistema"/>
+    <App label="Centro de Control Essora" icon="@FLUXBOX_PRIVATE_DIR@/essora-center.png" exec="essora-control-center" comment="Gestiona toda la configuración del sistema Essora"/>
+    <App label="Centro del Sistema Essora" icon="/usr/local/essora-system-center/assets/icons/essora-center.png" exec="essora-system-center" comment="Herramienta de información y gestión del sistema para Essora Linux"/>
+    <App label="Essora Cortafuego" icon="/usr/share/pixmaps/essora-firewall.svg" exec="essora-firewall.sh" comment="Cortafuego por proceso con notificaciones en tiempo real"/>
+    <App label="Essora Resolution" icon="/usr/share/pixmaps/essora-lcd.svg" exec="/usr/local/bin/xrandr-essora" comment="Gestor de resolución y configuración de pantallas multi-monitor"/>
+    <App label="Essora Store" icon="/usr/local/essora-store/essora-store.png" exec="essora-store" comment="Gestor de paquetes para Flatpak, DEB y AppImage"/>
+    <App label="Essora Sweeper" icon="/usr/local/essora-cleaner/essora-cleaner.png" exec="/usr/local/bin/essora-cleaner" comment="Limpia cachés, registros, archivos temporales y sobrantes"/>
+    <App label="Essora Top" icon="/usr/local/essora-top/essora.png" exec="/usr/local/essora-top/agent.py" comment="Gestor de servicios y procesos para Essora Linux"/>
+    <App label="Essora VM" icon="/usr/local/essora-vm/logo-essora-vm.png" exec="/usr/local/bin/essora-vm" comment="Gestor de Máquinas Virtuales QEMU — Essora Linux"/>
+    <App label="Essora VPN" icon="/usr/local/riseupvpn/essora-vpn.svg" exec="/usr/bin/essora-vpn" comment="Cliente VPN anónimo (se ejecuta como root) con selector de país"/>
+    <App label="EssoraFM" icon="/usr/local/essorafm/ui/icons/essorafm.svg" exec="/usr/local/bin/essorafm" comment="Essora file manager"/>
+    <App label="EssoraFM  ( ROOT )" icon="/usr/local/essorafm/ui/icons/essorafm.svg" exec="/usr/local/bin/essorafm-root" comment="Essora file manager ( ROOT )"/>
+    <App label="EssoraNvidia" icon="essora-nvidia" exec="/usr/local/bin/startnvidia" comment="Compile and package the NVIDIA driver as a .deb"/>
+    <App label="Gestor de CPU Essora" icon="/usr/local/essora-cpufreq/essora-cpufreq.png" exec="/usr/local/bin/essora-cpufreq" comment="Gestor de frecuencia y temperatura de CPU"/>
+    <App label="jwm-config" icon="/usr/share/pixmaps/essora/jwm/jwmconfig.png" exec="/usr/local/bin/jwmcc.sh" comment="Manage JWM desktop"/>
+    <App label="Oply" icon="/usr/local/Oply/icons/oply.svg" exec="/usr/local/Oply/Oply.py" comment="Reproduzca fácilmente sus archivos de música"/>
+    <App label="Oply Convertir" icon="/usr/local/Oply/icons/oply-convert.svg" exec="/usr/local/Oply/Oply-Convert" comment="Descargue música o video desde YouTube fácilmente"/>
+    <App label="Oply Radio" icon="/usr/local/Oply/icons/radio.svg" exec="/usr/local/bin/oply_radio" comment="Escuchá radios online fácilmente"/>
+    <App label="Oply Reproductor de Video" icon="/usr/local/Oply/icons/oply-video.svg" exec="/usr/local/Oply/Oply-Video.py" comment="Reproduce videos con Oply Video Player"/>
+  </Category>
+
+  <Category label="Gráficos" icon="applications-graphics">
+    <App label="Herramienta de Captura de Pantalla" icon="/usr/local/Lumivio/camera.svg" exec="/usr/local/Lumivio/lumivio.py" comment="Captura pantallas (PNG), graba regiones como GIFs o videos de pantalla completa"/>
+    <App label="Inkscape" icon="org.inkscape.Inkscape" exec="inkscape" comment="Cree y edite Gráficos Vectoriales Escalables (SVG)"/>
+    <App label="Programa de manipulación de imágenes de GNU" icon="gimp" exec="gimp-3.0" comment="Cree imágenes y edite fotografías"/>
+    <App label="Selector de color" icon="/usr/share/pixmaps/gcolor2.svg" exec="xcolor" comment="Elija colores desde un selector o desde la pantalla"/>
+    <App label="Viewnior" icon="viewnior" exec="viewnior" comment="Un visor de imágenes elegante"/>
+    <App label="Visor de documentos" icon="org.gnome.Evince" exec="evince" comment="Vea documentos de varias páginas"/>
+  </Category>
+
+  <Category label="Internet" icon="applications-internet">
+    <App label="Adaptadores Bluetooth" icon="blueman-device" exec="blueman-adapters" comment="Establecer propiedades del adaptador Bluetooth"/>
+    <App label="Descargador Universal Aria2c" icon="/usr/share/pixmaps/aria2.png" exec="aria2" comment="Descargador universal con soporte especial para SourceForge y bypass de CloudFlare"/>
+    <App label="Essora Cortafuego" icon="/usr/share/pixmaps/essora-firewall.svg" exec="essora-firewall.sh" comment="Cortafuego por proceso con notificaciones en tiempo real"/>
+    <App label="Essora VPN" icon="/usr/local/riseupvpn/essora-vpn.svg" exec="/usr/bin/essora-vpn" comment="Cliente VPN anónimo (se ejecuta como root) con selector de país"/>
+    <App label="FileZilla" icon="filezilla" exec="/usr/local/bin/filezilla.sh" comment="Download and upload files via FTP, FTPS and SFTP"/>
+    <App label="Firefox ESR" icon="firefox-esr" exec="/usr/lib/firefox-esr/firefox-esr" comment="Navegue por la web"/>
+    <App label="Gestor de conexiones Bluetooth" icon="blueman" exec="blueman-manager" comment="Gestor de conexiones Bluetooth Blueman"/>
+    <App label="Oply Convertir" icon="/usr/local/Oply/icons/oply-convert.svg" exec="/usr/local/Oply/Oply-Convert" comment="Descargue música o video desde YouTube fácilmente"/>
+    <App label="Telegram Desktop" icon="telegram" exec="/opt/Telegram/Telegram --" comment="Official desktop version of Telegram messaging app"/>
+  </Category>
+
+  <Category label="Juegos" icon="applications-games">
+    <App label="Asteroids" icon="/usr/share/pixmaps/xoids.png" exec="asteroids" comment="Asteroids"/>
+    <App label="Bubbles" icon="ballorange" exec="bubbles" comment="Bubbles"/>
+    <App label="Collapse" icon="cube-collapse" exec="collapse" comment="Thinking game"/>
+    <App label="Freecell" icon="/usr/share/pixmaps/freecell.png" exec="/usr/bin/freecell" comment="Freecell"/>
+    <App label="Gemgame" icon="Gemgame" exec="gemgame" comment="Gemgame"/>
+    <App label="Once In A Lifetime" icon="Scat_card" exec="oil" comment="Card game"/>
+    <App label="Polypuzzle game" icon="/usr/share/pixmaps/polylogo.png" exec="/usr/bin/polypuzzle" comment="Polypuzzle game"/>
+    <App label="Scat card game" icon="Scat_card" exec="/usr/bin/scat" comment="Scat card game"/>
+    <App label="Sudoku" icon="/usr/share/pixmaps/sudoku.png" exec="/usr/bin/sudoku" comment="A program for creating and solving Su Doku puzzles"/>
+    <App label="TkHangman game" icon="/usr/share/pixmaps/hangman.png" exec="/usr/bin/tkhangman" comment="TkHangman game"/>
+    <App label="TkHearts card game" icon="/usr/share/pixmaps/tksol.png" exec="/usr/share/tkgames-1.2/tkhearts" comment="TkHearts card game"/>
+    <App label="TkSol card game" icon="Scat_card" exec="/usr/bin/tksol" comment="TkSol card game"/>
+    <App label="TkSpider" icon="/usr/share/pixmaps/tkspider.png" exec="/usr/share/tkgames-1.2/tkspider" comment="TkSpider"/>
+    <App label="TkTk card game" icon="/usr/share/pixmaps/tksol.png" exec="/usr/share/tkgames-1.2/tktk" comment="TkTk card game"/>
+    <App label="TkTp card game" icon="/usr/share/pixmaps/tksol.png" exec="/usr/share/tkgames-1.2/tktp" comment="TkTp card game"/>
+    <App label="TkTris" icon="/usr/share/pixmaps/tktris.png" exec="tktris" comment="TkTris"/>
+    <App label="TkYahtzee game" icon="/usr/share/pixmaps/yahtzee.png" exec="/usr/share/tkgames-1.2/tkyahtzee" comment="TkYahtzee game"/>
+    <App label="Wordjumble" icon="wordjumble" exec="wordjumble" comment="Wordjumble game"/>
+  </Category>
+
+  <Category label="Multimedia" icon="applications-multimedia">
+    <App label="Control de volumen" icon="/usr/share/pixmaps/multimedia-volume-control.svg" exec="pavucontrol" comment="Ajustar el nivel de volumen"/>
+    <App label="Herramienta de Captura de Pantalla" icon="/usr/local/Lumivio/camera.svg" exec="/usr/local/Lumivio/lumivio.py" comment="Captura pantallas (PNG), graba regiones como GIFs o videos de pantalla completa"/>
+    <App label="ISO Master" icon="/usr/share/pixmaps/isomaster.png" exec="isomaster" comment="Leer, escribir i modificar imagenes ISO"/>
+    <App label="Oply" icon="/usr/local/Oply/icons/oply.svg" exec="/usr/local/Oply/Oply.py" comment="Reproduzca fácilmente sus archivos de música"/>
+    <App label="Oply Convertir" icon="/usr/local/Oply/icons/oply-convert.svg" exec="/usr/local/Oply/Oply-Convert" comment="Descargue música o video desde YouTube fácilmente"/>
+    <App label="Oply Radio" icon="/usr/local/Oply/icons/radio.svg" exec="/usr/local/bin/oply_radio" comment="Escuchá radios online fácilmente"/>
+    <App label="Oply Reproductor de Video" icon="/usr/local/Oply/icons/oply-video.svg" exec="/usr/local/Oply/Oply-Video.py" comment="Reproduce videos con Oply Video Player"/>
+    <App label="Pburn-Grabador de CD/DVD/Blu-ray" icon="/usr/local/pburn/pburn20.png" exec="pburn" comment="Pburn CD/DVD/Blu-ray writer"/>
+  </Category>
+
+  <Category label="Oficina" icon="applications-office">
+    <App label="AbiWord" icon="abiword" exec="abiword" comment="Procesador de textos Abiword"/>
+    <App label="Geany" icon="geany" exec="geany" comment="Un IDE rápido y ligero para GTK+"/>
+    <App label="Geany ROOT" icon="geany" exec="gksu geany" comment="Un IDE rápido y ligero para GTK+"/>
+    <App label="Gnumeric" icon="org.gnumeric.gnumeric" exec="gnumeric --name org.gnumeric.gnumeric" comment="Cálculo, análisis, y visualización de información"/>
+    <App label="Vim" icon="gvim" exec="vim" comment="Editar archivos de texto"/>
+    <App label="Visor de documentos" icon="org.gnome.Evince" exec="evince" comment="Vea documentos de varias páginas"/>
+  </Category>
+
+  <Category label="Sistema" icon="applications-system">
+    <App label="Adaptadores Bluetooth" icon="blueman-device" exec="blueman-adapters" comment="Establecer propiedades del adaptador Bluetooth"/>
+    <App label="Autologin EssoraDM" icon="/usr/local/autologin/user.svg" exec="/usr/local/bin/autologin-slim" comment="Configura el inicio de sesión automático para EssoraDM"/>
+    <App label="Centro del Sistema Essora" icon="/usr/local/essora-system-center/assets/icons/essora-center.png" exec="essora-system-center" comment="Herramienta de información y gestión del sistema para Essora Linux"/>
+    <App label="Compilador Debian" icon="/usr/local/debcreator/debcreator.svg" exec="/usr/local/bin/make-deb" comment="Crea y compila paquetes en Debian"/>
+    <App label="Configuración de impresión" icon="printer" exec="/usr/local/bin/cups-shell" comment="Configurar impresoras"/>
+    <App label="Control de Pantalla" icon="/usr/local/screen-control/screen-control.png" exec="/usr/local/bin/screen-control.sh" comment="Configura el tiempo de apagado de pantalla y gestión de energía"/>
+    <App label="Disk Image Mounter" icon="/usr/share/pixmaps/filemint.svg" exec="filemnt" comment="Disk Image Mounter"/>
+    <App label="EssDeb" icon="/usr/local/EssDeb/EssDeb.svg" exec="essdeb" comment="Instalar y gestionar paquetes DEB"/>
+    <App label="Essora Cortafuego" icon="/usr/share/pixmaps/essora-firewall.svg" exec="essora-firewall.sh" comment="Cortafuego por proceso con notificaciones en tiempo real"/>
+    <App label="Essora Store" icon="/usr/local/essora-store/essora-store.png" exec="essora-store" comment="Gestor de paquetes para Flatpak, DEB y AppImage"/>
+    <App label="Essora Top" icon="/usr/local/essora-top/essora.png" exec="/usr/local/essora-top/agent.py" comment="Gestor de servicios y procesos para Essora Linux"/>
+    <App label="Essora VM" icon="/usr/local/essora-vm/logo-essora-vm.png" exec="/usr/local/bin/essora-vm" comment="Gestor de Máquinas Virtuales QEMU — Essora Linux"/>
+    <App label="Essora VPN" icon="/usr/local/riseupvpn/essora-vpn.svg" exec="/usr/bin/essora-vpn" comment="Cliente VPN anónimo (se ejecuta como root) con selector de país"/>
+    <App label="EssoraFM" icon="/usr/local/essorafm/ui/icons/essorafm.svg" exec="/usr/local/bin/essorafm" comment="Essora file manager"/>
+    <App label="EssoraFM  ( ROOT )" icon="/usr/local/essorafm/ui/icons/essorafm.svg" exec="/usr/local/bin/essorafm-root" comment="Essora file manager ( ROOT )"/>
+    <App label="EssoraNvidia" icon="essora-nvidia" exec="/usr/local/bin/startnvidia" comment="Compile and package the NVIDIA driver as a .deb"/>
+    <App label="Gestor de alias" icon="/usr/local/Alias_Manager/Alias_Manage.png" exec="/usr/local/bin/Alias_Manager" comment="Interfaz gráfica para crear y administrar alias con permisos sudo"/>
+    <App label="Gestor de conexiones Bluetooth" icon="blueman" exec="blueman-manager" comment="Gestor de conexiones Bluetooth Blueman"/>
+    <App label="Gestor de CPU Essora" icon="/usr/local/essora-cpufreq/essora-cpufreq.png" exec="/usr/local/bin/essora-cpufreq" comment="Gestor de frecuencia y temperatura de CPU"/>
+    <App label="gmrun" icon="gmrun" exec="gmrun" comment="execute a command"/>
+    <App label="GParted" icon="gparted" exec="/usr/sbin/gparted" comment="Cree, reorganice y elimine particiones"/>
+    <App label="GtkHash" icon="org.gtkhash.gtkhash" exec="gtkhash" comment="Calcular resúmenes de mensajes o sumas de comprobación"/>
+    <App label="Htop" icon="htop" exec="/usr/bin/HTOP" comment="Mostrar procesos del sistema"/>
+    <App label="Lumessora" icon="/usr/local/brightness-control/Lumessora.svg" exec="/usr/bin/brightness-control" comment="Ajustar el brillo de la pantalla"/>
+    <App label="LXTerminal" icon="/usr/share/pixmaps/terminator.svg" exec="lxterminal" comment="Utilice la línea de órdenes"/>
+    <App label="ROX-Filer (ROOT)" icon="/usr/share/pixmaps/roxfiler-root.png" exec="sudo roxfiler-root" comment="File manager (ROOT)"/>
+    <App label="Teclado y ratón" icon="input-keyboard" exec="lxinput" comment="Configurar el teclado, ratón y otros dispositivos de entrada"/>
+    <App label="UXTerm" icon="mini.xterm" exec="uxterm" comment="xterm wrapper for Unicode environments"/>
+  </Category>
+
+  <Category label="Utilidades" icon="applications-utilities">
+    <App label="Autologin EssoraDM" icon="/usr/local/autologin/user.svg" exec="/usr/local/bin/autologin-slim" comment="Configura el inicio de sesión automático para EssoraDM"/>
+    <App label="Centro del Sistema Essora" icon="/usr/local/essora-system-center/assets/icons/essora-center.png" exec="essora-system-center" comment="Herramienta de información y gestión del sistema para Essora Linux"/>
+    <App label="Compilador Debian" icon="/usr/local/debcreator/debcreator.svg" exec="/usr/local/bin/make-deb" comment="Crea y compila paquetes en Debian"/>
+    <App label="Compresor Flitz" icon="/usr/local/flitz/Flitz.png" exec="sudo /usr/local/flitz/Flitz-compressor.py" comment="Una herramienta gráfica para comprimir carpetas en distintos formatos (tar.gz, tar.xz, zip, 7z, squashfs)"/>
+    <App label="Disk Image Mounter" icon="/usr/share/pixmaps/filemint.svg" exec="filemnt" comment="Disk Image Mounter"/>
+    <App label="Essora Sweeper" icon="/usr/local/essora-cleaner/essora-cleaner.png" exec="/usr/local/bin/essora-cleaner" comment="Limpia cachés, registros, archivos temporales y sobrantes"/>
+    <App label="Essora VM" icon="/usr/local/essora-vm/logo-essora-vm.png" exec="/usr/local/bin/essora-vm" comment="Gestor de Máquinas Virtuales QEMU — Essora Linux"/>
+    <App label="EssoraFM" icon="/usr/local/essorafm/ui/icons/essorafm.svg" exec="/usr/local/bin/essorafm" comment="Essora file manager"/>
+    <App label="EssoraFM  ( ROOT )" icon="/usr/local/essorafm/ui/icons/essorafm.svg" exec="/usr/local/bin/essorafm-root" comment="Essora file manager ( ROOT )"/>
+    <App label="Extractor Flitz" icon="/usr/local/flitz/Flitz.png" exec="sudo /usr/local/flitz/Flitz-Extractor.py" comment="Extractor universal de archivos"/>
+    <App label="Geany" icon="geany" exec="geany" comment="Un IDE rápido y ligero para GTK+"/>
+    <App label="Geany ROOT" icon="geany" exec="gksu geany" comment="Un IDE rápido y ligero para GTK+"/>
+    <App label="Gestor de alias" icon="/usr/local/Alias_Manager/Alias_Manage.png" exec="/usr/local/bin/Alias_Manager" comment="Interfaz gráfica para crear y administrar alias con permisos sudo"/>
+    <App label="gmrun" icon="gmrun" exec="gmrun" comment="execute a command"/>
+    <App label="GParted" icon="gparted" exec="/usr/sbin/gparted" comment="Cree, reorganice y elimine particiones"/>
+    <App label="GtkHash" icon="org.gtkhash.gtkhash" exec="gtkhash" comment="Calcular resúmenes de mensajes o sumas de comprobación"/>
+    <App label="Herramienta de Captura de Pantalla" icon="/usr/local/Lumivio/camera.svg" exec="/usr/local/Lumivio/lumivio.py" comment="Captura pantallas (PNG), graba regiones como GIFs o videos de pantalla completa"/>
+    <App label="IDLE" icon="/usr/share/pixmaps/idle.xpm" exec="/usr/bin/idle" comment="Integrated DeveLopment Environment for Python3"/>
+    <App label="IDLE (using Python-3.13)" icon="/usr/share/pixmaps/python3.13.xpm" exec="/usr/bin/idle-python3.13" comment="Integrated Development Environment for Python (using Python-3.13)"/>
+    <App label="LXTerminal" icon="/usr/share/pixmaps/terminator.svg" exec="lxterminal" comment="Utilice la línea de órdenes"/>
+    <App label="MagDock" icon="magdock" exec="magdock" comment="A Screen Magnifier Dock"/>
+    <App label="ROX-Filer (ROOT)" icon="/usr/share/pixmaps/roxfiler-root.png" exec="sudo roxfiler-root" comment="File manager (ROOT)"/>
+    <App label="Rxvt Color Unicode Terminal" icon="urxvt_48x48.xpm" exec="urxvt" comment="Use the command line"/>
+    <App label="UExtract" icon="UExtract" exec="/usr/local/apps/UExtract/AppRun" comment="Extractor de última generación"/>
+    <App label="UXTerm" icon="mini.xterm" exec="uxterm" comment="xterm wrapper for Unicode environments"/>
+    <App label="Viewnior" icon="viewnior" exec="viewnior" comment="Un visor de imágenes elegante"/>
+    <App label="Vim" icon="gvim" exec="vim" comment="Editar archivos de texto"/>
+    <App label="Visor de documentos" icon="org.gnome.Evince" exec="evince" comment="Vea documentos de varias páginas"/>
+  </Category>
+
+  <Category label="other" icon="Essora-logo">
+    <App label="Personalizar apariencia y comportamiento" icon="preferences-desktop-theme" exec="/usr/local/bin/lxappearance" comment="Personaliza la apariencia y el comportamiento del escritorio y las aplicaciones"/>
+  </Category>
+
+  <Category label="Escritorio" icon="preferences-desktop">
+    <App label="Configuración de red avanzada" icon="preferences-system-network" exec="nm-connection-editor" comment="Gestione y cambie sus ajustes de la conexión de red"/>
+    <App label="Control de Wbar Essora" icon="/usr/share/pixmaps/wbar.svg" exec="essora-wbar-control" comment="Configura Wbar para el escritorio Essora"/>
+    <App label="Personalizar apariencia y comportamiento" icon="preferences-desktop-theme" exec="/usr/local/bin/lxappearance" comment="Personaliza la apariencia y el comportamiento del escritorio y las aplicaciones"/>
+    <App label="WM Switcher Cambia de gestor de ventanas" icon="/usr/share/pixmaps/wmswitcher/wmswitcher.png" exec="/usr/sbin/wmswitcher" comment="WM Switcher Cambia de gestor de ventanas"/>
+  </Category>
+
+</EssoraMenu>

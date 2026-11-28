@@ -1,0 +1,15 @@
+Essora Appearance is a native C/GTK3 rewrite for EssoraWM and EssoraPup.
+
+It is based on the behavior and configuration formats of Puppy Linux ptheme
+scripts that are marked as GPL software. The original author and copyright
+notices are preserved in the source header and AUTHORS file.
+
+Essora Appearance deliberately does not copy the old behavior that killed and
+restarted ROX-Filer, reopened the ROX pinboard, or restarted Puppy desktop
+processes. It also does not send direct GTK/icon-theme reload messages to
+ROX-Filer, because ROX-Filer may own the complete desktop. Theme choices are
+saved without disturbing the running desktop process.
+
+Essora Appearance itself is licensed under GNU GPL version 3 or, at your
+option, any later version. The complete license text is in COPYING.
+

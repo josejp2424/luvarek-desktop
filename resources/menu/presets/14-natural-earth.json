@@ -1,0 +1,36 @@
+{
+  "name": "Earth · Warm",
+  "layout": {
+    "mode": "cascade"
+  },
+  "window": {
+    "width": 478,
+    "height": 480,
+    "icon_size": 24,
+    "category_icon_size": 24,
+    "hide_header": true,
+    "hide_places": true,
+    "hide_favorites": true,
+    "profile_in_places": false,
+    "hide_category_text": false,
+    "search_bar_position": "top",
+    "search_bar_container": "window",
+    "halign": "left"
+  },
+  "colors": {
+    "background": "#27241F",
+    "categories_background": "#1E1D1B",
+    "text_normal": "#F5F0E6",
+    "border": "#726956",
+    "hover_background": "#443D31",
+    "selected_background": "#83714E",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#2D2923",
+    "button_text": "#F8F1E2",
+    "text_header_os": "#D6AD7A",
+    "text_header_hostname": "#F8F1E2",
+    "text_header_kernel": "#F8F1E2",
+    "use_gtk_theme": false,
+    "background_opacity": 1.0
+  }
+}

@@ -1,0 +1,17 @@
+EssoraPolkit License Notes
+==========================
+
+EssoraPolkit is a fork of lxpolkit.
+
+Original work:
+  lxpolkit, a lightweight PolicyKit authentication agent from the LXDE project.
+
+Essora modifications:
+  Renamed and adapted for Essora Linux by josejp2424.
+
+License:
+  GNU General Public License version 2 or later (GPL-2.0-or-later).
+
+Important:
+  The COPYING file contains the full GPL license text and must be distributed with this source.
+  Original copyright notices and authorship must not be removed.

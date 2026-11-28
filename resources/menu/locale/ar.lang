@@ -1,0 +1,28 @@
+# Essora PyMenu (Cairo/Pango) - Arabic
+Search applications... = ابحث عن التطبيقات...
+Shutdown = إيقاف التشغيل
+Search in the web = البحث على الويب
+Pymenu config = إعدادات القائمة
+Menu update = تحديث القائمة
+Select avatar = اختيار الصورة الشخصية
+Run = تشغيل
+Create desktop shortcut = إنشاء اختصار على سطح المكتب
+Acceso directo creado: = تم إنشاء الاختصار:
+Home = المنزل
+DownloadsDir = التنزيلات
+MusicDir = الموسيقى
+DocumentsDir = المستندات
+PicturesDir = الصور
+VideosDir = الفيديوهات
+Favorites = المفضلة
+No applications found = لم يتم العثور على تطبيقات
+Updating applications... = جارٍ تحديث التطبيقات...
+
+# Essora PyMenu Cairo templates
+Pinned = المثبتة
+Recommended = الموصى بها
+All apps  > = كل التطبيقات  >
+Back = رجوع
+Applications = التطبيقات
+Places = الأماكن
+Pin favorites from PyMenu Config = أضف المفضلة من إعدادات القائمة

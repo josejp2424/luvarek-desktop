@@ -1,0 +1,2307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="zh_CN">
+<context>
+    <name>Luvarek</name>
+    <message>
+        <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
+        <translation>  （不是 GPL-3：无法进入 Luvarek 目录）</translation>
+    </message>
+    <message>
+        <source>  (recommended)</source>
+        <translation>  （推荐）</translation>
+    </message>
+    <message>
+        <source> (not installed)</source>
+        <translation> （未安装）</translation>
+    </message>
+    <message>
+        <source> and </source>
+        <translation> 和 </translation>
+    </message>
+    <message>
+        <source> minutes</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source> seconds</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>%1 (already there)</source>
+        <translation>%1（已存在）</translation>
+    </message>
+    <message>
+        <source>%1 (minimized)</source>
+        <translation>%1（已最小化）</translation>
+    </message>
+    <message>
+        <source>%1 applied.</source>
+        <translation>已应用 %1。</translation>
+    </message>
+    <message>
+        <source>%1 applied. Luvarek and Qt programs change now; GTK programs when restarted (install xsettingsd to change them at once too).</source>
+        <translation>已应用 %1。Luvarek 和 Qt 程序立即更改；GTK 程序在重启后更改（安装 xsettingsd 可让它们也立即更改）。</translation>
+    </message>
+    <message>
+        <source>%1 is not installed</source>
+        <translation>%1 未安装</translation>
+    </message>
+    <message>
+        <source>%1 is used by %2</source>
+        <translation>%1 已被 %2 使用</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>剩余 %1</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分钟前</translation>
+    </message>
+    <message>
+        <source>%1 until full</source>
+        <translation>%1 后充满</translation>
+    </message>
+    <message>
+        <source>%1% left. Connect the charger.</source>
+        <translation>剩余 %1%。请连接充电器。</translation>
+    </message>
+    <message>
+        <source>&amp;Close</source>
+        <translation>关闭(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Move</source>
+        <translation>移动(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Restore</source>
+        <translation>还原(&amp;R)</translation>
+    </message>
+    <message>
+        <source>(none)</source>
+        <translation>（无）</translation>
+    </message>
+    <message>
+        <source>(the current colours come from a GPL-3.0-only theme, so this one is too)</source>
+        <translation>（当前颜色来自 GPL-3.0-only 主题，因此此主题也是如此）</translation>
+    </message>
+    <message>
+        <source>3 updates available</source>
+        <translation>有 3 个可用更新</translation>
+    </message>
+    <message>
+        <source>90° to the left</source>
+        <translation>向左 90°</translation>
+    </message>
+    <message>
+        <source>90° to the right</source>
+        <translation>向右 90°</translation>
+    </message>
+    <message>
+        <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
+        <translation>全局主题一次更改所有内容：颜色（Qt 和匹配的 GTK3 主题）、窗口边框、菜单、图标、光标和通知。用 Luvarek 制作的主题采用 GPL-3 许可，可以作为 .luvarek-theme 文件分享。</translation>
+    </message>
+    <message>
+        <source>A launcher needs a command.</source>
+        <translation>启动器需要一个命令。</translation>
+    </message>
+    <message>
+        <source>A theme called %1 exists. Replace your copy?</source>
+        <translation>已存在名为 %1 的主题。要替换你的副本吗？</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <source>About LUVAREK</source>
+        <translation>关于 LUVAREK</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Add a command shortcut…</source>
+        <translation>添加命令快捷键…</translation>
+    </message>
+    <message>
+        <source>Add launcher</source>
+        <translation>添加启动器</translation>
+    </message>
+    <message>
+        <source>Add piece</source>
+        <translation>添加部件</translation>
+    </message>
+    <message>
+        <source>Add to panel</source>
+        <translation>添加到面板</translation>
+    </message>
+    <message>
+        <source>After</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation>对齐</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>All desktops</source>
+        <translation>所有桌面</translation>
+    </message>
+    <message>
+        <source>All screens</source>
+        <translation>所有屏幕</translation>
+    </message>
+    <message>
+        <source>Already used by “%1”: accepting takes it from there.</source>
+        <translation>已被“%1”使用：接受后将从那里移除。</translation>
+    </message>
+    <message>
+        <source>Also copied to the clipboard.</source>
+        <translation>也已复制到剪贴板。</translation>
+    </message>
+    <message>
+        <source>Also every day from</source>
+        <translation>另外每天从</translation>
+    </message>
+    <message>
+        <source>Alternative</source>
+        <translation>备用</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>始终</translation>
+    </message>
+    <message>
+        <source>An independent desktop environment</source>
+        <translation>独立桌面环境</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Appearance is not limited to a single theme. Choose independent Qt and GTK themes, fonts, icon and cursor themes, cursor size and menu presets. The Follow GTK3 colors mode derives a Qt palette from GTK colors rather than interpreting all GTK CSS. Luvarek&apos;s matching GTK3 themes and Neon-Luvarek / Neon-Marge artwork retain upstream credits. Global themes do not change the ROX wallpaper automatically.</source>
+        <translation>外观不限于单一主题。可独立选择 Qt 和 GTK 主题、字体、图标、光标及其大小和菜单预设。跟随 GTK3 配色模式生成 Qt 调色板，而非解释全部 GTK CSS。自有 GTK3 主题及 Neon-Luvarek / Neon-Marge 保留原作者署名。全局主题不会自动更改 ROX 壁纸。</translation>
+    </message>
+    <message>
+        <source>Application</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Application not installed</source>
+        <translation>应用未安装</translation>
+    </message>
+    <message>
+        <source>Application style</source>
+        <translation>应用程序样式</translation>
+    </message>
+    <message>
+        <source>Applications</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Applies at next login.</source>
+        <translation>下次登录时生效。</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Apply and send a test notification</source>
+        <translation>应用并发送测试通知</translation>
+    </message>
+    <message>
+        <source>As the scale (sharp)</source>
+        <translation>与缩放相同（清晰）</translation>
+    </message>
+    <message>
+        <source>At least one screen has to stay on.</source>
+        <translation>至少要有一个屏幕保持开启。</translation>
+    </message>
+    <message>
+        <source>Audio mixer</source>
+        <translation>音频混音器</translation>
+    </message>
+    <message>
+        <source>Authenticate</source>
+        <translation>验证</translation>
+    </message>
+    <message>
+        <source>Authentication failed. Select Authenticate to try again.</source>
+        <translation>身份验证失败。选择“验证”再试一次。</translation>
+    </message>
+    <message>
+        <source>Authentication required</source>
+        <translation>需要身份验证</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>作者</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <comment>refresh rate</comment>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Automatic (system language)</source>
+        <translation>自动（系统语言）</translation>
+    </message>
+    <message>
+        <source>Automatic: xsecurelock, i3lock or slock</source>
+        <translation>自动：xsecurelock、i3lock 或 slock</translation>
+    </message>
+    <message>
+        <source>Autostart</source>
+        <translation>自动启动</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <source>Back to the previous screen setup.</source>
+        <translation>已恢复到之前的屏幕设置。</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <source>Based on: </source>
+        <translation>基于： </translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>电池</translation>
+    </message>
+    <message>
+        <source>Battery low</source>
+        <translation>电池电量低</translation>
+    </message>
+    <message>
+        <source>Battery: </source>
+        <translation>电池： </translation>
+    </message>
+    <message>
+        <source>Behaviour</source>
+        <translation>行为</translation>
+    </message>
+    <message>
+        <source>Both</source>
+        <translation>两者</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>底部</translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation>左下角</translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
+        <translation>右下角</translation>
+    </message>
+    <message>
+        <source>Bright</source>
+        <translation>明亮</translation>
+    </message>
+    <message>
+        <source>buttons on the left</source>
+        <translation>按钮在左侧</translation>
+    </message>
+    <message>
+        <source>buttons on the right</source>
+        <translation>按钮在右侧</translation>
+    </message>
+    <message>
+        <source>By schedule</source>
+        <translation>按时间表</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Caps Lock</source>
+        <translation>大写锁定</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>居中</translation>
+    </message>
+    <message>
+        <source>Change icon…</source>
+        <translation>更改图标…</translation>
+    </message>
+    <message>
+        <source>charging</source>
+        <translation>正在充电</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>选择文件…</translation>
+    </message>
+    <message>
+        <source>Choose icon</source>
+        <translation>选择图标</translation>
+    </message>
+    <message>
+        <source>Choose icon…</source>
+        <translation>选择图标…</translation>
+    </message>
+    <message>
+        <source>Choose image…</source>
+        <translation>选择图像…</translation>
+    </message>
+    <message>
+        <source>Choose mixer…</source>
+        <translation>选择混音器…</translation>
+    </message>
+    <message>
+        <source>Choose wallpaper</source>
+        <translation>选择壁纸</translation>
+    </message>
+    <message>
+        <source>Choose…</source>
+        <translation>选择…</translation>
+    </message>
+    <message>
+        <source>City</source>
+        <translation>城市</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+    <message>
+        <source>Clear saved history…</source>
+        <translation>清除已保存的历史…</translation>
+    </message>
+    <message>
+        <source>Clear the history (pinned entries stay)</source>
+        <translation>清除历史（固定的条目保留）</translation>
+    </message>
+    <message>
+        <source>Clear the list</source>
+        <translation>清空列表</translation>
+    </message>
+    <message>
+        <source>Click the clock for the calendar, recent notifications and optional Google News headlines by region. Scroll over the volume icon to adjust sound by five percent per step, middle-click to mute, or open the mixer and select an output. Battery information, brightness, keyboard layouts and hardware media keys appear or work when the relevant services and tools are available.</source>
+        <translation>单击时钟打开日历、近期通知和可选的地区 Google News 标题。在音量图标上滚动每次调节百分之五，中键静音，混音器可选择输出设备。电池、亮度、键盘布局和媒体键在相关服务及工具可用时工作。</translation>
+    </message>
+    <message>
+        <source>Clipboard</source>
+        <translation>剪贴板</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>剪贴板历史</translation>
+    </message>
+    <message>
+        <source>Clipboard history (Super+V)</source>
+        <translation>剪贴板历史（Super+V）</translation>
+    </message>
+    <message>
+        <source>Clipboard history deleted.</source>
+        <translation>已删除剪贴板历史。</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>时钟</translation>
+    </message>
+    <message>
+        <source>Clock calendar</source>
+        <translation>时钟日历</translation>
+    </message>
+    <message>
+        <source>Clock updates once per minute. CPU and RAM are read only when visible. Weather is optional and asynchronous.</source>
+        <translation>时钟每分钟更新一次。CPU 和内存仅在可见时读取。天气是可选的，异步获取。</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Close all</source>
+        <translation>全部关闭</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>关闭窗口</translation>
+    </message>
+    <message>
+        <source>Colours and GTK</source>
+        <translation>颜色和 GTK</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>命令</translation>
+    </message>
+    <message>
+        <source>Command shortcut</source>
+        <translation>命令快捷键</translation>
+    </message>
+    <message>
+        <source>Configure panel</source>
+        <translation>配置面板</translation>
+    </message>
+    <message>
+        <source>Conflicts: </source>
+        <translation>冲突： </translation>
+    </message>
+    <message>
+        <source>Conversion — Enter copies the result</source>
+        <translation>换算 — 按 Enter 复制结果</translation>
+    </message>
+    <message>
+        <source>Cooler</source>
+        <translation>更冷</translation>
+    </message>
+    <message>
+        <source>Corner radius</source>
+        <translation>圆角半径</translation>
+    </message>
+    <message>
+        <source>Could not be started</source>
+        <translation>无法启动</translation>
+    </message>
+    <message>
+        <source>Could not contact Luvarek Session.</source>
+        <translation>无法连接到 Luvarek Session。</translation>
+    </message>
+    <message>
+        <source>Could not delete the clipboard history</source>
+        <translation>无法删除剪贴板历史</translation>
+    </message>
+    <message>
+        <source>Could not save autostart settings</source>
+        <translation>无法保存自动启动设置</translation>
+    </message>
+    <message>
+        <source>Could not save desktop settings</source>
+        <translation>无法保存桌面设置</translation>
+    </message>
+    <message>
+        <source>Could not save GTK settings: </source>
+        <translation>无法保存 GTK 设置： </translation>
+    </message>
+    <message>
+        <source>Could not save launcher</source>
+        <translation>无法保存启动器</translation>
+    </message>
+    <message>
+        <source>Could not save menu settings</source>
+        <translation>无法保存菜单设置</translation>
+    </message>
+    <message>
+        <source>Could not save the lock, power and keyboard settings</source>
+        <translation>无法保存锁定、电源和键盘设置</translation>
+    </message>
+    <message>
+        <source>Could not save the notification settings</source>
+        <translation>无法保存通知设置</translation>
+    </message>
+    <message>
+        <source>CPU and memory</source>
+        <translation>CPU 和内存</translation>
+    </message>
+    <message>
+        <source>CPU monitor</source>
+        <translation>CPU 监视器</translation>
+    </message>
+    <message>
+        <source>CPU: %1 %</source>
+        <translation>CPU：%1 %</translation>
+    </message>
+    <message>
+        <source>Create a global theme</source>
+        <translation>创建全局主题</translation>
+    </message>
+    <message>
+        <source>Create from my desktop…</source>
+        <translation>从我的桌面创建…</translation>
+    </message>
+    <message>
+        <source>Current desktop wallpaper</source>
+        <translation>当前桌面壁纸</translation>
+    </message>
+    <message>
+        <source>Cursor and fonts</source>
+        <translation>光标和字体</translation>
+    </message>
+    <message>
+        <source>Cursor size</source>
+        <translation>光标大小</translation>
+    </message>
+    <message>
+        <source>Cursor theme</source>
+        <translation>光标主题</translation>
+    </message>
+    <message>
+        <source>Custom application</source>
+        <translation>自定义应用程序</translation>
+    </message>
+    <message>
+        <source>Custom icon</source>
+        <translation>自定义图标</translation>
+    </message>
+    <message>
+        <source>Custom image</source>
+        <translation>自定义图像</translation>
+    </message>
+    <message>
+        <source>Custom text</source>
+        <translation>自定义文字</translation>
+    </message>
+    <message>
+        <source>Darken background</source>
+        <translation>调暗背景</translation>
+    </message>
+    <message>
+        <source>Date under the clock</source>
+        <translation>时钟下方显示日期</translation>
+    </message>
+    <message>
+        <source>Default cursor (default)</source>
+        <translation>默认光标（default）</translation>
+    </message>
+    <message>
+        <source>Default panel</source>
+        <translation>默认面板</translation>
+    </message>
+    <message>
+        <source>Default: lime yellow</source>
+        <translation>默认：柠檬黄</translation>
+    </message>
+    <message>
+        <source>Delete the whole clipboard history, pinned entries included? This cannot be undone.</source>
+        <translation>删除全部剪贴板历史，包括固定的条目？此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>Deletes every entry of the clipboard history, pinned ones included, from the panel and from disk. Works with the history on or off.</source>
+        <translation>从面板和磁盘中删除剪贴板历史的所有条目，包括固定的条目。无论历史开启或关闭都可使用。</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>描述</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>桌面</translation>
+    </message>
+    <message>
+        <source>Desktop %1</source>
+        <translation>桌面 %1</translation>
+    </message>
+    <message>
+        <source>Desktop Settings</source>
+        <translation>桌面设置</translation>
+    </message>
+    <message>
+        <source>Detect screens</source>
+        <translation>检测屏幕</translation>
+    </message>
+    <message>
+        <source>Dimensions and position</source>
+        <translation>尺寸和位置</translation>
+    </message>
+    <message>
+        <source>Do not disturb</source>
+        <translation>勿扰</translation>
+    </message>
+    <message>
+        <source>Do not disturb (only critical notifications are shown)</source>
+        <translation>勿扰（仅显示紧急通知）</translation>
+    </message>
+    <message>
+        <source>Do not disturb by schedule until %1.</source>
+        <translation>按时间表勿扰，直到 %1。</translation>
+    </message>
+    <message>
+        <source>Do not disturb: only critical notifications pop up; the rest stay here.</source>
+        <translation>勿扰：仅弹出紧急通知；其余的保留在这里。</translation>
+    </message>
+    <message>
+        <source>Do nothing</source>
+        <translation>不执行任何操作</translation>
+    </message>
+    <message>
+        <source>Documents</source>
+        <translation>文档</translation>
+    </message>
+    <message>
+        <source>Documents — ROX</source>
+        <translation>文档 — ROX</translation>
+    </message>
+    <message>
+        <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
+        <translation>双击快捷键来更改它。按下“应用”后更改立即生效，无需注销。</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Drag the screens to arrange them. Luvarek remembers the setup for each set of monitors and applies it when you connect them again.</source>
+        <translation>拖动屏幕来排列它们。Luvarek 会记住每组显示器的设置，并在重新连接时应用。</translation>
+    </message>
+    <message>
+        <source>Drag to select an area · Esc cancels</source>
+        <translation>拖动以选择区域 · 按 Esc 取消</translation>
+    </message>
+    <message>
+        <source>e.g. es,us — empty: keep the system&apos;s layout</source>
+        <translation>例如 es,us — 留空：保留系统布局</translation>
+    </message>
+    <message>
+        <source>Each monitor lists its own windows</source>
+        <translation>每个显示器列出自己的窗口</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Edit launcher</source>
+        <translation>编辑启动器</translation>
+    </message>
+    <message>
+        <source>Editor</source>
+        <translation>编辑器</translation>
+    </message>
+    <message>
+        <source>Empty: just NEWS</source>
+        <translation>留空：仅 NEWS</translation>
+    </message>
+    <message>
+        <source>Enable compositor</source>
+        <translation>启用合成器</translation>
+    </message>
+    <message>
+        <source>Enable or disable XDG entries for the next login. System files are not modified.</source>
+        <translation>为下次登录启用或禁用 XDG 条目。不会修改系统文件。</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
+        <translation>英语、西班牙语、葡萄牙语、法语、德语、意大利语、加泰罗尼亚语、匈牙利语、俄语、阿拉伯语、日语和中文。英语为默认语言。阿拉伯语完整的从右到左桌面布局仍待完善。</translation>
+    </message>
+    <message>
+        <source>Enter a city for weather</source>
+        <translation>请输入天气的城市</translation>
+    </message>
+    <message>
+        <source>Enter a program and its arguments:</source>
+        <translation>输入程序及其参数：</translation>
+    </message>
+    <message>
+        <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
+        <translation>Enter 或单击：复制 · Ctrl+P：固定 · Delete：移除</translation>
+    </message>
+    <message>
+        <source>Entries in the history</source>
+        <translation>历史中的条目数</translation>
+    </message>
+    <message>
+        <source>Essora</source>
+        <translation>Essora</translation>
+    </message>
+    <message>
+        <source>Export the theme</source>
+        <translation>导出主题</translation>
+    </message>
+    <message>
+        <source>Exported to %1</source>
+        <translation>已导出到 %1</translation>
+    </message>
+    <message>
+        <source>Export…</source>
+        <translation>导出…</translation>
+    </message>
+    <message>
+        <source>Extend all</source>
+        <translation>全部扩展</translation>
+    </message>
+    <message>
+        <source>Extend the desktop to it</source>
+        <translation>将桌面扩展到此屏幕</translation>
+    </message>
+    <message>
+        <source>Favorites</source>
+        <translation>收藏</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Fixed: the window switcher ends when Alt is released.</source>
+        <translation>固定：松开 Alt 时窗口切换器结束。</translation>
+    </message>
+    <message>
+        <source>Fixed: volume, brightness and media keys (panel) · Super+drag moves or resizes a window · double click on a title maximizes.</source>
+        <translation>固定：音量、亮度和媒体键（面板）· Super+拖动可移动窗口或调整其大小 · 双击标题可最大化。</translation>
+    </message>
+    <message>
+        <source>Flexible space</source>
+        <translation>弹性空间</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Follow GTK3 colors</source>
+        <translation>跟随 GTK3 颜色</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>For screens of different density: how big things look on this one. Other than the scale it is drawn larger or smaller and resized, so it looks a little less sharp.</source>
+        <translation>用于不同像素密度的屏幕：此屏幕上内容显示的大小。与缩放不同，它会以更大或更小的尺寸绘制后再调整，因此会稍微不那么清晰。</translation>
+    </message>
+    <message>
+        <source>For snapping, drag a window by its title bar. Left and right edges occupy half the available screen; the four corners occupy quarters; the top edge maximizes. An outline shows the target before release. Pull a tiled window away to restore it, or resize a shared edge to adjust neighboring tiled windows together. Alt+Tab switches windows, Super+D shows the desktop, and Super+Shift+Left/Right moves a window between monitors.</source>
+        <translation>贴靠时拖动窗口标题栏。左右边缘占半屏，四个角占四分之一屏幕，上边缘最大化。释放前有轮廓预览。拖离可恢复原大小，调整共享边界可同时缩放相邻窗口。Alt+Tab 切换窗口，Super+D 显示桌面，Super+Shift+左右方向键在显示器之间移动窗口。</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
+        <translation>边框更改在下次登录时生效。圆角和阴影在 Picom 中设置。</translation>
+    </message>
+    <message>
+        <source>Frame width</source>
+        <translation>边框宽度</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>从</translation>
+    </message>
+    <message>
+        <source>fully charged</source>
+        <translation>已充满</translation>
+    </message>
+    <message>
+        <source>Global themes</source>
+        <translation>全局主题</translation>
+    </message>
+    <message>
+        <source>Global themes coordinate Qt6 colors, matching GTK3 styles, window decorations, menu, icons, cursors, notifications and optionally the panel. Luvarek is the default for new users; Marge, Ned, four Aquarelle Dyno variants and Dark Teal Collection are also included. Existing preferences are preserved. Preview changes in Config, create a theme from your desktop, and import or export .luvarek-theme files with author credits and licenses. GTK4/libadwaita is not fully themed.</source>
+        <translation>全局主题协调 Qt6 配色、GTK3 样式、窗口装饰、菜单、图标、光标、通知及可选的面板设置。新用户默认使用 Luvarek，也包含 Marge, Ned、四个 Aquarelle Dyno 变体和 Dark Teal Collection。现有偏好保持不变。可在 Config 中预览、从当前桌面创建主题，并导入或导出含作者署名及许可证的 .luvarek-theme 文件。GTK4/libadwaita 尚未完全支持主题化。</translation>
+    </message>
+    <message>
+        <source>Go back</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Google News headlines under the calendar</source>
+        <translation>日历下方显示 Google 新闻标题</translation>
+    </message>
+    <message>
+        <source>GTK animations</source>
+        <translation>GTK 动画</translation>
+    </message>
+    <message>
+        <source>GTK app</source>
+        <translation>GTK 应用</translation>
+    </message>
+    <message>
+        <source>GTK theme</source>
+        <translation>GTK 主题</translation>
+    </message>
+    <message>
+        <source>GTK3 mode samples theme colors when GTK3 is available. Qt keeps its own widget rendering; GTK CSS is not a Qt style. A compatible platform plugin is optional.</source>
+        <translation>GTK3 模式会在 GTK3 可用时采用主题颜色。Qt 保留自己的控件绘制方式；GTK CSS 不是 Qt 样式。兼容的平台插件是可选的。</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
+        <translation>仅在打开日历时从 news.google.com 下载标题，最多每 30 分钟一次，并保存以供离线查看。关闭此项后，时钟不会发出任何网络请求。</translation>
+    </message>
+    <message>
+        <source>Hidden files</source>
+        <translation>隐藏文件</translation>
+    </message>
+    <message>
+        <source>Hide after</source>
+        <translation>隐藏时间</translation>
+    </message>
+    <message>
+        <source>High contrast</source>
+        <translation>高对比度</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation>主文件夹</translation>
+    </message>
+    <message>
+        <source>Icon</source>
+        <translation>图标</translation>
+    </message>
+    <message>
+        <source>Icon and text</source>
+        <translation>图标和文字</translation>
+    </message>
+    <message>
+        <source>Icon and text</source>
+        <comment>open windows</comment>
+        <translation>图标和文字</translation>
+    </message>
+    <message>
+        <source>Icon name or file</source>
+        <translation>图标名称或文件</translation>
+    </message>
+    <message>
+        <source>Icon not found or unsupported image.</source>
+        <translation>未找到图标或图像不受支持。</translation>
+    </message>
+    <message>
+        <source>Icon only</source>
+        <translation>仅图标</translation>
+    </message>
+    <message>
+        <source>Icon only</source>
+        <comment>open windows</comment>
+        <translation>仅图标</translation>
+    </message>
+    <message>
+        <source>Icon theme</source>
+        <translation>图标主题</translation>
+    </message>
+    <message>
+        <source>Icons</source>
+        <translation>图标</translation>
+    </message>
+    <message>
+        <source>icons </source>
+        <translation>图标 </translation>
+    </message>
+    <message>
+        <source>Icons and cursor</source>
+        <translation>图标和光标</translation>
+    </message>
+    <message>
+        <source>Icons and system tray</source>
+        <translation>图标和系统托盘</translation>
+    </message>
+    <message>
+        <source>Identify</source>
+        <translation>识别</translation>
+    </message>
+    <message>
+        <source>If the icons need more space, the panel height increases automatically.</source>
+        <translation>如果图标需要更多空间，面板高度会自动增加。</translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation>图像</translation>
+    </message>
+    <message>
+        <source>Image </source>
+        <translation>图像 </translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</source>
+        <translation>图像（*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm）</translation>
+    </message>
+    <message>
+        <source>Inactive opacity</source>
+        <translation>非活动窗口不透明度</translation>
+    </message>
+    <message>
+        <source>Include the panel layout</source>
+        <translation>包含面板布局</translation>
+    </message>
+    <message>
+        <source>Includes: </source>
+        <translation>包含： </translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>安装</translation>
+    </message>
+    <message>
+        <source>Install a global theme</source>
+        <translation>安装全局主题</translation>
+    </message>
+    <message>
+        <source>Install from file…</source>
+        <translation>从文件安装…</translation>
+    </message>
+    <message>
+        <source>Installed application</source>
+        <translation>已安装的应用程序</translation>
+    </message>
+    <message>
+        <source>Installed by a package</source>
+        <translation>由软件包安装</translation>
+    </message>
+    <message>
+        <source>Installed: </source>
+        <translation>已安装： </translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>集成</translation>
+    </message>
+    <message>
+        <source>Invalid logout background image</source>
+        <translation>注销背景图像无效</translation>
+    </message>
+    <message>
+        <source>Invalid menu icon</source>
+        <translation>菜单图标无效</translation>
+    </message>
+    <message>
+        <source>It contains your colours, window frame, menu design, icon and cursor names and notification theme — not the icons themselves, nor your wallpaper.</source>
+        <translation>它包含你的颜色、窗口边框、菜单设计、图标和光标名称以及通知主题——不包含图标本身，也不包含你的壁纸。</translation>
+    </message>
+    <message>
+        <source>Its own part of the desktop</source>
+        <translation>桌面中独立的一部分</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>Keep &amp;above others</source>
+        <translation>保持在其他窗口之上(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Keep above others</source>
+        <translation>保持在其他窗口之上</translation>
+    </message>
+    <message>
+        <source>Keep the clipboard history after logging out (pinned entries are always kept)</source>
+        <translation>注销后保留剪贴板历史（固定的条目始终保留）</translation>
+    </message>
+    <message>
+        <source>Keep this screen setup? Going back in %1 s.</source>
+        <translation>保留此屏幕设置吗？%1 秒后恢复。</translation>
+    </message>
+    <message>
+        <source>Keyboard</source>
+        <translation>键盘</translation>
+    </message>
+    <message>
+        <source>Keyboard layouts…</source>
+        <translation>键盘布局…</translation>
+    </message>
+    <message>
+        <source>Keyboard: %1 — click for the next layout</source>
+        <translation>键盘：%1 — 单击切换到下一个布局</translation>
+    </message>
+    <message>
+        <source>L — Liberty
+U — Unity
+V — Vision
+A — Autonomy
+R — Respect
+E — Exploration
+K — Knowledge</source>
+        <translation>L — Liberty（自由）
+U — Unity（团结）
+V — Vision（愿景）
+A — Autonomy（自主）
+R — Respect（尊重）
+E — Exploration（探索）
+K — Knowledge（知识）</translation>
+    </message>
+    <message>
+        <source>Languages and future</source>
+        <translation>语言与未来</translation>
+    </message>
+    <message>
+        <source>Last 50, kept only until logout.</source>
+        <translation>最近 50 条，仅保留到注销。</translation>
+    </message>
+    <message>
+        <source>Launcher</source>
+        <translation>启动器</translation>
+    </message>
+    <message>
+        <source>Launchers</source>
+        <translation>启动器</translation>
+    </message>
+    <message>
+        <source>Launchers were changed outside this window. Replace them with your pending list?</source>
+        <translation>启动器在此窗口之外被更改。要用你待应用的列表替换它们吗？</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Layouts</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左</translation>
+    </message>
+    <message>
+        <source>Left half</source>
+        <translation>左半屏</translation>
+    </message>
+    <message>
+        <source>Left to right, as on the panel. Drag them to change the order.</source>
+        <translation>从左到右，与面板上一致。拖动它们来更改顺序。</translation>
+    </message>
+    <message>
+        <source>Liberty means choosing how your desktop works; Unity means making its components feel consistent. Vision is the direction of the project, Autonomy is avoiding unnecessary dependencies, and Respect means honoring user choices and upstream authors. Exploration and Knowledge describe the freedom to experiment, learn and share improvements.</source>
+        <translation>自由意味着选择桌面的工作方式，统一意味着组件之间的协调。愿景代表项目方向，自主意味着避免不必要的依赖，尊重意味着尊重用户选择及原作者。探索和知识代表尝试、学习和分享改进的自由。</translation>
+    </message>
+    <message>
+        <source>Licence</source>
+        <translation>许可证</translation>
+    </message>
+    <message>
+        <source>Licence: </source>
+        <translation>许可证： </translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Lock &amp; power</source>
+        <translation>锁定和电源</translation>
+    </message>
+    <message>
+        <source>Lock before suspending</source>
+        <translation>挂起前锁定</translation>
+    </message>
+    <message>
+        <source>Lock program</source>
+        <translation>锁屏程序</translation>
+    </message>
+    <message>
+        <source>Lock the screen</source>
+        <translation>锁定屏幕</translation>
+    </message>
+    <message>
+        <source>Lock the screen when the computer is idle</source>
+        <translation>计算机空闲时锁定屏幕</translation>
+    </message>
+    <message>
+        <source>Lock, power &amp; keyboard</source>
+        <translation>锁定、电源和键盘</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>注销</translation>
+    </message>
+    <message>
+        <source>Log out and sign in again to apply the theme.</source>
+        <translation>请注销并重新登录以应用主题。</translation>
+    </message>
+    <message>
+        <source>Log out of this session?</source>
+        <translation>注销当前会话？</translation>
+    </message>
+    <message>
+        <source>Logout</source>
+        <translation>注销</translation>
+    </message>
+    <message>
+        <source>Logout dialog</source>
+        <translation>注销对话框</translation>
+    </message>
+    <message>
+        <source>Luvarek (desktop theme colours)</source>
+        <translation>Luvarek（主题颜色）</translation>
+    </message>
+    <message>
+        <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
+        <translation>LUVAREK 起源于 Essora 的早期，最初是构建自主桌面环境的构想。由于桌面层尚未完成，项目一直没有发布。ROX-Filer2-Qt 的发展使本次发布成为可能：它作为独立项目管理壁纸、桌面图标和文件。</translation>
+    </message>
+    <message>
+        <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
+        <translation>LUVAREK 目前运行于 X11。尚不支持原生 Wayland，未来正在考虑支持。我们的首要目标是在保持桌面简洁的同时，提升稳定性、性能、无障碍性和可定制性。</translation>
+    </message>
+    <message>
+        <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
+        <translation>LUVAREK 拥有自己的窗口管理器、会话监督器、面板、应用菜单、设置服务、配置中心、通知守护程序和认证代理。它不是大型桌面环境的分支。设计优先采用小型原生组件及事件驱动更新，而非持续轮询。合成、锁屏和音频使用可选工具。</translation>
+    </message>
+    <message>
+        <source>Luvarek icons</source>
+        <translation>Luvarek 图标</translation>
+    </message>
+    <message>
+        <source>LUVAREK is a coined name, not a historical word. Its seven letters express our philosophy:</source>
+        <translation>LUVAREK 是一个创造的名称，而非历史词汇。七个字母代表我们的理念：</translation>
+    </message>
+    <message>
+        <source>LUVAREK is developed on Essora GNU/Linux but is not restricted to it. Build with Qt 6.4 or later, using Essora&apos;s /opt/essora/qt6, system Qt or a custom prefix. X11 is the present architecture; support for native Wayland would require a new compositor and integration work, so no date is promised. Testing, translations, accessibility, efficient operation and community themes are important directions for the project.</source>
+        <translation>LUVAREK 在 Essora GNU/Linux 上开发，但不限于该发行版。可使用 Qt 6.4 或更新版本构建，支持 /opt/essora/qt6、系统 Qt 或自定义路径。当前架构为 X11；原生 Wayland 需要新的合成器和集成工作，因此没有承诺日期。测试、翻译、无障碍、效率和社区主题是重要发展方向。</translation>
+    </message>
+    <message>
+        <source>Luvarek settings</source>
+        <translation>Luvarek 设置</translation>
+    </message>
+    <message>
+        <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
+        <translation>Luvarek 主题（*.luvarek-theme *.tar.gz）</translation>
+    </message>
+    <message>
+        <source>Luvarek themes (*.luvarek-theme)</source>
+        <translation>Luvarek 主题（*.luvarek-theme）</translation>
+    </message>
+    <message>
+        <source>Ma&amp;ximize</source>
+        <translation>最大化(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Main menu button</source>
+        <translation>主菜单按钮</translation>
+    </message>
+    <message>
+        <source>Maximize</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>Maximize / top quarter</source>
+        <translation>最大化 / 上四分之一</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>菜单</translation>
+    </message>
+    <message>
+        <source>Menu button</source>
+        <translation>菜单按钮</translation>
+    </message>
+    <message>
+        <source>Menu design</source>
+        <translation>菜单设计</translation>
+    </message>
+    <message>
+        <source>menu design</source>
+        <translation>菜单设计</translation>
+    </message>
+    <message>
+        <source>Menu height</source>
+        <translation>菜单高度</translation>
+    </message>
+    <message>
+        <source>Menu icon size</source>
+        <translation>菜单图标大小</translation>
+    </message>
+    <message>
+        <source>Menu icons</source>
+        <translation>菜单图标</translation>
+    </message>
+    <message>
+        <source>Menu width</source>
+        <translation>菜单宽度</translation>
+    </message>
+    <message>
+        <source>Menu, launchers, taskbar, tray and clock, in that order. Apply to keep it.</source>
+        <translation>菜单、启动器、任务栏、托盘和时钟，按此顺序。应用以保留。</translation>
+    </message>
+    <message>
+        <source>Mi&amp;nimize</source>
+        <translation>最小化(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Mini clock</source>
+        <translation>迷你时钟</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>最小化</translation>
+    </message>
+    <message>
+        <source>Minimize all</source>
+        <translation>全部最小化</translation>
+    </message>
+    <message>
+        <source>Mirror all</source>
+        <translation>全部镜像</translation>
+    </message>
+    <message>
+        <source>Mirrored left–right</source>
+        <translation>左右镜像</translation>
+    </message>
+    <message>
+        <source>Mirrored top–bottom</source>
+        <translation>上下镜像</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>监视器</translation>
+    </message>
+    <message>
+        <source>Monitor with the mouse pointer</source>
+        <translation>鼠标指针所在的显示器</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Move left</source>
+        <translation>向左移动</translation>
+    </message>
+    <message>
+        <source>Move right</source>
+        <translation>向右移动</translation>
+    </message>
+    <message>
+        <source>Move to &amp;desktop</source>
+        <translation>移到桌面(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Move to desktop</source>
+        <translation>移到桌面</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>静音</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Name in the header</source>
+        <translation>标题中的名称</translation>
+    </message>
+    <message>
+        <source>Needs a compositor (Picom).</source>
+        <translation>需要合成器（Picom）。</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>从不</translation>
+    </message>
+    <message>
+        <source>New instance</source>
+        <translation>新实例</translation>
+    </message>
+    <message>
+        <source>New monitor connected</source>
+        <translation>已连接新显示器</translation>
+    </message>
+    <message>
+        <source>News region</source>
+        <translation>新闻地区</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>下一页</translation>
+    </message>
+    <message>
+        <source>Next workspace</source>
+        <translation>下一个工作区</translation>
+    </message>
+    <message>
+        <source>Night light</source>
+        <translation>夜间模式</translation>
+    </message>
+    <message>
+        <source>No applications found</source>
+        <translation>未找到应用</translation>
+    </message>
+    <message>
+        <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
+        <translation>尚未安装全局主题。可以从你的桌面创建一个，安装 .luvarek-theme 文件，或安装 luvarek-extra-themes 软件包。</translation>
+    </message>
+    <message>
+        <source>No notification daemon is running.</source>
+        <translation>没有正在运行的通知守护进程。</translation>
+    </message>
+    <message>
+        <source>No notifications since login.</source>
+        <translation>登录以来没有通知。</translation>
+    </message>
+    <message>
+        <source>No notifications.</source>
+        <translation>没有通知。</translation>
+    </message>
+    <message>
+        <source>No screen locker is installed: install i3lock or xsecurelock.</source>
+        <translation>未安装锁屏程序：请安装 i3lock 或 xsecurelock。</translation>
+    </message>
+    <message>
+        <source>No window matches. Enter searches “%1” in the launcher.</source>
+        <translation>没有匹配的窗口。按 Enter 在启动器中搜索“%1”。</translation>
+    </message>
+    <message>
+        <source>No windows on this desktop.</source>
+        <translation>此桌面上没有窗口。</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>None (panel only)</source>
+        <translation>无（仅面板）</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Nothing copied yet.</source>
+        <translation>尚未复制任何内容。</translation>
+    </message>
+    <message>
+        <source>Nothing matches.</source>
+        <translation>没有匹配项。</translation>
+    </message>
+    <message>
+        <source>Notification bubbles, like xfce4-notifyd: theme, corner, monitor and how long they stay. Changes apply to the next notification after Apply.</source>
+        <translation>通知气泡，类似 xfce4-notifyd：主题、角落、显示器以及显示多久。更改在“应用”后对下一条通知生效。</translation>
+    </message>
+    <message>
+        <source>Notification settings…</source>
+        <translation>通知设置…</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+    <message>
+        <source>Notifications (%1)</source>
+        <translation>通知（%1）</translation>
+    </message>
+    <message>
+        <source>Notifications have configurable position, monitor, duration, opacity and styles, with recent history and scheduled Do Not Disturb; critical alerts still appear. Super+V opens searchable clipboard history: restore, pin or delete entries and choose whether text is retained across sessions. Images stay in memory, and copies marked as secret by supported password managers are excluded. Clear saved history also removes pinned entries.</source>
+        <translation>通知可设置位置、显示器、持续时间、不透明度和样式，具有近期历史和定时勿扰模式；关键提醒仍会出现。Super+V 打开可搜索的剪贴板历史，可恢复、固定、删除条目，并选择是否跨会话保留文本。图片仅存于内存，受支持的密码管理器标记为秘密的复制内容不会记录。清除已保存历史也会删除固定条目。</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>刚刚</translation>
+    </message>
+    <message>
+        <source>Number of workspaces</source>
+        <translation>工作区数量</translation>
+    </message>
+    <message>
+        <source>Office</source>
+        <translation>办公</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <source>On &amp;all desktops</source>
+        <translation>在所有桌面上(&amp;L)</translation>
+    </message>
+    <message>
+        <source>on battery</source>
+        <translation>使用电池</translation>
+    </message>
+    <message>
+        <source>Opacity</source>
+        <translation>不透明度</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>打开 %1</translation>
+    </message>
+    <message>
+        <source>Open autostart folder</source>
+        <translation>打开自动启动文件夹</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>打开文件夹</translation>
+    </message>
+    <message>
+        <source>Open ROX-Filer2-Qt</source>
+        <translation>打开 ROX-Filer2-Qt</translation>
+    </message>
+    <message>
+        <source>Open the menu</source>
+        <translation>打开菜单</translation>
+    </message>
+    <message>
+        <source>Open the package manager to install them.</source>
+        <translation>打开软件包管理器来安装它们。</translation>
+    </message>
+    <message>
+        <source>Open windows</source>
+        <translation>打开的窗口</translation>
+    </message>
+    <message>
+        <source>Opened from the volume icon (right click, or the button in its popup). Empty: essora-audio; if it is not installed, pavucontrol-qt or pavucontrol.</source>
+        <translation>从音量图标打开（右键单击或其窗口中的按钮）。留空：essora-audio；如未安装，则使用 pavucontrol-qt 或 pavucontrol。</translation>
+    </message>
+    <message>
+        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
+        <translation>可选的 Picom 可执行文件。活动窗口保持不透明；非活动窗口的默认不透明度为 100%。没有模糊或动画。</translation>
+    </message>
+    <message>
+        <source>Original Luvarek background</source>
+        <translation>Luvarek 原始背景</translation>
+    </message>
+    <message>
+        <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
+        <translation>我们的目标是采用 C++20、Qt6 和 XCB 构建现代、轻量、可配置的 GNU/Linux 桌面。它面向 Essora 和其他发行版，无需 KDE Frameworks 或 systemd。</translation>
+    </message>
+    <message>
+        <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
+        <translation>Outline 使用三个带箭头的可见分类、一个水平滑块和鼠标滚轮。保留现有的 XDG 目录。</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>Overview of windows and desktops</source>
+        <translation>窗口和桌面概览</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>面板</translation>
+    </message>
+    <message>
+        <source>Panel height</source>
+        <translation>面板高度</translation>
+    </message>
+    <message>
+        <source>Panel icons</source>
+        <translation>面板图标</translation>
+    </message>
+    <message>
+        <source>Panel launchers</source>
+        <translation>面板启动器</translation>
+    </message>
+    <message>
+        <source>Panel layout</source>
+        <translation>面板布局</translation>
+    </message>
+    <message>
+        <source>panel layout</source>
+        <translation>面板布局</translation>
+    </message>
+    <message>
+        <source>Panel on every monitor</source>
+        <translation>每个显示器都有面板</translation>
+    </message>
+    <message>
+        <source>Panel pieces</source>
+        <translation>面板部件</translation>
+    </message>
+    <message>
+        <source>Panel settings</source>
+        <translation>面板设置</translation>
+    </message>
+    <message>
+        <source>Panel width</source>
+        <translation>面板宽度</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>Pictures</source>
+        <translation>图片</translation>
+    </message>
+    <message>
+        <source>Pin to panel</source>
+        <translation>固定到面板</translation>
+    </message>
+    <message>
+        <source>Pinned</source>
+        <translation>已固定</translation>
+    </message>
+    <message>
+        <source>Pinned launchers show their windows</source>
+        <translation>固定的启动器显示其窗口</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>播放</translation>
+    </message>
+    <message>
+        <source>Please wait…</source>
+        <translation>请稍候…</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Position, height and icon size of the panel, if the theme has them.</source>
+        <translation>面板的位置、高度和图标大小（如果主题包含）。</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>电源</translation>
+    </message>
+    <message>
+        <source>Power actions are disabled in the test session.</source>
+        <translation>测试会话中已禁用电源操作。</translation>
+    </message>
+    <message>
+        <source>Press Apply to try it.</source>
+        <translation>按“应用”来试用。</translation>
+    </message>
+    <message>
+        <source>Press the key combination; Super alone counts too. Esc cancels.</source>
+        <translation>请按下组合键；单独按 Super 也可以。按 Esc 取消。</translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>上一页</translation>
+    </message>
+    <message>
+        <source>Previous workspace</source>
+        <translation>上一个工作区</translation>
+    </message>
+    <message>
+        <source>Primary monitor</source>
+        <translation>主显示器</translation>
+    </message>
+    <message>
+        <source>Primary screen (panel and new windows)</source>
+        <translation>主屏幕（面板和新窗口）</translation>
+    </message>
+    <message>
+        <source>Print captures the whole screen, Alt+Print the active window and Shift+Print a selected area. Screenshots are saved as PNG and copied to the clipboard. In Shortcuts you can edit bindings and add commands. Autostart follows XDG entries. The session includes a Polkit authentication agent, configurable keyboard layouts, screen locking through an external locker, idle suspend and logout, restart or shutdown through supported system services.</source>
+        <translation>Print 截取全屏，Alt+Print 截取活动窗口，Shift+Print 截取选定区域。截图保存为 PNG 并复制到剪贴板。快捷键页面可修改绑定并添加命令。自动启动遵循 XDG。会话包含 Polkit 认证代理、键盘布局、外部锁屏程序、空闲挂起，以及通过受支持服务实现注销、重启或关机。</translation>
+    </message>
+    <message>
+        <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
+        <translation>Print — 整个屏幕 · Alt+Print — 活动窗口 · Shift+Print — 选择区域。图像也会复制到剪贴板。</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>程序</translation>
+    </message>
+    <message>
+        <source>Programs that ask for their own duration keep it; critical ones stay until you close them. The pointer over a bubble pauses it; a right click closes it.</source>
+        <translation>要求自定显示时长的程序会保留其时长；紧急通知会一直显示直到你关闭。指针停在气泡上会暂停它；右键单击会关闭它。</translation>
+    </message>
+    <message>
+        <source>Project overview</source>
+        <translation>项目概览</translation>
+    </message>
+    <message>
+        <source>Projects</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Qt appearance and cursor changes apply at the next login. GTK settings are saved for this user only; GTK4/libadwaita may not honor all themes.</source>
+        <translation>Qt 外观和光标的更改在下次登录时生效。GTK 设置仅为此用户保存；GTK4/libadwaita 可能不会遵循所有主题。</translation>
+    </message>
+    <message>
+        <source>Qt theme</source>
+        <translation>Qt 主题</translation>
+    </message>
+    <message>
+        <source>Re&amp;size</source>
+        <translation>调整大小(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Recent notifications</source>
+        <translation>最近的通知</translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation>推荐</translation>
+    </message>
+    <message>
+        <source>Reflection</source>
+        <translation>翻转</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Refresh GTK using xsettingsd (optional)</source>
+        <translation>使用 xsettingsd 刷新 GTK（可选）</translation>
+    </message>
+    <message>
+        <source>Refresh rate</source>
+        <translation>刷新率</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <comment>delete files</comment>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Remove %1?</source>
+        <translation>删除 %1？</translation>
+    </message>
+    <message>
+        <source>Remove from panel</source>
+        <translation>从面板移除</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>分辨率</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>重启</translation>
+    </message>
+    <message>
+        <source>Restart the computer?</source>
+        <translation>重启计算机？</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>恢复</translation>
+    </message>
+    <message>
+        <source>Restore the default shortcuts? Your command shortcuts stay.</source>
+        <translation>恢复默认快捷键吗？你的命令快捷键会保留。</translation>
+    </message>
+    <message>
+        <source>Restore the defaults</source>
+        <translation>恢复默认值</translation>
+    </message>
+    <message>
+        <source>Restore, minimize / bottom quarter</source>
+        <translation>还原、最小化 / 下四分之一</translation>
+    </message>
+    <message>
+        <source>Result — Enter copies it</source>
+        <translation>结果 — 按 Enter 复制</translation>
+    </message>
+    <message>
+        <source>Retro</source>
+        <translation>复古</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右</translation>
+    </message>
+    <message>
+        <source>Right half</source>
+        <translation>右半屏</translation>
+    </message>
+    <message>
+        <source>Rotation</source>
+        <translation>旋转</translation>
+    </message>
+    <message>
+        <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
+        <translation>ROX-Filer2-Qt 管理壁纸和桌面图标。其现有的桌面首选项仍然有效。</translation>
+    </message>
+    <message>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>ROX-Filer2-Qt 提供桌面背景和存储设备图标。LUVAREK 在背景之上、普通窗口之下显示轻量时钟或系统监视小组件。可设置位置、宽度、刷新间隔、CPU 和内存信息、可选天气及独立颜色。Picom 可提供圆角、柔和阴影和透明效果；它是可选组件，窗口默认不透明。</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Run command</source>
+        <translation>运行命令</translation>
+    </message>
+    <message>
+        <source>Run “%1”</source>
+        <translation>运行“%1”</translation>
+    </message>
+    <message>
+        <source>Save your work before continuing.</source>
+        <translation>继续前请保存您的工作。</translation>
+    </message>
+    <message>
+        <source>Saved, but Picom is not installed.</source>
+        <translation>已保存，但未安装 Picom。</translation>
+    </message>
+    <message>
+        <source>Saved. Appearance and window changes need a new login.</source>
+        <translation>已保存。外观和窗口的更改需要重新登录。</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>缩放</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>屏幕</translation>
+    </message>
+    <message>
+        <source>Screen lock</source>
+        <translation>屏幕锁定</translation>
+    </message>
+    <message>
+        <source>Screens</source>
+        <translation>屏幕</translation>
+    </message>
+    <message>
+        <source>Screens cannot be read here: </source>
+        <translation>此处无法读取屏幕： </translation>
+    </message>
+    <message>
+        <source>Screenshot</source>
+        <translation>截图</translation>
+    </message>
+    <message>
+        <source>Screenshot folder</source>
+        <translation>截图文件夹</translation>
+    </message>
+    <message>
+        <source>Screenshot not saved</source>
+        <translation>截图未保存</translation>
+    </message>
+    <message>
+        <source>Screenshot of an area</source>
+        <translation>区域截图</translation>
+    </message>
+    <message>
+        <source>Screenshot of the screen</source>
+        <translation>屏幕截图</translation>
+    </message>
+    <message>
+        <source>Screenshot of the window</source>
+        <translation>窗口截图</translation>
+    </message>
+    <message>
+        <source>Screenshot saved</source>
+        <translation>截图已保存</translation>
+    </message>
+    <message>
+        <source>Screenshots</source>
+        <translation>截图</translation>
+    </message>
+    <message>
+        <source>Search applications…</source>
+        <translation>搜索应用…</translation>
+    </message>
+    <message>
+        <source>Search installed icon names…</source>
+        <translation>搜索已安装的图标名称…</translation>
+    </message>
+    <message>
+        <source>Search programs, files, settings… or type a sum or a command</source>
+        <translation>搜索程序、文件、设置… 或输入算式或命令</translation>
+    </message>
+    <message>
+        <source>Search…</source>
+        <translation>搜索…</translation>
+    </message>
+    <message>
+        <source>See all (%1)…</source>
+        <translation>查看全部（%1）…</translation>
+    </message>
+    <message>
+        <source>Select a launcher and change its icon, or double-click to edit its properties.</source>
+        <translation>选择一个启动器并更改其图标，或双击编辑其属性。</translation>
+    </message>
+    <message>
+        <source>Select font…</source>
+        <translation>选择字体…</translation>
+    </message>
+    <message>
+        <source>Select icon</source>
+        <translation>选择图标</translation>
+    </message>
+    <message>
+        <source>Separator</source>
+        <translation>分隔符</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>设置</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>快捷键</translation>
+    </message>
+    <message>
+        <source>Shortcuts</source>
+        <translation>快捷键</translation>
+    </message>
+    <message>
+        <source>Show a picture of the window (and playback controls) when the pointer rests on a task</source>
+        <translation>指针停在任务上时显示窗口的图片（以及播放控制）</translation>
+    </message>
+    <message>
+        <source>Show desktop widget</source>
+        <translation>显示桌面小部件</translation>
+    </message>
+    <message>
+        <source>Show hidden files</source>
+        <translation>显示隐藏文件</translation>
+    </message>
+    <message>
+        <source>Show on</source>
+        <translation>显示在</translation>
+    </message>
+    <message>
+        <source>Show the desktop</source>
+        <translation>显示桌面</translation>
+    </message>
+    <message>
+        <source>Show the same as the primary</source>
+        <translation>显示与主屏幕相同的内容</translation>
+    </message>
+    <message>
+        <source>Shown in capitals before / NEWS at the top of the calendar</source>
+        <translation>以大写显示在日历顶部的 / NEWS 之前</translation>
+    </message>
+    <message>
+        <source>Shows</source>
+        <translation>显示内容</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>关机</translation>
+    </message>
+    <message>
+        <source>Shut down the computer?</source>
+        <translation>关闭计算机？</translation>
+    </message>
+    <message>
+        <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
+        <translation>所有屏幕上文字和控件的大小。之后打开的程序会使用它。</translation>
+    </message>
+    <message>
+        <source>Size on this screen</source>
+        <translation>此屏幕上的大小</translation>
+    </message>
+    <message>
+        <source>Smoke (dark, translucent)</source>
+        <translation>烟雾（深色，半透明）</translation>
+    </message>
+    <message>
+        <source>Soft blur</source>
+        <translation>柔和模糊</translation>
+    </message>
+    <message>
+        <source>Soft shadows</source>
+        <translation>柔和阴影</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Store</source>
+        <translation>商店</translation>
+    </message>
+    <message>
+        <source>Subtle active window accent</source>
+        <translation>活动窗口的细微强调</translation>
+    </message>
+    <message>
+        <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
+        <translation>Super+L 立即锁定。Luvarek 使用成熟的锁屏程序而不是自己绘制，并使用 xss-lock 在空闲时和挂起前锁定（需要 elogind）。自定义程序不得分离进程（i3lock --nofork）。</translation>
+    </message>
+    <message>
+        <source>Supported languages</source>
+        <translation>支持的语言</translation>
+    </message>
+    <message>
+        <source>Suspend goes through elogind (login1). Video players and browsers that ask the desktop to keep the screen on (org.freedesktop.ScreenSaver) prevent both locking and suspending while they play.</source>
+        <translation>挂起通过 elogind（login1）进行。请求桌面保持屏幕开启的视频播放器和浏览器（org.freedesktop.ScreenSaver）会在播放时阻止锁定和挂起。</translation>
+    </message>
+    <message>
+        <source>Suspend when idle, on battery</source>
+        <translation>空闲时挂起（使用电池）</translation>
+    </message>
+    <message>
+        <source>Suspend when idle, plugged in</source>
+        <translation>空闲时挂起（接通电源）</translation>
+    </message>
+    <message>
+        <source>Switch windows</source>
+        <translation>切换窗口</translation>
+    </message>
+    <message>
+        <source>Switch windows backwards</source>
+        <translation>反向切换窗口</translation>
+    </message>
+    <message>
+        <source>Switch with</source>
+        <translation>切换键</translation>
+    </message>
+    <message>
+        <source>Synchronize GTK2, GTK3 and GTK4</source>
+        <translation>同步 GTK2、GTK3 和 GTK4</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>系统</translation>
+    </message>
+    <message>
+        <source>System monitor</source>
+        <translation>系统监视器</translation>
+    </message>
+    <message>
+        <source>System refresh (seconds)</source>
+        <translation>系统刷新（秒）</translation>
+    </message>
+    <message>
+        <source>System theme</source>
+        <translation>系统主题</translation>
+    </message>
+    <message>
+        <source>System tray</source>
+        <translation>系统托盘</translation>
+    </message>
+    <message>
+        <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
+        <translation>任务按钮可仅显示图标或显示图标与文字。窗口在各工作区按应用分组，也可选择合并固定启动器和运行任务。悬停显示缩略图，单击激活窗口，或从预览关闭。每个显示器可有独立面板和任务列表，系统托盘位于主面板。</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>任务栏</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>终端</translation>
+    </message>
+    <message>
+        <source>Test notification</source>
+        <translation>测试通知</translation>
+    </message>
+    <message>
+        <source>Text only</source>
+        <translation>仅文字</translation>
+    </message>
+    <message>
+        <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
+        <translation>历史由 Luvarek 的通知服务保存，但它没有运行（可能正在运行其他服务，例如 dunst）。</translation>
+    </message>
+    <message>
+        <source>The logout dialog has its own identity and confirms power actions in the same window. It can use the current ROX wallpaper, a custom image or the original Luvarek background, with adjustable dimming and soft blur. Screen lock and suspend depend on the installed locker and power services; compatible media applications can inhibit idle locking or suspend during playback.</source>
+        <translation>注销对话框拥有独立外观，在同一窗口确认电源操作。可使用当前 ROX 壁纸、自定义图片或 Luvarek 原始背景，并调节变暗及柔和模糊效果。锁屏与挂起依赖已安装的锁屏程序和电源服务；兼容媒体应用可在播放时阻止空闲锁屏或挂起。</translation>
+    </message>
+    <message>
+        <source>The menu groups applications by category and offers favorites, recommendations, search and alternative layouts. The resident menu refreshes when applications are installed or removed. Alt+Space or Alt+F2 opens the command launcher: search programs, recent files and configuration pages, calculate expressions, convert units, or run a command. The task previews show media playback controls when the application provides MPRIS.</source>
+        <translation>菜单按类别组织应用，并提供收藏、推荐、搜索和不同布局。安装或删除应用后自动更新。Alt+Space 或 Alt+F2 打开启动器，可搜索程序、最近文件和设置页面，计算表达式、转换单位或执行命令。支持 MPRIS 的应用在任务预览中显示媒体播放控制。</translation>
+    </message>
+    <message>
+        <source>The notification service is not running.</source>
+        <translation>通知服务没有运行。</translation>
+    </message>
+    <message>
+        <source>The operation could not be completed.</source>
+        <translation>无法完成操作。</translation>
+    </message>
+    <message>
+        <source>The overview also opens with Super alone or Super+W (Shortcuts page).</source>
+        <translation>也可以单独按 Super 或按 Super+W 打开概览（快捷键页面）。</translation>
+    </message>
+    <message>
+        <source>The overview is different from snapping. Rest the pointer briefly in the upper-left outer corner without pressing a mouse button. A view of the current workspace opens with window thumbnails and a row of workspaces. Click a window to activate it, drag it to another workspace, type to search, or press Esc to return. The corner can be disabled in Panel settings and is ignored during fullscreen use.</source>
+        <translation>概览与窗口贴靠不同。无需按下鼠标按钮，在屏幕外侧左上角短暂停留，即可显示窗口缩略图和工作区列表。单击激活窗口，拖动到其他工作区，输入文字搜索，或按 Esc 返回。可在面板设置中关闭热角，全屏时不会触发。</translation>
+    </message>
+    <message>
+        <source>The panel can be arranged in Config: choose its position, width, height, icon sizes and the order of menu, launchers, tasks, tray, clock, CPU meter, separators and flexible spaces. Workspace sections show their own tasks. Right-click a launcher to edit, move or remove it; right-click an application in the menu to pin it. Drop local desktop files or executables to add them without an editing mode.</source>
+        <translation>在 Config 中设置面板的位置、宽度、高度、图标大小，以及菜单、启动器、任务、托盘、时钟、CPU 指示器、分隔线和弹性间距的顺序。每个工作区显示各自任务。右键可编辑、移动或删除启动器，也可从菜单固定应用。拖入本地 desktop 文件或可执行文件即可添加，无需编辑模式。</translation>
+    </message>
+    <message>
+        <source>The panel layout changed outside this window. Replace it with your pending layout?</source>
+        <translation>面板布局在此窗口之外被更改。要用你待应用的布局替换它吗？</translation>
+    </message>
+    <message>
+        <source>The project was not abandoned: the idea needed a desktop surface, not just a window manager. By giving ROX-Filer2-Qt responsibility for wallpaper, drive icons and file management, LUVAREK could concentrate on managing windows, workspaces, panels and the session. Both projects retain their own development and releases.</source>
+        <translation>项目并未被放弃：它需要真正的桌面层，而不仅是窗口管理器。由 ROX-Filer2-Qt 负责壁纸、磁盘图标和文件管理后，LUVAREK 可以专注于窗口、工作区、面板和会话。两个项目保持独立开发和发布。</translation>
+    </message>
+    <message>
+        <source>The same as %1</source>
+        <translation>与 %1 相同</translation>
+    </message>
+    <message>
+        <source>The screens could not be changed: </source>
+        <translation>无法更改屏幕： </translation>
+    </message>
+    <message>
+        <source>The Screens page arranges monitors graphically and sets resolution, refresh rate, rotation, reflection, mirroring, extension and scaling where the driver supports them. Profiles remember connected monitor sets, and an unconfirmed change reverts. Night light uses XRandR gamma to warm the colors on a schedule or permanently; hardware and virtual machine support may vary.</source>
+        <translation>屏幕设置可图形化排列显示器，在驱动支持时调整分辨率、刷新率、旋转、翻转、镜像、扩展和缩放。配置文件记住显示器组合，未经确认的变更会回退。夜间模式通过 XRandR gamma 定时或持续调暖色温，支持情况取决于硬件和虚拟机。</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>主题</translation>
+    </message>
+    <message>
+        <source>Theme created. Use Export… to share it.</source>
+        <translation>主题已创建。使用“导出…”来分享它。</translation>
+    </message>
+    <message>
+        <source>Theme installed.</source>
+        <translation>主题已安装。</translation>
+    </message>
+    <message>
+        <source>Themes made with Luvarek are always GPL-3.</source>
+        <translation>用 Luvarek 制作的主题始终采用 GPL-3 许可。</translation>
+    </message>
+    <message>
+        <source>Third-party credits and licenses</source>
+        <translation>第三方致谢和许可证</translation>
+    </message>
+    <message>
+        <source>This is how notifications look now.</source>
+        <translation>这是通知现在的样子。</translation>
+    </message>
+    <message>
+        <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
+        <translation>让此屏幕使用推荐模式，不旋转、不镜像、不缩放。</translation>
+    </message>
+    <message>
+        <source>This screen does not accept colour changes.</source>
+        <translation>此屏幕不支持更改颜色。</translation>
+    </message>
+    <message>
+        <source>Title bar buttons on the left</source>
+        <translation>标题栏按钮在左侧</translation>
+    </message>
+    <message>
+        <source>Title bar height</source>
+        <translation>标题栏高度</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>顶部</translation>
+    </message>
+    <message>
+        <source>Top left</source>
+        <translation>左上角</translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation>右上角</translation>
+    </message>
+    <message>
+        <source>Top-left corner of the screen opens the overview of windows and desktops</source>
+        <translation>屏幕左上角打开窗口和桌面的概览</translation>
+    </message>
+    <message>
+        <source>Transparent background (requires compositor)</source>
+        <translation>透明背景（需要合成器）</translation>
+    </message>
+    <message>
+        <source>Trash</source>
+        <translation>回收站</translation>
+    </message>
+    <message>
+        <source>Try 5 s</source>
+        <translation>试用 5 秒</translation>
+    </message>
+    <message>
+        <source>Type to search windows…</source>
+        <translation>输入以搜索窗口…</translation>
+    </message>
+    <message>
+        <source>Unable to start application</source>
+        <translation>无法启动应用</translation>
+    </message>
+    <message>
+        <source>Unable to start the program.</source>
+        <translation>无法启动程序。</translation>
+    </message>
+    <message>
+        <source>unknown author</source>
+        <translation>未知作者</translation>
+    </message>
+    <message>
+        <source>Unmaximize</source>
+        <translation>取消最大化</translation>
+    </message>
+    <message>
+        <source>Unmute</source>
+        <translation>取消静音</translation>
+    </message>
+    <message>
+        <source>Upside down</source>
+        <translation>上下颠倒</translation>
+    </message>
+    <message>
+        <source>Use matching external themes</source>
+        <translation>使用匹配的外部主题</translation>
+    </message>
+    <message>
+        <source>Use the matching Luvarek GTK and icon themes</source>
+        <translation>使用匹配的 Luvarek GTK 主题和图标主题</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>用户</translation>
+    </message>
+    <message>
+        <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
+        <translation>打开时使用 ROX-Filer2-Qt 当前的壁纸。如果没有可用图像，则使用原始图案。</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Visible elements</source>
+        <translation>可见元素</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <source>Volume and brightness keys with on-screen display</source>
+        <translation>带屏幕提示的音量和亮度键</translation>
+    </message>
+    <message>
+        <source>Volume uses pactl (PulseAudio or PipeWire), brightness uses brightnessctl, battery uses UPower. Each applet appears only when its service is available. Turn the keys off if another program handles them.</source>
+        <translation>音量使用 pactl（PulseAudio 或 PipeWire），亮度使用 brightnessctl，电池使用 UPower。每个指示器仅在其服务可用时显示。如果其他程序已处理这些键，请将其关闭。</translation>
+    </message>
+    <message>
+        <source>Volume: %1%</source>
+        <translation>音量：%1%</translation>
+    </message>
+    <message>
+        <source>Volume: muted</source>
+        <translation>音量：已静音</translation>
+    </message>
+    <message>
+        <source>Warmer</source>
+        <translation>更暖</translation>
+    </message>
+    <message>
+        <source>Warmer colours to rest the eyes</source>
+        <translation>更暖的颜色，让眼睛休息</translation>
+    </message>
+    <message>
+        <source>Warmth</source>
+        <translation>暖度</translation>
+    </message>
+    <message>
+        <source>Weather (wttr.in)</source>
+        <translation>天气（wttr.in）</translation>
+    </message>
+    <message>
+        <source>Web browser</source>
+        <translation>网页浏览器</translation>
+    </message>
+    <message>
+        <source>What does LUVAREK mean?</source>
+        <translation>LUVAREK 是什么意思？</translation>
+    </message>
+    <message>
+        <source>What would you like to do?</source>
+        <translation>您想执行什么操作？</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Widgets</source>
+        <translation>小部件</translation>
+    </message>
+    <message>
+        <source>Width (px)</source>
+        <translation>宽度（px）</translation>
+    </message>
+    <message>
+        <source>Window controls include minimize, maximize, fullscreen, keep above, moving windows to another workspace and showing them on every workspace. Right-click the title bar for the window menu. Super+arrow shortcuts move between halves, quarters and maximized states. Set frame width, title bar height, accent and left or right buttons in Config; window placement and resizing respect the monitor and application size hints.</source>
+        <translation>窗口支持最小化、最大化、全屏、置顶、移动到其他工作区或显示在所有工作区。右键标题栏打开窗口菜单。Super+方向键切换半屏、四分之一屏和最大化。Config 可设置边框宽度、标题栏高度、强调效果和按钮左右位置。窗口位置及大小遵循显示器和应用的尺寸限制。</translation>
+    </message>
+    <message>
+        <source>Window frames</source>
+        <translation>窗口边框</translation>
+    </message>
+    <message>
+        <source>Window menu</source>
+        <translation>窗口菜单</translation>
+    </message>
+    <message>
+        <source>Window snapping</source>
+        <translation>窗口贴靠</translation>
+    </message>
+    <message>
+        <source>Window to the next monitor</source>
+        <translation>窗口移到下一个显示器</translation>
+    </message>
+    <message>
+        <source>Window to the previous monitor</source>
+        <translation>窗口移到上一个显示器</translation>
+    </message>
+    <message>
+        <source>Windows</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>With two or more layouts the panel shows the current one (ES, US…); click it for the next one.</source>
+        <translation>有两个或更多布局时，面板会显示当前布局（ES、US…）；单击它切换到下一个。</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>工作区</translation>
+    </message>
+    <message>
+        <source>X (-1: right)</source>
+        <translation>X（-1：右侧）</translation>
+    </message>
+    <message>
+        <source>xrandr is not installed (package x11-xserver-utils): screens can be shown but not changed.</source>
+        <translation>未安装 xrandr（软件包 x11-xserver-utils）：可以显示屏幕，但无法更改。</translation>
+    </message>
+    <message>
+        <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
+        <translation>未安装 xss-lock：空闲时会锁定屏幕，但挂起前不会。</translation>
+    </message>
+    <message>
+        <source>Yours: </source>
+        <translation>你的： </translation>
+    </message>
+</context>
+</TS>

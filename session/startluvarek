@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+export XDG_CURRENT_DESKTOP=Luvarek XDG_SESSION_DESKTOP=luvarek DESKTOP_SESSION=luvarek XDG_SESSION_TYPE=x11 QT_QPA_PLATFORM=xcb
+# No competing WM/desktop is stopped. The native WM refuses a display already owned.
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- luvarek-session "$@"
+fi
+exec luvarek-session "$@"

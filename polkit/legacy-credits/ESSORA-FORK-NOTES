@@ -1,0 +1,54 @@
+EssoraPolkit fork notes
+=======================
+
+This source tree was prepared as an Essora-branded fork of lxpolkit 0.1.0.
+
+Renamed components:
+  lxpolkit                 -> essorapolkit
+  lxpolkit.desktop.in.in   -> essorapolkit.desktop.in.in
+  lxpolkit.ui              -> essorapolkit.ui
+  lxpolkit-listener.*      -> essorapolkit-listener.*
+
+Added documentation:
+  README
+  AUTHORS
+  LICENSE.ESSORA
+  INSTALL.ESSORA
+  ESSORA-FORK-NOTES
+
+License:
+  GPL-2.0-or-later. See COPYING.
+
+2026-05-11
+- Fixed GTK3 build errors with modern GCC/GTK headers by adding explicit GTK/GObject casts in src/essorapolkit-listener.c.
+- The fixes keep original lxpolkit behavior and only correct stricter type checking.
+
+2026-05-11 runtime fix:
+- Avoid registering the polkit listener with a NULL PolkitSubject.
+- Try XDG_SESSION_ID, then current process session, then Unix process subject fallback.
+- Avoid segfault when polkit cannot detect a session on non-systemd/OpenRC systems.
+
+
+2026-05-11:
+- Rebased EssoraPolkit core listener code on lxsession 0.5.6 lxpolkit source from Debian/LXDE.
+- Added robust PolicyKit subject detection and NULL-subject protection for OpenRC/SLiM sessions.
+- Kept GPL-2.0-or-later license and original LXDE/PCMan credits.
+
+2026 runtime hardening:
+- Added NULL guards in essorapolkit-listener.c for PolkitAgentSession creation.
+- Prevents GLib critical warnings and crashes when polkit cannot create an auth session.
+- Added UI object validation and safer cleanup.
+- Added passwd/group NULL guards.
+
+2026-05-11: logind/session fix: prefer XDG_SESSION_ID, fallback to process subject, avoid ConsoleKit path; fixed GTKBuilder id_hbox/table1 NULL handling.
+
+
+2026-05-11 registerfix:
+- Replaced deprecated polkit_agent_register_listener() with polkit_agent_listener_register().
+- Stores registration handle and unregisters it on exit.
+- Adds subject debug message so the terminal shows unix-session:N or fallback subject.
+- Tries XDG_SESSION_ID first, then process session, then process owner fallback.
+
+2026-05-11 - UI fix
+- Removed obsolete GtkDialog.has_separator property from data/ui/essorapolkit.ui and .glade.
+- Fixes GTK3 runtime error: Invalid property: GtkDialog.has_separator.

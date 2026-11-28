@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// dev27-fix2: a running program follows the theme in desktop.conf without a restart, both
+// Luvarek's own programs (installAppearance) and others with the session style.
+#include "appearance.hpp"
+#include <QApplication>
+#include <QDir>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QSaveFile>
+#include <QStyleFactory>
+#include <QTemporaryDir>
+#include <iostream>
+static bool waitFor(const QColor &window)
+{
+    QElapsedTimer t;
+    t.start();
+    while (t.elapsed() < 4000)
+    {
+        QApplication::processEvents(QEventLoop::AllEvents, 50);
+        if (qApp->palette().color(QPalette::Window) == window)
+            return true;
+    }
+    std::cerr << "palette is " << qApp->palette().color(QPalette::Window).name().toStdString()
+              << ", expected " << window.name().toStdString() << "\n";
+    return false;
+}
+static void writeTheme(const QString &dir, const char *id, const char *window)
+{
+    QDir().mkpath(dir);
+    QSaveFile f(dir + "/" + id + ".json"); // atomic, like the real writers
+    f.open(QIODevice::WriteOnly);
+    f.write(
+        QStringLiteral(
+            R"({"format":1,"id":"%1","name":"%1","palette":{"Window":"%2","WindowText":"#ffffff","Base":"#101010","Text":"#eeeeee","Button":"#222222","ButtonText":"#dddddd","Highlight":"#448877","HighlightedText":"#ffffff"}})")
+            .arg(id, window)
+            .toUtf8());
+    f.commit();
+}
+int main(int argc, char **argv)
+{
+    QTemporaryDir temp;
+    if (!temp.isValid())
+        return 10;
+    qputenv("XDG_DATA_HOME", temp.path().toUtf8());
+    qputenv("XDG_CONFIG_HOME", temp.path().toUtf8());
+    const QString themes = temp.path() + "/luvarek/themes/qt";
+    writeTheme(themes, "uno", "#112233");
+    luvarek::setAppearance("external:uno");
+    QApplication app(argc, argv);
+    if (argc > 1 && QByteArray(argv[1]) == "--style")
+    {
+        // Another program in the session: QT_STYLE_OVERRIDE=Luvarek-Outline from the login.
+        app.addLibraryPath(QCoreApplication::applicationDirPath() + "/test-plugins");
+        auto *style = QStyleFactory::create("Luvarek-Outline");
+        if (!style)
+            return 2;
+        app.setStyle(style);
+    }
+    else
+        luvarek::installAppearance(app);
+    if (!waitFor(QColor("#112233")))
+        return 1;
+    // A global theme is applied: new theme file, then desktop.conf (both atomic).
+    writeTheme(themes, "dos", "#334455");
+    luvarek::setAppearance("external:dos");
+    if (!waitFor(QColor("#334455")))
+        return 3;
+    // The same theme edited in place (re-applied with other colours).
+    writeTheme(themes, "dos", "#556677");
+    if (!waitFor(QColor("#556677")))
+        return 4;
+    // Back to a built-in theme.
+    luvarek::setAppearance("outline");
+    if (!waitFor(QColor("#1b202c")))
+        return 5;
+    std::cout << "appearance follows desktop.conf\n";
+    return 0;
+}

@@ -1,0 +1,89 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: luvarek-artwork
+Source: https://sourceforge.net/projects/essora/
+Comment: Full credits and license notes: /usr/share/doc/luvarek-artwork/LICENSES.md
+
+Files: usr/share/icons/Neon-Luvarek/*
+Copyright: Akrata (Akr4ta) — Neon Icon Theme, https://github.com/Akr4ta/neon-icon-theme
+           BeautyLine, Candy, Sweet and Tela icon theme authors (see AUTHORS)
+           2026 Essora Project (modifications)
+License: GPL-3
+Comment: Derived from the "neon" variant of Neon Icon Theme. Modified by Essora
+ Project in 2026: 13 colour icons in scalable/places recoloured from #7287fd to
+ #A1C124; 27 icons in symbolic/places edited and re-saved with Inkscape 1.4 with
+ green colours (#A1C124, #7a9900); 3 new green home/trash icons and 6 aliases
+ to them in scalable/places and symbolic/places; 26 broken aliases repaired, 132 dangling
+ aliases removed, theme renamed "Neon Luvarek" and nonexistent directories
+ removed from index.theme. Upstream LICENSE, AUTHORS and README are kept in the
+ theme directory. LUVAREK-NOTES.txt and LUVAREK-ALIASES.tsv list the changes.
+ dev34: the 1088 symbolic icons drawn in grey, black or green recoloured to
+ #EDF1F6; colour accents unchanged.
+
+Files: usr/share/icons/Neon-Marge/*
+Copyright: Akrata (Akr4ta) — Neon Icon Theme, https://github.com/Akr4ta/neon-icon-theme
+           BeautyLine, Candy, Sweet and Tela icon theme authors (see AUTHORS)
+           2026 Essora Project (modifications)
+License: GPL-3
+Comment: dev32. The 43 icons of Neon-Luvarek that use Luvarek green, recoloured to
+ Marge's accent #1e9ab0 by tools/neon-variant.py (each shade keeps its lightness
+ relative to #a1c124), and the 50 aliases to them; everything else is inherited
+ from Neon-Luvarek. LUVAREK-NOTES.txt in the theme directory lists the changes.
+ dev34: also all of Neon-Luvarek's symbolic icons drawn in #EDF1F6 (1088, and
+ 1029 aliases), in #1e9ab0; the green icons are now 16 (scalable/places) with
+ 14 aliases, since the symbolic places are no longer green in Neon-Luvarek.
+ dev33: its own cursors, Neon-Luvarek's 47 cursors made light (body #EDF1F6,
+ outline #232629) by tools/xcursor-light.py, with the same aliases.
+
+Files: usr/share/luvarek/global-themes/*
+Copyright: 2026 Essora Project (adaptations)
+           kr0s — Aquarelle Dyno 2.0 (references for the Aquarelle Dyno themes)
+           jomada — Marge 1.0 and Ned 1.1 (colour schemes the Marge and Ned themes derive from)
+License: GPL-3
+Comment: dev32: the seven global themes formerly packaged as luvarek-extra-themes
+ (Luvarek Themes 2.0.3), now version 3.0.1 (dev33: Marge uses Neon-Marge's
+ white cursors) and part of the luvarek-desktop source
+ (themes/). Each theme has its LICENSE and CREDITS.md; the originals, the
+ generator and the attribution notes are in
+ /usr/share/doc/luvarek-artwork/global-themes.
+
+Files: usr/share/themes/Luvarek-Steel-Green/* usr/share/themes/Luvarek-Outline/*
+Copyright: adw-gtk3 authors: Lassekongo83 and contributors, https://github.com/lassekongo83/adw-gtk3
+           GNOME Project (libadwaita and Adwaita stylesheets that adw-gtk3 ports)
+           2026 Essora Project (colour values)
+License: LGPL-2.1+
+Comment: gtk.css and gtk-dark.css are adw-gtk3 6.5 (commit 47922ed), compiled
+ from its SCSS sources with Dart Sass 1.108.2, in which Essora Project replaced
+ the values of 21 @define-color named colours with the colours of the Luvarek
+ Qt palettes. The assets directory is unmodified adw-gtk3. The complete SCSS
+ source and the generator are in the luvarek-desktop source tree
+ (third_party/adw-gtk3, tools/gtkthemegen.cpp, core/colorschemes.cpp). The
+ full licence text is installed as LICENSE.adw-gtk3 in each theme directory.
+
+License: LGPL-2.1+
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License as published by the
+ Free Software Foundation; either version 2.1 of the License, or (at your
+ option) any later version.
+ .
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 2.1 can be found in /usr/share/common-licenses/LGPL-2.1.
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License as published by the Free Software
+ Foundation, version 3 of the License.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in /usr/share/common-licenses/GPL-3. A copy is also
+ installed as /usr/share/icons/Neon-Luvarek/LICENSE.
+
+Files: usr/share/icons/Luvarek-Dark-Teal/* usr/share/themes/essora-outline-teal/*
+Copyright: Not established in the supplied archives
+License: UNKNOWN
+Comment: Supplied by the project owner for local testing. Verify upstream authors,
+ licence and redistribution rights before public release. See LICENSES.md.
+
+Files: usr/share/luvarek/global-themes/luverak/*
+Copyright: essora-project (as declared by the supplied theme)
+License: GPL-3+ (as declared; wallpaper and upstream attribution unverified)
+Comment: Original licence and credits retained in the theme directory.

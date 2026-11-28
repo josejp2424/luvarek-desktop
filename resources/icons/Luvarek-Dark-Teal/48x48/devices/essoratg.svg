@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="120"
+   height="120"
+   viewBox="0 0 120 120"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="essoratg.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="5.1916667"
+     inkscape:cx="48.924559"
+     inkscape:cy="57.303371"
+     inkscape:window-width="1598"
+     inkscape:window-height="832"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <mask
+       id="imagine-text-gaps-bkcwku"
+       maskUnits="userSpaceOnUse">
+      <rect
+         x="0"
+         y="0"
+         width="680"
+         height="370"
+         fill="#ffffff"
+         id="rect1" />
+      <rect
+         x="49.783337"
+         y="235.8"
+         width="190.43333"
+         height="19.25"
+         fill="#000000"
+         rx="2"
+         id="rect2" />
+      <rect
+         x="408.04166"
+         y="235.8"
+         width="153.91667"
+         height="19.25"
+         fill="#000000"
+         rx="2"
+         id="rect3" />
+    </mask>
+  </defs>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       transform="matrix(0.4039888,0,0,0.34654637,-20.686218,-8.8130343)"
+       style="color:#0b0b0b;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="g5">
+      <path
+         d="M 338.6,280 200,360 61.4,280 V 120 L 200,40 338.6,120 Z"
+         fill="none"
+         stroke="#7C9A36"
+         stroke-width="16"
+         stroke-linejoin="round"
+         mask="url(#imagine-text-gaps-bkcwku)"
+         style="color:#0b0b0b;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#7c9a36;stroke-width:16px;stroke-linecap:butt;stroke-linejoin:round"
+         id="path4" />
+      <path
+         d="m 300,140 -200,55 95,20 -30,60 z"
+         fill="#7C9A36"
+         style="color:#0b0b0b;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#7c9a36;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+         id="path5" />
+    </g>
+    <path
+       d="m 62.267854,21.463534 c -0.32459,0.02349 -0.779014,0.07044 -1.000817,0.108032 -0.221803,0.03758 -0.513938,0.08455 -0.649181,0.09864 -0.692454,0.08924 -2.2018,0.474379 -3.083602,0.789065 -1.882619,0.671645 -3.132285,1.38556 -4.360314,2.479919 -1.541801,1.376169 -2.629178,3.320646 -2.915892,5.208766 -0.232621,1.531164 0.04863,3.123388 0.768196,4.39622 0.324591,0.563624 0.384092,0.648159 0.887212,1.235269 0.659999,0.765576 1.401136,1.357378 2.401953,1.906901 0.313772,0.173786 1.444423,0.681042 1.514755,0.681042 0.02159,0 0.113643,0.03287 0.205575,0.07039 0.551803,0.220757 1.996225,0.568317 3.094421,0.746795 1.309167,0.21136 3.970813,0.324085 5.247525,0.220757 0.357046,-0.02823 0.941304,-0.07515 1.298362,-0.09861 0.622122,-0.04693 1.011635,-0.09397 2.136877,-0.258321 1.801468,-0.267729 2.391147,-0.403927 2.76983,-0.648159 0.09193,-0.05633 0.227212,-0.21136 0.308363,-0.338174 0.135243,-0.220757 0.140652,-0.267717 0.140652,-0.89239 -0.005,-0.610596 -0.01625,-0.681041 -0.156892,-0.976948 -0.183926,-0.380442 -0.519335,-0.723309 -0.876381,-0.878301 -0.243452,-0.108021 -0.32459,-0.117418 -0.941315,-0.112667 -0.373274,0 -0.833107,0.02811 -1.027864,0.05633 -0.194756,0.02811 -0.789832,0.09861 -1.325407,0.154992 -0.535575,0.05633 -1.119832,0.117418 -1.298362,0.140904 -0.622122,0.07515 -3.316223,0.10802 -3.97621,0.04692 -1.384921,-0.122122 -2.645405,-0.460296 -3.646235,-0.976949 -0.584245,-0.300587 -1.28753,-0.887697 -1.471469,-1.221167 -0.178516,-0.328778 -0.216393,-0.540139 -0.118978,-0.610584 0.194757,-0.140903 3.678679,-0.695131 5.23672,-0.836034 0.400319,-0.03287 0.935894,-0.08456 1.190152,-0.112667 0.25427,-0.02346 0.692454,-0.06109 0.973771,-0.07515 0.281304,-0.01405 0.697864,-0.04692 0.919666,-0.0705 0.221803,-0.02346 0.687046,-0.06574 1.038694,-0.0892 0.584258,-0.03752 0.64376,-0.05169 0.892621,-0.19726 1.054909,-0.629377 2.245074,-2.033727 2.483104,-2.916721 0.0866,-0.333482 0.0866,-0.366352 0.005,-0.474385 -0.07568,-0.103374 -0.140652,-0.122109 -0.508516,-0.150299 -0.535575,-0.03752 -3.381147,0.04692 -5.534252,0.169093 -2.207209,0.122109 -3.483921,0.244231 -5.112282,0.488462 -1.806878,0.267717 -1.936724,0.277114 -1.96377,0.164389 -0.02705,-0.12211 0.41115,-0.638762 0.89262,-1.061471 1.574257,-1.37148 4.003269,-2.254473 6.805555,-2.465834 0.486891,-0.03752 1.173937,-0.04228 2.245086,-0.01405 2.266711,0.0611 2.504741,0.05169 2.894255,-0.09861 0.216393,-0.08453 0.432787,-0.225449 0.676226,-0.436804 0.584258,-0.521347 0.903439,-1.160113 1.065728,-2.165233 0.0866,-0.507256 0.05955,-0.666947 -0.129834,-0.728006 -0.07568,-0.02818 -1.033272,-0.13151 -2.017861,-0.22075 -0.66,-0.06106 -5.274572,-0.08924 -5.977857,-0.03758 z"
+       fill="#ffffff"
+       id="path3"
+       style="fill:#7c9a36;fill-opacity:1;stroke-width:0.00504073" />
+  </g>
+</svg>

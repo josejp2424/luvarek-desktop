@@ -1,0 +1,3 @@
+// Luvarek: after APT installs or removes packages, every open Luvarek session
+// rebuilds its application menu (without opening it). Remove this file to stop it.
+DPkg::Post-Invoke { "if [ -x /usr/bin/luvarek-menu ]; then /usr/bin/luvarek-menu --update >/dev/null 2>&1 || true; fi"; };

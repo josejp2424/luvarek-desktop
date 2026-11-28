@@ -1,0 +1,73 @@
+{
+  "format": 2,
+  "id": "marge",
+  "name": "Marge",
+  "version": "3.0.1",
+  "author": "Essora Project",
+  "license": "GPL-3.0-only",
+  "description": "Colours derived from the original Marge.colors by jomada, with Neon icons in Marge's colour.",
+  "colors": {
+    "Window": "#2c3746",
+    "WindowText": "#fdfdfd",
+    "Base": "#2c3746",
+    "AlternateBase": "#36414f",
+    "Text": "#fefefe",
+    "Button": "#323e4f",
+    "ButtonText": "#fefefe",
+    "Highlight": "#1e9ab0",
+    "HighlightedText": "#101318",
+    "ToolTipBase": "#46586f",
+    "ToolTipText": "#fcfdfd",
+    "Link": "#9acbf6",
+    "LinkVisited": "#c5cbcb",
+    "BrightText": "#ffffff",
+    "Light": "#5a636e",
+    "Midlight": "#505965",
+    "Mid": "#646c77",
+    "Dark": "#1f2631",
+    "Shadow": "#0f1318",
+    "PlaceholderText": "#9fa4ab",
+    "DisabledText": "#80868f"
+  },
+  "decoration": {
+    "buttons": "right"
+  },
+  "menu": {
+    "name": "Marge",
+    "layout": {
+      "mode": "luvarek-outline"
+    },
+    "window": {
+      "width": 544,
+      "height": 512,
+      "icon_size": 42,
+      "hide_header": true,
+      "hide_favorites": false,
+      "search_bar_position": "top"
+    },
+    "colors": {
+      "use_gtk_theme": false,
+      "background": "#2c3746",
+      "categories_background": "#323e4f",
+      "text_normal": "#fdfdfd",
+      "button_normal_background": "#323e4f",
+      "button_text": "#fefefe",
+      "selected_background": "#1e9ab0",
+      "selected_text": "#101318",
+      "background_opacity": 1.0
+    }
+  },
+  "icons": "Neon-Marge",
+  "cursor": "Neon-Marge",
+  "notifications": "luvarek",
+  "based_on": {
+    "name": "Marge 1.0",
+    "author": "jomada",
+    "license": "GPL-3.0-only"
+  },
+  "translations": {
+    "es": {
+      "description": "Colores derivados del Marge.colors original de jomada, con los íconos Neon en el color de Marge."
+    }
+  }
+}

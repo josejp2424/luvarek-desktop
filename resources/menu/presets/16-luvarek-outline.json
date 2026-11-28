@@ -1,0 +1,6 @@
+{
+  "name": "Luvarek Outline",
+  "layout": {"mode": "luvarek-outline"},
+  "window": {"width": 544, "height": 512, "icon_size": 42, "hide_header": true, "hide_favorites": false, "search_bar_position": "top"},
+  "colors": {"use_gtk_theme": false, "background": "#1B202C", "categories_background": "#2B3340", "text_normal": "#DBE0E7", "button_normal_background": "#282F3C", "button_text": "#C6CBD3", "selected_background": "#9FC082", "selected_text": "#1B202C", "background_opacity": 1.0}
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Graphite · Blue",
+  "layout": {
+    "mode": "win11"
+  },
+  "window": {
+    "width": 650,
+    "height": 680,
+    "icon_size": 40,
+    "category_icon_size": 28,
+    "hide_header": true,
+    "hide_places": true,
+    "hide_favorites": false,
+    "profile_in_places": false,
+    "hide_category_text": false,
+    "search_bar_position": "top",
+    "search_bar_container": "window"
+  },
+  "colors": {
+    "background": "#141D2C",
+    "categories_background": "#101A29",
+    "text_normal": "#E2ECFC",
+    "border": "#35485E",
+    "hover_background": "#283D59",
+    "selected_background": "#376697",
+    "selected_text": "#FFFFFF",
+    "button_normal_background": "#1A2B42",
+    "button_text": "#DCEBFF",
+    "text_header_os": "#8CC4FA",
+    "text_header_hostname": "#8CC4FA",
+    "text_header_kernel": "#8CC4FA",
+    "use_gtk_theme": false,
+    "background_opacity": 1.0
+  }
+}

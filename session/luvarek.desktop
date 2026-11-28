@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Luvarek
+Comment=LUVAREK Desktop Environment
+Exec=startluvarek
+TryExec=startluvarek
+Type=Application
+DesktopNames=Luvarek;

@@ -1,0 +1,6 @@
+Luvarek Steel Green — native Qt6 adaptation of the color palette in the supplied
+essora-steel-green theme, identified in gtk-2.0/gtkrc as VALYRIAN-Alloy-Steel.
+The supplied Openbox theme credits rtl88 (Copyright 2026), inspired by Arc GTK
+by horst3180 (https://github.com/horst3180/Arc-theme), under GPL-3.0-or-later.
+Luvarek's Qt implementation is new GPL-3.0-or-later code. No GTK assets or
+compiled GTK resource code were imported. Colors are from gtk-2.0/gtkrc.

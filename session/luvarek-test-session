@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Isolated nested desktop test. No existing desktop or user settings are replaced.
+set -euo pipefail
+for x in Xephyr xauth mcookie startluvarek; do command -v "$x" >/dev/null || { echo "Missing $x" >&2; exit 1; }; done
+[[ -n ${DISPLAY:-} ]] || { echo 'Run from an existing X11 session.' >&2; exit 1; }
+tmp=$(mktemp -d); xp=''; cleanup(){ if [[ -n $xp ]]; then kill "$xp" 2>/dev/null || :; wait "$xp" 2>/dev/null || :; fi; rm -rf -- "$tmp"; }; trap cleanup EXIT; trap 'exit 130' INT TERM
+for n in $(seq 80 99); do [[ ! -e /tmp/.X$n-lock && ! -S /tmp/.X11-unix/X$n ]] && break; done
+[[ ! -e /tmp/.X$n-lock && ! -S /tmp/.X11-unix/X$n ]] || { echo 'No free nested display' >&2; exit 1; }
+mkdir -p "$tmp/home/Desktop" "$tmp/config" "$tmp/cache" "$tmp/data" "$tmp/runtime"; chmod 700 "$tmp/runtime"; touch "$tmp/auth"; xauth -f "$tmp/auth" add ":$n" MIT-MAGIC-COOKIE-1 "$(mcookie)"
+Xephyr ":$n" -screen "${LUVAREK_TEST_SIZE:-1280x800}" -resizeable -auth "$tmp/auth" -nolisten tcp & xp=$!
+for _ in $(seq 1 50); do [[ -S /tmp/.X11-unix/X$n ]] && break; kill -0 "$xp" 2>/dev/null || exit 1; sleep .1; done
+[[ -S /tmp/.X11-unix/X$n ]] || { echo 'Xephyr did not start' >&2; exit 1; }
+# Keep host applications/configuration separate. ROX can still access real mounted devices.
+env -u DBUS_SESSION_BUS_ADDRESS -u SESSION_MANAGER LUVAREK_TEST_SESSION=1 LUVAREK_NO_AUTOSTART=1 LUVAREK_NO_POLKIT=1 XDG_RUNTIME_DIR="$tmp/runtime" DISPLAY=":$n" XAUTHORITY="$tmp/auth" HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" XDG_DATA_HOME="$tmp/data" startluvarek

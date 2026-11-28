@@ -1,0 +1,28 @@
+# Essora PyMenu (Cairo/Pango) - Simplified Chinese
+Search applications... = 搜索应用程序...
+Shutdown = 关机
+Search in the web = 网页搜索
+Pymenu config = 菜单设置
+Menu update = 更新菜单
+Select avatar = 选择头像
+Run = 运行
+Create desktop shortcut = 创建桌面快捷方式
+Acceso directo creado: = 已创建快捷方式：
+Home = 主目录
+DownloadsDir = 下载
+MusicDir = 音乐
+DocumentsDir = 文档
+PicturesDir = 图片
+VideosDir = 视频
+Favorites = 收藏
+No applications found = 未找到应用程序
+Updating applications... = 正在更新应用程序...
+
+# Essora PyMenu Cairo templates
+Pinned = 已固定
+Recommended = 推荐
+All apps  > = 所有应用  >
+Back = 返回
+Applications = 应用程序
+Places = 位置
+Pin favorites from PyMenu Config = 在 PyMenu Config 中添加收藏

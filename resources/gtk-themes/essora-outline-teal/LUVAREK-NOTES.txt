@@ -1,0 +1,2 @@
+Essora Outline Teal GTK3 theme included by request for the default Luvarek experience.
+Keep original authorship and verify upstream licence details before external redistribution.
