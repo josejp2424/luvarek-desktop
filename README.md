@@ -4,7 +4,7 @@
   <p><strong>Desktop Environment</strong><br>by Essora Project</p>
   <p>Freedom to Create. Freedom to Explore.</p>
   <p><strong>Version 0.1.2</strong> · C++20 · Qt6 · X11 · GPL-3.0-or-later</p>
-  <p><a href="https://essora.org">Website</a> · <a href="https://github.com/josejp2424/Rox-Filer2-QT">ROX-Filer2-Qt</a> · <a href="ABOUT.md">Project guide</a> · <a href="ABOUT.es.md">Guía en español</a> · <a href="CHANGELOG.md">Release notes</a></p>
+  <p><a href="https://essora.org">Website</a> · <a href="https://github.com/josejp2424/Rox-Filer2-QT">ROX-Filer2-Qt</a> · <a href="https://github.com/josejp2424/Luvarek-Theme-Creator">Luvarek Theme Creator</a> · <a href="ABOUT.md">Project guide</a> · <a href="ABOUT.es.md">Guía en español</a> · <a href="CHANGELOG.md">Release notes</a></p>
 </div>
 
 <p align="center">
@@ -68,6 +68,18 @@ Global themes coordinate Qt6 palettes, GTK3 styles, icons, cursors, window decor
 The official global theme is **Luvarek**, with the supplied dark teal palette, `essora-outline-teal` GTK3 style, `Luvarek-Dark-Teal` icons and `Neon-Marge` cursors. A first login applies the default once; existing users keep their chosen appearance. See [artwork licensing notes](LICENSES.md) for the current redistribution status of the supplied resources.
 
 Other bundled global themes include Marge, Ned, Aquarelle Dyno (dark, light and left-button variants) and Dark Teal Collection. Picom is optional and can provide rounded corners, soft shadows and configurable inactive-window opacity.
+
+## Luvarek Theme Creator
+
+<p align="center"><img src="screenshot/luvarek-theme-creator.webp" width="900" alt="Luvarek Theme Creator with a live Qt6 theme preview"></p>
+
+**[Luvarek Theme Creator](https://github.com/josejp2424/Luvarek-Theme-Creator)** is a standalone visual theme editor developed by Essora Project in C++20 and Qt6. It provides a dedicated workspace for creating, editing and sharing themes for LUVAREK without having to edit configuration files manually.
+
+The editor can import named colors from installed GTK3 themes, customize Qt6 palettes with a live preview, select icon and cursor themes, and configure supported window decorations, panel, menu and notification settings. It can also export standalone GTK3 themes, Qt6 palette JSON files and Neon-Luvarek icon variants.
+
+Global themes can be exported as `.luvarek-theme` archives or installed for the current user. They can then be applied through **Luvarek Config → Global themes** in a compatible LUVAREK session. Theme authorship, original licenses and source URLs are preserved when adapting existing work.
+
+Luvarek Theme Creator is an optional, independently developed application and is not required to run LUVAREK. For downloads, build instructions, supported theme formats and current limitations, visit the [Luvarek Theme Creator repository](https://github.com/josejp2424/Luvarek-Theme-Creator).
 
 ## Desktop, files and widgets
 
