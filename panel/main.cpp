@@ -644,12 +644,18 @@ QIcon launcherIcon(const QString &name, const QPalette &palette)
         p.drawEllipse(QRectF(7, 2.5, 8, 17));
         p.drawLine(QPointF(3, 11), QPointF(19, 11));
     }
-    else
+    else if (name == "utilities-terminal")
     {
         p.drawRoundedRect(QRectF(2, 4, 18, 14), 2, 2);
         p.drawLine(QPointF(5, 8), QPointF(9, 11));
         p.drawLine(QPointF(9, 11), QPointF(5, 14));
         p.drawLine(QPointF(12, 14), QPointF(17, 14));
+    }
+    else
+    {
+        p.drawRoundedRect(QRectF(3, 3, 16, 16), 2, 2);
+        p.drawLine(QPointF(3, 7), QPointF(19, 7));
+        p.drawLine(QPointF(6, 5), QPointF(7, 5));
     }
     p.end();
     pix.setDevicePixelRatio(2);
@@ -1284,6 +1290,7 @@ class PanelManager
         explicit PanelManager(X11 &connection) : x(connection), model(connection)
     {
         cfg = luvarek::PanelSettings::read();
+        lastIconTheme = QIcon::themeName();
         // dev30: window pictures and media players for the task previews.
         thumbs = std::make_unique<luvarek::Thumbnails>(x.c, x.s ? x.s->root : 0);
         players = new luvarek::MprisPlayers(QDBusConnection::sessionBus(), qApp);
@@ -1350,9 +1357,24 @@ class PanelManager
                                    if (QFileInfo::exists(path) &&
                                        !configWatch.files().contains(path))
                                        configWatch.addPath(path);
+                                   const auto desktop = luvarek::configDir() + "/desktop.conf";
+                                   if (QFileInfo::exists(desktop) && !configWatch.files().contains(desktop))
+                                       configWatch.addPath(desktop);
+                                   luvarek::applyUserAppearance();
+                                   const bool iconsChanged = lastIconTheme != QIcon::themeName();
+                                   if (iconsChanged) {
+                                       lastIconTheme = QIcon::themeName();
+                                       for (auto it = model.windows.begin(); it != model.windows.end(); ++it)
+                                           it->iconDirty = true;
+                                   }
                                    const auto next = luvarek::PanelSettings::read();
-                                   if (next == cfg)
+                                   if (next == cfg) {
+                                       if (iconsChanged) {
+                                           for (auto &p : panels) p->restyle();
+                                           refreshAll();
+                                       }
                                        return;
+                                   }
                                    const bool screensChanged = next.allScreens != cfg.allScreens;
                                                                       const bool keysChanged = next.mediaKeys != cfg.mediaKeys;
                                    cfg = next;
@@ -1368,8 +1390,9 @@ class PanelManager
         };
         QObject::connect(&configWatch, &QFileSystemWatcher::directoryChanged, reload);
         QObject::connect(&configWatch, &QFileSystemWatcher::fileChanged, reload);
-        if (QFileInfo::exists(luvarek::configDir() + "/panel.conf"))
-            configWatch.addPath(luvarek::configDir() + "/panel.conf");
+        for (const auto &file : {QStringLiteral("/panel.conf"), QStringLiteral("/desktop.conf")})
+            if (QFileInfo::exists(luvarek::configDir() + file))
+                configWatch.addPath(luvarek::configDir() + file);
     }
         ~PanelManager()
     {
@@ -1844,6 +1867,7 @@ class PanelManager
     QSocketNotifier *notifier = nullptr;
     QTimer drain, safety;
     QFileSystemWatcher configWatch;
+    QString lastIconTheme;
     std::vector<std::unique_ptr<Panel>> panels;
     bool ready = false;
     QHash<xcb_keycode_t, luvarek::MediaKey> mediaKeys;
@@ -2119,10 +2143,18 @@ void Panel::rebuildLaunchers()
         flat(b, "launcher");
         b->setFixedWidth(cfg.icons + 10);
         b->setIconSize(QSize(cfg.icons, cfg.icons));
-        const auto icon = a.icon.isEmpty() ? QString("application-x-executable") : a.icon;
-        auto im = m::findIcon(icon);
+        auto im = m::findIcon(luvarek::launcherIconName(a.icon));
+        const auto base = commandBase(a.command);
         if (im.isNull())
-            im = launcherIcon(icon, palette());
+            if (const auto *entry = mgr.index.find({base, a.name}))
+                im = m::findIcon(luvarek::launcherIconName(entry->icon));
+        if (im.isNull())
+            for (const auto &fallback : luvarek::defaultLaunchers())
+                if (commandBase(fallback.command) == base) {
+                    im = launcherIcon(fallback.icon, palette());
+                    break;
+                }
+        if (im.isNull()) im = launcherIcon("application-x-executable", palette());
         b->setIcon(im);
         b->setToolTip(a.name.isEmpty() ? a.command : a.name);
         launcherLayout->addWidget(b);

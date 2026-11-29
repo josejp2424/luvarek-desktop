@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "appearance.hpp"
+#include "appearance-test-env.hpp"
+#include <iostream>
+static int fail(int code, const char* check) { std::cerr << "appearance smoke: " << check << " (" << code << ")\n"; return code; }
 #include <QApplication>
 #include <QStyleFactory>
 #include <QStyle>
@@ -8,11 +11,10 @@
 #include <QTemporaryDir>
 #include <QFile>
 #include <QDir>
-int main(int argc,char** argv){QTemporaryDir temp;if(!temp.isValid())return 10;qputenv("XDG_DATA_HOME",temp.path().toUtf8());qputenv("XDG_CONFIG_HOME",temp.path().toUtf8());QApplication app(argc,argv);auto p=luvarek::steelPalette();if(p.color(QPalette::Window)!=QColor("#112333")||p.color(QPalette::Highlight)!=QColor("#1f7a52"))return 1;app.addLibraryPath(QCoreApplication::applicationDirPath()+"/test-plugins");std::unique_ptr<QStyle> style(QStyleFactory::create("Luvarek-Steel-Green"));if(!style)return 2;if(style->standardPalette().color(QPalette::Highlight)!=QColor("#1f7a52"))return 3;std::unique_ptr<QStyle> outline(QStyleFactory::create("Luvarek-Outline"));if(!outline||outline->standardPalette().color(QPalette::Highlight)!=QColor("#a1c124"))return 4;
- // dev24: Tokyo Night is gone. The old style key (still in session environments started
- // before the upgrade) must give Outline, and a saved "tokyo-night" must read as "outline".
- std::unique_ptr<QStyle> legacy(QStyleFactory::create("Luvarek-Tokyo-Night"));if(!legacy||legacy->standardPalette().color(QPalette::Window)!=QColor("#1b202c"))return 5;
- luvarek::setAppearance("tokyo-night");if(luvarek::appearance()!="outline")return 12;
- const auto dir=temp.path()+"/luvarek/themes/qt";if(!QDir().mkpath(dir))return 6;
- QFile f(dir+"/test.json");if(!f.open(QIODevice::WriteOnly))return 7;f.write(R"({"format":1,"id":"test-dark","name":"Test Dark","palette":{"Window":"#112233","WindowText":"#ffffff","Base":"#102030","Text":"#eeeeee","Button":"#223344","ButtonText":"#dddddd","Highlight":"#448877","HighlightedText":"#ffffff"}})");f.close();
- if(!luvarek::externalQtThemes().contains("external:test-dark"))return 8;luvarek::setAppearance("external:test-dark");std::unique_ptr<QStyle> external(QStyleFactory::create("Luvarek-External"));if(!external||external->standardPalette().color(QPalette::Window)!=QColor("#112233"))return 9;luvarek::installAppearance(app);return app.palette().color(QPalette::Highlight)==QColor("#448877")?0:11;}
+int main(int argc,char** argv){QTemporaryDir temp;if(!temp.isValid())return fail(10, "temporary directory");isolateAppearanceTest(temp);QApplication app(argc,argv);useBuiltAppearancePlugin();auto p=luvarek::steelPalette();if(p.color(QPalette::Window)!=QColor("#112333")||p.color(QPalette::Highlight)!=QColor("#1f7a52"))return fail(1, "default steel palette");std::unique_ptr<QStyle> style(QStyleFactory::create("Luvarek-Steel-Green"));if(!style)return fail(2, "steel style plugin");if(style->standardPalette().color(QPalette::Highlight)!=QColor("#1f7a52"))return fail(3, "steel highlight");std::unique_ptr<QStyle> outline(QStyleFactory::create("Luvarek-Outline"));if(!outline||outline->standardPalette().color(QPalette::Highlight)!=QColor("#a1c124"))return fail(4, "outline style palette");
+ // Unknown styles must not be advertised; unknown saved built-in names recover to Outline.
+ std::unique_ptr<QStyle> legacy(QStyleFactory::create("Luvarek-Unavailable-Test"));if(legacy)return fail(5, "unknown style exposed");
+ luvarek::setAppearance("unavailable-test");if(luvarek::appearance()!="outline")return fail(12, "unknown theme recovery");
+ const auto dir=temp.path()+"/luvarek/themes/qt";if(!QDir().mkpath(dir))return fail(6, "external theme directory");
+ QFile f(dir+"/test.json");if(!f.open(QIODevice::WriteOnly))return fail(7, "external theme file");f.write(R"({"format":1,"id":"test-dark","name":"Test Dark","palette":{"Window":"#112233","WindowText":"#ffffff","Base":"#102030","Text":"#eeeeee","Button":"#223344","ButtonText":"#dddddd","Highlight":"#448877","HighlightedText":"#ffffff"}})");f.close();
+ if(!luvarek::externalQtThemes().contains("external:test-dark"))return fail(8, "external theme discovery");luvarek::setAppearance("external:test-dark");std::unique_ptr<QStyle> external(QStyleFactory::create("Luvarek-External"));if(!external||external->standardPalette().color(QPalette::Window)!=QColor("#112233"))return fail(9, "external style palette");luvarek::installAppearance(app);return app.palette().color(QPalette::Highlight)==QColor("#448877")?0:fail(11,"external application highlight");}

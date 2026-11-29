@@ -1,6 +1,6 @@
 # LUVAREK Desktop Environment
 
-**Essora Project · 0.1.2**
+**Essora Project · 0.1.3**
 
 *Freedom to Create. Freedom to Explore.*
 

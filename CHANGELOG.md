@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3 — Theme and application icon fixes
+
+- Preserve a validated ROX root palette in the Luvarek Qt style, including during deferred updates and appearance watcher notifications.
+- Isolate appearance regression tests from installed session plugins and settings; verify the inherited palette across colour groups and subsequent theme changes.
+- Resolve named application icons through XDG, hicolor, pixmaps and Flatpak icon paths.
+- Rebuild resident menus when icon themes change.
+- Remove obsolete theme aliases and menu paths; recover unavailable built-in themes generically.
+- Store panel theme icons by name, recover legacy icon paths, and fall back to desktop-entry icons or application-specific defaults without replacing custom image paths.
+
 ## 0.1.2 — Initial public release
 
 The initial release of LUVAREK Desktop Environment by Essora Project.

@@ -62,10 +62,14 @@ GtkPreferences GtkPreferences::read(){
  QSettings old(conf()+"/gtk-3.0/settings.ini",QSettings::IniFormat),s(conf()+"/luvarek/desktop.conf",QSettings::IniFormat);GtkPreferences p;
  p.theme=s.value("Appearance/GtkTheme",old.value("Settings/gtk-theme-name","Adwaita")).toString();
  p.icons=s.value("Appearance/IconTheme",old.value("Settings/gtk-icon-theme-name")).toString();
- // dev22 removed the Tokyo Night-SE icon theme; earlier selections move to Neon-Luvarek.
- if(p.icons=="Luvarek-Tokyo-Night"){p.icons="Neon-Luvarek";p.migrated=true;}
- // dev24 removed the Luvarek-Tokyo-Night GTK3 theme; Luvarek-Outline replaces it.
- if(p.theme=="Luvarek-Tokyo-Night"){p.theme="Luvarek-Outline";p.migrated=true;}
+ // Recover missing project themes without maintaining a list of retired names.
+ if(p.icons.startsWith("Luvarek-")){
+  QStringList roots{QDir::homePath()+"/.icons","/usr/local/share/icons","/usr/share/icons"};
+  for(const auto& root:QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))roots<<root+"/icons";
+  bool found=false;for(const auto& root:roots)if(QFileInfo(root+"/"+p.icons+"/index.theme").isFile()){found=true;break;}
+  if(!found){p.icons="Neon-Luvarek";p.migrated=true;}
+ }
+ if(p.theme.startsWith("Luvarek-")&&!installedGtkThemes().contains(p.theme)){p.theme="Luvarek-Outline";p.migrated=true;}
  p.cursor=s.value("Appearance/CursorTheme",old.value("Settings/gtk-cursor-theme-name")).toString();
  if(!s.contains("Appearance/CursorTheme")&&p.cursor.isEmpty()){
   const auto x=readFile(conf()+"/xsettingsd/xsettingsd.conf");const auto match=QRegularExpression(QStringLiteral("(?m)^\\s*Gtk/CursorThemeName\\s+\"([^\"\\r\\n]+)\"\\s*$")).match(x);p.cursor=match.captured(1).trimmed();

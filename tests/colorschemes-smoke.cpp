@@ -68,7 +68,7 @@ int main(int argc, char **argv)
                                "@define-color window_bg_color #000;", &error)
               .isEmpty());
     CHECK(error.contains("adw-gtk3"));
-    CHECK(!luvarek::colorScheme("tokyo-night"));
+    CHECK(!luvarek::colorScheme("unavailable-test"));
     std::cout << "PASS: Qt palettes and GTK3 themes share one colour source\n";
     return 0;
 }

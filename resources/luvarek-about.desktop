@@ -28,5 +28,5 @@ Exec=luvarek-about
 TryExec=luvarek-about
 Icon=luvarek-about
 Terminal=false
-Categories=Settings;DesktopSettings;Favorites;
+Categories=Settings;DesktopSettings;
 StartupNotify=true

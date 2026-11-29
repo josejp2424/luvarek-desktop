@@ -102,21 +102,21 @@ mkdeb() {
 for dep in libc6 qt6-qpa-plugins libqt6svg6 dbus-daemon dbus-bin polkitd rox-filer2-qt; do mkdeb "$tmp/base" "$dep" 99.0 ''; done
 # dev11-dev21: one DEB that also owned the icon theme.
 dev21=$(mktemp -d "$tmp/p.XXXXXXXX")
-mkdir -p "$dev21/DEBIAN" "$dev21/usr/share/icons/Neon-Luvarek" "$dev21/usr/share/icons/Luvarek-Tokyo-Night" "$dev21/usr/bin"
+mkdir -p "$dev21/DEBIAN" "$dev21/usr/share/icons/Neon-Luvarek" "$dev21/usr/share/icons/Luvarek-Retired-Test" "$dev21/usr/bin"
 printf 'Package: luvarek-desktop\nVersion: 0.1.0~dev21\nArchitecture: %s\nMaintainer: Test\nDepends: rox-filer2-qt\nDescription: synthetic dev21\n' "$arch" > "$dev21/DEBIAN/control"
 echo old > "$dev21/usr/share/icons/Neon-Luvarek/index.theme"
-echo old > "$dev21/usr/share/icons/Luvarek-Tokyo-Night/index.theme"
+echo old > "$dev21/usr/share/icons/Luvarek-Retired-Test/index.theme"
 echo old > "$dev21/usr/bin/luvarek-wm"
 mkdir -p "$tmp/old/dev21"
 dpkg-deb --build --root-owner-group "$dev21" "$tmp/old/dev21/luvarek-desktop.deb" >/dev/null
-# dev22-dev23: two DEBs; the artwork package owned the Tokyo Night GTK3 theme.
+# dev22-dev23: two DEBs; the artwork package owned a retired GTK3 theme.
 mkdeb "$tmp/old/dev23" luvarek-desktop 0.1.0~dev23 'rox-filer2-qt' luvarek-wm
 art23=$(mktemp -d "$tmp/p.XXXXXXXX")
-mkdir -p "$art23/DEBIAN" "$art23/usr/share/icons/Neon-Luvarek" "$art23/usr/share/themes/Luvarek-Tokyo-Night/gtk-3.0"
+mkdir -p "$art23/DEBIAN" "$art23/usr/share/icons/Neon-Luvarek" "$art23/usr/share/themes/Luvarek-Retired-Test/gtk-3.0"
 printf 'Package: luvarek-artwork\nVersion: 0.1.0~dev23\nArchitecture: all\nMaintainer: Test\nReplaces: luvarek-desktop (<< 0.1.0~dev22)\nDescription: synthetic dev23 artwork\n' > "$art23/DEBIAN/control"
 echo old > "$art23/usr/share/icons/Neon-Luvarek/index.theme"
-echo old > "$art23/usr/share/themes/Luvarek-Tokyo-Night/index.theme"
-echo old > "$art23/usr/share/themes/Luvarek-Tokyo-Night/gtk-3.0/gtk.css"
+echo old > "$art23/usr/share/themes/Luvarek-Retired-Test/index.theme"
+echo old > "$art23/usr/share/themes/Luvarek-Retired-Test/gtk-3.0/gtk.css"
 dpkg-deb --build --root-owner-group "$art23" "$tmp/old/dev23/luvarek-artwork.deb" >/dev/null
 # dev28: luvarek-desktop has a postinst (menu trigger). dpkg runs it chrooted in the
 # private root, so give that root a shell and the C library it needs.
@@ -135,7 +135,7 @@ for scenario in clean dev7 dev8 dev9 dev10 partial mixed dev21 dev23; do
         dpkg --root="$r" -i "$tmp/old/dev21/luvarek-desktop.deb" >/dev/null 2>&1
     elif [[ $scenario == dev23 ]]; then
         dpkg --root="$r" -i "$tmp/old/dev23/luvarek-desktop.deb" "$tmp/old/dev23/luvarek-artwork.deb" > "$tmp/old-dev23.log" 2>&1 || { cat "$tmp/old-dev23.log"; exit 1; }
-        [[ -e $r/usr/share/themes/Luvarek-Tokyo-Night/index.theme ]]
+        [[ -e $r/usr/share/themes/Luvarek-Retired-Test/index.theme ]]
     elif [[ $scenario == dev7 ]]; then
         mkdeb "$tmp/old/$scenario" luvarek-desktop 0.1.0~dev7 '' luvarek-wm
         dpkg --root="$r" -i "$tmp/old/$scenario/luvarek-desktop.deb" >/dev/null 2>&1
@@ -179,8 +179,8 @@ for scenario in clean dev7 dev8 dev9 dev10 partial mixed dev21 dev23; do
     dpkg --root="$r" -i "$file" "$artfile" > "$tmp/dpkg-$scenario.log" 2>&1 || { cat "$tmp/dpkg-$scenario.log"; exit 1; }
     [[ $(dpkg-query --admindir="$r/var/lib/dpkg" -W -f='${Status} ${Version}' luvarek-artwork) == "install ok installed $version" ]]
     [[ $(dpkg-query --admindir="$r/var/lib/dpkg" -S /usr/share/icons/Neon-Luvarek/index.theme) == 'luvarek-artwork: /usr/share/icons/Neon-Luvarek/index.theme' ]]
-    [[ ! -e $r/usr/share/icons/Luvarek-Tokyo-Night/index.theme ]]
-    [[ ! -e $r/usr/share/themes/Luvarek-Tokyo-Night ]]
+    [[ ! -e $r/usr/share/icons/Luvarek-Retired-Test/index.theme ]]
+    [[ ! -e $r/usr/share/themes/Luvarek-Retired-Test ]]
     [[ $(dpkg-query --admindir="$r/var/lib/dpkg" -S /usr/share/themes/Luvarek-Outline/index.theme) == 'luvarek-artwork: /usr/share/themes/Luvarek-Outline/index.theme' ]]
     [[ $(dpkg-query --admindir="$r/var/lib/dpkg" -W -f='${Status} ${Version}' luvarek-desktop) == "install ok installed $version" ]]
     [[ $(dpkg-query --admindir="$r/var/lib/dpkg" -W -f='${Status}' rox-filer2-qt) == 'install ok installed' ]]

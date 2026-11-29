@@ -10,7 +10,7 @@
 #include <QHash>
 #include <algorithm>
 namespace luvarek {
-void setupApplication(){QCoreApplication::setOrganizationName("Luvarek");QCoreApplication::setApplicationName("luvarek");QCoreApplication::setApplicationVersion("0.1.2");installTranslations();}
+void setupApplication(){QCoreApplication::setOrganizationName("Luvarek");QCoreApplication::setApplicationName("luvarek");QCoreApplication::setApplicationVersion("0.1.3");installTranslations();}
 static QString configFile(){return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)+"/luvarek/desktop.conf";}
 int desktopCount(){QSettings s(configFile(),QSettings::IniFormat);return std::clamp(s.value("Windows/Desktops",2).toInt(),1,12);}
 QString roxExecutable(){QSettings s(configFile(),QSettings::IniFormat);return QStandardPaths::findExecutable(s.value("Desktop/Executable","rox-filer2-qt").toString());}

@@ -45,10 +45,15 @@ void setupTheme()
     QSettings settings(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)
                        + "/luvarek/desktop.conf", QSettings::IniFormat);
     const auto pref=luvarek::GtkPreferences::read();
-    // Tokyo Night was removed in dev24. Store the replacements once, so that GTK
-    // applications (which read their own settings files) follow as well.
-    if(pref.migrated&&pref.sync){QString error;if(!pref.write(&error))std::cerr<<"Cannot migrate GTK settings: "<<error.toStdString()<<"\n";}
-    if(settings.value("Appearance/Theme").toString()=="tokyo-night"){settings.setValue("Appearance/Theme","outline");settings.sync();}
+    // Persist recovered selections without altering unrelated desktop preferences.
+    if(pref.migrated){
+        settings.setValue("Appearance/IconTheme",pref.icons);
+        settings.setValue("Appearance/GtkTheme",pref.theme);
+        if(pref.sync){QString error;if(!pref.write(&error))std::cerr<<"Cannot migrate GTK settings: "<<error.toStdString()<<"\n";}
+    }
+    const auto savedTheme=settings.value("Appearance/Theme","steel-green").toString();
+    if(savedTheme!="steel-green"&&savedTheme!="outline"&&savedTheme!="gtk3"&&!savedTheme.startsWith("external:"))settings.setValue("Appearance/Theme","outline");
+    settings.sync();
     if(!pref.cursor.isEmpty())qputenv("XCURSOR_THEME",pref.cursor.toUtf8());
     qputenv("XCURSOR_SIZE",QByteArray::number(pref.cursorSize));
     const auto theme=settings.value("Appearance/Theme","steel-green").toString();

@@ -2,6 +2,7 @@
 #pragma once
 #include "i18n.hpp"
 #include <QFileInfo>
+#include <QDir>
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -30,6 +31,24 @@ inline QString defaultMenuIcon()
 inline QString configDir()
 {
     return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + "/luvarek";
+}
+inline QString launcherIconName(const QString &value)
+{
+    if (!QFileInfo(value).isAbsolute()) return value;
+    const auto path = QDir::cleanPath(value);
+    QStringList roots{QStringLiteral("/usr/share/icons"), QStringLiteral("/usr/local/share/icons"),
+                      QDir::homePath()+"/.icons", QStringLiteral("/var/lib/flatpak/exports/share/icons"),
+                      QDir::homePath()+"/.local/share/flatpak/exports/share/icons"};
+    for (const auto &root : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))
+        roots << root+"/icons";
+    const auto file = QFileInfo(path);
+    const QStringList suffixes{"svg", "svgz", "png", "xpm", "ico", "webp", "jpg", "jpeg", "bmp"};
+    if (!suffixes.contains(file.suffix().toLower())) return value;
+    for (const auto &root : roots)
+        if (path.startsWith(QDir::cleanPath(root)+"/") &&
+            path.mid(QDir::cleanPath(root).size()+1).count('/') >= 2)
+            return file.completeBaseName();
+    return value;
 }
 struct PanelLauncher
 {
@@ -230,7 +249,7 @@ struct PanelSettings
                     const auto cmd = o.value("command").toString().trimmed();
                     if (!cmd.isEmpty())
                         p.programs.append(PanelLauncher{o.value("name").toString(), cmd,
-                                                        o.value("icon").toString()});
+                                                        launcherIconName(o.value("icon").toString())});
                 }
             }
         }
@@ -273,7 +292,7 @@ struct PanelSettings
         s.setValue("Layout", pieces::clean(layout).join(','));
         QJsonArray list;
         for (const auto &a : programs)
-            list.append(QJsonObject{{"name", a.name}, {"command", a.command}, {"icon", a.icon}});
+            list.append(QJsonObject{{"name", a.name}, {"command", a.command}, {"icon", launcherIconName(a.icon)}});
         s.setValue("LaunchersJson", QJsonDocument(list).toJson(QJsonDocument::Compact));
         s.endGroup();
         s.sync();

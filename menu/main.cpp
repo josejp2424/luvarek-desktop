@@ -6,6 +6,8 @@
 #include "panellaunchers.hpp"
 #include "appearance.hpp"
 #include <QApplication>
+#include <QPalette>
+#include <QIcon>
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QFileSystemWatcher>
@@ -127,7 +129,9 @@ class MenuHost final: public QObject {
     QTimer debounce;
     QList<Group> groups;
     std::unique_ptr<QWidget> popup;
-    QString mode,themePath,xml;
+    QString mode,themePath,xml,iconTheme;
+    QStringList iconPaths;
+    QPalette cachedPalette;
     bool dirty=true;
     void watchPaths() {
         QStringList roots=QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
@@ -140,7 +144,7 @@ class MenuHost final: public QObject {
             QDirIterator it(dir,QDir::Dirs|QDir::Files|QDir::NoDotAndDotDot,QDirIterator::Subdirectories);
             while(it.hasNext()){auto path=it.next();if(it.fileInfo().isDir()||path.endsWith(".desktop"))paths<<path;}
         }
-        watchAncestor(updateStamp());watchAncestor(config()+"/menu.json");watchAncestor(config());watchAncestor(resource()+"/xdg/menus/essora-applications.menu");
+        watchAncestor(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)+"/gtk-3.0/settings.ini");watchAncestor(config()+"/desktop.conf");watchAncestor(updateStamp());watchAncestor(config()+"/menu.json");watchAncestor(config());watchAncestor(resource()+"/xdg/menus/essora-applications.menu");
         watchAncestor(resource()+"/presets");watchAncestor(resource()+"/defaults/pymenu.json");
         paths.removeDuplicates();auto old=watcher.files()+watcher.directories();QStringList add,remove;
         for(const auto& p:paths)if(!old.contains(p))add<<p;
@@ -162,6 +166,7 @@ class MenuHost final: public QObject {
         }else if(mode=="win11") {
             QWidget sample;applyColors(sample,t);popup.reset(createStartPopup(groups,t,sample.palette(),themePath,xml));
         }else popup=std::make_unique<Popup>(groups,t);
+        iconTheme=QIcon::themeName();iconPaths=QIcon::themeSearchPaths();cachedPalette=qApp->palette();
         dirty=false;
     }
 public:
@@ -183,7 +188,7 @@ public:
             popup->hide();
             if(toggle&&!r.refresh&&r.themePath==themePath&&r.xml==xml)return;
         }
-        if(!popup||dirty||r.refresh||r.themePath!=themePath||r.xml!=xml)build(r);
+        if(!popup||dirty||r.refresh||r.themePath!=themePath||r.xml!=xml||iconTheme!=QIcon::themeName()||iconPaths!=QIcon::themeSearchPaths()||cachedPalette!=qApp->palette())build(r);
         QPoint p=r.hasAnchor?r.anchor:QCursor::pos();
         if(mode=="cascade"||mode=="jgmenu") {auto* m=static_cast<QMenu*>(popup.get());if(r.above)p.ry()-=m->sizeHint().height();m->popup(p);}
         else if(mode=="luvarek-outline")showCompactPopup(popup.get(),p,r.above);

@@ -11,6 +11,12 @@ int main(int argc,char** argv){
     QTemporaryDir tmp;
     CHECK(tmp.isValid());qputenv("XDG_CONFIG_HOME",tmp.path().toUtf8());
     QApplication app(argc,argv);
+    CHECK(launcherIconName("/usr/share/icons/Luvarek-Retired-Test/symbolic/apps/folder-symbolic.svg")=="folder-symbolic");
+    CHECK(launcherIconName("/usr/share/icons/Neon-Marge/32x32/apps/example.png")=="example");
+    CHECK(launcherIconName("/home/example/custom.png")=="/home/example/custom.png");
+    {QSettings s(configDir()+"/panel.conf",QSettings::IniFormat);
+     s.setValue("Panel/LaunchersJson",QByteArray(R"([{"name":"Files","command":"rox-filer2-qt","icon":"/usr/share/icons/Luvarek-Retired-Test/symbolic/places/folder-symbolic.svg"}])"));s.sync();}
+    CHECK(PanelSettings::read().programs.first().icon=="folder-symbolic");
     const QString path=tmp.path()+"/Test App.desktop";
     QFile f(path);CHECK(f.open(QIODevice::WriteOnly));
     f.write("[Desktop Entry]\nType=Application\nName=Test App\nExec=/usr/bin/example \"a b\" %U %c %%\nIcon=folder\nTerminal=false\n");f.close();

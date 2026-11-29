@@ -44,7 +44,7 @@ inline QString commandFor(const menu::App &a)
     QStringList encoded;for(const auto &arg:args)encoded<<quote(arg);
     return encoded.join(' ');
 }
-inline PanelLauncher fromApp(const menu::App &a){return {a.name,commandFor(a),a.icon};}
+inline PanelLauncher fromApp(const menu::App &a){return {a.name,commandFor(a),launcherIconName(a.icon)};}
 inline int indexOf(const QList<PanelLauncher>& list,const PanelLauncher& a)
 {
     const auto args=QProcess::splitCommand(a.command);
@@ -58,7 +58,7 @@ inline bool store(const PanelSettings& p,bool enable=false)
     if(!QDir().mkpath(configDir()))return false;
     QSettings s(configDir()+"/panel.conf",QSettings::IniFormat);
     QJsonArray items;
-    for(const auto& a:p.programs)items.append(QJsonObject{{"name",a.name},{"command",a.command},{"icon",a.icon}});
+    for(const auto& a:p.programs)items.append(QJsonObject{{"name",a.name},{"command",a.command},{"icon",launcherIconName(a.icon)}});
     s.setValue("Panel/LaunchersJson",QJsonDocument(items).toJson(QJsonDocument::Compact));
     if(enable&&!p.layout.contains("launchers")){
         s.setValue("Panel/Layout",pieces::withPiece(p.layout,"launchers").join(','));

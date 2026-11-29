@@ -51,8 +51,6 @@ QString windowColor()
                           "/luvarek/desktop.conf",
                       QSettings::IniFormat);
     auto key = desktop.value("Appearance/Theme", "steel-green").toString();
-    if (key == "tokyo-night")
-        key = "outline";
     const auto *scheme = luvarek::colorScheme(key);
     return (scheme ? scheme->window : QColor("#1b202c")).name().mid(1);
 }

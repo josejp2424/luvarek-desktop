@@ -126,36 +126,16 @@ project and package with its own license.
   script `fluxbox2-gtk-picom`.
 - The logout background is a vector drawing made for Luvarek.
 
-## Removed in 0.1.0-dev22
+## Historical credits for removed components (dev22–dev24)
 
-- **Tokyo Night-SE icon theme** (ljmill,
-  <https://github.com/ljmill/tokyo-night-icons>). It derives from Papirus
-  (GPL-3.0); its `index.theme` and release notes say so. The repository does
-  not include any license file or statement, so the terms of the author's own
-  changes were never written down. It also weighed 112 MB and has not been
-  updated since 2022. Saved selections of `Luvarek-Tokyo-Night` as icon theme
-  now resolve to `Neon-Luvarek`.
-- **Plasma-Tokyo-Night SVGZ icon sheets** (`tokyo-night/upstream-icons`,
-  GPL-3.0). Unused since dev18-fix1, kept only as reference; removed to keep
-  the source tree small.
-
-## Removed in 0.1.0-dev24
-
-Tokyo Night is gone from Luvarek entirely, so no part of it needs to be
-licensed or maintained any more:
-
-- **Luvarek Tokyo Night Qt palette** and the `Luvarek-Tokyo-Night` Qt style
-  key (palette adapted from Plasma-Tokyo-Night by Jayy-Dev, GPL-3.0), with the
-  original colour file, metadata and README that were installed in
-  `/usr/share/luvarek/themes/tokyo-night/`.
-- **Luvarek-Tokyo-Night GTK3 theme** (Essora Project, GPL-3.0). It only
-  recoloured a few widgets over GTK's built-in Adwaita, which is why GTK
-  applications showed grey Adwaita areas next to the Tokyo colours.
-- **Menu preset** `17-luvarek-tokyo-night.json`.
-
-Saved settings migrate on their own: the Qt theme `tokyo-night` becomes
-`outline`, the GTK theme `Luvarek-Tokyo-Night` becomes `Luvarek-Outline`, and
-the menu preset falls back to `16-luvarek-outline.json`.
+The former icon theme by ljmill (<https://github.com/ljmill/tokyo-night-icons>),
+derived from Papirus (GPL-3.0), was removed because the upstream changes had
+no accompanying license statement. Unused Plasma SVGZ icon sheets (GPL-3.0)
+and the former palette adapted from Plasma-Tokyo-Night by Jayy-Dev (GPL-3.0)
+were also removed, together with the matching GTK3 theme and menu preset.
+No assets from these removed components are distributed. These credits are
+retained for historical attribution only. Missing built-in themes and old
+launcher icon paths are now recovered generically.
 
 ## Added in 0.1.0-dev25
 

@@ -58,7 +58,7 @@ public:
 public slots:
     QStringList GetCapabilities() const { return {"body", "actions"}; }
     QString GetServerInformation(QString &vendor, QString &version, QString &specVersion) const {
-        vendor = "Essora Project"; version = "0.1.2"; specVersion = "1.2"; return "Luvarek Notifications";
+        vendor = "Essora Project"; version = "0.1.3"; specVersion = "1.2"; return "Luvarek Notifications";
     }
     uint Notify(const QString &appName, uint replacesId, const QString &appIcon,
                 const QString &summary, const QString &body, const QStringList &actions,

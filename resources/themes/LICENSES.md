@@ -9,7 +9,4 @@ This directory holds the original files that the record points to:
   the GTK settings integration.
 
 The icon and GTK themes (Neon-Luvarek; Luvarek-Steel-Green and Luvarek-Outline,
-based on adw-gtk3) are in the separate `luvarek-artwork` package. Everything
-Tokyo Night was removed: the Tokyo Night-SE icon theme and the Plasma SVGZ
-icon sheets in 0.1.0-dev22, the Tokyo Night Qt palette, GTK3 theme and menu
-preset in 0.1.0-dev24; see the "Removed" section of LICENSES.md.
+based on adw-gtk3) are in the separate `luvarek-artwork` package. The retired themes and assets are not distributed; see the historical credits in LICENSES.md.
