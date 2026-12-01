@@ -169,6 +169,4 @@ The LUVAREK code is licensed under the [GNU General Public License v3.0 or later
   <a href="https://essora.org">essora.org</a>
 </div>
 
-### Menu layout gallery
 
-The 17 menu designs use bundled static PNG illustrations in Config, not live widgets or screenshots. The actual menu still follows the selected Qt6 palette (or preset colors). Selecting a different design loads its default dimensions; existing saved dimensions are retained on opening Config. Panorama presets default to 800 × 600.
