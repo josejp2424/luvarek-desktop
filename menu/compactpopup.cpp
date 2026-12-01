@@ -41,7 +41,7 @@
 
 namespace luvarek::menu {
 namespace {
-constexpr int columns = 4, pageSize = 8;
+constexpr int maxCards = 8;
 QString label(const QString& key) {
     static const QStringList keys{"pinned", "files", "editor", "store", "monitor", "office", "unavailable", "desktop-settings"};
     static const char* const words[]{LTR_NOOP("Pinned"),LTR_NOOP("Files"),LTR_NOOP("Editor"),LTR_NOOP("Store"),LTR_NOOP("Monitor"),LTR_NOOP("Office"),LTR_NOOP("Application not installed"),LTR_NOOP("Desktop Settings")};
@@ -122,7 +122,10 @@ class CompactPopup final : public QWidget {
     }
     void activate(const Entry& e){if(e.app.exec.isEmpty())return;if(launch(e.app))hide();else QMessageBox::warning(this,"Luvarek",label("error")+"\n"+e.title);}
     QIcon cachedIcon(const QString& n){if(!icons.contains(n)){auto i=icon(n);if(i.isNull())i=style()->standardIcon(QStyle::SP_FileIcon);icons.insert(n,i);}return icons.value(n);}
-    int pages() const {return std::max(1,int((shown.size()+pageSize-1)/pageSize));}
+    int gridColumns() const {return std::clamp(qRound(width()*308./340.)/std::max(1,iconSize+14),1,4);}
+    int gridRows() const {return std::clamp(qRound(height()*104./320.)/std::max(1,iconSize+24),1,2);}
+    int pageSize() const {return gridColumns()*gridRows();}
+    int pages() const {return std::max(1,int((shown.size()+pageSize()-1)/pageSize()));}
     void selectTab(int n){
         const int count=categories.size();
         if(count==0)return;
@@ -155,7 +158,7 @@ class CompactPopup final : public QWidget {
             b->setText(categories.at(n).title);b->setToolTip(categories.at(n).title);
             b->setChecked(n==tab&&q.isEmpty());
         }
-        for(int i=0;i<pageSize;++i){int n=page*pageSize+i;cards[i]->setVisible(n<shown.size());if(n<shown.size())cards[i]->setEntry(shown.at(n),shown.at(n).role<0?cachedIcon(shown.at(n).app.icon):QIcon());}
+        for(int i=0;i<maxCards;++i){int n=page*pageSize()+i;cards[i]->setVisible(i<pageSize()&&n<shown.size());if(i<pageSize()&&n<shown.size())cards[i]->setEntry(shown.at(n),shown.at(n).role<0?cachedIcon(shown.at(n).app.icon):QIcon());}
         empty->setVisible(shown.isEmpty());
     }
     void place(QWidget* w,int x,int y,int a,int b){double sx=width()/340.,sy=height()/320.;w->setGeometry(qRound(x*sx),qRound(y*sy),qRound(a*sx),qRound(b*sy));}
@@ -166,7 +169,8 @@ class CompactPopup final : public QWidget {
         place(categoryPrev,6,53,18,25);place(categoryNext,316,53,18,25);fontSize(categoryPrev,13);fontSize(categoryNext,13);
         place(categoryScroll,27,79,287,8);
         place(heading,15,89,205,19);fontSize(heading,11,true);place(counter,241,89,38,19);fontSize(counter,10);place(prev,282,89,20,20);place(next,306,89,20,20);
-        for(int i=0;i<pageSize;++i){place(cards[i],12+(i%columns)*77,113+(i/columns)*55,73,49);cards[i]->setIconSize(QSize(qRound(iconSize*width()/544.),qRound(iconSize*width()/544.)));fontSize(cards[i],10);}
+        const int cols=gridColumns(),rows=gridRows(),left=qRound(width()*12./340.),top=qRound(height()*113./320.),cw=qRound(width()*308./340.)/cols,ch=qRound(height()*104./320.)/rows;
+        for(int i=0;i<maxCards;++i){cards[i]->setGeometry(left+(i%cols)*cw,top+(i/cols)*ch,std::max(1,cw-4),std::max(1,ch-4));cards[i]->setIconSize(QSize(iconSize,iconSize));fontSize(cards[i],10);}
         place(appScroll,323,113,12,104);place(empty,12,142,306,40);fontSize(empty,11);place(recHeading,15,223,310,19);fontSize(recHeading,11,true);
         for(int i=0;i<4;++i){place(recs[i],15+(i%2)*158,245+(i/2)*22,152,19);fontSize(recs[i],9);}
         place(user,32,295,240,25);fontSize(user,10);place(power,302,297,26,22);power->setIconSize(QSize(qRound(19*width()/340.),qRound(19*width()/340.)));
@@ -174,7 +178,7 @@ class CompactPopup final : public QWidget {
     }
 protected:
     void paintEvent(QPaintEvent*)override{QPainter p(this);p.setRenderHint(QPainter::Antialiasing);p.scale(width()/340.,height()/320.);p.fillRect(QRectF(0,0,340,320),bg);p.fillRect(QRectF(0,295,340,25),footer);p.setPen(QPen(blend(bg,fg,.12),1));p.drawLine(QPointF(12,218),QPointF(328,218));p.setPen(Qt::NoPen);p.setBrush(accent);p.drawEllipse(QPointF(19,307),6,6);}
-    void resizeEvent(QResizeEvent* e)override{QWidget::resizeEvent(e);arrange();}
+    void resizeEvent(QResizeEvent* e)override{QWidget::resizeEvent(e);arrange();if(ready)refresh();}
     void routeWheel(QWheelEvent* e,bool categoriesOnly){
         if(categoriesOnly!=wheelOnCategories||e->phase()==Qt::ScrollBegin){wheelSteps=pixelSteps=0;wheelOnCategories=categoriesOnly;}
         bool pixels=!e->pixelDelta().isNull();auto d=pixels?e->pixelDelta():e->angleDelta();auto& accum=pixels?pixelSteps:wheelSteps;int unit=pixels?45:120;
@@ -188,7 +192,7 @@ protected:
 public:
     CompactPopup(QList<Group> groups,QJsonObject cfg,const QPalette& pal):QWidget(nullptr,Qt::Popup|Qt::FramelessWindowHint){
         setPalette(pal);setLayoutDirection(Qt::LeftToRight);bg=pal.color(QPalette::Window);fg=pal.color(QPalette::WindowText);accent=pal.color(QPalette::Highlight);button=pal.color(QPalette::Button);searchBg=blend(button,fg,.025);footer=blend(bg,QColor(Qt::black),.18);
-        auto w=cfg.value("window").toObject();iconSize=std::clamp(w.value("icon_size").toInt(42),24,56);
+        auto w=cfg.value("window").toObject();iconSize=std::clamp(w.value("icon_size").toInt(42),16,96);
         for(const auto& g:groups)for(const auto& a:g.apps){
             add(all,a);
             if(g.id=="DesktopSettings"||g.id=="Desktop")add(desktop,a);
@@ -233,9 +237,9 @@ public:
         connect(appScroll,&QScrollBar::valueChanged,this,[this](int n){if(n!=page){page=n;refresh();}});
         heading=new QLabel(this);heading->setObjectName("compactHeading");counter=new QLabel(this);counter->setObjectName("applicationCounter");counter->setAlignment(Qt::AlignCenter);prev=new QToolButton(this);next=new QToolButton(this);prev->setText("⌃");next->setText("⌄");prev->setObjectName("applicationPrev");next->setObjectName("applicationNext");prev->setAccessibleName(label("apps"));next->setAccessibleName(label("apps"));prev->setStyleSheet(tabStyle);next->setStyleSheet(tabStyle);connect(prev,&QToolButton::clicked,this,[this]{if(page>0){--page;refresh();}});connect(next,&QToolButton::clicked,this,[this]{if(page+1<pages()){++page;refresh();}});
         recHeading=new QLabel(label("recommended"),this);empty=new QLabel(label("empty"),this);empty->setAlignment(Qt::AlignCenter);user=new QLabel(qEnvironmentVariable("USER",QFileInfo(QDir::homePath()).fileName()),this);power=new QToolButton(this);power->setIcon(glyphIcon(9,fg));power->setToolTip(label("logout"));power->setStyleSheet("QToolButton{border:0;background:transparent;}QToolButton:hover{background:rgba(255,255,255,25);border-radius:5px;}");connect(power,&QToolButton::clicked,this,[this]{if(QProcess::startDetached(luvarek::sibling("luvarek-logout"),{}))hide();});
-        for(int i=0;i<pageSize;++i){cards[i]=new Card(false,fg,button,accent,this);cards[i]->setObjectName(QString("applicationCard%1").arg(i));cards[i]->setContextMenuPolicy(Qt::CustomContextMenu);connect(cards[i],&QWidget::customContextMenuRequested,this,[this,i](const QPoint& pos){int n=page*pageSize+i;if(n<shown.size())panelLaunchers::appMenu(this,shown.at(n).app,cards[i]->mapToGlobal(pos));});connect(cards[i],&QAbstractButton::clicked,this,[this,i]{int index=page*pageSize+i;if(index<shown.size())activate(shown.at(index));});}
+        for(int i=0;i<maxCards;++i){cards[i]=new Card(false,fg,button,accent,this);cards[i]->setObjectName(QString("applicationCard%1").arg(i));cards[i]->setContextMenuPolicy(Qt::CustomContextMenu);connect(cards[i],&QWidget::customContextMenuRequested,this,[this,i](const QPoint& pos){int n=page*pageSize()+i;if(n<shown.size())panelLaunchers::appMenu(this,shown.at(n).app,cards[i]->mapToGlobal(pos));});connect(cards[i],&QAbstractButton::clicked,this,[this,i]{int index=page*pageSize()+i;if(index<shown.size())activate(shown.at(index));});}
         for(int i=0;i<4;++i){recs[i]=new Card(true,fg,button,accent,this);recs[i]->setEntry(recommended.at(i),{});recs[i]->setContextMenuPolicy(Qt::CustomContextMenu);connect(recs[i],&QWidget::customContextMenuRequested,this,[this,i](const QPoint& pos){panelLaunchers::appMenu(this,recommended.at(i).app,recs[i]->mapToGlobal(pos));});connect(recs[i],&QAbstractButton::clicked,this,[this,i]{activate(recommended.at(i));});}
-        connect(search,&QLineEdit::textChanged,this,[this]{page=0;refresh();});connect(search,&QLineEdit::returnPressed,this,[this]{int i=page*pageSize;if(i<shown.size())activate(shown.at(i));});
+        connect(search,&QLineEdit::textChanged,this,[this]{page=0;refresh();});connect(search,&QLineEdit::returnPressed,this,[this]{int i=page*pageSize();if(i<shown.size())activate(shown.at(i));});
         for(auto* child:findChildren<QWidget*>())child->installEventFilter(this);
         ready=true;resize(std::clamp(w.value("width").toInt(544),340,1020),std::clamp(w.value("height").toInt(512),320,960));arrange();refresh();
     }

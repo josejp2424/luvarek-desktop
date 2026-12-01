@@ -325,6 +325,10 @@
         <translation>Clar</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>Navega</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>botons a l’esquerra</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>Bloq Maj</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>Captura cancel·lada</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>Retard de captura</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>Mode de captura</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>Més freda</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Copia</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Radi de les cantonades</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>No s’ha pogut iniciar</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>No s’ha pogut capturar la pantalla</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>No s’ha pogut contactar amb Luvarek Session.</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>No s’ha pogut crear la carpeta d’enregistraments</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>No s’ha pogut esborrar l’historial del porta-retalls</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>No s’ha pogut trobar la font d’àudio del sistema</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>No s’ha pogut obrir l’enregistrament</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>No s’ha pogut obrir la carpeta de captures</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>No s’ha pogut desar la configuració de les notificacions</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>No s’ha pogut desar l’enregistrament</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>Cada monitor mostra les seves finestres</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>Edge TTS no està instal·lat. Instal·la el DEB edge-tts independent d’Essora o executa: pipx install edge-tts. Cal Internet. També pots utilitzar Piper o eSpeak NG.</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>Edita</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>Edita el llançador</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>Edita la narració i els subtítols</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>Preferits</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>Nom del fitxer</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>Fitxers</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>Carpeta</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>Segueix el tema Qt6 actiu</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>Segueix els colors de GTK3</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>Els canvis del marc s’apliquen al proper inici de sessió. Les cantonades arrodonides i les ombres són a Picom.</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Freqüència de fotogrames</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>Instal·la un tema global</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>Instal·leu FFmpeg per enregistrar la pantalla.</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Diàleg de tancament de sessió</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>Els valors més baixos donen més qualitat de vídeo.</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (colors del tema)</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Nom a la capçalera</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>Narrador</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>Necessita un compositor (Picom).</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>No hi ha cap bloquejador de pantalla instal·lat: instal·la i3lock o xsecurelock.</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>Encara no hi ha cap captura</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Executable del Picom opcional. Les finestres actives continuen opaques; l’opacitat inactiva per defecte és el 100%. Sense desenfocament ni animacions.</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>Motor de veu opcional</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>Fons original del Luvarek</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Output</source>
         <translation>Sortida</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>Carpeta de destinació</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>Format de sortida</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Pausa</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>S’està posant en pausa l’enregistrament</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>Imatges</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge (Coneixement)</translation>
         <translation>Els llançadors fixats mostren les seves finestres</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>Llocs</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>Reprodueix</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>Reprodueix l’enregistrament</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Les accions d’energia estan desactivades a la sessió de prova.</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>S’està preparant l’enregistrament</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge (Coneixement)</translation>
         <translation>Recomanats</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>Enregistra el punter del ratolí</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>Enregistra l’àudio del sistema</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>S’està enregistrant</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>L’enregistrament ha acabat inesperadament</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>Ha fallat l’enregistrament</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>Enregistrament en pausa</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>L’enregistrament requereix una sessió X11 o XLibre.</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Enregistrament desat</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>L’enregistrament comença d’aquí a %1 segons</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>Fitxers de recuperació</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>Reflex</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Resultat — Retorn el copia</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>Reprèn</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>Retro</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Executa «%1»</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>Desa la captura</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>Desa la feina abans de continuar.</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Desat. Els canvis d’aparença i de finestres necessiten un nou inici de sessió.</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>S’està desant l’enregistrament</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge (Coneixement)</translation>
         <translation>Pantalla</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>La configuració de les pantalles ha canviat. Torneu a seleccionar la pantalla.</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>Bloqueig de pantalla</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>Enregistrament de pantalla</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Mostrar el mateix que la principal</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>Mostra la finestra</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>Es mostra en majúscules abans de / NEWS a dalt del calendari</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge (Coneixement)</translation>
         <translation>Ombres suaus</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>Inicia l’enregistrament</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>Estat</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Atura</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>Atureu l’enregistrament abans de tancar.</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>System tray</source>
         <translation>Safata del sistema</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>Fes una captura</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Version %1</source>
         <translation>Versió %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>Qualitat de vídeo (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>

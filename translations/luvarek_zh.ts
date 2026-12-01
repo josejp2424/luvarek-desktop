@@ -325,6 +325,10 @@
         <translation>明亮</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>浏览</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>按钮在左侧</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>大写锁定</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>已取消截图</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>截图延迟</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>截图模式</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>更冷</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>圆角半径</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>无法启动</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>无法截取屏幕</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>无法连接到 Luvarek Session。</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>无法创建录制文件夹</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>无法删除剪贴板历史</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>无法找到系统音频源</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>无法打开录制文件</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>无法打开截图文件夹</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>无法保存通知设置</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>无法保存录制文件</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>每个显示器列出自己的窗口</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>未安装 Edge TTS。请安装 Essora 单独提供的 edge-tts DEB，或运行：pipx install edge-tts。需要互联网连接。也可以使用 Piper 或 eSpeak NG。</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>编辑启动器</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>编辑旁白和字幕</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>收藏</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>文件名</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>文件</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>文件夹</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>跟随当前 Qt6 主题</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>跟随 GTK3 颜色</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>边框更改在下次登录时生效。圆角和阴影在 Picom 中设置。</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>帧率</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>安装全局主题</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>请安装 FFmpeg 以录制屏幕。</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge（知识）</translation>
         <translation>注销对话框</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>数值越小，视频质量越高。</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek（主题颜色）</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge（知识）</translation>
         <translation>标题中的名称</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>旁白</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>需要合成器（Picom）。</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge（知识）</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>未安装锁屏程序：请安装 i3lock 或 xsecurelock。</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>尚无截图</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge（知识）</translation>
         <translation>可选的 Picom 可执行文件。活动窗口保持不透明；非活动窗口的默认不透明度为 100%。没有模糊或动画。</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>可选语音引擎</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>Luvarek 原始背景</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge（知识）</translation>
     <message>
         <source>Output</source>
         <translation>输出</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>输出文件夹</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>输出格式</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge（知识）</translation>
         <translation>暂停</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>正在暂停录制</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>图片</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge（知识）</translation>
         <translation>固定的启动器显示其窗口</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>位置</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>播放</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>播放录制文件</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge（知识）</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>测试会话中已禁用电源操作。</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>正在准备录制</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge（知识）</translation>
         <translation>推荐</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>录制鼠标指针</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>录制系统音频</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>正在录制</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>录制意外结束</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>录制失败</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>录制已暂停</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>录制需要 X11 或 XLibre 会话。</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>录制已保存</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>录制将在 %1 秒后开始</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>恢复文件</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>翻转</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge（知识）</translation>
         <translation>结果 — 按 Enter 复制</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>继续</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>复古</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge（知识）</translation>
         <translation>运行“%1”</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>保存截图</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>继续前请保存您的工作。</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge（知识）</translation>
         <translation>已保存。外观和窗口的更改需要重新登录。</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>正在保存录制文件</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>缩放</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge（知识）</translation>
         <translation>屏幕</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>屏幕配置已更改。请重新选择屏幕。</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>屏幕锁定</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>屏幕录制</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge（知识）</translation>
         <translation>显示与主屏幕相同的内容</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>显示窗口</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>以大写显示在日历顶部的 / NEWS 之前</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge（知识）</translation>
         <translation>柔和阴影</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>开始录制</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>状态</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>请先停止录制再关闭。</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge（知识）</translation>
     <message>
         <source>System tray</source>
         <translation>系统托盘</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>进行截图</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge（知识）</translation>
     <message>
         <source>Version %1</source>
         <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>视频质量 (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>

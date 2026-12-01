@@ -51,7 +51,7 @@ while IFS= read -r -d '' file; do
     if [[ $(od -An -tx1 -N4 "$file" | tr -d ' \n') == 7f454c46 ]]; then elfs+=("$file"); fi
 done < <(find "$stage" -type f -print0)
 ((${#elfs[@]})) || { echo 'No ELF binaries in install tree' >&2; exit 1; }
-for name in luvarek-about luvarek-run luvarek-wm luvarek-menu luvarek-xdg luvarek-panel luvarek-session luvarek-autostart luvarek-logout luvarek-polkit luvarek-notifications startluvarek luvarek-test-session; do
+for name in luvarek-studio luvarek-recorder luvarek-narrator luvarek-about luvarek-run luvarek-wm luvarek-menu luvarek-xdg luvarek-panel luvarek-session luvarek-autostart luvarek-logout luvarek-polkit luvarek-notifications startluvarek luvarek-test-session; do
     [[ -x $stage/usr/bin/$name ]] || { echo "Missing executable: $name" >&2; exit 1; }
 done
 out=$(cd "$work" && dpkg-shlibdeps "${opts[@]}" "${elfs[@]}")
@@ -59,11 +59,11 @@ deps=$(sed -n 's/^shlibs:Depends=//p' <<<"$out")
 [[ -n $deps ]] || { echo 'Cannot determine ELF dependencies' >&2; exit 1; }
 # Replace the obsolete dev8-dev10 split packages. Versioned virtual names
 # preserve dependencies that other packages may declare on a component.
-components=(core wm menu panel session polkit notifications themes)
+components=(core wm menu panel session polkit notifications themes narrator)
 conflicts='' provides=''
 for c in "${components[@]}"; do
     conflicts+="${conflicts:+, }luvarek-$c"
-    provides+="${provides:+, }luvarek-$c (= $VERSION)"
+    if [[ $c == narrator ]]; then provides+="${provides:+, }luvarek-narrator (= 0.3.4)"; else provides+="${provides:+, }luvarek-$c (= $VERSION)"; fi
 done
 mkdir -p "$stage/DEBIAN" "$stage/usr/share/doc/luvarek-desktop"
 install -m644 "$ROOT/LICENSE" "$stage/usr/share/doc/luvarek-desktop/copyright"
@@ -81,7 +81,7 @@ Priority: optional
 Maintainer: Essora Project
 Installed-Size: $(du -sk "$stage" | cut -f1)
 Depends: $deps, $qtdep, dbus-daemon, dbus-bin, polkitd, rox-filer2-qt (>= 1.0.12)
-Recommends: luvarek-artwork, xsettingsd, x11-xserver-utils, xserver-xephyr, xauth, xdg-utils, ca-certificates, pulseaudio-utils, upower, brightnessctl, xss-lock, i3lock | xsecurelock, x11-xkb-utils
+Recommends: ffmpeg, luvarek-artwork, xsettingsd, x11-xserver-utils, xserver-xephyr, xauth, xdg-utils, ca-certificates, pulseaudio-utils, upower, brightnessctl, xss-lock, i3lock | xsecurelock, x11-xkb-utils
 Provides: $provides
 Conflicts: $conflicts
 Replaces: $conflicts

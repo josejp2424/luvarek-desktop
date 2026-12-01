@@ -325,6 +325,10 @@
         <translation>Világos</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>Tallózás</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>gombok balra</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>Caps Lock</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>A képernyőkép készítése megszakítva</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>Késleltetés</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>Rögzítési mód</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>Hidegebb</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Másolás</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Sarkok sugara</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>Nem indítható</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>Nem sikerült a képernyő rögzítése</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>A Luvarek Session nem érhető el.</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>Nem sikerült létrehozni a felvételek mappáját</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>A vágólapelőzmények nem törölhetők</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>Nem található a rendszerhang forrása</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>Nem sikerült megnyitni a felvételt</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>Nem sikerült megnyitni a képernyőképek mappáját</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>Az értesítési beállítások nem menthetők</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>Nem sikerült menteni a felvételt</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>Minden monitor a saját ablakait listázza</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>Az Edge TTS nincs telepítve. Telepítse az Essora külön edge-tts DEB csomagját, vagy futtassa: pipx install edge-tts. Internet szükséges. Helyette a Piper vagy az eSpeak NG is használható.</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>Szerkesztés</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>Indító szerkesztése</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>Narráció és feliratok szerkesztése</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>Kedvencek</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>Fájlnév</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>Fájlok</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>Mappa</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>Az aktív Qt6 téma követése</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>A GTK3 színeinek követése</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>A keret változásai a következő bejelentkezéskor érvényesek. A lekerekített sarkok és az árnyékok a Picom alatt vannak.</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Képkockasebesség</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>Globális téma telepítése</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>A képernyő rögzítéséhez telepítse az FFmpeg programot.</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Kijelentkezési párbeszédablak</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>Az alacsonyabb értékek jobb videóminőséget adnak.</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (a téma színei)</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Név a fejlécben</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>Narrátor</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>Kompozitor szükséges (Picom).</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>Nincs képernyőzároló telepítve: telepítse az i3lock vagy az xsecurelock csomagot.</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>Még nincs képernyőkép</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Opcionális Picom futtatható fájl. Az aktív ablakok átlátszatlanok maradnak; az alapértelmezett inaktív átlátszatlanság 100%. Nincs elmosás és animáció.</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>Opcionális beszédmotor</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>A Luvarek eredeti háttere</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Output</source>
         <translation>Kimenet</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>Célmappa</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>Kimeneti formátum</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Szünet</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>Felvétel szüneteltetése</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>Képek</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge (Tudás)</translation>
         <translation>A rögzített indítók mutatják az ablakaikat</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>Helyek</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>Lejátszás</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>Felvétel lejátszása</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Az energiagazdálkodási műveletek le vannak tiltva a tesztmunkamenetben.</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>Felvétel előkészítése</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge (Tudás)</translation>
         <translation>Ajánlott</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>Egérmutató rögzítése</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>Rendszerhang rögzítése</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>Felvétel folyamatban</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>A felvétel váratlanul véget ért</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>Sikertelen felvétel</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>Felvétel szünetel</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>A rögzítéshez X11 vagy XLibre munkamenet szükséges.</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Felvétel mentve</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>A felvétel %1 másodperc múlva kezdődik</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>Helyreállítási fájlok</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>Tükrözés</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Eredmény — az Enter másolja</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>Folytatás</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>Retró</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge (Tudás)</translation>
         <translation>„%1” futtatása</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>Képernyőkép mentése</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>Mentse munkáját a folytatás előtt.</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Mentve. A megjelenés és az ablakok változásaihoz új bejelentkezés szükséges.</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>Felvétel mentése</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>Méretezés</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge (Tudás)</translation>
         <translation>Képernyő</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>A képernyők beállítása megváltozott. Válassza ki újra a képernyőt.</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>Képernyőzár</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>Képernyőfelvétel</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Ugyanazt mutatja, mint az elsődleges</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>Ablak megjelenítése</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>Nagybetűvel jelenik meg a / NEWS előtt a naptár tetején</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge (Tudás)</translation>
         <translation>Lágy árnyékok</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>Felvétel indítása</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Leállítás</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>Bezárás előtt állítsa le a felvételt.</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>System tray</source>
         <translation>Rendszertálca</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>Képernyőkép készítése</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Version %1</source>
         <translation>Verzió: %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>Videóminőség (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>

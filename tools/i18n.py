@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TS_DIR = ROOT / 'translations'
 CONTEXT = 'Luvarek'
 SOURCES = ('autostart', 'config', 'core', 'menu', 'notifications', 'panel', 'polkit', 'run',
-           'screenshot', 'session', 'settingsd', 'widgets', 'wm')
+           'screenshot', 'narrator/src', 'session', 'settingsd', 'widgets', 'wm')
 CALL = re.compile(r'(?<![\w])(?:luvarek::)?(ltr|LTR_NOOP)\s*\(')
 PLACEHOLDER = re.compile(r'%(?:L?\d+|n)')
 

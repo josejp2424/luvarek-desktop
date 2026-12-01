@@ -325,6 +325,10 @@
         <translation>فاتح</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>استعراض</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>الأزرار على اليسار</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>Caps Lock</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>أُلغي الالتقاط</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>تأخير الالتقاط</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>وضع الالتقاط</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>أبرد</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>نصف قطر الزوايا</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>تعذّر التشغيل</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>تعذّر التقاط الشاشة</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>تعذر الاتصال بـ Luvarek Session.</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>تعذر إنشاء مجلد التسجيلات</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>تعذّر حذف سجل الحافظة</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>تعذر العثور على مصدر صوت النظام</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>تعذر فتح التسجيل</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>تعذّر فتح مجلد لقطات الشاشة</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>تعذّر حفظ إعدادات الإشعارات</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>تعذر حفظ التسجيل</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>كل شاشة تعرض نوافذها</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>لم يتم تثبيت Edge TTS. ثبّت حزمة edge-tts DEB المنفصلة من Essora أو نفّذ: pipx install edge-tts. يلزم الاتصال بالإنترنت. يمكن استخدام Piper أو eSpeak NG بدلاً منه.</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>تحرير</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>تحرير المشغّل</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>تحرير السرد والترجمة النصية</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>المفضلة</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>اسم الملف</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>الملفات</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>المجلد</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>اتباع سمة Qt6 النشطة</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>اتباع ألوان GTK3</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>تسري تغييرات الإطار عند تسجيل الدخول التالي. الزوايا المستديرة والظلال ضمن Picom.</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>معدل الإطارات</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>تثبيت سمة شاملة</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>ثبّت FFmpeg لتسجيل الشاشة.</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>مربع حوار تسجيل الخروج</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>القيم الأقل تعطي جودة فيديو أعلى.</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (ألوان السمة)</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>الاسم في الترويسة</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>الراوي</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>يحتاج إلى مُركِّب (Picom).</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>لا يوجد برنامج قفل شاشة مثبّت: ثبّت i3lock أو xsecurelock.</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>لا توجد لقطة شاشة بعد</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>ملف Picom التنفيذي اختياري. تبقى النوافذ النشطة معتمة؛ عتامة غير النشطة الافتراضية 100%. بلا تمويه ولا حركات.</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>محرك صوت اختياري</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>خلفية Luvarek الأصلية</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Output</source>
         <translation>الإخراج</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>مجلد الإخراج</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>صيغة الإخراج</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>إيقاف مؤقت</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>جارٍ إيقاف التسجيل مؤقتًا</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>الصور</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge (المعرفة)</translation>
         <translation>المشغّلات المثبّتة تعرض نوافذها</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>الأماكن</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>تشغيل التسجيل</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>إجراءات الطاقة معطلة في جلسة الاختبار.</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>جارٍ تحضير التسجيل</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge (المعرفة)</translation>
         <translation>الموصى بها</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>تسجيل مؤشر الفأرة</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>تسجيل صوت النظام</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>جارٍ التسجيل</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>انتهى التسجيل بشكل غير متوقع</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>فشل التسجيل</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>التسجيل متوقف مؤقتًا</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>يتطلب التسجيل جلسة X11 أو XLibre.</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>تم حفظ التسجيل</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>يبدأ التسجيل بعد %1 ثانية</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>ملفات الاسترداد</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>الانعكاس</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>النتيجة — Enter ينسخها</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>استئناف</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>كلاسيكي</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>تشغيل «%1»</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>حفظ لقطة الشاشة</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>احفظ عملك قبل المتابعة.</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>تم الحفظ. تحتاج تغييرات المظهر والنوافذ إلى تسجيل دخول جديد.</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>جارٍ حفظ التسجيل</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>المقياس</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge (المعرفة)</translation>
         <translation>الشاشة</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>تغير إعداد الشاشات. اختر الشاشة مرة أخرى.</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>قفل الشاشة</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>تسجيل الشاشة</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>عرض نفس محتوى الشاشة الرئيسية</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>إظهار النافذة</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>يُعرض بأحرف كبيرة قبل / NEWS أعلى التقويم</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge (المعرفة)</translation>
         <translation>ظلال ناعمة</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>بدء التسجيل</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>الحالة</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>أوقف التسجيل قبل الإغلاق.</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>System tray</source>
         <translation>صينية النظام</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>التقاط الشاشة</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Version %1</source>
         <translation>الإصدار %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>جودة الفيديو (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>

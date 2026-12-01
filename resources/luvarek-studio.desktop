@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Luvarek Studio
+Comment=Capture, record and narrate videos
+Comment[es]=Capturar, grabar y narrar videos
+Comment[pt]=Capturar, gravar e narrar vídeos
+Comment[fr]=Capturer, enregistrer et narrer des vidéos
+Comment[de]=Bildschirm erfassen, aufnehmen und Videos vertonen
+Comment[it]=Cattura, registra e narra video
+Comment[ca]=Captura, grava i narra vídeos
+Comment[hu]=Képernyőkép, felvétel és narráció
+Comment[ru]=Снимки экрана, запись и озвучка видео
+Comment[ar]=التقاط الشاشة وتسجيل الفيديو وسرده
+Comment[ja]=画面キャプチャ、録画、ナレーション
+Comment[zh]=截图、录屏和视频旁白
+Exec=luvarek-studio
+Icon=luvarek-narrator
+Terminal=false
+Categories=AudioVideo;Video;Graphics;Qt;
+StartupNotify=true

@@ -25,6 +25,10 @@ Project, licensed **GPL-3.0-or-later**. Every source file carries an
 `papirus-icon-theme` and `librsvg2-common`. ROX-Filer2-Qt is a separate
 project and package with its own license.
 
+## Luvarek Studio and Video Narrator
+
+Integrated from Luvarek Video Narrator 0.3.0, Essora Project, GPL-3.0-or-later. The original source headers and documentation are retained under `narrator/`. Edge TTS, Piper, eSpeak NG and FFmpeg are external tools and are not vendored by Studio.
+
 ## Third-party parts
 
 ### Neon-Luvarek icon and cursor theme — *artwork*
@@ -238,3 +242,7 @@ launcher icon paths are now recovered generically.
 ## Official theme supplied by Essora Project
 
 `themes/global-themes/luverak` retains the supplied GPL-3.0-or-later declaration, full licence and upstream credit. Its `based_on` attribution says Adwaita / PapirusDevelopmentTeam / gpl3; that claim has not been independently verified. The associated wallpaper rights are not documented. `resources/icons/Luvarek-Dark-Teal` and `resources/gtk-themes/essora-outline-teal` were supplied separately; no complete upstream licence or attribution file was found in either archive. GTK CSS references the Arc theme resource path. These assets are included for the project owner’s local testing; confirm the upstream sources, permissions, notices and any corresponding-source obligations before distributing this build publicly. Existing third-party licence files are unchanged.
+
+### Luvarek Screenshot screen recorder
+
+The Qt6 recorder in `screenshot/recorder.cpp` and `screenshot/recorder.hpp` is inspired by the recording workflow of Essora Lumivio and Essora Screen Recorder, by josejp2424 (GPL-3.0). The new implementation is GPL-3.0-or-later, like the rest of Luvarek. FFmpeg is invoked as an external runtime program and is not bundled.

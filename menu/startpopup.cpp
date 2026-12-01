@@ -52,7 +52,7 @@ public:
  void paintEvent(QPaintEvent*) override {
   QPainter p(this);p.setRenderHint(QPainter::Antialiasing);auto pal=palette();
   if(underMouse()||hasFocus()||isDown()){p.setPen(Qt::NoPen);p.setBrush(mix(pal.color(QPalette::Window),pal.color(QPalette::Highlight),isDown()?.45:.22));p.drawRoundedRect(rect().adjusted(2,1,-2,-1),6,6);}
-  int is=std::min({iconSize().width(),height()-6,width()-8});if(is<1)return;
+  int is=std::min({iconSize().width(),height()-(horizontal?6:fontMetrics().height()+12),width()-8});if(is<1)return;
   QRect ir=horizontal?QRect(5,(height()-is)/2,is,is):QRect((width()-is)/2,5,is,is);
   icon().paint(&p,ir,Qt::AlignCenter,isEnabled()?QIcon::Normal:QIcon::Disabled);
   p.setPen(pal.color(QPalette::WindowText));p.setFont(font());
@@ -69,7 +69,9 @@ class StartPopup final:public QWidget{
  bool initialized=false;QLineEdit* search=nullptr;QLabel *heading,*counter,*recHeading,*line,*footer,*user,*empty;QToolButton *prev,*next,*toggle,*settings,*power;QList<Tile*> tiles,recTiles;
  QScrollBar* appScroll=nullptr;bool wheelOnCategories=false;
  int category=0,page=0,wheelRemainder=0,pixelRemainder=0;bool allMode=false;int tileIcon=42;QColor bg,fg,button,foot;
- int countPerPage()const{return (allMode||!search->text().trimmed().isEmpty())?30:18;}
+ int gridColumns()const {return std::clamp(qRound(width()*546./650.)/std::max(1,tileIcon+14),1,6);}
+ int gridRows()const {const int h=qRound(height()*(expanded()?425.:255.)/680.);return std::clamp(h/std::max(1,tileIcon+36),1,expanded()?5:3);}
+ int countPerPage()const{return gridColumns()*gridRows();}
  bool expanded()const{return allMode||!search->text().trimmed().isEmpty();}
  void activate(const App& a){if(!isVisible())return;if(launch(a))close();else QMessageBox::warning(this,"Luvarek",luvarek::menu::tr("error")+"\n"+a.name);}
  void command(const QString& program,const QStringList& args={}){if(QProcess::startDetached(program,args))close();else QMessageBox::warning(this,"Luvarek",luvarek::menu::tr("error"));}
@@ -94,12 +96,13 @@ class StartPopup final:public QWidget{
  void place(QWidget* w,int x,int y,int width,int height){double sx=this->width()/650.0,sy=this->height()/680.0;w->setGeometry(qRound(x*sx),qRound(y*sy),qRound(width*sx),qRound(height*sy));}
  void fontPixels(QWidget* w,int size){auto f=w->font();f.setPixelSize(std::max(9,qRound(size*std::min(width()/650.,height()/680.))));w->setFont(f);}
  void arrange(){if(!initialized)return;place(search,43,22,564,40);place(heading,53,88,280,31);place(counter,334,88,80,31);place(prev,419,91,34,29);place(next,456,91,34,29);place(toggle,496,91,112,29);
-  int ico=std::max(16,qRound(tileIcon*std::min(width()/650.,height()/680.)));for(int i=0;i<tiles.size();++i){place(tiles.at(i),43+(i%6)*91,139+(i/6)*85,91,85);tiles.at(i)->setIconSize(QSize(ico,ico));fontPixels(tiles.at(i),14);}
+  const int cols=gridColumns(),rows=gridRows();const int left=qRound(width()*43./650.),top=qRound(height()*139./680.);const int cw=qRound(width()*546./650.)/cols,ch=qRound(height()*(expanded()?425.:255.)/680.)/rows;
+  for(int i=0;i<tiles.size();++i){tiles.at(i)->setGeometry(left+(i%cols)*cw,top+(i/cols)*ch,cw,ch);tiles.at(i)->setIconSize(QSize(tileIcon,tileIcon));fontPixels(tiles.at(i),14);}
   place(appScroll,600,139,15,expanded()?425:255);
   place(empty,43,215,550,42);place(recHeading,53,462,500,30);place(line,48,495,554,1);for(int i=0;i<recTiles.size();++i){place(recTiles.at(i),43+(i%2)*282,501+(i/2)*46,282,42);recTiles.at(i)->setIconSize(QSize(qRound(23*width()/650.),qRound(23*width()/650.)));fontPixels(recTiles.at(i),14);}
   place(footer,0,612,650,68);footer->lower();place(user,48,629,340,34);place(settings,507,629,42,34);place(power,560,629,42,34);for(auto* w:QList<QWidget*>{search,heading,counter,recHeading,user,prev,next,toggle,empty})fontPixels(w,w==search?17:w==heading||w==recHeading?19:14);QPainterPath path;path.addRoundedRect(QRectF(rect()),12,12);setMask(QRegion(path.toFillPolygon().toPolygon()));}
 protected:
- void resizeEvent(QResizeEvent* e)override{QWidget::resizeEvent(e);arrange();}
+ void resizeEvent(QResizeEvent* e)override{QWidget::resizeEvent(e);if(initialized)refresh();}
  void keyPressEvent(QKeyEvent* e)override{if(e->key()==Qt::Key_Escape){close();return;}if(e->key()==Qt::Key_PageDown||e->key()==Qt::Key_PageUp){selectApplicationPage(e->key()==Qt::Key_PageDown?1:-1);return;}QWidget::keyPressEvent(e);}
  void routeWheel(QWheelEvent* e,bool categoriesOnly){
   if(categoriesOnly!=wheelOnCategories||e->phase()==Qt::ScrollBegin){wheelRemainder=0;pixelRemainder=0;wheelOnCategories=categoriesOnly;}
@@ -119,11 +122,11 @@ protected:
   e->accept();
  }
  void wheelEvent(QWheelEvent* e)override{routeWheel(e,false);}
- bool eventFilter(QObject* o,QEvent* e)override{if(e->type()==QEvent::Wheel){routeWheel(static_cast<QWheelEvent*>(e),o==heading||o==counter||o==prev||o==next);return true;}if(e->type()==QEvent::KeyPress){auto* k=static_cast<QKeyEvent*>(e);if(k->key()==Qt::Key_Escape){close();return true;}if(k->key()==Qt::Key_PageDown||k->key()==Qt::Key_PageUp){selectApplicationPage(k->key()==Qt::Key_PageDown?1:-1);return true;}if(o==search&&k->key()==Qt::Key_Down&&!tiles.isEmpty()&&tiles.first()->isVisible()){tiles.first()->setFocus();return true;}int i=-1;for(int n=0;n<tiles.size();++n)if(tiles.at(n)==o){i=n;break;}if(i>=0){int delta=0;switch(k->key()){case Qt::Key_Left:delta=-1;break;case Qt::Key_Right:delta=1;break;case Qt::Key_Up:delta=-6;break;case Qt::Key_Down:delta=6;break;case Qt::Key_Return:case Qt::Key_Enter:tiles.at(i)->click();return true;default:break;}if(delta){int j=i+delta;if(j>=0&&j<tiles.size()&&tiles.at(j)->isVisible())tiles.at(j)->setFocus();else if(j<0)search->setFocus();return true;}}}return QWidget::eventFilter(o,e);}
+ bool eventFilter(QObject* o,QEvent* e)override{if(e->type()==QEvent::Wheel){routeWheel(static_cast<QWheelEvent*>(e),o==heading||o==counter||o==prev||o==next);return true;}if(e->type()==QEvent::KeyPress){auto* k=static_cast<QKeyEvent*>(e);if(k->key()==Qt::Key_Escape){close();return true;}if(k->key()==Qt::Key_PageDown||k->key()==Qt::Key_PageUp){selectApplicationPage(k->key()==Qt::Key_PageDown?1:-1);return true;}if(o==search&&k->key()==Qt::Key_Down&&!tiles.isEmpty()&&tiles.first()->isVisible()){tiles.first()->setFocus();return true;}int i=-1;for(int n=0;n<tiles.size();++n)if(tiles.at(n)==o){i=n;break;}if(i>=0){int delta=0;switch(k->key()){case Qt::Key_Left:delta=-1;break;case Qt::Key_Right:delta=1;break;case Qt::Key_Up:delta=-gridColumns();break;case Qt::Key_Down:delta=gridColumns();break;case Qt::Key_Return:case Qt::Key_Enter:tiles.at(i)->click();return true;default:break;}if(delta){int j=i+delta;if(j>=0&&j<tiles.size()&&tiles.at(j)->isVisible())tiles.at(j)->setFocus();else if(j<0)search->setFocus();return true;}}}return QWidget::eventFilter(o,e);}
 public:
  StartPopup(QList<Group> g,QJsonObject t,const QPalette& pal,QString tp,QString xp):QWidget(nullptr,Qt::Popup|Qt::FramelessWindowHint),groups(std::move(g)),cfg(std::move(t)),themePath(std::move(tp)),xml(std::move(xp)){
   setPalette(pal);setAutoFillBackground(true);bg=pal.color(QPalette::Window);fg=pal.color(QPalette::WindowText);button=pal.color(QPalette::Button);foot=mix(bg,fg,.09);
-  auto win=cfg.value("window").toObject();tileIcon=std::clamp(win.value("icon_size").toInt(42),24,48);
+  auto win=cfg.value("window").toObject();tileIcon=std::clamp(win.value("icon_size").toInt(42),16,96);
   for(const auto& group:groups)for(const auto& a:group.apps)appendUnique(all,a);std::sort(all.begin(),all.end(),[](const App& a,const App& b){return QString::localeAwareCompare(a.name,b.name)<0;});
   QList<App> favorites;for(const auto& group:groups)if(group.id=="Favorites")for(const auto& a:group.apps)appendUnique(favorites,a);
   // Explicit user shortcuts are merged with the XDG Favorites category; resolve gtk-launch natively.

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Luvarek Video Narrator
+GenericName=Video Narrator
+GenericName[es]=Narrador de videos
+Comment=Add synchronized text-to-speech narration to videos without re-encoding
+Comment[es]=Agrega narración por voz sincronizada a tus videos sin recomprimirlos
+Exec=luvarek-narrator %F
+Icon=luvarek-narrator
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;Qt;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;application/x-subrip;
+Keywords=narración;voz;tts;video;subtítulos;screencast;
+StartupWMClass=luvarek-narrator

@@ -1,20 +1,20 @@
 {
-  "name": "Panoramic · Smoke (reference)",
+  "name": "Panoramic · Smoke",
   "layout": {
     "mode": "panorama"
   },
   "window": {
-    "width": 1240,
-    "height": 650,
+    "width": 1000,
+    "height": 520,
     "icon_size": 41,
     "category_icon_size": 25,
-    "hide_header": true,
+    "hide_header": false,
     "hide_places": false,
-    "hide_favorites": true,
-    "profile_in_places": false,
+    "hide_favorites": false,
+    "profile_in_places": true,
     "hide_category_text": false,
     "search_bar_position": "top",
-    "search_bar_container": "window"
+    "search_bar_container": "places_column"
   },
   "colors": {
     "background": "#191B1D",

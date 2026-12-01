@@ -3,9 +3,34 @@
 // Shift+Print = area. Saves a PNG in Pictures/Screenshots (or the folder chosen in
 // Config), copies it to the clipboard and says so in a notification.
 #include "sessionsettings.hpp"
+#include "recorder.hpp"
+#include "MainWindow.h"
+#include "StudioSupport.h"
+#include <QScrollArea>
+#include <QMessageBox>
+#include <QTabWidget>
+#include "appearance.hpp"
+#include "core.hpp"
 #include "../core/i18n.hpp"
 #include <QApplication>
 #include <QClipboard>
+#include <QCloseEvent>
+#include <QComboBox>
+#include <QFileDialog>
+#include <QFormLayout>
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QIcon>
+#include <QLabel>
+#include <QPushButton>
+#include <QResizeEvent>
+#include <QSpinBox>
+#include <QSizePolicy>
+#include <QEventLoop>
+#include <QTemporaryDir>
+#include <QVBoxLayout>
+#include <algorithm>
+#include <cstring>
 #include <QCommandLineParser>
 #include <QDBusConnection>
 #include <QDBusInterface>
@@ -39,8 +64,9 @@ QPixmap grab(const QRect &area)
 {
     // On X11, grabbing window 0 grabs the root window: everything that is on screen,
     // compositor effects included.
-    return QGuiApplication::primaryScreen()->grabWindow(0, area.x(), area.y(), area.width(),
-                                                        area.height());
+    auto *screen = QGuiApplication::primaryScreen();
+    return screen && !area.isEmpty() ? screen->grabWindow(0, area.x(), area.y(), area.width(),
+                                                        area.height()) : QPixmap();
 }
 
 // The active window's frame (with its title bar) in root coordinates.
@@ -48,7 +74,10 @@ QRect activeWindowFrame()
 {
     xcb_connection_t *c = xcb_connect(nullptr, nullptr);
     if (!c || xcb_connection_has_error(c))
+    {
+        if (c) xcb_disconnect(c);
         return {};
+    }
     const xcb_window_t root = xcb_setup_roots_iterator(xcb_get_setup(c)).data->root;
     auto atom = [&](const char *name)
     {
@@ -118,7 +147,9 @@ class AreaPicker : public QWidget
         const QRect sel = selection();
         if (!sel.isEmpty())
         {
-            p.drawPixmap(sel, shot, sel);
+            const qreal dpr = shot.devicePixelRatio();
+            p.drawPixmap(QRectF(sel), shot, QRectF(sel.x()*dpr, sel.y()*dpr,
+                                                  sel.width()*dpr, sel.height()*dpr));
             p.setPen(QPen(palette().color(QPalette::Highlight), 2));
             p.drawRect(sel.adjusted(0, 0, -1, -1));
             const QString size = QStringLiteral("%1 × %2").arg(sel.width()).arg(sel.height());
@@ -161,6 +192,11 @@ class AreaPicker : public QWidget
         dragging = false;
         finish(selection().width() > 2 && selection().height() > 2);
     }
+    void closeEvent(QCloseEvent *e) override
+    {
+        done = true;
+        QWidget::closeEvent(e);
+    }
     void keyPressEvent(QKeyEvent *e) override
     {
         if (e->key() == Qt::Key_Escape)
@@ -186,6 +222,282 @@ class AreaPicker : public QWidget
     QPixmap shot;
     QPoint start, end;
     bool dragging = false;
+};
+
+enum class CaptureMode { Full, Window, Area };
+
+QPixmap capture(CaptureMode mode, bool &cancelled)
+{
+    cancelled = false;
+    const QRect desktop = virtualDesktop();
+    if (mode == CaptureMode::Window)
+    {
+        const QRect frame = activeWindowFrame().intersected(desktop);
+        return grab(frame.isEmpty() ? desktop : frame);
+    }
+    if (mode != CaptureMode::Area)
+        return grab(desktop);
+    const QPixmap shot = grab(desktop);
+    if (shot.isNull()) return {};
+    AreaPicker picker(shot, desktop);
+    picker.show();
+    picker.activateWindow();
+    picker.grabKeyboard();
+    while (!picker.done)
+        qApp->processEvents(QEventLoop::WaitForMoreEvents);
+    cancelled = picker.result.isEmpty();
+    // QRect from the overlay is logical pixels; QPixmap::copy uses device pixels.
+    const qreal dpr = shot.devicePixelRatio();
+    const QRect r = picker.result;
+    return cancelled ? QPixmap() : shot.copy(QRect(qRound(r.x()*dpr), qRound(r.y()*dpr),
+                                                   qRound(r.width()*dpr), qRound(r.height()*dpr)));
+}
+
+QString suggestedFile()
+{
+    const QString dir = luvarek::SessionSettings::read().screenshotDirectory();
+    const QString base = dir + "/" + luvarek::ltr("Screenshot") + " " +
+                         QDateTime::currentDateTime().toString("yyyy-MM-dd HH-mm-ss");
+    QString file = base + ".png";
+    for (int n = 2; QFileInfo::exists(file); ++n)
+        file = base + QStringLiteral("-%1.png").arg(n);
+    return file;
+}
+
+// No separate capture process, no permanent screenshot daemon. The window owns
+// only the latest capture and uses the same X11 engine as the keyboard shortcuts.
+class ScreenshotWindow : public QWidget
+{
+  public:
+    ScreenshotWindow()
+    {
+        setWindowTitle(QStringLiteral("Luvarek Studio"));
+        auto *outer = new QVBoxLayout(this);
+        outer->setContentsMargins(12, 12, 12, 12);
+        tabs = new QTabWidget(this);
+        outer->addWidget(tabs);
+        auto *capturePage = new QWidget(tabs);
+        auto *captureScroll = new QScrollArea(tabs);
+        captureScroll->setWidgetResizable(true);
+        captureScroll->setFrameShape(QFrame::NoFrame);
+        captureScroll->setWidget(capturePage);
+        tabs->addTab(captureScroll, QIcon::fromTheme("camera-photo"), luvarek::ltr("Screenshot"));
+        auto *layout = new QVBoxLayout(capturePage);
+        layout->setContentsMargins(12, 12, 12, 12);
+        layout->setSpacing(10);
+        auto *form = new QFormLayout;
+        mode = new QComboBox(this);
+        mode->addItems({luvarek::ltr("Screenshot of the screen"),
+                        luvarek::ltr("Screenshot of the window"),
+                        luvarek::ltr("Screenshot of an area")});
+        delay = new QSpinBox(this);
+        delay->setRange(0, 60);
+        delay->setSuffix(luvarek::ltr(" seconds"));
+        form->addRow(luvarek::ltr("Capture mode"), mode);
+        form->addRow(luvarek::ltr("Capture delay"), delay);
+        layout->addLayout(form);
+        auto *take = new QPushButton(QIcon::fromTheme("camera-photo"), luvarek::ltr("Take screenshot"), this);
+        take->setDefault(true);
+        layout->addWidget(take);
+        preview = new QLabel(luvarek::ltr("No screenshot yet"), this);
+        preview->setAlignment(Qt::AlignCenter);
+        preview->setFrameShape(QFrame::StyledPanel);
+        preview->setMinimumSize(220, 140);
+        preview->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Expanding);
+        layout->addWidget(preview, 1);
+        status = new QLabel(this);
+        status->setWordWrap(true);
+        layout->addWidget(status);
+        auto *actions = new QHBoxLayout;
+        save = new QPushButton(QIcon::fromTheme("document-save"), luvarek::ltr("Save screenshot"), this);
+        copy = new QPushButton(QIcon::fromTheme("edit-copy"), luvarek::ltr("Copy"), this);
+        auto *folder = new QPushButton(QIcon::fromTheme("folder-open"), luvarek::ltr("Open folder"), this);
+        auto *closeButton = new QPushButton(luvarek::ltr("Close"), this);
+        actions->addWidget(save);
+        actions->addWidget(copy);
+        actions->addWidget(folder);
+        actions->addStretch();
+        actions->addWidget(closeButton);
+        layout->addLayout(actions);
+        save->setEnabled(false);
+        copy->setEnabled(false);
+        connect(take, &QPushButton::clicked, this, [this] { beginCapture(); });
+        connect(save, &QPushButton::clicked, this, [this] { saveCapture(); });
+        connect(copy, &QPushButton::clicked, this, [this] {
+            if (image.isNull()) return;
+            QApplication::clipboard()->setImage(image.toImage());
+            status->setText(luvarek::ltr("Also copied to the clipboard."));
+        });
+        connect(folder, &QPushButton::clicked, this, [this] {
+            const QString dir = lastFile.isEmpty() ? luvarek::SessionSettings::read().screenshotDirectory()
+                                                   : QFileInfo(lastFile).absolutePath();
+            if (!QDir().mkpath(dir) || !QDesktopServices::openUrl(QUrl::fromLocalFile(dir)))
+                status->setText(luvarek::ltr("Could not open screenshot folder"));
+        });
+        connect(closeButton, &QPushButton::clicked, this, &QWidget::close);
+        recorder = new RecorderPage(tabs);
+        auto *recordScroll = new QScrollArea(tabs);
+        recordScroll->setWidgetResizable(true);
+        recordScroll->setFrameShape(QFrame::NoFrame);
+        recordScroll->setWidget(recorder);
+        recorderTab = recordScroll;
+        tabs->addTab(recorderTab, QIcon::fromTheme("media-record"), luvarek::ltr("Screen recording"));
+        narratorTab = new QWidget(tabs);
+        narratorLayout = new QVBoxLayout(narratorTab);
+        narratorLayout->setContentsMargins(0, 0, 0, 0);
+        tabs->addTab(narratorTab, QIcon::fromTheme("luvarek-narrator"), luvarek::ltr("Narrator"));
+        connect(tabs, &QTabWidget::currentChanged, this, [this](int) {
+            if (tabs->currentWidget() == narratorTab) ensureNarrator();
+            else if (narrator) narrator->pausePreview();
+        });
+        recorder->onNarrate = [this](const QString &path) {
+            showNarrator();
+            if (narrator) narrator->openRecording(path);
+        };
+        resize(800, 600);
+        if (auto *screen = QGuiApplication::primaryScreen())
+            resize(size().boundedTo(screen->availableGeometry().size() - QSize(24, 48)));
+        if (auto *screen = QGuiApplication::primaryScreen())
+            move(screen->availableGeometry().center() - rect().center());
+    }
+
+    void showRecorder() { tabs->setCurrentWidget(recorderTab); }
+    void showNarrator() { tabs->setCurrentWidget(narratorTab); }
+    void ensureNarrator(bool warn = true)
+    {
+        if (narrator) return;
+        NarratorStudio::initialize();
+        narrator = new MainWindow(narratorTab);
+        narratorLayout->addWidget(narrator);
+        narrator->show();
+        if (warn) NarratorStudio::checkEdge(narrator);
+    }
+
+    bool studioSelfTest()
+    {
+        if (narrator || tabs->count() != 3) return false;
+        ensureNarrator(false);
+        showNarrator();
+        resize(720, 480);
+        QApplication::processEvents();
+        return narrator && !narrator->isWindow() && narrator->isVisible() &&
+               narrator->findChild<QComboBox *>("scriptLanguage") != nullptr && tabs->currentWidget() == narratorTab;
+    }
+
+    bool selfTest()
+    {
+        if (!recorder || !recorder->selfTest() || tabs->count() != 3 || narrator != nullptr) return false;
+        if (mode->count() != 3 || delay->minimum() != 0 || delay->maximum() != 60 || save->isEnabled())
+            return false;
+        QPixmap sample(320, 200);
+        sample.fill(Qt::green);
+        setCapture(sample);
+        QTemporaryDir tmp;
+        const QString path = tmp.filePath("test.png");
+        return tmp.isValid() && save->isEnabled() && copy->isEnabled() &&
+               !preview->pixmap().isNull() && image.save(path, "PNG") && QPixmap(path).size() == sample.size();
+    }
+
+  protected:
+    void resizeEvent(QResizeEvent *e) override
+    {
+        QWidget::resizeEvent(e);
+        updatePreview();
+    }
+    void closeEvent(QCloseEvent *e) override
+    {
+        if (recorder && recorder->active()) {
+            tabs->setCurrentWidget(recorderTab);
+            e->ignore();
+            recorder->preventClose();
+            return;
+        }
+        if (narrator && !narrator->close()) { e->ignore(); return; }
+        closing = true;
+        // Preserve X11 clipboard ownership after closing only when needed.
+        if (QApplication::clipboard()->ownsClipboard())
+        {
+            connect(QApplication::clipboard(), &QClipboard::dataChanged, this, [] {
+                if (!QApplication::clipboard()->ownsClipboard()) qApp->quit();
+            });
+            QTimer::singleShot(5 * 60 * 1000, qApp, &QCoreApplication::quit);
+        }
+        else QTimer::singleShot(0, qApp, &QCoreApplication::quit);
+        QWidget::closeEvent(e);
+    }
+
+  private:
+    void updatePreview()
+    {
+        if (!preview || image.isNull()) return;
+        const QSize target = preview->contentsRect().size();
+        if (target.isEmpty()) return;
+        const qreal scale = preview->devicePixelRatioF();
+        QPixmap scaled = image.scaled(target * scale, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        scaled.setDevicePixelRatio(scale);
+        preview->setPixmap(scaled);
+    }
+    void setCapture(const QPixmap &shot)
+    {
+        image = shot;
+        lastFile.clear();
+        save->setEnabled(!image.isNull());
+        copy->setEnabled(!image.isNull());
+        updatePreview();
+        status->setText(QStringLiteral("%1 × %2 px").arg(image.width()).arg(image.height()));
+    }
+    void beginCapture()
+    {
+        if (busy || closing || (recorder && recorder->active())) return;
+        busy = true;
+        const auto captureMode = static_cast<CaptureMode>(mode->currentIndex());
+        // Hiding first allows the WM to restore the previously active window.
+        hide();
+        QTimer::singleShot(std::max(350, delay->value()*1000), this, [this, captureMode] {
+            if (closing) return;
+            bool cancelled = false;
+            const QPixmap shot = capture(captureMode, cancelled);
+            if (!shot.isNull()) setCapture(shot);
+            else if (cancelled) status->setText(luvarek::ltr("Capture cancelled"));
+            else status->setText(luvarek::ltr("Could not capture the screen"));
+            busy = false;
+            show();
+            raise();
+            activateWindow();
+        });
+    }
+    void saveCapture()
+    {
+        if (image.isNull()) return;
+        const QString suggestion = lastFile.isEmpty() ? suggestedFile() : lastFile;
+        QDir().mkpath(QFileInfo(suggestion).absolutePath());
+        QFileDialog dialog(this, luvarek::ltr("Save screenshot"), QFileInfo(suggestion).absolutePath(),
+                           QStringLiteral("PNG (*.png)"));
+        dialog.setAcceptMode(QFileDialog::AcceptSave);
+        dialog.setFileMode(QFileDialog::AnyFile);
+        dialog.setDefaultSuffix("png");
+        dialog.selectFile(QFileInfo(suggestion).fileName());
+        if (dialog.exec() != QDialog::Accepted || dialog.selectedFiles().isEmpty()) return;
+        const QString path = dialog.selectedFiles().first();
+        if (image.save(path, "PNG"))
+        {
+            lastFile = path;
+            status->setText(luvarek::ltr("Screenshot saved") + ": " + path);
+        }
+        else status->setText(luvarek::ltr("Screenshot not saved") + ": " + path);
+    }
+    QTabWidget *tabs = nullptr;
+    RecorderPage *recorder = nullptr;
+    QWidget *recorderTab = nullptr, *narratorTab = nullptr;
+    QVBoxLayout *narratorLayout = nullptr;
+    MainWindow *narrator = nullptr;
+    QComboBox *mode = nullptr;
+    QSpinBox *delay = nullptr;
+    QLabel *preview = nullptr, *status = nullptr;
+    QPushButton *save = nullptr, *copy = nullptr;
+    QPixmap image;
+    QString lastFile;
+    bool busy = false, closing = false;
 };
 
 uint notify(const QString &summary, const QString &body, const QStringList &actions)
@@ -220,43 +532,47 @@ class ActionListener : public QObject
 int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
-    luvarek::installTranslations(); // dev36
+    luvarek::setupApplication();
     QApplication::setApplicationName("luvarek-screenshot");
+    app.setQuitOnLastWindowClosed(false);
     QCommandLineParser cli;
     cli.addHelpOption();
     QCommandLineOption full("full", "Whole screen (Print)."),
         window("window", "Active window (Alt+Print)."),
         area("area", "Choose an area (Shift+Print)."),
         delay("delay", "Wait this many seconds first.", "seconds", "0"),
-        output("output", "Save to this file instead of the screenshot folder.", "file");
-    cli.addOptions({full, window, area, delay, output});
+        output("output", "Save to this file instead of the screenshot folder.", "file"),
+        gui("gui", "Open the screenshot window."),
+        recordGui("record", "Open the screen recording tab."),
+        narrateGui("narrate", "Open the narrator tab."),
+        selfTest("self-test", "Test the screenshot window without capturing the screen."),
+        studioTest("studio-self-test", "Test the lazy embedded narrator without voice engines.");
+    cli.addOptions({full, window, area, delay, output, gui, recordGui, narrateGui, selfTest, studioTest});
     cli.process(app);
+    if (cli.isSet(gui) || cli.isSet(recordGui) || cli.isSet(narrateGui) || cli.isSet(selfTest) || cli.isSet(studioTest) || argc == 1)
+    {
+        luvarek::installAppearance(app);
+        app.setWindowIcon(QIcon::fromTheme("luvarek-narrator", QIcon::fromTheme("accessories-screenshot", QIcon::fromTheme("camera-photo"))));
+        ScreenshotWindow ui;
+        if (cli.isSet(recordGui)) ui.showRecorder();
+        if (cli.isSet(narrateGui)) ui.showNarrator();
+        ui.show();
+        if (cli.isSet(studioTest)) { app.processEvents(); return ui.studioSelfTest() ? 0 : 1; }
+        if (cli.isSet(selfTest))
+        {
+            app.processEvents();
+            return ui.selfTest() ? 0 : 1;
+        }
+        return app.exec();
+    }
     const int wait = std::clamp(cli.value(delay).toInt(), 0, 60);
     // Let the key release and any menu close before taking the picture.
     QThread::msleep(wait > 0 ? wait * 1000 : 150);
 
-    const QRect desktop = virtualDesktop();
-    QPixmap image;
-    if (cli.isSet(window))
-    {
-        const QRect frame = activeWindowFrame().intersected(desktop);
-        image = grab(frame.isEmpty() ? desktop : frame);
-    }
-    else if (cli.isSet(area))
-    {
-        const QPixmap shot = grab(desktop);
-        AreaPicker picker(shot, desktop);
-        picker.show();
-        picker.activateWindow();
-        picker.grabKeyboard();
-        while (!picker.done)
-            app.processEvents(QEventLoop::WaitForMoreEvents);
-        if (picker.result.isEmpty())
-            return 0;
-        image = shot.copy(picker.result);
-    }
-    else
-        image = grab(desktop);
+    bool cancelled = false;
+    const QPixmap image = capture(cli.isSet(window) ? CaptureMode::Window :
+                                  cli.isSet(area) ? CaptureMode::Area : CaptureMode::Full, cancelled);
+    if (cancelled) return 0;
     if (image.isNull())
     {
         std::cerr << "luvarek-screenshot: could not capture the screen\n";
@@ -266,10 +582,8 @@ int main(int argc, char **argv)
     QString file = cli.value(output);
     if (file.isEmpty())
     {
-        const QString dir = luvarek::SessionSettings::read().screenshotDirectory();
-        QDir().mkpath(dir);
-        file = dir + "/" + luvarek::ltr("Screenshot") + " " +
-               QDateTime::currentDateTime().toString("yyyy-MM-dd HH-mm-ss") + ".png";
+        file = suggestedFile();
+        QDir().mkpath(QFileInfo(file).absolutePath());
     }
     if (!image.save(file, "PNG"))
     {

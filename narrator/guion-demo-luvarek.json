@@ -1,0 +1,46 @@
+[
+  {
+    "inicio_ms": 0,
+    "texto": "Comenzamos en Essora Eos. En la pantalla de bienvenida cambiamos el idioma a español, cerramos el asistente y nos conectamos a la red inalámbrica desde el gestor de red del panel inferior."
+  },
+  {
+    "inicio_ms": 19000,
+    "texto": "Vemos el escritorio limpio con su reloj, monitor de recursos en la esquina superior derecha y el lanzador de aplicaciones abajo a la izquierda, desde donde abrimos la ventana de información del sistema."
+  },
+  {
+    "inicio_ms": 40000,
+    "texto": "Aquí tenemos la presentación oficial de Luvarek 0.1.3, un entorno de escritorio ligero y modular escrito en C++20, Qt6 y XCB, diseñado para trabajar de forma independiente junto a ROX-Filer2."
+  },
+  {
+    "inicio_ms": 71000,
+    "texto": "Abrimos ROX-Filer2-QT para navegar por los directorios del sistema, lanzamos la terminal para ver la información del kernel y hardware con neofetch, y probamos la vista panorámica de ventanas y escritorios virtuales."
+  },
+  {
+    "inicio_ms": 107000,
+    "texto": "Entramos a Luvarek Config. En la sección de temas globales probamos distintos estilos visuales como Dark Teal Collection, Aquarelle Dyne Light y Essora Outline Teal."
+  },
+  {
+    "inicio_ms": 148000,
+    "texto": "En el apartado de apariencia ajustamos la sincronización entre temas Qt y GTK, además de seleccionar los paquetes de iconos y cursores personalizados."
+  },
+  {
+    "inicio_ms": 172000,
+    "texto": "Pasamos a la configuración del panel: probamos los nuevos iconos vectoriales de Luvarek para el botón de menú, cambiamos el encabezado del calendario desplegable, activamos el historial del portapapeles con Super+V y revisamos los lanzadores rápidos."
+  },
+  {
+    "inicio_ms": 263000,
+    "texto": "En la pestaña Menú cambiamos el diseño visual entre los distintos temas disponibles y ajustamos el tamaño de los iconos de las aplicaciones."
+  },
+  {
+    "inicio_ms": 312000,
+    "texto": "Dentro de Widgets configuramos el reloj de escritorio, activamos el monitoreo de CPU y memoria, y añadimos el pronóstico del clima ingresando la ubicación en tiempo real."
+  },
+  {
+    "inicio_ms": 360000,
+    "texto": "Repasamos las aplicaciones al inicio, probamos las notificaciones del sistema, revisamos la resolución de pantalla, la luz nocturna, los atajos de teclado y el menú de cierre de sesión."
+  },
+  {
+    "inicio_ms": 415000,
+    "texto": "Para terminar, volvemos a la configuración del menú para probar los diseños clásicos y modernos como Luvarek Dark Teal, dejando el escritorio listo para usar."
+  }
+]

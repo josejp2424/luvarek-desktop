@@ -3,11 +3,14 @@
   <h1>LUVAREK</h1>
   <p><strong>Desktop Environment</strong><br>by Essora Project</p>
   <p>Freedom to Create. Freedom to Explore.</p>
-  <p><strong>Version 0.1.3</strong> · C++20 · Qt6 · X11 · GPL-3.0-or-later</p>
+  <p><strong>Version 0.1.4-11</strong> · C++20 · Qt6 · X11 · GPL-3.0-or-later</p>
   <p><a href="https://essora.org">Website</a> · <a href="https://github.com/josejp2424/Rox-Filer2-QT">ROX-Filer2-Qt</a> · <a href="ABOUT.md">Project guide</a> · <a href="ABOUT.es.md">Guía en español</a> · <a href="CHANGELOG.md">Release notes</a></p>
 </div>
 
 For consistent ROX administrative-window colors and application icons, use ROX-Filer2-QT 1.0.18 or later together with Luvarek 0.1.3. The root launcher passes literal palette values rather than loading the user’s configuration as root.
+
+In Config → Menu, choose a design from the live visual gallery. All 17 built-in presets are retained; the thumbnails use the same Qt6 widgets as the actual menu, the current theme and the pending icon size and dimensions. The active Qt6 palette is used by default; turn off **Follow active Qt6 theme** to use the selected preset's legacy colors. The cascade menu retains the native Qt menu sizing. This development revision remains X11/XLibre only.
+
 
 <p align="center">
   <img src="resources/about/desktop_main.jpg" width="900" alt="LUVAREK running on Essora GNU/Linux with its desktop widget and panel">
@@ -87,7 +90,9 @@ LUVAREK provides its own desktop widget with mini-clock and system-monitor layou
 - Searchable clipboard history (Super+V by default), with pinned entries and optional persistence of text across sessions.
 - Screen arrangement, resolution, refresh rate, mirroring, rotation and saved monitor profiles, where supported by the driver.
 - Night light using XRandR gamma adjustment, with scheduled or permanent operation.
-- Screenshot tool for the entire screen, active window or selected area.
+- **Luvarek Studio** (`luvarek-studio`) combines screenshots, screen recording and video narration. Open Narrator in the third tab or run `luvarek-narrator` independently. `luvarek-recorder` opens the recording tab; completed recordings can be handed to Narrator. Existing Print shortcuts are unchanged. Narrator is constructed only when the third tab opens. The voice engine Edge TTS is optional: install the separately distributed `edge-tts` DEB, or use `pipx install edge-tts`. No automatic pip installation, embedded Python package or Edge TTS dependency is included in the desktop DEB. Piper and eSpeak NG remain alternative voice engines; FFmpeg is needed for voice decoding and rendering. Qt6 Multimedia development modules are needed to build Studio. English and Spanish narrator catalogs are provided; the ten remaining desktop languages have translated main controls, with English fallback for unfinished narrator messages.
+- Screen recording in the same Qt6 window (`luvarek-screenshot --record`): X11/XLibre monitor selection, MP4/MKV/WebM/AVI, FPS, CRF, delay, optional system audio and cursor, pause/resume, tray controls and playback through the default video player. Install `ffmpeg` with x11grab and the selected codec; `pulseaudio-utils` and a PulseAudio-compatible server (including PipeWire-Pulse) are needed only for system audio. No Python or GTK3 is required for this tool. If recording fails, recover any remaining segments from the hidden `.luvarek-recording-*` folder in the chosen destination.
+- Native Qt6 screenshot window with preview, delay, PNG saving and clipboard copying. Open Luvarek Screenshot from the application menu or run `luvarek-screenshot`. Print, Alt+Print and Shift+Print still capture directly.
 - Configurable keyboard shortcuts, XDG autostart, keyboard layouts and a Polkit authentication agent.
 - Session supervision, screen locking and idle suspend, using supported external lockers and power services.
 - A dedicated logout interface with shutdown, restart and logout, configurable background, dimming and optional blur.
@@ -143,8 +148,8 @@ The build script runs automated tests. With Xvfb and xauth available it runs the
 
 On Debian-based distributions, the build produces the following packages (architecture shown for amd64):
 
-- `luvarek-desktop_0.1.3_amd64.deb` — desktop programs and configuration.
-- `luvarek-artwork_0.1.3_all.deb` — artwork and global themes.
+- `luvarek-desktop_0.1.4-11_amd64.deb` — desktop programs and configuration.
+- `luvarek-artwork_0.1.4-11_all.deb` — artwork and global themes.
 
 The packages are placed in `output/`. Run `./install.sh` as root on a Debian-based system to install the generated packages. Install [ROX-Filer2-Qt](https://github.com/josejp2424/Rox-Filer2-QT) separately, then select LUVAREK in an X11-compatible login manager or start a LUVAREK session using `startluvarek`.
 
@@ -163,3 +168,7 @@ The LUVAREK code is licensed under the [GNU General Public License v3.0 or later
   <em>Freedom to Create. Freedom to Explore.</em><br>
   <a href="https://essora.org">essora.org</a>
 </div>
+
+### Menu layout gallery
+
+The 17 menu designs use bundled static PNG illustrations in Config, not live widgets or screenshots. The actual menu still follows the selected Qt6 palette (or preset colors). Selecting a different design loads its default dimensions; existing saved dimensions are retained on opening Config. Panorama presets default to 800 × 600.

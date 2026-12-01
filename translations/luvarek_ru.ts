@@ -325,6 +325,10 @@
         <translation>Светлая</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>Обзор</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>кнопки слева</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>Caps Lock</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>Снимок отменён</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>Задержка снимка</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>Режим захвата</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>Холоднее</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Копировать</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Радиус углов</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>Не удалось запустить</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>Не удалось сделать снимок экрана</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>Не удалось связаться с Luvarek Session.</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>Не удалось создать папку записей</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>Не удалось удалить историю буфера обмена</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>Не удалось найти источник системного звука</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>Не удалось открыть запись</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>Не удалось открыть папку снимков экрана</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>Не удалось сохранить настройки уведомлений</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>Не удалось сохранить запись</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>Каждый монитор показывает свои окна</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>Edge TTS не установлен. Установите отдельный DEB-пакет edge-tts от Essora или выполните: pipx install edge-tts. Требуется интернет. Вместо него можно использовать Piper или eSpeak NG.</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>Изменить ярлык</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>Редактировать озвучку и субтитры</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>Избранное</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>Имя файла</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>Файлы</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>Папка</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>Использовать активную тему Qt6</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>Следовать цветам GTK3</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>Изменения рамки вступают в силу при следующем входе. Скругление углов и тени — в разделе Picom.</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Частота кадров</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>Установить глобальную тему</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>Установите FFmpeg для записи экрана.</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge (Знание)</translation>
         <translation>Окно выхода из сеанса</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>Меньшие значения обеспечивают более высокое качество видео.</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (цвета темы)</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge (Знание)</translation>
         <translation>Название в заголовке</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>Диктор</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>Требуется композитор (Picom).</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge (Знание)</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>Программа блокировки экрана не установлена: установите i3lock или xsecurelock.</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>Снимков пока нет</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge (Знание)</translation>
         <translation>Необязательный исполняемый файл Picom. Активные окна остаются непрозрачными; непрозрачность неактивных по умолчанию 100%. Без размытия и анимаций.</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>Дополнительный речевой движок</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>Исходный фон Luvarek</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge (Знание)</translation>
     <message>
         <source>Output</source>
         <translation>Выход звука</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>Папка вывода</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>Формат вывода</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge (Знание)</translation>
         <translation>Пауза</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>Приостановка записи</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>Изображения</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge (Знание)</translation>
         <translation>Закреплённые ярлыки показывают свои окна</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>Места</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>Воспроизвести</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>Воспроизвести запись</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge (Знание)</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Действия питания отключены в тестовом сеансе.</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>Подготовка записи</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge (Знание)</translation>
         <translation>Рекомендуемые</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>Записывать указатель мыши</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>Записывать системный звук</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>Идёт запись</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>Запись неожиданно завершилась</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>Ошибка записи</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>Запись приостановлена</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>Для записи требуется сеанс X11 или XLibre.</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Запись сохранена</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>Запись начнётся через %1 сек.</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>Файлы восстановления</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>Отражение</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge (Знание)</translation>
         <translation>Результат — Enter копирует его</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>Продолжить</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>Ретро</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge (Знание)</translation>
         <translation>Выполнить «%1»</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>Сохранить снимок</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>Сохраните свою работу перед продолжением.</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge (Знание)</translation>
         <translation>Сохранено. Изменения оформления и окон требуют нового входа.</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>Сохранение записи</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>Масштаб</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge (Знание)</translation>
         <translation>Экран</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>Конфигурация экранов изменилась. Выберите экран снова.</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>Блокировка экрана</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>Запись экрана</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge (Знание)</translation>
         <translation>Показывать то же, что и основной</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>Показать окно</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>Показывается заглавными буквами перед / NEWS вверху календаря</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge (Знание)</translation>
         <translation>Мягкие тени</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>Начать запись</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Остановить</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>Остановите запись перед закрытием.</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge (Знание)</translation>
     <message>
         <source>System tray</source>
         <translation>Системный лоток</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>Сделать снимок</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge (Знание)</translation>
     <message>
         <source>Version %1</source>
         <translation>Версия %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>Качество видео (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>

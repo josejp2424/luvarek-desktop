@@ -1,6 +1,6 @@
 # LUVAREK Desktop Environment
 
-**Essora Project · 0.1.3**
+**Essora Project · 0.1.4-11**
 
 *Freedom to Create. Freedom to Explore.*
 
@@ -91,3 +91,5 @@ GNU GPL-3.0-or-later · [essora.org](https://essora.org) · [LICENSES.md](LICENS
 ## Apariencia oficial
 
 El tema global Luvarek (`luverak`) usa la paleta exportada, los iconos Luvarek-Dark-Teal, los cursores Neon-Marge y GTK3 essora-outline-teal. Se conservan las preferencias existentes. ROX sigue controlando el fondo de pantalla. La rueda sobre las aplicaciones recorre las páginas de la categoría actual; sobre las pestañas superiores cambia de categoría.
+
+La herramienta de capturas incluye una pestaña de grabación de pantalla con FFmpeg para X11/XLibre.

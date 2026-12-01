@@ -325,6 +325,10 @@
         <translation>ブライト</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>参照</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>ボタンは左</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>Caps Lock</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>キャプチャをキャンセルしました</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>撮影の遅延</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>撮影モード</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>寒色寄り</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>角の半径</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>起動できませんでした</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>画面をキャプチャできませんでした</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>Luvarek Session に接続できませんでした。</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>録画フォルダーを作成できませんでした</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>クリップボード履歴を削除できませんでした</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>システム音声の入力元が見つかりませんでした</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>録画を開けませんでした</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>スクリーンショットフォルダーを開けませんでした</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>通知の設定を保存できませんでした</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>録画を保存できませんでした</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>各モニターに自分のウィンドウを表示</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>Edge TTS がインストールされていません。Essora の独立した edge-tts DEB をインストールするか、pipx install edge-tts を実行してください。インターネット接続が必要です。代わりに Piper や eSpeak NG を使用できます。</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>ランチャーを編集</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>ナレーションと字幕を編集</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>お気に入り</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>ファイル名</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>ファイル</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>フォルダー</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>現在の Qt6 テーマに従う</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>GTK3 の色に従う</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>枠の変更は次回ログイン時に適用されます。角の丸みと影は Picom にあります。</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>フレームレート</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>グローバルテーマをインストール</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>画面を録画するには FFmpeg をインストールしてください。</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge（知識）</translation>
         <translation>ログアウトダイアログ</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>値が小さいほど高画質になります。</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (テーマの色)</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge（知識）</translation>
         <translation>見出しの名前</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>ナレーター</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>コンポジター (Picom) が必要です。</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>画面ロックプログラムがインストールされていません: i3lock または xsecurelock をインストールしてください。</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>スクリーンショットはまだありません</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge（知識）</translation>
         <translation>Picom の実行ファイルは任意です。アクティブなウィンドウは不透明のままで、非アクティブ時の既定の不透明度は 100% です。ぼかしやアニメーションはありません。</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>オプションの音声エンジン</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>Luvarek のオリジナル背景</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Output</source>
         <translation>出力</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>出力フォルダー</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>出力形式</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge（知識）</translation>
         <translation>一時停止</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>録画を一時停止中</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>ピクチャ</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge（知識）</translation>
         <translation>固定したランチャーにウィンドウを表示</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>場所</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>再生</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>録画を再生</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>テストセッションでは電源操作が無効です。</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>録画を準備中</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge（知識）</translation>
         <translation>おすすめ</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>マウスポインターを録画</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>システム音声を録音</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>録画中</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>録画が予期せず終了しました</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>録画に失敗しました</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>録画を一時停止しました</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>録画には X11 または XLibre セッションが必要です。</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>録画を保存しました</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>%1 秒後に録画を開始します</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>復旧ファイル</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>反転</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge（知識）</translation>
         <translation>結果 — Enter でコピー</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>再開</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>レトロ</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge（知識）</translation>
         <translation>「%1」を実行</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>スクリーンショットを保存</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>続行する前に作業を保存してください。</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge（知識）</translation>
         <translation>保存しました。外観とウィンドウの変更には再ログインが必要です。</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>録画を保存中</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>スケール</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge（知識）</translation>
         <translation>画面</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>画面の構成が変更されました。画面を選び直してください。</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>画面ロック</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>画面録画</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge（知識）</translation>
         <translation>メイン画面と同じ内容を表示する</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>ウィンドウを表示</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>カレンダー上部の / NEWS の前に大文字で表示</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge（知識）</translation>
         <translation>ソフトな影</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>録画を開始</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>状態</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>閉じる前に録画を停止してください。</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>System tray</source>
         <translation>システムトレイ</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>スクリーンショットを撮影</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Version %1</source>
         <translation>バージョン %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>動画品質 (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>

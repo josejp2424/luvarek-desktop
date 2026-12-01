@@ -44,7 +44,29 @@ QList<Group> readXml(const QString& path){QFile f(path);QList<Group> out;if(!f.o
 bool writeXml(const QString& path,const QList<Group>& groups){if(!QDir().mkpath(QFileInfo(path).absolutePath()))return false;QSaveFile f(path);if(!f.open(QIODevice::WriteOnly))return false;QXmlStreamWriter x(&f);x.setAutoFormatting(true);x.writeStartDocument();x.writeStartElement("EssoraMenu");for(const auto& g:groups){x.writeStartElement("Category");x.writeAttribute("id",g.id);x.writeAttribute("label",g.name);x.writeAttribute("icon",g.icon);for(const auto& a:g.apps){x.writeEmptyElement("App");x.writeAttribute("id",a.id);x.writeAttribute("label",a.name);x.writeAttribute("icon",a.icon);x.writeAttribute("exec",a.exec);x.writeAttribute("comment",a.comment);x.writeAttribute("desktop",a.path);x.writeAttribute("path",a.working);x.writeAttribute("terminal",a.terminal?"true":"false");}x.writeEndElement();}x.writeEndElement();x.writeEndDocument();return f.commit();}
 static QJsonObject load(const QString& p){QFile f(p);return f.open(QIODevice::ReadOnly)?QJsonDocument::fromJson(f.readAll()).object():QJsonObject{};}
 static QJsonObject merge(QJsonObject a,const QJsonObject& b){for(auto i=b.begin();i!=b.end();++i){auto v=i.value();a.insert(i.key(),v.isObject()&&a.value(i.key()).isObject()?QJsonValue(merge(a.value(i.key()).toObject(),v.toObject())):v);}return a;}
-QJsonObject theme(const QString& p){auto base=load(resource()+"/defaults/pymenu.json");auto u=load(config()+"/menu.json");auto preset=p.isEmpty()?u.value("preset").toString("16-luvarek-outline.json"):p;if(!preset.contains('/')){/* dev27: presets of global themes and the user's own, then the desktop's */QString found;for(const auto& root:QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation))if(QFileInfo::exists(root+"/luvarek/menu/presets/"+preset)){found=root+"/luvarek/menu/presets/"+preset;break;}preset=found.isEmpty()?resource()+"/presets/"+preset:found;}if(!QFileInfo(preset).isFile())preset=resource()+"/presets/16-luvarek-outline.json";return p.isEmpty()?merge(merge(base,load(preset)),u):merge(merge(base,u),load(preset));}
+QJsonObject theme(const QString& p) {
+    const auto base = load(resource() + "/defaults/pymenu.json");
+    const auto u = load(config() + "/menu.json");
+    auto preset = p.isEmpty() ? u.value("preset").toString("16-luvarek-outline.json") : p;
+    if (!preset.contains('/')) {
+        const auto bundled = resource() + "/presets/" + preset;
+        // An explicit resource directory is authoritative for presets it contains.
+        // This prevents source-tree tests from loading older installed presets.
+        // Normal sessions retain XDG precedence and custom/global-theme support.
+        if (!qEnvironmentVariableIsEmpty("LUVAREK_MENU_DATA") && QFileInfo(bundled).isFile()) {
+            preset = bundled;
+        } else {
+            QString found;
+            for (const auto& root : QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation)) {
+                const auto candidate = root + "/luvarek/menu/presets/" + preset;
+                if (QFileInfo(candidate).isFile()) { found = candidate; break; }
+            }
+            preset = found.isEmpty() ? bundled : found;
+        }
+    }
+    if (!QFileInfo(preset).isFile()) preset = resource() + "/presets/16-luvarek-outline.json";
+    return p.isEmpty() ? merge(merge(base, load(preset)), u) : merge(merge(base, u), load(preset));
+}
 QIcon findIcon(const QString& n) {
     if(n.isEmpty()) return {};
     auto valid=[](const QIcon& i){return !i.isNull()&&!i.pixmap(32,32).isNull();};

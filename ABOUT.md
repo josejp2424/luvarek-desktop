@@ -1,6 +1,6 @@
 # LUVAREK Desktop Environment
 
-**Essora Project · 0.1.3**
+**Essora Project · 0.1.4-11**
 
 *Freedom to Create. Freedom to Explore.*
 
@@ -72,7 +72,7 @@ The Screens page arranges monitors graphically and sets resolution, refresh rate
 
 ## Screenshots, shortcuts and session
 
-Print captures the whole screen, Alt+Print the active window and Shift+Print a selected area. Screenshots are saved as PNG and copied to the clipboard. In Shortcuts you can edit bindings and add commands. Autostart follows XDG entries. The session includes a Polkit authentication agent, configurable keyboard layouts, screen locking through an external locker, idle suspend and logout, restart or shutdown through supported system services.
+The screenshot window also includes an optional FFmpeg-based screen recorder for X11/XLibre. Print captures the whole screen, Alt+Print the active window and Shift+Print a selected area. Screenshots are saved as PNG and copied to the clipboard. In Shortcuts you can edit bindings and add commands. Autostart follows XDG entries. The session includes a Polkit authentication agent, configurable keyboard layouts, screen locking through an external locker, idle suspend and logout, restart or shutdown through supported system services.
 
 The logout dialog has its own identity and confirms power actions in the same window. It can use the current ROX wallpaper, a custom image or the original Luvarek background, with adjustable dimming and soft blur. Screen lock and suspend depend on the installed locker and power services; compatible media applications can inhibit idle locking or suspend during playback.
 

@@ -325,6 +325,10 @@
         <translation>Clair</translation>
     </message>
     <message>
+        <source>Browse</source>
+        <translation>Parcourir</translation>
+    </message>
+    <message>
         <source>buttons on the left</source>
         <translation>boutons à gauche</translation>
     </message>
@@ -343,6 +347,18 @@
     <message>
         <source>Caps Lock</source>
         <translation>Verr. Maj</translation>
+    </message>
+    <message>
+        <source>Capture cancelled</source>
+        <translation>Capture annulée</translation>
+    </message>
+    <message>
+        <source>Capture delay</source>
+        <translation>Délai de capture</translation>
+    </message>
+    <message>
+        <source>Capture mode</source>
+        <translation>Mode de capture</translation>
     </message>
     <message>
         <source>Center</source>
@@ -477,6 +493,10 @@
         <translation>Plus froid</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Copier</translation>
+    </message>
+    <message>
         <source>Corner radius</source>
         <translation>Rayon des coins</translation>
     </message>
@@ -485,12 +505,32 @@
         <translation>Impossible de démarrer</translation>
     </message>
     <message>
+        <source>Could not capture the screen</source>
+        <translation>Impossible de capturer l’écran</translation>
+    </message>
+    <message>
         <source>Could not contact Luvarek Session.</source>
         <translation>Impossible de contacter Luvarek Session.</translation>
     </message>
     <message>
+        <source>Could not create recording folder</source>
+        <translation>Impossible de créer le dossier des enregistrements</translation>
+    </message>
+    <message>
         <source>Could not delete the clipboard history</source>
         <translation>Impossible de supprimer l’historique du presse-papiers</translation>
+    </message>
+    <message>
+        <source>Could not find the system audio source</source>
+        <translation>Impossible de trouver la source audio du système</translation>
+    </message>
+    <message>
+        <source>Could not open recording</source>
+        <translation>Impossible d’ouvrir l’enregistrement</translation>
+    </message>
+    <message>
+        <source>Could not open screenshot folder</source>
+        <translation>Impossible d’ouvrir le dossier des captures</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -519,6 +559,10 @@
     <message>
         <source>Could not save the notification settings</source>
         <translation>Impossible d’enregistrer les réglages des notifications</translation>
+    </message>
+    <message>
+        <source>Could not save the recording</source>
+        <translation>Impossible d’enregistrer la vidéo</translation>
     </message>
     <message>
         <source>CPU and memory</source>
@@ -677,12 +721,20 @@
         <translation>Chaque moniteur liste ses propres fenêtres</translation>
     </message>
     <message>
+        <source>Edge TTS is not installed. Install the separate edge-tts DEB from Essora, or run: pipx install edge-tts. Internet access is required. Piper and eSpeak NG can be used instead.</source>
+        <translation>Edge TTS n’est pas installé. Installez le DEB edge-tts séparé d’Essora ou exécutez : pipx install edge-tts. Internet est nécessaire. Piper ou eSpeak NG peuvent être utilisés à la place.</translation>
+    </message>
+    <message>
         <source>Edit</source>
         <translation>Modifier</translation>
     </message>
     <message>
         <source>Edit launcher</source>
         <translation>Modifier le lanceur</translation>
+    </message>
+    <message>
+        <source>Edit narration and subtitles</source>
+        <translation>Modifier la narration et les sous-titres</translation>
     </message>
     <message>
         <source>Editor</source>
@@ -753,6 +805,10 @@
         <translation>Favoris</translation>
     </message>
     <message>
+        <source>File name</source>
+        <translation>Nom du fichier</translation>
+    </message>
+    <message>
         <source>Files</source>
         <translation>Fichiers</translation>
     </message>
@@ -773,6 +829,10 @@
         <translation>Dossier</translation>
     </message>
     <message>
+        <source>Follow active Qt6 theme</source>
+        <translation>Suivre le thème Qt6 actif</translation>
+    </message>
+    <message>
         <source>Follow GTK3 colors</source>
         <translation>Suivre les couleurs GTK3</translation>
     </message>
@@ -791,6 +851,10 @@
     <message>
         <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
         <translation>Les changements du cadre s’appliquent à la prochaine connexion. Les coins arrondis et les ombres sont dans Picom.</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Fréquence d’images</translation>
     </message>
     <message>
         <source>Frame width</source>
@@ -945,6 +1009,10 @@
     <message>
         <source>Install a global theme</source>
         <translation>Installer un thème global</translation>
+    </message>
+    <message>
+        <source>Install FFmpeg to record the screen.</source>
+        <translation>Installez FFmpeg pour enregistrer l’écran.</translation>
     </message>
     <message>
         <source>Install from file…</source>
@@ -1135,6 +1203,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Boîte de dialogue de déconnexion</translation>
     </message>
     <message>
+        <source>Lower values give higher video quality.</source>
+        <translation>Les valeurs faibles donnent une meilleure qualité vidéo.</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (couleurs du thème)</translation>
     </message>
@@ -1299,6 +1371,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Nom dans l’en-tête</translation>
     </message>
     <message>
+        <source>Narrator</source>
+        <translation>Narrateur</translation>
+    </message>
+    <message>
         <source>Needs a compositor (Picom).</source>
         <translation>Nécessite un compositeur (Picom).</translation>
     </message>
@@ -1353,6 +1429,10 @@ K — Knowledge (Connaissance)</translation>
     <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>Aucun verrouilleur d’écran n’est installé : installez i3lock ou xsecurelock.</translation>
+    </message>
+    <message>
+        <source>No screenshot yet</source>
+        <translation>Aucune capture pour le moment</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1475,6 +1555,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Exécutable Picom facultatif. Les fenêtres actives restent opaques ; l’opacité inactive par défaut est de 100 %. Ni flou ni animations.</translation>
     </message>
     <message>
+        <source>Optional voice engine</source>
+        <translation>Moteur vocal facultatif</translation>
+    </message>
+    <message>
         <source>Original Luvarek background</source>
         <translation>Fond original de Luvarek</translation>
     </message>
@@ -1489,6 +1573,14 @@ K — Knowledge (Connaissance)</translation>
     <message>
         <source>Output</source>
         <translation>Sortie</translation>
+    </message>
+    <message>
+        <source>Output folder</source>
+        <translation>Dossier de sortie</translation>
+    </message>
+    <message>
+        <source>Output format</source>
+        <translation>Format de sortie</translation>
     </message>
     <message>
         <source>Overview of windows and desktops</source>
@@ -1543,6 +1635,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Pause</translation>
     </message>
     <message>
+        <source>Pausing recording</source>
+        <translation>Mise en pause de l’enregistrement</translation>
+    </message>
+    <message>
         <source>Pictures</source>
         <translation>Images</translation>
     </message>
@@ -1559,8 +1655,16 @@ K — Knowledge (Connaissance)</translation>
         <translation>Les lanceurs épinglés affichent leurs fenêtres</translation>
     </message>
     <message>
+        <source>Places</source>
+        <translation>Emplacements</translation>
+    </message>
+    <message>
         <source>Play</source>
         <translation>Lecture</translation>
+    </message>
+    <message>
+        <source>Play recording</source>
+        <translation>Lire l’enregistrement</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -1581,6 +1685,10 @@ K — Knowledge (Connaissance)</translation>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Les actions d’alimentation sont désactivées dans la session de test.</translation>
+    </message>
+    <message>
+        <source>Preparing recording</source>
+        <translation>Préparation de l’enregistrement</translation>
     </message>
     <message>
         <source>Press Apply to try it.</source>
@@ -1655,6 +1763,46 @@ K — Knowledge (Connaissance)</translation>
         <translation>Recommandés</translation>
     </message>
     <message>
+        <source>Record mouse pointer</source>
+        <translation>Enregistrer le pointeur de la souris</translation>
+    </message>
+    <message>
+        <source>Record system audio</source>
+        <translation>Enregistrer le son du système</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>Enregistrement</translation>
+    </message>
+    <message>
+        <source>Recording ended unexpectedly</source>
+        <translation>L’enregistrement s’est terminé de manière inattendue</translation>
+    </message>
+    <message>
+        <source>Recording failed</source>
+        <translation>Échec de l’enregistrement</translation>
+    </message>
+    <message>
+        <source>Recording paused</source>
+        <translation>Enregistrement en pause</translation>
+    </message>
+    <message>
+        <source>Recording requires an X11 or XLibre session.</source>
+        <translation>L’enregistrement nécessite une session X11 ou XLibre.</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Enregistrement sauvegardé</translation>
+    </message>
+    <message>
+        <source>Recording starts in %1 seconds</source>
+        <translation>L’enregistrement commence dans %1 secondes</translation>
+    </message>
+    <message>
+        <source>Recovery files</source>
+        <translation>Fichiers de récupération</translation>
+    </message>
+    <message>
         <source>Reflection</source>
         <translation>Reflet</translation>
     </message>
@@ -1720,6 +1868,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Résultat — Entrée le copie</translation>
     </message>
     <message>
+        <source>Resume</source>
+        <translation>Reprendre</translation>
+    </message>
+    <message>
         <source>Retro</source>
         <translation>Rétro</translation>
     </message>
@@ -1756,6 +1908,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Exécuter « %1 »</translation>
     </message>
     <message>
+        <source>Save screenshot</source>
+        <translation>Enregistrer la capture</translation>
+    </message>
+    <message>
         <source>Save your work before continuing.</source>
         <translation>Enregistrez votre travail avant de continuer.</translation>
     </message>
@@ -1768,6 +1924,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Enregistré. Les changements d’apparence et de fenêtres nécessitent une nouvelle connexion.</translation>
     </message>
     <message>
+        <source>Saving recording</source>
+        <translation>Sauvegarde de l’enregistrement</translation>
+    </message>
+    <message>
         <source>Scale</source>
         <translation>Échelle</translation>
     </message>
@@ -1776,8 +1936,16 @@ K — Knowledge (Connaissance)</translation>
         <translation>Écran</translation>
     </message>
     <message>
+        <source>Screen configuration changed. Select the screen again.</source>
+        <translation>La configuration des écrans a changé. Sélectionnez à nouveau l’écran.</translation>
+    </message>
+    <message>
         <source>Screen lock</source>
         <translation>Verrouillage de l’écran</translation>
+    </message>
+    <message>
+        <source>Screen recording</source>
+        <translation>Enregistrement d’écran</translation>
     </message>
     <message>
         <source>Screens</source>
@@ -1892,6 +2060,10 @@ K — Knowledge (Connaissance)</translation>
         <translation>Afficher la même chose que l’écran principal</translation>
     </message>
     <message>
+        <source>Show window</source>
+        <translation>Afficher la fenêtre</translation>
+    </message>
+    <message>
         <source>Shown in capitals before / NEWS at the top of the calendar</source>
         <translation>Affiché en majuscules avant / NEWS en haut du calendrier</translation>
     </message>
@@ -1928,8 +2100,20 @@ K — Knowledge (Connaissance)</translation>
         <translation>Ombres douces</translation>
     </message>
     <message>
+        <source>Start recording</source>
+        <translation>Démarrer l’enregistrement</translation>
+    </message>
+    <message>
         <source>Status</source>
         <translation>État</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Arrêter</translation>
+    </message>
+    <message>
+        <source>Stop the recording before closing.</source>
+        <translation>Arrêtez l’enregistrement avant de fermer.</translation>
     </message>
     <message>
         <source>Store</source>
@@ -1994,6 +2178,10 @@ K — Knowledge (Connaissance)</translation>
     <message>
         <source>System tray</source>
         <translation>Zone de notification</translation>
+    </message>
+    <message>
+        <source>Take screenshot</source>
+        <translation>Prendre une capture</translation>
     </message>
     <message>
         <source>Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.</source>
@@ -2186,6 +2374,10 @@ K — Knowledge (Connaissance)</translation>
     <message>
         <source>Version %1</source>
         <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>Video quality (CRF)</source>
+        <translation>Qualité vidéo (CRF)</translation>
     </message>
     <message>
         <source>Visible elements</source>
