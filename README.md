@@ -4,7 +4,7 @@
   <p><strong>Desktop Environment</strong><br>by Essora Project</p>
   <p>Freedom to Create. Freedom to Explore.</p>
   <p><strong>Version 0.1.4-11</strong> · C++20 · Qt6 · X11 · GPL-3.0-or-later</p>
-  <p><a href="https://essora.org">Website</a> · <a href="https://github.com/josejp2424/Rox-Filer2-QT">ROX-Filer2-Qt</a> · <a href="ABOUT.md">Project guide</a> · <a href="ABOUT.es.md">Guía en español</a> · <a href="CHANGELOG.md">Release notes</a></p>
+  <p><a href="https://essora.org">Website</a> · <a href="https://github.com/josejp2424/Rox-Filer2-QT">ROX-Filer2-Qt</a> · <a href="ABOUT.md">Project guide</a> · <a href="ABOUT.es.md">Guía en español</a> · <a href="CHANGELOG.md">Release notes</a> · <a href="https://sourceforge.net/projects/essora/files/Excalibur/Essora_Eos_Luvarek_beta-20261202_0158.iso">ISO Essora Luvarek</a></p>
 </div>
 
 For consistent ROX administrative-window colors and application icons, use ROX-Filer2-QT 1.0.18 or later together with Luvarek 0.1.3. The root launcher passes literal palette values rather than loading the user’s configuration as root.
