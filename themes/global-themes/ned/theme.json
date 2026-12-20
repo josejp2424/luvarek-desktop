@@ -2,10 +2,10 @@
   "format": 2,
   "id": "ned",
   "name": "Ned",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Essora Project",
   "license": "GPL-3.0-only",
-  "description": "Colours derived from the original Ned.colors by jomada.",
+  "description": "Colours derived from the original Ned.colors by jomada, with square engraved window buttons.",
   "colors": {
     "Window": "#191d13",
     "WindowText": "#b7bac3",
@@ -30,7 +30,8 @@
     "DisabledText": "#585c59"
   },
   "decoration": {
-    "buttons": "right"
+    "buttons": "right",
+    "style": "ned"
   },
   "menu": {
     "name": "Ned",
@@ -67,7 +68,7 @@
   },
   "translations": {
     "es": {
-      "description": "Colores derivados del Ned.colors original de jomada."
+      "description": "Colores derivados del Ned.colors original de jomada, con botones de ventana cuadrados y grabados."
     }
   }
 }

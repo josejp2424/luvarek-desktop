@@ -2,10 +2,10 @@
   "format": 2,
   "id": "aquarelle-dyno-left",
   "name": "Aquarelle Dyno Left",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Essora Project",
   "license": "GPL-3.0-only",
-  "description": "Same colours as Aquarelle Dyno. The original Left variant differs only in frame artwork.",
+  "description": "Same colours as Aquarelle Dyno, with the tile mosaic beside the buttons, as in the original Left frame.",
   "colors": {
     "Window": "#27292b",
     "WindowText": "#fcfcfc",
@@ -30,7 +30,8 @@
     "DisabledText": "#7c7d7f"
   },
   "decoration": {
-    "buttons": "left"
+    "buttons": "left",
+    "style": "aquarelle-left"
   },
   "menu": {
     "name": "Aquarelle Dyno Left",
@@ -67,7 +68,7 @@
   },
   "translations": {
     "es": {
-      "description": "Los mismos colores que Aquarelle Dyno. La variante Left original solo cambia el dibujo del marco."
+      "description": "Los mismos colores que Aquarelle Dyno, con el mosaico junto a los botones, como en el marco Left original."
     }
   }
 }

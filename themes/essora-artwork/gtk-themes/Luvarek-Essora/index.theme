@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Luvarek Essora
+Comment=Forest green and lime GTK3 theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Luvarek-Essora
+IconTheme=Luvarek-Essora
+CursorTheme=Neon-Luvarek

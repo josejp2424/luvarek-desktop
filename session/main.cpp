@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "core.hpp"
+#include "effectsettings.hpp"
 #include "gtkintegration.hpp"
 #include <QProcessEnvironment>
 #include <QJsonDocument>
@@ -79,6 +80,22 @@ void setupTheme()
 
 }
 
+// 0.1.4-29: the native compositor (XRender) is enabled by default. Existing users get it
+// exactly once; switching it off afterwards is respected (Compositor/DefaultVersion marker).
+// A compositor that was off is switched on with XRender: OpenGL stays an explicit choice.
+void migrateCompositorDefaults()
+{
+    QSettings settings(QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)
+                       + "/luvarek/desktop.conf", QSettings::IniFormat);
+    if (settings.value("Compositor/DefaultVersion", 0).toInt() >= 1) return;
+    if (!settings.value("Compositor/Enabled", false).toBool()) {
+        settings.setValue("Compositor/Enabled", true);
+        settings.setValue("Compositor/Backend", "xrender");
+    }
+    settings.setValue("Compositor/DefaultVersion", 1);
+    settings.sync();
+}
+
 void updateBusEnvironment()
 {
     const auto executable = QStandardPaths::findExecutable("dbus-update-activation-environment");
@@ -86,7 +103,7 @@ void updateBusEnvironment()
     QStringList names;
     for (const auto *name : {"DISPLAY", "XAUTHORITY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP",
                              "DESKTOP_SESSION", "XDG_SESSION_TYPE", "QT_QPA_PLATFORM", "QT_PLUGIN_PATH",
-                             "QT_STYLE_OVERRIDE", "QT_QPA_PLATFORMTHEME", "LUVAREK_GTK_PALETTE", "XCURSOR_SIZE", "XCURSOR_THEME", "ROX_QT_KEEP_PLATFORMTHEME", "LUVAREK_SESSION_SOCKET", "LUVAREK_MENU_SOCKET"}) {
+                             "QT_STYLE_OVERRIDE", "QT_QPA_PLATFORMTHEME", "LUVAREK_GTK_PALETTE", "XCURSOR_SIZE", "XCURSOR_THEME", "ROX_QT_KEEP_PLATFORMTHEME", "LUVAREK_SESSION_SOCKET", "LUVAREK_MENU_SOCKET", "LUVAREK_PANEL_SOCKET"}) {
         if (qEnvironmentVariableIsSet(name)) names << QString::fromLatin1(name);
     }
     QProcess update;
@@ -95,26 +112,6 @@ void updateBusEnvironment()
     if (!update.waitForFinished(3000)) { update.kill(); update.waitForFinished(1000); }
     if (update.exitStatus() != QProcess::NormalExit || update.exitCode() != 0 ||
         update.error() == QProcess::FailedToStart) std::cerr << "D-Bus environment update failed\n";
-}
-
-// Fluxbox2-style ownership: only Picom for this UID and exact DISPLAY.
-// Never signal an unrelated compositor or another X server.
-void stopPreviousPicom()
-{
-    const auto display = qgetenv("DISPLAY");
-    if (display.isEmpty()) return;
-    for (const auto &id : QDir("/proc").entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
-        bool ok = false;
-        const int pid = id.toInt(&ok);
-        if (!ok || pid <= 1) continue;
-        const auto path = QStringLiteral("/proc/") + id;
-        if (QFileInfo(path).ownerId() != uint(getuid())) continue;
-        QFile comm(path + "/comm"), env(path + "/environ");
-        if (!comm.open(QIODevice::ReadOnly) || comm.readAll().trimmed() != "picom" ||
-            !env.open(QIODevice::ReadOnly)) continue;
-        if (env.readAll().split('\0').contains(QByteArray("DISPLAY=") + display))
-            ::kill(pid, SIGTERM);
-    }
 }
 
 class Service final {
@@ -140,12 +137,30 @@ public:
 };
 }
 
+// 0.1.6-dev9: the official theme for a new user (or the ID migration) before the session
+// environment is built, so the first login starts with it instead of switching later.
+void applyDefaultTheme()
+{
+    if (qEnvironmentVariableIntValue("LUVAREK_NO_SETTINGSD") != 0) return;
+    const auto executable = luvarek::sibling("luvarek-settingsd");
+    if (!QFileInfo(executable).isExecutable()) return;
+    QProcess once;
+    once.setProcessChannelMode(QProcess::ForwardedErrorChannel);
+    once.start(executable, {"--default-theme"});
+    if (!once.waitForFinished(10000)) { once.kill(); once.waitForFinished(1000); std::cerr << "Default theme: timeout\n"; return; }
+    const auto what = once.readAllStandardOutput().trimmed();
+    if (what.startsWith("applied") || what.startsWith("migrated")) std::cerr << "Default theme: " << what.constData() << "\n";
+}
+
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
     luvarek::setupApplication();
     if (qEnvironmentVariableIsEmpty("DISPLAY")) { std::cerr << "Luvarek requires X11 DISPLAY\n"; return 1; }
+    applyDefaultTheme();
     setupTheme();
+    migrateCompositorDefaults();
+    {QSettings s(luvarek::configDir()+"/desktop.conf",QSettings::IniFormat);luvarek::effects::repair(s);}
     // A private socket per session: no global pkill and no interference with other displays.
     QTemporaryDir socketDir(QDir::tempPath() + "/luvarek-session-XXXXXX");
     QLocalServer logout;
@@ -153,21 +168,25 @@ int main(int argc, char **argv)
     if (socketDir.isValid() && logout.listen(socketDir.path() + "/logout")) {
         qputenv("LUVAREK_SESSION_SOCKET", logout.fullServerName().toUtf8());
         qputenv("LUVAREK_MENU_SOCKET", (socketDir.path()+"/menu").toUtf8());
+        qputenv("LUVAREK_PANEL_SOCKET", (socketDir.path()+"/panel").toUtf8());
         QObject::connect(&logout, &QLocalServer::newConnection, &app, [&] {
             while (auto *client = logout.nextPendingConnection()) { client->disconnectFromServer(); client->deleteLater(); }
             app.quit();
         });
-    } else { qunsetenv("LUVAREK_SESSION_SOCKET"); qunsetenv("LUVAREK_MENU_SOCKET"); std::cerr << "Session logout socket unavailable\n"; }
+    } else { qunsetenv("LUVAREK_SESSION_SOCKET"); qunsetenv("LUVAREK_MENU_SOCKET"); qunsetenv("LUVAREK_PANEL_SOCKET"); std::cerr << "Session logout socket unavailable\n"; }
 
     Service wm("Window manager"), rox("ROX desktop"), panel("Panel"),
-            notifications("Notifications"), polkit("Polkit"), menu("Menu"), widgets("Widgets"), picom("Picom"), xsettings("XSETTINGS");
+            notifications("Notifications"), polkit("Polkit"), menu("Menu"), widgets("Widgets"), compositor("Luvarek Compositor"), xsettings("XSETTINGS"),
+            settings("Settings daemon");
     wm.executable = luvarek::sibling("luvarek-wm");
     rox.executable = luvarek::roxExecutable(); rox.arguments = {"--desktop"};
     panel.executable = luvarek::sibling("luvarek-panel");
     menu.executable = luvarek::sibling("luvarek-menu"); menu.arguments = {"--service"};
     notifications.executable = luvarek::sibling("luvarek-notifications");
     polkit.executable = luvarek::sibling("luvarek-polkit");
-    widgets.executable=luvarek::sibling("luvarek-widgets");picom.executable=QStandardPaths::findExecutable("picom");
+    // 0.1.6-dev9: screen lock, idle suspend, keyboard layouts, screens, night light.
+    settings.executable = luvarek::sibling("luvarek-settingsd");
+    widgets.executable=luvarek::sibling("luvarek-widgets");compositor.executable=luvarek::sibling("luvarek-compositor");
     bool quitting = false, ready = false, initialReady = false, autostartDone = false;
     QByteArray wmOutput, panelOutput;
     QTimer deadline, startupDeadline;
@@ -203,7 +222,7 @@ int main(int argc, char **argv)
         service.enabled = true;
         service.start();
     };
-    for (auto *service : {&wm, &rox, &panel, &notifications, &polkit, &menu, &widgets, &picom, &xsettings}) {
+    for (auto *service : {&wm, &rox, &panel, &notifications, &polkit, &menu, &widgets, &compositor, &xsettings, &settings}) {
         QObject::connect(&service->retry, &QTimer::timeout, &app, [&, service] {
             if (!quitting && !stopping) service->start();
         });
@@ -218,8 +237,8 @@ int main(int argc, char **argv)
             if (quitting || stopping) return;
             if (service == &wm && ready && code == 0 && status == QProcess::NormalExit) { app.quit(); return; }
             // Exit 2 means an existing agent/notification service or unavailable session. Do not fight it.
-            if ((service == &polkit || service == &notifications) && code == 2 && status == QProcess::NormalExit) {
-                service->enabled = false; return;
+            if ((service == &polkit || service == &notifications || service == &compositor || service == &settings) && code == 2 && status == QProcess::NormalExit) {
+                service->enabled = false; if (service == &compositor) service->failures = 4; return;
             }
             failed(*service);
         });
@@ -229,9 +248,9 @@ int main(int argc, char **argv)
     // is supervised by this session only, and disabled services have no worker.
     auto hasSelection=[](const QByteArray& prefix) {int screen=0;auto* c=xcb_connect(nullptr,&screen);if(!c||xcb_connection_has_error(c)){if(c)xcb_disconnect(c);return false;}auto n=prefix+QByteArray::number(screen);auto* a=xcb_intern_atom_reply(c,xcb_intern_atom(c,0,n.size(),n.constData()),nullptr);bool present=false;if(a){auto* r=xcb_get_selection_owner_reply(c,xcb_get_selection_owner(c,a->atom),nullptr);present=r&&r->owner;std::free(r);std::free(a);}xcb_disconnect(c);return present;};
     auto disable=[&](Service& s){s.enabled=false;s.retry.stop();s.scheduled=false;stop(s.process);s.failures=0;};
-    QByteArray lastPicom, lastXsettings;
+    QByteArray lastCompositor, lastXsettings;
     bool wantedXsettings=false;
-    bool wantedPicom = false, wantedWidgets = false;
+    bool wantedCompositor = false, wantedWidgets = false;
     const QString desktopConfig = luvarek::configDir() + "/desktop.conf";
     QFileSystemWatcher optionalWatch;
     QTimer optionalDebounce, compositorWait;
@@ -245,60 +264,65 @@ int main(int argc, char **argv)
             optionalWatch.addPath(desktopConfig);
         QSettings conf(desktopConfig, QSettings::IniFormat);
         conf.sync();
-        const bool want = conf.value("Picom/Enabled", false).toBool();
-        const int radius = qBound(0, conf.value("Picom/Radius", 12).toInt(), 30);
-        const double opacity = qBound(.9, conf.value("Picom/Opacity", 1.).toDouble(), 1.);
-        const bool shadow = conf.value("Picom/Shadow", true).toBool();
-        // Same default recipe as Fluxbox2-Essora 1.7.20, with adjustable
-        // inactive opacity (100% default) and the Luvarek frame state rule.
-        const auto content = QStringLiteral(R"PICOM(# Luvarek / Essora Project - Fluxbox2 1.7.20 profile
-backend = "xrender";
-vsync = true;
-active-opacity = 1.0;
-inactive-opacity = %1;
-frame-opacity = 1.0;
-inactive-opacity-override = false;
-corner-radius = %2;
-rounded-corners-exclude = [ "window_type = 'dock'", "window_type = 'desktop'", "fullscreen", "_LUVAREK_SQUARE = 1" ];
-shadow = %3;
-shadow-radius = 9;
-shadow-opacity = 0.28;
-shadow-offset-x = -3;
-shadow-offset-y = -3;
-shadow-exclude = [ "window_type = 'dock'", "window_type = 'desktop'", "_LUVAREK_BARE = 1" ];
-fading = false;
-blur-method = "none";
-detect-rounded-corners = true;
-detect-client-opacity = true;
-wintypes: { dock = { shadow = false; }; desktop = { shadow = false; }; };
-)PICOM").arg(QString::number(opacity, 'f', 2)).arg(radius).arg(shadow ? "true" : "false").toUtf8();
-        const bool changed = want != wantedPicom || (want && content != lastPicom);
+        luvarek::effects::repair(conf);
+        const bool want = conf.value("Compositor/Enabled", true).toBool();
+        const int radius = qBound(0, conf.value("Compositor/Radius", 12).toInt(), 30);
+        const double opacity = qBound(.9, conf.value("Compositor/Opacity", 1.).toDouble(), 1.);
+        const bool shadow = conf.value("Compositor/Shadow", true).toBool();
+        const auto motionOpen=conf.value("Compositor/MotionOpen","fade").toString(), motionClose=conf.value("Compositor/MotionClose","fade").toString(), motionMin=conf.value("Compositor/MotionMinimize","fade").toString(), motionRestore=conf.value("Compositor/MotionRestore","fade").toString();
+        const bool animations = conf.value("Compositor/Animations", false).toBool();
+        const bool orbit = conf.value("Compositor/Orbit", false).toBool();
+        const bool orbitDrag = conf.value("Compositor/OrbitDrag", false).toBool();
+        const int orbitSensitivity = qBound(50, conf.value("Compositor/OrbitSensitivity", 100).toInt(), 200);
+        const int orbitDuration = qBound(150, conf.value("Compositor/OrbitDuration", 320).toInt(), 700);
+        const int duration = qBound(80, conf.value("Compositor/Duration", 180).toInt(), 500);
+        const auto backend = conf.value("Compositor/Backend", "xrender").toString()=="opengl" ? QStringLiteral("opengl") : QStringLiteral("xrender");
+        const bool dust = conf.value("Compositor/Dust", false).toBool();
+        auto dustStyle = conf.value("Compositor/DustStyle", "dust").toString();
+        if(dustStyle!="pixel"&&dustStyle!="gravity"&&dustStyle!="vortex")dustStyle="dust";
+        const int dustDuration=qBound(200,conf.value("Compositor/DustDuration",550).toInt(),1000);
+        const int dustCount=qBound(128,conf.value("Compositor/DustCount",768).toInt(),2048);
+        const int dustSize=qBound(50,conf.value("Compositor/DustSize",100).toInt(),150);
+        const int dustSpeed=qBound(50,conf.value("Compositor/DustSpeed",100).toInt(),200);
+        const bool frost=conf.value("Compositor/Frost",false).toBool();
+        const int frostRadius=qBound(2,conf.value("Compositor/FrostRadius",8).toInt(),16);
+        const int frostStrength=qBound(10,conf.value("Compositor/FrostStrength",100).toInt(),100);
+        const int frostShellOpacity=qBound(70,conf.value("Compositor/FrostShellOpacity",90).toInt(),100);
+        const int frostOpacity=qBound(70,conf.value("Compositor/FrostOpacity",90).toInt(),100);
+        const bool aura = conf.value("Compositor/Aura", false).toBool();
+        const int auraStrength = qBound(10, conf.value("Compositor/AuraStrength", 65).toInt(), 100);
+        const bool elastic = conf.value("Compositor/Elastic", false).toBool();
+        const int elasticStrength = qBound(25, conf.value("Compositor/ElasticStrength", 100).toInt(), 150);
+        const bool unredirect = luvarek::effects::directFullscreen(conf);
+        const auto content = QStringLiteral("%1/%2/%3/%4/%5/%6/%7/%8/%9/%10/%11/%12/%13/%14/%15/%16/%17/%18/%19/%20/%21/%22/%23/%24/%25/%26").arg(radius).arg(opacity,0,'f',2).arg(shadow).arg(animations).arg(duration).arg(backend).arg(orbit).arg(orbitDuration).arg(orbitDrag).arg(orbitSensitivity).arg(unredirect).arg(elastic).arg(elasticStrength).arg(aura).arg(auraStrength).arg(dust).arg(dustStyle).arg(dustDuration).arg(dustCount).arg(dustSize).arg(dustSpeed).arg(frost).arg(frostRadius).arg(frostStrength).arg(frostOpacity).arg(frostShellOpacity).toUtf8()+"/"+motionOpen.toUtf8()+"/"+motionClose.toUtf8()+"/"+motionMin.toUtf8()+"/"+motionRestore.toUtf8();
+        const bool changed = want != wantedCompositor || (want && content != lastCompositor);
         if (changed) {
-            disable(picom);
-            wantedPicom = want;
-            lastPicom = content;
+            disable(compositor);
+            wantedCompositor = want;
+            lastCompositor = content;
             compositorAttempts = 0;
             compositorWait.stop();
         }
-        if (want && !picom.enabled && picom.failures <= 3 &&
-            picom.process.state() == QProcess::NotRunning && compositorAttempts < 12) {
-            picom.executable = QStandardPaths::findExecutable("picom");
-            if (picom.executable.isEmpty()) {
-                std::cerr << "Picom is not installed (optional)\n";
+        if (want && !compositor.enabled && compositor.failures <= 3 &&
+            compositor.process.state() == QProcess::NotRunning && compositorAttempts < 12) {
+            if (!QFileInfo(compositor.executable).isExecutable()) {
+                std::cerr << "Luvarek compositor executable unavailable\n";
                 compositorAttempts = 12;
             } else if (hasSelection("_NET_WM_CM_S")) {
                 if (++compositorAttempts < 12) compositorWait.start(350);
-                else std::cerr << "Picom: another compositor owns this X display\n";
+                else std::cerr << "Luvarek compositor: another compositor owns this X display\n";
             } else {
-                QString path = luvarek::configDir() + "/picom.conf";
-                QSaveFile f(path);
-                if (f.open(QIODevice::WriteOnly) && f.write(content) == content.size() && f.commit()) {
-                    picom.arguments = {"--config", path};
-                    enable(picom);
-                } else {
-                    std::cerr << "Cannot write Picom configuration\n";
-                    compositorAttempts = 12;
-                }
+                compositor.arguments = {"--backend", backend, "--radius", QString::number(radius), "--opacity", QString::number(opacity, 'f', 2)};
+                if (!shadow) compositor.arguments << "--no-shadow";
+                if (!unredirect) compositor.arguments << "--no-unredirect";
+                if (animations) {auto safe=[](const QString& v){return QStringList{"zoom","slide","fold","magic"}.contains(v)?v:QStringLiteral("fade");};compositor.arguments << "--animations" << "--duration" << QString::number(duration) << "--motion-open" << safe(motionOpen) << "--motion-close" << safe(motionClose) << "--motion-minimize" << safe(motionMin) << "--motion-restore" << safe(motionRestore);}
+                if (dust && backend=="opengl") compositor.arguments << "--dust" << "--dust-style" << dustStyle << "--dust-duration" << QString::number(dustDuration) << "--dust-count" << QString::number(dustCount) << "--dust-size" << QString::number(dustSize) << "--dust-speed" << QString::number(dustSpeed);
+                if (frost && backend=="opengl") compositor.arguments << "--frost" << "--frost-radius" << QString::number(frostRadius) << "--frost-strength" << QString::number(frostStrength) << "--frost-opacity" << QString::number(frostOpacity) << "--frost-shell-opacity" << QString::number(frostShellOpacity);
+                if (aura && backend=="opengl") compositor.arguments << "--aura" << "--aura-strength" << QString::number(auraStrength);
+                if (elastic && backend=="opengl") compositor.arguments << "--elastic" << "--elastic-strength" << QString::number(elasticStrength);
+                if (orbit && backend=="opengl") compositor.arguments << "--orbit" << "--orbit-duration" << QString::number(orbitDuration);
+                if (orbit && orbitDrag && backend=="opengl") compositor.arguments << "--orbit-drag" << "--orbit-sensitivity" << QString::number(orbitSensitivity);
+                enable(compositor);
             }
         }
         const auto gtk=luvarek::GtkPreferences::read();
@@ -345,11 +369,12 @@ wintypes: { dock = { shadow = false; }; desktop = { shadow = false; }; };
             ready = true; deadline.stop();
             if (!initialReady) {
                 initialReady = true;
-                stopPreviousPicom();
+                // Never terminate an unrelated compositor.
                 updateBusEnvironment();
                 if (!qEnvironmentVariableIsEmpty("LUVAREK_MENU_SOCKET")) enable(menu);
                 enable(panel); enable(rox); enable(notifications);
                 if (qEnvironmentVariableIntValue("LUVAREK_NO_POLKIT") == 0) enable(polkit);
+                if (qEnvironmentVariableIntValue("LUVAREK_NO_SETTINGSD") == 0) enable(settings);
                 startupDeadline.start(5000);syncOptional();
             }
         }
@@ -362,7 +387,7 @@ wintypes: { dock = { shadow = false; }; desktop = { shadow = false; }; };
     QTimer::singleShot(0, &app, [&] { enable(wm); });
     const int result = app.exec();
     quitting = true;
-    for (auto *service : {&wm, &rox, &panel, &notifications, &polkit, &menu, &widgets, &picom, &xsettings}) service->retry.stop();
-    for (auto *service : {&widgets, &picom, &xsettings, &polkit, &notifications, &menu, &panel, &rox, &wm}) stop(service->process);
+    for (auto *service : {&wm, &rox, &panel, &notifications, &polkit, &menu, &widgets, &compositor, &xsettings, &settings}) service->retry.stop();
+    for (auto *service : {&settings, &widgets, &compositor, &xsettings, &polkit, &notifications, &menu, &panel, &rox, &wm}) stop(service->process);
     return result;
 }

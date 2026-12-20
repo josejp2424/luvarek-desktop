@@ -8,6 +8,11 @@
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QLabel>
+#include <QComboBox>
+#include <QCryptographicHash>
+#include <QFile>
+#include <QDir>
+#include <QStandardPaths>
 #include <QScreen>
 #include <QTimer>
 #include <QToolButton>
@@ -69,6 +74,32 @@ int main(int argc, char **argv)
     popup.showAt(clock, false);
     CHECK(popup.height() < withNews); // calendar only
     popup.hide();
+
+    // Multiple custom feeds, seeded offline to exercise source changes without HTTP.
+    const QList<luvarek::RssFeed> feeds{{"Essora News", "https://www.essora.org/blog/rss.xml"},
+                                        {"Other", "https://example.org/rss.xml"}};
+    const auto dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/luvarek/news/";
+    QDir().mkpath(dir);
+    for (int i = 0; i < feeds.size(); ++i) {
+        QFile cache(dir + "rss-" + QString::fromLatin1(QCryptographicHash::hash(feeds[i].url.toUtf8(), QCryptographicHash::Sha256).toHex()) + ".xml");
+        CHECK(cache.open(QIODevice::WriteOnly));
+        const auto item = QByteArray("<item><title>RSS headline</title><link>https://example.org/</link></item>");
+        cache.write("<rss><channel>" + item.repeated(i+1) + "</channel></rss>");
+    }
+    auto *selector = popup.findChild<QComboBox *>("calendarNewsSource");
+    CHECK(selector);
+    popup.setNewsSources(true, "es_AR", false, feeds);
+    CHECK(selector->count() == 1 && selector->isHidden());
+    popup.setNewsSources(true, "es_AR", true, feeds);
+    CHECK(selector->count() == 3);
+    selector->setCurrentIndex(1);
+    CHECK(popup.newsCount() == 1);
+    selector->setCurrentIndex(2);
+    CHECK(popup.newsCount() == 2);
+    popup.setNewsSources(false, "es_AR", true, feeds);
+    CHECK(selector->count() == 2 && popup.newsCount() == 2);
+    popup.setNewsSources(false, "es_AR", false, feeds);
+    CHECK(selector->count() == 0 && popup.newsCount() == 0);
 
     // dev29: notifications inside the popup; no service here, so it says so.
     auto *list = popup.notificationList();

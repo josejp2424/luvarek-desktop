@@ -2,10 +2,10 @@
   "format": 2,
   "id": "aquarelle-dyno",
   "name": "Aquarelle Dyno",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Essora Project",
   "license": "GPL-3.0-only",
-  "description": "Dark colours inspired by the Aquarelle Dyno window decoration; buttons on the left as in the original.",
+  "description": "Dark colours and the Aquarelle decoration inspired by Aquarelle Dyno; buttons on the left as in the original.",
   "colors": {
     "Window": "#27292b",
     "WindowText": "#fcfcfc",
@@ -30,7 +30,8 @@
     "DisabledText": "#7c7d7f"
   },
   "decoration": {
-    "buttons": "left"
+    "buttons": "left",
+    "style": "aquarelle"
   },
   "menu": {
     "name": "Aquarelle Dyno",
@@ -67,7 +68,7 @@
   },
   "translations": {
     "es": {
-      "description": "Colores oscuros inspirados en la decoración de ventanas Aquarelle Dyno; botones a la izquierda como en el original."
+      "description": "Colores oscuros y la decoración Aquarelle inspirados en Aquarelle Dyno; botones a la izquierda como en el original."
     }
   }
 }

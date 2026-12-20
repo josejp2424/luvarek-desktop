@@ -4,12 +4,40 @@
 <context>
     <name>Luvarek</name>
     <message>
+        <source>
+
+It belongs to another user: administrator authorization will be requested.</source>
+        <translation>
+
+تعود لمستخدم آخر: سيُطلب تفويض المسؤول.</translation>
+    </message>
+    <message>
+        <source>
+
+SIGKILL gives the process no chance to save data or clean up. Use it only if SIGTERM did not work.</source>
+        <translation>
+
+SIGKILL لا تمنح العملية فرصة لحفظ البيانات أو التنظيف. استخدمها فقط إذا لم تنجح SIGTERM.</translation>
+    </message>
+    <message>
+        <source>
+
+This is a system process: ending it may leave the session unstable.</source>
+        <translation>
+
+هذه عملية نظام: إنهاؤها قد يجعل الجلسة غير مستقرة.</translation>
+    </message>
+    <message>
         <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
         <translation>  (ليست GPL-3: لا يمكن أن تدخل كتالوج Luvarek)</translation>
     </message>
     <message>
         <source>  (recommended)</source>
         <translation>  (موصى به)</translation>
+    </message>
+    <message>
+        <source> (limits unavailable)</source>
+        <translation> (الحدود غير متاحة)</translation>
     </message>
     <message>
         <source> (not installed)</source>
@@ -44,6 +72,14 @@
         <translation>تم تطبيق %1. يتغير Luvarek وبرامج Qt الآن؛ وبرامج GTK عند إعادة تشغيلها (ثبّت xsettingsd لتتغير هي أيضًا فورًا).</translation>
     </message>
     <message>
+        <source>%1 bytes</source>
+        <translation>%1 بايت</translation>
+    </message>
+    <message>
+        <source>%1 h (≈ %2 days)</source>
+        <translation>%1 ساعة (≈ %2 يومًا)</translation>
+    </message>
+    <message>
         <source>%1 is not installed</source>
         <translation>%1 غير مثبّت</translation>
     </message>
@@ -56,16 +92,60 @@
         <translation>متبقٍ %1</translation>
     </message>
     <message>
+        <source>%1 link CRC errors (usually a cable or connector)</source>
+        <translation>%1 أخطاء CRC في الوصلة (غالبًا بسبب الكبل أو الموصل)</translation>
+    </message>
+    <message>
+        <source>%1 media or data integrity errors</source>
+        <translation>%1 من أخطاء الوسائط أو سلامة البيانات</translation>
+    </message>
+    <message>
         <source>%1 min</source>
         <translation>%1 د</translation>
+    </message>
+    <message>
+        <source>%1 reallocated sectors: the drive is remapping damaged areas</source>
+        <translation>%1 قطاعًا معاد تخصيصه: القرص يعيد تعيين مناطق تالفة</translation>
+    </message>
+    <message>
+        <source>%1 reported uncorrectable errors</source>
+        <translation>%1 أخطاء غير قابلة للتصحيح تم الإبلاغ عنها</translation>
+    </message>
+    <message>
+        <source>%1 sectors pending reallocation</source>
+        <translation>%1 قطاعًا بانتظار إعادة التخصيص</translation>
+    </message>
+    <message>
+        <source>%1 sent to process %2</source>
+        <translation>تم إرسال %1 إلى العملية %2</translation>
+    </message>
+    <message>
+        <source>%1 uncorrectable offline sectors</source>
+        <translation>%1 قطاعًا غير قابل للتصحيح (دون اتصال)</translation>
     </message>
     <message>
         <source>%1 until full</source>
         <translation>%1 حتى الامتلاء</translation>
     </message>
     <message>
+        <source>%1 was not found</source>
+        <translation>لم يُعثر على %1</translation>
+    </message>
+    <message>
+        <source>%1 · %2 compressed to %3 (%4:1) · actual RAM used: %5</source>
+        <translation>%1 · %2 مضغوطة إلى %3 (%4:1) · ذاكرة RAM الفعلية المستخدمة: %5</translation>
+    </message>
+    <message>
+        <source>%1 · empty for now</source>
+        <translation>%1 · فارغ حاليًا</translation>
+    </message>
+    <message>
         <source>%1% left. Connect the charger.</source>
         <translation>متبقٍ %1%. وصّل الشاحن.</translation>
+    </message>
+    <message>
+        <source>%1% life</source>
+        <translation>العمر المتبقي %1%</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -88,6 +168,18 @@
         <translation>(الألوان الحالية مأخوذة من سمة GPL-3.0-only، لذا هذه أيضًا كذلك)</translation>
     </message>
     <message>
+        <source>100 − percentage used (ATA Device Statistics)</source>
+        <translation>100 − النسبة المستخدمة (إحصاءات جهاز ATA)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (NVMe)</source>
+        <translation>100 − النسبة المستخدمة (NVMe)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (SCSI)</source>
+        <translation>100 − النسبة المستخدمة (SCSI)</translation>
+    </message>
+    <message>
         <source>3 updates available</source>
         <translation>تتوفر 3 تحديثات</translation>
     </message>
@@ -100,8 +192,16 @@
         <translation>90° إلى اليمين</translation>
     </message>
     <message>
+        <source>A decoration draws the title bar and its buttons, the same with or without the compositor. Choosing one also puts its buttons on the side it was designed for; the switch above can still move them.</source>
+        <translation>ترسم الزخرفة شريط العنوان وأزراره، بالشكل نفسه مع المركّب أو بدونه. واختيارها يضع أزرارها أيضًا في الجهة التي صُممت لها؛ ويظل بإمكان المفتاح أعلاه نقلها.</translation>
+    </message>
+    <message>
         <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
         <translation>تغيّر السمة الشاملة كل شيء دفعة واحدة: الألوان (Qt وسمة GTK3 مطابقة)، وإطارات النوافذ، والقائمة، والأيقونات، والمؤشر، والإشعارات. السمات المصنوعة بـ Luvarek مرخّصة بـ GPL-3 ويمكن مشاركتها كملفات ‎.luvarek-theme.</translation>
+    </message>
+    <message>
+        <source>A healthy SMART status does not guarantee the disk will not fail.</source>
+        <translation>حالة SMART السليمة لا تضمن عدم تعطل القرص.</translation>
     </message>
     <message>
         <source>A launcher needs a command.</source>
@@ -118,6 +218,10 @@
     <message>
         <source>About LUVAREK</source>
         <translation>حول LUVAREK</translation>
+    </message>
+    <message>
+        <source>Acting on process 1 (init) is not allowed</source>
+        <translation>لا يُسمح بالتصرف في العملية 1 (init)</translation>
     </message>
     <message>
         <source>Action</source>
@@ -142,6 +246,10 @@
     <message>
         <source>Add to panel</source>
         <translation>إضافة إلى اللوحة</translation>
+    </message>
+    <message>
+        <source>Administrator permissions are needed to read SMART</source>
+        <translation>يلزم إذن المسؤول لقراءة SMART</translation>
     </message>
     <message>
         <source>After</source>
@@ -184,8 +292,24 @@
         <translation>دائمًا</translation>
     </message>
     <message>
+        <source>Always visible</source>
+        <translation>مرئي دائمًا</translation>
+    </message>
+    <message>
         <source>An independent desktop environment</source>
         <translation>بيئة سطح مكتب مستقلة</translation>
+    </message>
+    <message>
+        <source>Animate icons (needs the compositor, XRender or OpenGL)</source>
+        <translation>تحريك الأيقونات (يتطلب المركّب، XRender أو OpenGL)</translation>
+    </message>
+    <message>
+        <source>Animation duration</source>
+        <translation>مدة الحركة</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>الحركات</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -224,16 +348,52 @@
         <translation>تطبيق وإرسال إشعار تجريبي</translation>
     </message>
     <message>
+        <source>Apply theme wallpaper</source>
+        <translation>تطبيق خلفية السمة</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>قوس</translation>
+    </message>
+    <message>
+        <source>Architecture</source>
+        <translation>البنية</translation>
+    </message>
+    <message>
         <source>As the scale (sharp)</source>
         <translation>مثل المقياس (حاد)</translation>
+    </message>
+    <message>
+        <source>Asks the process to end cleanly (Delete key)</source>
+        <translation>يطلب من العملية الإنهاء بسلاسة (مفتاح Delete)</translation>
     </message>
     <message>
         <source>At least one screen has to stay on.</source>
         <translation>يجب أن تبقى شاشة واحدة على الأقل مشغّلة.</translation>
     </message>
     <message>
+        <source>Attribute</source>
+        <translation>السمة</translation>
+    </message>
+    <message>
+        <source>attribute %1 %2 (normalized value)</source>
+        <translation>السمة %1 %2 (قيمة معيارية)</translation>
+    </message>
+    <message>
+        <source>Attribute %1 fell below its threshold in the past</source>
+        <translation>انخفضت السمة %1 عن حدّها في الماضي</translation>
+    </message>
+    <message>
+        <source>Attribute %1 is failing now</source>
+        <translation>السمة %1 تفشل حاليًا</translation>
+    </message>
+    <message>
         <source>Audio mixer</source>
         <translation>مازج الصوت</translation>
+    </message>
+    <message>
+        <source>Aura intensity</source>
+        <translation>شدة Aura</translation>
     </message>
     <message>
         <source>Authenticate</source>
@@ -269,8 +429,20 @@
         <translation>تلقائي: xsecurelock أو i3lock أو slock</translation>
     </message>
     <message>
+        <source>Automatically when the pointer leaves</source>
+        <translation>تلقائيًا عند مغادرة المؤشر</translation>
+    </message>
+    <message>
         <source>Autostart</source>
         <translation>التشغيل التلقائي</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>متاح</translation>
+    </message>
+    <message>
+        <source>Available spare</source>
+        <translation>الاحتياطي المتاح</translation>
     </message>
     <message>
         <source>Back</source>
@@ -283,6 +455,18 @@
     <message>
         <source>Background</source>
         <translation>الخلفية</translation>
+    </message>
+    <message>
+        <source>Background and frame</source>
+        <translation>الخلفية والإطار</translation>
+    </message>
+    <message>
+        <source>Background only</source>
+        <translation>الخلفية فقط</translation>
+    </message>
+    <message>
+        <source>Background opacity</source>
+        <translation>عتامة الخلفية</translation>
     </message>
     <message>
         <source>Based on: </source>
@@ -321,12 +505,20 @@
         <translation>أسفل اليمين</translation>
     </message>
     <message>
+        <source>Bounce</source>
+        <translation>الارتداد</translation>
+    </message>
+    <message>
         <source>Bright</source>
         <translation>فاتح</translation>
     </message>
     <message>
         <source>Browse</source>
         <translation>استعراض</translation>
+    </message>
+    <message>
+        <source>Browse categories with arrows or the mouse wheel.</source>
+        <translation>تصفح الفئات بالأسهم أو عجلة الفأرة.</translation>
     </message>
     <message>
         <source>buttons on the left</source>
@@ -339,6 +531,10 @@
     <message>
         <source>By schedule</source>
         <translation>حسب جدول زمني</translation>
+    </message>
+    <message>
+        <source>Cache + buffers</source>
+        <translation>الذاكرة المؤقتة + المخازن</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -361,6 +557,14 @@
         <translation>وضع الالتقاط</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>الفئات</translation>
+    </message>
+    <message>
+        <source>Category layout</source>
+        <translation>تخطيط الفئات</translation>
+    </message>
+    <message>
         <source>Center</source>
         <translation>وسط</translation>
     </message>
@@ -371,6 +575,14 @@
     <message>
         <source>charging</source>
         <translation>قيد الشحن</translation>
+    </message>
+    <message>
+        <source>Choose a feed in the calendar. RSS is disabled by default; selected feeds are cached for offline reading.</source>
+        <translation>اختر موجزًا في التقويم. تكون RSS معطلة افتراضيًا؛ وتُحفظ الموجزات المحددة للقراءة دون اتصال.</translation>
+    </message>
+    <message>
+        <source>Choose file</source>
+        <translation>اختيار ملف</translation>
     </message>
     <message>
         <source>Choose file…</source>
@@ -401,8 +613,16 @@
         <translation>اختيار…</translation>
     </message>
     <message>
+        <source>Circular indicators</source>
+        <translation>مؤشرات دائرية</translation>
+    </message>
+    <message>
         <source>City</source>
         <translation>المدينة</translation>
+    </message>
+    <message>
+        <source>Classic panel</source>
+        <translation>اللوحة الكلاسيكية</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -461,8 +681,20 @@
         <translation>إغلاق الكل</translation>
     </message>
     <message>
+        <source>Close category popups</source>
+        <translation>إغلاق قوائم الفئات</translation>
+    </message>
+    <message>
+        <source>Close delay</source>
+        <translation>مهلة الإغلاق</translation>
+    </message>
+    <message>
         <source>Close window</source>
         <translation>إغلاق النافذة</translation>
+    </message>
+    <message>
+        <source>Closing animation</source>
+        <translation>حركة الإغلاق</translation>
     </message>
     <message>
         <source>Colours and GTK</source>
@@ -475,6 +707,14 @@
     <message>
         <source>Command shortcut</source>
         <translation>اختصار لأمر</translation>
+    </message>
+    <message>
+        <source>Complete Dock</source>
+        <translation>شريط كامل</translation>
+    </message>
+    <message>
+        <source>Compositor</source>
+        <translation>المركّب</translation>
     </message>
     <message>
         <source>Configure panel</source>
@@ -493,8 +733,16 @@
         <translation>أبرد</translation>
     </message>
     <message>
+        <source>Copied to clipboard</source>
+        <translation>نُسخ إلى الحافظة</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Cores: %1 · Threads: %2</source>
+        <translation>الأنوية: %1 · الخيوط: %2</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -521,6 +769,10 @@
         <translation>تعذّر حذف سجل الحافظة</translation>
     </message>
     <message>
+        <source>Could not determine the physical disk</source>
+        <translation>تعذّر تحديد القرص الفعلي</translation>
+    </message>
+    <message>
         <source>Could not find the system audio source</source>
         <translation>تعذر العثور على مصدر صوت النظام</translation>
     </message>
@@ -531,6 +783,10 @@
     <message>
         <source>Could not open screenshot folder</source>
         <translation>تعذّر فتح مجلد لقطات الشاشة</translation>
+    </message>
+    <message>
+        <source>Could not read SMART (authorization cancelled?) %1</source>
+        <translation>تعذّرت قراءة SMART (هل أُلغي التفويض؟) %1</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -565,12 +821,36 @@
         <translation>تعذر حفظ التسجيل</translation>
     </message>
     <message>
+        <source>Could not send %1 to process %2 (authorization cancelled?) %3</source>
+        <translation>تعذّر إرسال %1 إلى العملية %2 (أُلغي التفويض؟) %3</translation>
+    </message>
+    <message>
+        <source>Could not send %1 to process %2: %3</source>
+        <translation>تعذّر إرسال %1 إلى العملية %2: %3</translation>
+    </message>
+    <message>
         <source>CPU and memory</source>
         <translation>المعالج والذاكرة</translation>
     </message>
     <message>
+        <source>CPU frequency unavailable</source>
+        <translation>تردد المعالج غير متاح</translation>
+    </message>
+    <message>
+        <source>CPU frequency: %1 MHz</source>
+        <translation>تردد المعالج: %1 ميغاهرتز</translation>
+    </message>
+    <message>
         <source>CPU monitor</source>
         <translation>مراقب المعالج</translation>
+    </message>
+    <message>
+        <source>CPU temperature</source>
+        <translation>درجة حرارة المعالج</translation>
+    </message>
+    <message>
+        <source>CPU usage history</source>
+        <translation>سجل استخدام المعالج</translation>
     </message>
     <message>
         <source>CPU: %1 %</source>
@@ -583,6 +863,18 @@
     <message>
         <source>Create from my desktop…</source>
         <translation>إنشاء من سطح مكتبي…</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>حرج</translation>
+    </message>
+    <message>
+        <source>Critical space</source>
+        <translation>مساحة حرجة</translation>
+    </message>
+    <message>
+        <source>Critical warning</source>
+        <translation>تحذير حرج</translation>
     </message>
     <message>
         <source>Current desktop wallpaper</source>
@@ -625,6 +917,10 @@
         <translation>التاريخ تحت الساعة</translation>
     </message>
     <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
         <source>Default cursor (default)</source>
         <translation>المؤشر الافتراضي (default)</translation>
     </message>
@@ -657,16 +953,68 @@
         <translation>سطح المكتب %1</translation>
     </message>
     <message>
+        <source>Desktop mode</source>
+        <translation>وضع سطح المكتب</translation>
+    </message>
+    <message>
         <source>Desktop Settings</source>
         <translation>إعدادات سطح المكتب</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>التفاصيل</translation>
     </message>
     <message>
         <source>Detect screens</source>
         <translation>اكتشاف الشاشات</translation>
     </message>
     <message>
+        <source>Device</source>
+        <translation>الجهاز</translation>
+    </message>
+    <message>
         <source>Dimensions and position</source>
         <translation>الأبعاد والموضع</translation>
+    </message>
+    <message>
+        <source>Direct full-screen display</source>
+        <translation>ملء الشاشة دون تركيب</translation>
+    </message>
+    <message>
+        <source>Disk</source>
+        <translation>القرص</translation>
+    </message>
+    <message>
+        <source>disk %1 (%2)</source>
+        <translation>القرص %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Disk activity</source>
+        <translation>نشاط القرص</translation>
+    </message>
+    <message>
+        <source>Disk details</source>
+        <translation>تفاصيل القرص</translation>
+    </message>
+    <message>
+        <source>Disk health is read with luvarek-smart, Luvarek&apos;s own library: no smartctl or hdsentinel.</source>
+        <translation>تُقرأ صحة الأقراص بمكتبة luvarek-smart الخاصة بـ Luvarek: بلا smartctl أو hdsentinel.</translation>
+    </message>
+    <message>
+        <source>Disk health, memory, swap/zram and process monitor for Luvarek.</source>
+        <translation>مراقب صحة الأقراص والذاكرة وswap/zram والعمليات لـ Luvarek.</translation>
+    </message>
+    <message>
+        <source>Disk status</source>
+        <translation>حالة القرص</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation>الأقراص</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>التوزيعة</translation>
     </message>
     <message>
         <source>Do not disturb</source>
@@ -689,6 +1037,18 @@
         <translation>عدم فعل أي شيء</translation>
     </message>
     <message>
+        <source>Dock only</source>
+        <translation>شريط التطبيقات فقط</translation>
+    </message>
+    <message>
+        <source>Dock overflow</source>
+        <translation>فائض عناصر الشريط</translation>
+    </message>
+    <message>
+        <source>Dock presentation</source>
+        <translation>تخطيط الشريط</translation>
+    </message>
+    <message>
         <source>Documents</source>
         <translation>المستندات</translation>
     </message>
@@ -697,8 +1057,20 @@
         <translation>المستندات — ROX</translation>
     </message>
     <message>
+        <source>does not wear an SSD</source>
+        <translation>لا يُبلي قرص SSD</translation>
+    </message>
+    <message>
+        <source>Donate</source>
+        <translation>تبرّع</translation>
+    </message>
+    <message>
         <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
         <translation>انقر نقرًا مزدوجًا على اختصار لتغييره. تعمل التغييرات بمجرد الضغط على «تطبيق»، دون تسجيل الخروج.</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>التنزيل</translation>
     </message>
     <message>
         <source>Downloads</source>
@@ -709,8 +1081,24 @@
         <translation>اسحب الشاشات لترتيبها. يتذكر Luvarek الإعداد لكل مجموعة من الشاشات ويطبّقه عند توصيلها مرة أخرى.</translation>
     </message>
     <message>
+        <source>Drag to rotate, release to select, Escape to cancel. Unvisited workspaces show the wallpaper.</source>
+        <translation>اسحب للتدوير وأفلت للاختيار واضغط على Esc للإلغاء. تعرض مساحات العمل غير المُزارة خلفية سطح المكتب.</translation>
+    </message>
+    <message>
         <source>Drag to select an area · Esc cancels</source>
         <translation>اسحب لتحديد منطقة · Esc للإلغاء</translation>
+    </message>
+    <message>
+        <source>Drives</source>
+        <translation>الوحدات</translation>
+    </message>
+    <message>
+        <source>Drop floating icons with gravity and bounce. Without animation, show two rows.</source>
+        <translation>إسقاط الأيقونات العائمة مع الجاذبية والارتداد. دون حركة، اعرض صفين.</translation>
+    </message>
+    <message>
+        <source>Dust</source>
+        <translation>غبار</translation>
     </message>
     <message>
         <source>e.g. es,us — empty: keep the system&apos;s layout</source>
@@ -741,6 +1129,18 @@
         <translation>المحرر</translation>
     </message>
     <message>
+        <source>Effect compatibility</source>
+        <translation>توافق التأثيرات</translation>
+    </message>
+    <message>
+        <source>Elastic strength</source>
+        <translation>قوة المرونة</translation>
+    </message>
+    <message>
+        <source>eMMC life time estimate</source>
+        <translation>تقدير عمر eMMC</translation>
+    </message>
+    <message>
         <source>Empty: just NEWS</source>
         <translation>فارغ: NEWS فقط</translation>
     </message>
@@ -753,8 +1153,30 @@
         <translation>تفعيل مدخلات XDG أو تعطيلها لتسجيل الدخول التالي. لا تُعدَّل ملفات النظام.</translation>
     </message>
     <message>
+        <source>Enable RSS news</source>
+        <translation>تمكين أخبار RSS</translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Enabling %1 requires disabling or resetting these options:
+%2
+
+Continue?</source>
+        <translation>يتطلب تفعيل %1 تعطيل هذه الخيارات أو إعادة ضبطها:
+%2
+
+هل تريد المتابعة؟</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>إنهاء</translation>
+    </message>
+    <message>
+        <source>End (SIGTERM)</source>
+        <translation>إنهاء (SIGTERM)</translation>
     </message>
     <message>
         <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
@@ -769,6 +1191,10 @@
         <translation>أدخل البرنامج ومعاملاته:</translation>
     </message>
     <message>
+        <source>Enter a valid HTTP or HTTPS RSS URL.</source>
+        <translation>أدخل عنوان RSS صالحًا باستخدام HTTP أو HTTPS.</translation>
+    </message>
+    <message>
         <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
         <translation>Enter أو نقر: نسخ · Ctrl+P: تثبيت · Delete: إزالة</translation>
     </message>
@@ -777,8 +1203,20 @@
         <translation>عدد عناصر السجل</translation>
     </message>
     <message>
+        <source>Error log entries</source>
+        <translation>إدخالات سجل الأخطاء</translation>
+    </message>
+    <message>
         <source>Essora</source>
         <translation>Essora</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>تقديري</translation>
+    </message>
+    <message>
+        <source>Estimated remaining lifetime</source>
+        <translation>العمر المتبقي المقدّر</translation>
     </message>
     <message>
         <source>Export the theme</source>
@@ -801,8 +1239,20 @@
         <translation>مدّ سطح المكتب إليها</translation>
     </message>
     <message>
+        <source>Fade</source>
+        <translation>تلاشٍ</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>مروحة</translation>
+    </message>
+    <message>
         <source>Favorites</source>
         <translation>المفضلة</translation>
+    </message>
+    <message>
+        <source>file</source>
+        <translation>ملف</translation>
     </message>
     <message>
         <source>File name</source>
@@ -811,6 +1261,18 @@
     <message>
         <source>Files</source>
         <translation>الملفات</translation>
+    </message>
+    <message>
+        <source>Filesystem</source>
+        <translation>نظام الملفات</translation>
+    </message>
+    <message>
+        <source>Filter by name, user or PID…</source>
+        <translation>تصفية بالاسم أو المستخدم أو PID…</translation>
+    </message>
+    <message>
+        <source>Firmware</source>
+        <translation>البرنامج الثابت</translation>
     </message>
     <message>
         <source>Fixed: the window switcher ends when Alt is released.</source>
@@ -823,6 +1285,14 @@
     <message>
         <source>Flexible space</source>
         <translation>مسافة مرنة</translation>
+    </message>
+    <message>
+        <source>Flow duration</source>
+        <translation>مدة Flow</translation>
+    </message>
+    <message>
+        <source>Fold</source>
+        <translation>طي</translation>
     </message>
     <message>
         <source>Folder</source>
@@ -849,8 +1319,24 @@
         <translation>لمحاذاة نافذة اسحبها من شريط العنوان. يشغل الحدان الأيسر والأيمن نصف الشاشة، والزوايا الأربع ربعها، والحد العلوي يكبّر النافذة. يوضح إطار الموضع قبل الإفلات. اسحب النافذة بعيدًا لاستعادتها، أو غيّر حجم الحد المشترك لضبط النوافذ المتجاورة معًا. يبدل Alt+Tab النوافذ، ويعرض Super+D سطح المكتب، وينقل Super+Shift+Left/Right النافذة بين الشاشات.</translation>
     </message>
     <message>
-        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
-        <translation>تسري تغييرات الإطار عند تسجيل الدخول التالي. الزوايا المستديرة والظلال ضمن Picom.</translation>
+        <source>Forces the process to die immediately</source>
+        <translation>يفرض إنهاء العملية فورًا</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Compositor.</source>
+        <translation>تسري تغييرات الإطار عند تسجيل الدخول التالي. الزوايا المستديرة والظلال ضمن المركّب.</translation>
+    </message>
+    <message>
+        <source>Frame color</source>
+        <translation>لون الإطار</translation>
+    </message>
+    <message>
+        <source>Frame only</source>
+        <translation>الإطار فقط</translation>
+    </message>
+    <message>
+        <source>Frame opacity</source>
+        <translation>عتامة الإطار</translation>
     </message>
     <message>
         <source>Frame rate</source>
@@ -861,12 +1347,48 @@
         <translation>عرض الإطار</translation>
     </message>
     <message>
+        <source>Free layout</source>
+        <translation>تخطيط حر</translation>
+    </message>
+    <message>
+        <source>Free space</source>
+        <translation>المساحة الحرة</translation>
+    </message>
+    <message>
+        <source>Free: %1 of %2 (%3%)</source>
+        <translation>المتاح: %1 من %2 (%3%)</translation>
+    </message>
+    <message>
+        <source>Frequency: %1 / %2 MHz (current / maximum)</source>
+        <translation>التردد: %1 / %2 ميغاهرتز (الحالي / الأقصى)</translation>
+    </message>
+    <message>
         <source>From</source>
         <translation>من</translation>
     </message>
     <message>
+        <source>Frost blur radius</source>
+        <translation>نصف قطر تمويه Frost</translation>
+    </message>
+    <message>
+        <source>Frost intensity</source>
+        <translation>شدة Frost</translation>
+    </message>
+    <message>
+        <source>Frost normal window opacity</source>
+        <translation>عتامة النوافذ العادية (Frost)</translation>
+    </message>
+    <message>
+        <source>Frost panel and menu opacity</source>
+        <translation>عتامة اللوحات والقوائم (Frost)</translation>
+    </message>
+    <message>
         <source>fully charged</source>
         <translation>مشحونة بالكامل</translation>
+    </message>
+    <message>
+        <source>Fully transparent</source>
+        <translation>شفاف بالكامل</translation>
     </message>
     <message>
         <source>Global themes</source>
@@ -881,8 +1403,24 @@
         <translation>رجوع</translation>
     </message>
     <message>
+        <source>Good space</source>
+        <translation>مساحة جيدة</translation>
+    </message>
+    <message>
+        <source>Google News</source>
+        <translation>أخبار Google</translation>
+    </message>
+    <message>
         <source>Google News headlines under the calendar</source>
         <translation>عناوين أخبار Google تحت التقويم</translation>
+    </message>
+    <message>
+        <source>Gravity</source>
+        <translation>جاذبية</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>شبكة</translation>
     </message>
     <message>
         <source>GTK animations</source>
@@ -901,8 +1439,52 @@
         <translation>يأخذ وضع GTK3 ألوان السمة عند توفر GTK3. يحتفظ Qt برسم عناصر التحكم الخاص به؛ CSS في GTK ليس نمطًا لـ Qt. ملحق المنصة المتوافق اختياري.</translation>
     </message>
     <message>
-        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
-        <translation>تُنزَّل العناوين من news.google.com فقط عند فتح التقويم، مرة كل 30 دقيقة على الأكثر، وتُحفظ للاستخدام دون اتصال. أطفئ هذا ولن تتصل الساعة بالشبكة.</translation>
+        <source>Hardware critical limit: %1°C</source>
+        <translation>الحد الحرج للعتاد: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware high limit: %1°C</source>
+        <translation>الحد المرتفع للعتاد: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware limits: high %1°C · critical %2°C</source>
+        <translation>حدود العتاد: مرتفع %1°C · حرج %2°C</translation>
+    </message>
+    <message>
+        <source>Hardware sensors</source>
+        <translation>مستشعرات الأجهزة</translation>
+    </message>
+    <message>
+        <source>Hardware temperature limits unavailable</source>
+        <translation>حدود حرارة العتاد غير متاحة</translation>
+    </message>
+    <message>
+        <source>HDD: no wear data</source>
+        <translation>HDD: لا توجد بيانات تآكل</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off to disable Google News.</source>
+        <translation>تُنزّل العناوين من news.google.com عند فتح التقويم، مرة كل 30 دقيقة على الأكثر، وتُحفظ للقراءة دون اتصال. أوقف هذا الخيار لتعطيل أخبار Google.</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>الصحة</translation>
+    </message>
+    <message>
+        <source>health %1%</source>
+        <translation>الصحة %1%</translation>
+    </message>
+    <message>
+        <source>HEALTHY</source>
+        <translation>سليم</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>مخفي</translation>
     </message>
     <message>
         <source>Hidden files</source>
@@ -913,8 +1495,20 @@
         <translation>الإخفاء بعد</translation>
     </message>
     <message>
+        <source>Hide when empty</source>
+        <translation>إخفاء عندما يكون فارغًا</translation>
+    </message>
+    <message>
         <source>High contrast</source>
         <translation>تباين عالٍ</translation>
+    </message>
+    <message>
+        <source>High temperature: %1 °C</source>
+        <translation>درجة حرارة مرتفعة: %1 °C</translation>
+    </message>
+    <message>
+        <source>Hold Alt and press Tab to use Flow; release Alt to select, or Escape to cancel.</source>
+        <translation>اضغط باستمرار على Alt ثم اضغط Tab لاستخدام Flow؛ حرّر Alt للاختيار أو اضغط Escape للإلغاء.</translation>
     </message>
     <message>
         <source>Home</source>
@@ -934,6 +1528,10 @@
         <translation>أيقونات ونص</translation>
     </message>
     <message>
+        <source>Icon magnification</source>
+        <translation>تكبير الأيقونات</translation>
+    </message>
+    <message>
         <source>Icon name or file</source>
         <translation>اسم الأيقونة أو ملفها</translation>
     </message>
@@ -949,6 +1547,14 @@
         <source>Icon only</source>
         <comment>open windows</comment>
         <translation>أيقونات فقط</translation>
+    </message>
+    <message>
+        <source>Icon shape</source>
+        <translation>شكل الأيقونات</translation>
+    </message>
+    <message>
+        <source>Icon spacing</source>
+        <translation>المسافة بين الأيقونات</translation>
     </message>
     <message>
         <source>Icon theme</source>
@@ -991,6 +1597,14 @@
         <translation>الصور (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</translation>
     </message>
     <message>
+        <source>In</source>
+        <translation>وارد</translation>
+    </message>
+    <message>
+        <source>In use (excluding cache)</source>
+        <translation>قيد الاستخدام (دون الذاكرة المؤقتة)</translation>
+    </message>
+    <message>
         <source>Inactive opacity</source>
         <translation>عتامة غير النشطة</translation>
     </message>
@@ -1001,6 +1615,10 @@
     <message>
         <source>Includes: </source>
         <translation>تتضمن: </translation>
+    </message>
+    <message>
+        <source>Independent</source>
+        <translation>مستقل</translation>
     </message>
     <message>
         <source>Install</source>
@@ -1031,8 +1649,24 @@
         <translation>مثبّت: </translation>
     </message>
     <message>
+        <source>Integrated</source>
+        <translation>مدمج</translation>
+    </message>
+    <message>
         <source>Integration</source>
         <translation>التكامل</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit (Ctrl+Alt+left mouse button)</source>
+        <translation>Orbit التفاعلي (Ctrl+Alt+زر الفأرة الأيسر)</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit requires four workspaces. The number will be increased automatically.</source>
+        <translation>يتطلب Orbit التفاعلي أربع مساحات عمل. سيُزاد العدد تلقائيًا.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>الواجهة</translation>
     </message>
     <message>
         <source>Invalid logout background image</source>
@@ -1071,6 +1705,10 @@
         <translation>هل تريد إبقاء إعداد الشاشات هذا؟ العودة خلال %1 ث.</translation>
     </message>
     <message>
+        <source>Kernel</source>
+        <translation>النواة</translation>
+    </message>
+    <message>
         <source>Keyboard</source>
         <translation>لوحة المفاتيح</translation>
     </message>
@@ -1081,6 +1719,14 @@
     <message>
         <source>Keyboard: %1 — click for the next layout</source>
         <translation>لوحة المفاتيح: %1 — انقر للتخطيط التالي</translation>
+    </message>
+    <message>
+        <source>Kill</source>
+        <translation>قتل</translation>
+    </message>
+    <message>
+        <source>Kill (SIGKILL)</source>
+        <translation>إيقاف قسري (SIGKILL)</translation>
     </message>
     <message>
         <source>L — Liberty
@@ -1097,6 +1743,10 @@ A — Autonomy (الاستقلالية)
 R — Respect (الاحترام)
 E — Exploration (الاستكشاف)
 K — Knowledge (المعرفة)</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>اللغة</translation>
     </message>
     <message>
         <source>Languages and future</source>
@@ -1135,6 +1785,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>النصف الأيسر</translation>
     </message>
     <message>
+        <source>Left module</source>
+        <translation>الوحدة اليسرى</translation>
+    </message>
+    <message>
         <source>Left to right, as on the panel. Drag them to change the order.</source>
         <translation>من اليسار إلى اليمين كما على اللوحة. اسحبها لتغيير الترتيب.</translation>
     </message>
@@ -1149,6 +1803,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Licence: </source>
         <translation>الرخصة: </translation>
+    </message>
+    <message>
+        <source>Life remaining</source>
+        <translation>العمر المتبقي</translation>
     </message>
     <message>
         <source>List</source>
@@ -1167,6 +1825,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>القفل قبل الإسباب</translation>
     </message>
     <message>
+        <source>Lock dock</source>
+        <translation>قفل الشريط</translation>
+    </message>
+    <message>
         <source>Lock program</source>
         <translation>برنامج القفل</translation>
     </message>
@@ -1177,6 +1839,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Lock the screen when the computer is idle</source>
         <translation>قفل الشاشة عندما يكون الحاسوب خاملًا</translation>
+    </message>
+    <message>
+        <source>Lock this module</source>
+        <translation>قفل هذه الوحدة</translation>
     </message>
     <message>
         <source>Lock, power &amp; keyboard</source>
@@ -1203,12 +1869,28 @@ K — Knowledge (المعرفة)</translation>
         <translation>مربع حوار تسجيل الخروج</translation>
     </message>
     <message>
+        <source>Logout icon</source>
+        <translation>أيقونة تسجيل الخروج</translation>
+    </message>
+    <message>
+        <source>Low space</source>
+        <translation>مساحة منخفضة</translation>
+    </message>
+    <message>
         <source>Lower values give higher video quality.</source>
         <translation>القيم الأقل تعطي جودة فيديو أعلى.</translation>
     </message>
     <message>
+        <source>Luvarek (built-in)</source>
+        <translation>Luvarek (مدمجة)</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (ألوان السمة)</translation>
+    </message>
+    <message>
+        <source>Luvarek Aura - active window glow</source>
+        <translation>Luvarek Aura - توهج النافذة النشطة</translation>
     </message>
     <message>
         <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
@@ -1217,6 +1899,30 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
         <translation>يعمل LUVAREK حاليًا على X11. لا يتوفر دعم Wayland الأصلي بعد، ويجري النظر فيه للمستقبل. أولويتنا تحسين الاستقرار والأداء وإمكانية الوصول والتخصيص دون فقدان بساطة سطح المكتب.</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust</source>
+        <translation>Luvarek Dust</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust - closing particles</source>
+        <translation>Luvarek Dust - جسيمات عند الإغلاق</translation>
+    </message>
+    <message>
+        <source>Luvarek Elastic - elastic windows</source>
+        <translation>Luvarek Elastic - نوافذ مرنة</translation>
+    </message>
+    <message>
+        <source>Luvarek Flow - 3D window switcher</source>
+        <translation>Luvarek Flow - مبدّل النوافذ ثلاثي الأبعاد</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost</source>
+        <translation>Luvarek Frost</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost - background blur</source>
+        <translation>Luvarek Frost - تمويه الخلفية</translation>
     </message>
     <message>
         <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
@@ -1235,8 +1941,32 @@ K — Knowledge (المعرفة)</translation>
         <translation>يُطور LUVAREK على Essora GNU/Linux لكنه غير مقصور عليها. يُبنى باستخدام Qt 6.4 أو أحدث من /opt/essora/qt6 أو Qt النظام أو مسار مخصص. البنية الحالية X11؛ ويتطلب Wayland الأصلي مؤلف عرض جديدًا وعمل تكامل، دون موعد موعود. الاختبارات والترجمات وإمكانية الوصول والكفاءة وسمات المجتمع اتجاهات مهمة للمشروع.</translation>
     </message>
     <message>
+        <source>Luvarek Motion FX - window animations</source>
+        <translation>Luvarek Motion FX - حركات النوافذ</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit</source>
+        <translation>Luvarek Orbit</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit - 3D workspace transition</source>
+        <translation>Luvarek Orbit - انتقال ثلاثي الأبعاد بين مساحات العمل</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama</source>
+        <translation>Luvarek Panorama</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama - all workspaces</source>
+        <translation>Luvarek Panorama - جميع مساحات العمل</translation>
+    </message>
+    <message>
         <source>Luvarek settings</source>
         <translation>إعدادات Luvarek</translation>
+    </message>
+    <message>
+        <source>Luvarek System Monitor</source>
+        <translation>مراقب نظام Luvarek</translation>
     </message>
     <message>
         <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
@@ -1251,8 +1981,16 @@ K — Knowledge (المعرفة)</translation>
         <translation>&amp;تكبير</translation>
     </message>
     <message>
+        <source>Magic lamp</source>
+        <translation>المصباح السحري</translation>
+    </message>
+    <message>
         <source>Main menu button</source>
         <translation>زر القائمة الرئيسية</translation>
+    </message>
+    <message>
+        <source>Marbles</source>
+        <translation>كرات زجاجية</translation>
     </message>
     <message>
         <source>Maximize</source>
@@ -1261,6 +1999,22 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Maximize / top quarter</source>
         <translation>تكبير / الربع العلوي</translation>
+    </message>
+    <message>
+        <source>Media and data integrity errors</source>
+        <translation>أخطاء الوسائط وسلامة البيانات</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>الذاكرة</translation>
+    </message>
+    <message>
+        <source>Memory details</source>
+        <translation>تفاصيل الذاكرة</translation>
+    </message>
+    <message>
+        <source>Memory usage</source>
+        <translation>استخدام الذاكرة</translation>
     </message>
     <message>
         <source>Menu</source>
@@ -1315,6 +2069,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>تصغير الكل</translation>
     </message>
     <message>
+        <source>Minimizing animation</source>
+        <translation>حركة التصغير</translation>
+    </message>
+    <message>
         <source>Mirror all</source>
         <translation>نسخ الكل</translation>
     </message>
@@ -1327,12 +2085,48 @@ K — Knowledge (المعرفة)</translation>
         <translation>معكوسة أعلى–أسفل</translation>
     </message>
     <message>
+        <source>Model</source>
+        <translation>الطراز</translation>
+    </message>
+    <message>
+        <source>Modular Dock</source>
+        <translation>شريط معياري</translation>
+    </message>
+    <message>
+        <source>Module</source>
+        <translation>الوحدة</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>الوحدات</translation>
+    </message>
+    <message>
         <source>Monitor</source>
         <translation>المراقب</translation>
     </message>
     <message>
         <source>Monitor with the mouse pointer</source>
         <translation>الشاشة التي عليها مؤشر الفأرة</translation>
+    </message>
+    <message>
+        <source>more than %1 days of use</source>
+        <translation>أكثر من %1 يوم استخدام</translation>
+    </message>
+    <message>
+        <source>Motion FX closing style</source>
+        <translation>نمط الإغلاق في Motion FX</translation>
+    </message>
+    <message>
+        <source>Motion FX uses fade on XRender or when shaders are unavailable. Dust takes priority over the fade when closing. Other effects remain available.</source>
+        <translation>يستخدم Motion FX التلاشي مع XRender أو عند عدم توفر المظللات. يحظى Dust بالأولوية على التلاشي عند الإغلاق. تظل التأثيرات الأخرى متاحة.</translation>
+    </message>
+    <message>
+        <source>Motor spin retries: %1</source>
+        <translation>إعادة محاولات دوران المحرك: %1</translation>
+    </message>
+    <message>
+        <source>Mounted on</source>
+        <translation>نقطة التركيب</translation>
     </message>
     <message>
         <source>Move down</source>
@@ -1363,6 +2157,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>كتم</translation>
     </message>
     <message>
+        <source>n/a</source>
+        <translation>غير متاح</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>الاسم</translation>
     </message>
@@ -1375,8 +2173,24 @@ K — Knowledge (المعرفة)</translation>
         <translation>الراوي</translation>
     </message>
     <message>
-        <source>Needs a compositor (Picom).</source>
-        <translation>يحتاج إلى مُركِّب (Picom).</translation>
+        <source>Needs a compositor.</source>
+        <translation>يتطلب مركّبًا.</translation>
+    </message>
+    <message>
+        <source>Needs a dock and animated icons, with the compositor running. Save the settings first.</source>
+        <translation>يتطلب شريط إرساء وأيقونات متحركة مع تشغيل المُركِّب. احفظ الإعدادات أولًا.</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>الشبكة</translation>
+    </message>
+    <message>
+        <source>Network activity</source>
+        <translation>نشاط الشبكة</translation>
+    </message>
+    <message>
+        <source>Network: %1</source>
+        <translation>الشبكة: %1</translation>
     </message>
     <message>
         <source>Never</source>
@@ -1399,6 +2213,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>التالي</translation>
     </message>
     <message>
+        <source>Next categories</source>
+        <translation>الفئات التالية</translation>
+    </message>
+    <message>
         <source>Next workspace</source>
         <translation>مساحة العمل التالية</translation>
     </message>
@@ -1407,8 +2225,24 @@ K — Knowledge (المعرفة)</translation>
         <translation>الضوء الليلي</translation>
     </message>
     <message>
+        <source>no active swap</source>
+        <translation>لا يوجد swap نشط</translation>
+    </message>
+    <message>
         <source>No applications found</source>
         <translation>لا توجد تطبيقات</translation>
+    </message>
+    <message>
+        <source>No disks found.</source>
+        <translation>لم يتم العثور على أقراص.</translation>
+    </message>
+    <message>
+        <source>no flash wear</source>
+        <translation>لا تآكل للذاكرة الفلاش</translation>
+    </message>
+    <message>
+        <source>No gksu, pkexec or sudo available to ask for authorization</source>
+        <translation>لا يتوفر gksu أو pkexec أو sudo لطلب التفويض</translation>
     </message>
     <message>
         <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
@@ -1427,12 +2261,28 @@ K — Knowledge (المعرفة)</translation>
         <translation>لا إشعارات.</translation>
     </message>
     <message>
+        <source>No problems detected by SMART.</source>
+        <translation>لم يكتشف SMART أي مشكلات.</translation>
+    </message>
+    <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>لا يوجد برنامج قفل شاشة مثبّت: ثبّت i3lock أو xsecurelock.</translation>
     </message>
     <message>
         <source>No screenshot yet</source>
         <translation>لا توجد لقطة شاشة بعد</translation>
+    </message>
+    <message>
+        <source>NO SMART DATA</source>
+        <translation>لا توجد بيانات SMART</translation>
+    </message>
+    <message>
+        <source>No SMART data for this disk.</source>
+        <translation>لا توجد بيانات SMART لهذا القرص.</translation>
+    </message>
+    <message>
+        <source>no wear data</source>
+        <translation>لا توجد بيانات تآكل</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1453,6 +2303,14 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Normal</source>
         <translation>عادي</translation>
+    </message>
+    <message>
+        <source>Normal space</source>
+        <translation>مساحة عادية</translation>
+    </message>
+    <message>
+        <source>not mounted</source>
+        <translation>غير مُركَّب</translation>
     </message>
     <message>
         <source>Nothing copied yet.</source>
@@ -1503,12 +2361,28 @@ K — Knowledge (المعرفة)</translation>
         <translation>تشغيل</translation>
     </message>
     <message>
+        <source>on %1 (%2): remaining life %3 %</source>
+        <translation>على %1 (%2): العمر المتبقي %3 %</translation>
+    </message>
+    <message>
+        <source>on %1 (%2): remaining life unknown (read SMART in Disk)</source>
+        <translation>على %1 (%2): العمر المتبقي غير معروف (اقرأ SMART في تبويب القرص)</translation>
+    </message>
+    <message>
+        <source>on %1 (HDD): no wear from writes</source>
+        <translation>على %1 (HDD): لا تآكل بسبب الكتابة</translation>
+    </message>
+    <message>
         <source>On &amp;all desktops</source>
         <translation>على &amp;كل أسطح المكتب</translation>
     </message>
     <message>
         <source>on battery</source>
         <translation>على البطارية</translation>
+    </message>
+    <message>
+        <source>Only by click or Escape</source>
+        <translation>بالنقر أو Escape فقط</translation>
     </message>
     <message>
         <source>Opacity</source>
@@ -1523,12 +2397,24 @@ K — Knowledge (المعرفة)</translation>
         <translation>فتح %1</translation>
     </message>
     <message>
+        <source>Open applications module</source>
+        <translation>وحدة التطبيقات المفتوحة</translation>
+    </message>
+    <message>
         <source>Open autostart folder</source>
         <translation>فتح مجلد التشغيل التلقائي</translation>
     </message>
     <message>
         <source>Open folder</source>
         <translation>فتح المجلد</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>فتح الرابط</translation>
+    </message>
+    <message>
+        <source>Open Panorama with Super+W; drag windows between workspaces.</source>
+        <translation>افتح Panorama باستخدام Super+W؛ واسحب النوافذ بين مساحات العمل.</translation>
     </message>
     <message>
         <source>Open ROX-Filer2-Qt</source>
@@ -1551,12 +2437,32 @@ K — Knowledge (المعرفة)</translation>
         <translation>يُفتح من أيقونة الصوت (نقر بالزر الأيمن أو الزر في نافذتها). فارغ: essora-audio؛ وإن لم يكن مثبّتًا، pavucontrol-qt أو pavucontrol.</translation>
     </message>
     <message>
-        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
-        <translation>ملف Picom التنفيذي اختياري. تبقى النوافذ النشطة معتمة؛ عتامة غير النشطة الافتراضية 100%. بلا تمويه ولا حركات.</translation>
+        <source>OpenGL (experimental)</source>
+        <translation>OpenGL (تجريبي)</translation>
+    </message>
+    <message>
+        <source>Opening animation</source>
+        <translation>حركة الفتح</translation>
     </message>
     <message>
         <source>Optional voice engine</source>
         <translation>محرك صوت اختياري</translation>
+    </message>
+    <message>
+        <source>Orbit duration</source>
+        <translation>مدة Orbit</translation>
+    </message>
+    <message>
+        <source>Orbit mouse sensitivity</source>
+        <translation>حساسية الفأرة في Orbit</translation>
+    </message>
+    <message>
+        <source>Orbit requires OpenGL and at least two workspaces. Interactive Orbit automatically expands to four if needed.</source>
+        <translation>يتطلب Orbit تقنية OpenGL ومساحتي عمل على الأقل. يزيد Orbit التفاعلي العدد تلقائيًا إلى أربع عند الحاجة.</translation>
+    </message>
+    <message>
+        <source>Original icons</source>
+        <translation>الأيقونات الأصلية</translation>
     </message>
     <message>
         <source>Original Luvarek background</source>
@@ -1565,6 +2471,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
         <translation>هدفنا سطح مكتب GNU/Linux حديث وخفيف وقابل للتخصيص، مبني باستخدام C++20 وQt6 وXCB. وهو مصمم لـ Essora وتوزيعات أخرى، دون الحاجة إلى KDE Frameworks أو systemd.</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>صادر</translation>
     </message>
     <message>
         <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
@@ -1583,12 +2493,24 @@ K — Knowledge (المعرفة)</translation>
         <translation>صيغة الإخراج</translation>
     </message>
     <message>
+        <source>Overall SMART: FAILED. The drive predicts a failure; back up your data now</source>
+        <translation>SMART العام: فشل. القرص يتنبأ بعطل؛ انسخ بياناتك احتياطيًا الآن</translation>
+    </message>
+    <message>
         <source>Overview of windows and desktops</source>
         <translation>نظرة عامة على النوافذ وأسطح المكتب</translation>
     </message>
     <message>
         <source>Panel</source>
         <translation>اللوحة</translation>
+    </message>
+    <message>
+        <source>Panel and dock</source>
+        <translation>اللوحة وشريط التطبيقات</translation>
+    </message>
+    <message>
+        <source>Panel dimensions and position are set on the Panel settings page.</source>
+        <translation>يتم تحديد أبعاد اللوحة وموضعها في صفحة إعدادات اللوحة.</translation>
     </message>
     <message>
         <source>Panel height</source>
@@ -1615,6 +2537,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>لوحة على كل شاشة</translation>
     </message>
     <message>
+        <source>Panel only</source>
+        <translation>اللوحة فقط</translation>
+    </message>
+    <message>
         <source>Panel pieces</source>
         <translation>قطع اللوحة</translation>
     </message>
@@ -1623,8 +2549,48 @@ K — Knowledge (المعرفة)</translation>
         <translation>إعدادات اللوحة</translation>
     </message>
     <message>
+        <source>Panel style, position, height and icon sizes, if provided by the theme.</source>
+        <translation>نمط اللوحة وموضعها وارتفاعها وأحجام الأيقونات، إذا كانت السمة توفرها.</translation>
+    </message>
+    <message>
+        <source>Panel theme</source>
+        <translation>سمة اللوحة</translation>
+    </message>
+    <message>
         <source>Panel width</source>
         <translation>عرض اللوحة</translation>
+    </message>
+    <message>
+        <source>Panorama duration</source>
+        <translation>مدة Panorama</translation>
+    </message>
+    <message>
+        <source>Particle count</source>
+        <translation>عدد الجسيمات</translation>
+    </message>
+    <message>
+        <source>Particle duration</source>
+        <translation>مدة الجسيمات</translation>
+    </message>
+    <message>
+        <source>Particle size</source>
+        <translation>حجم الجسيمات</translation>
+    </message>
+    <message>
+        <source>Particle speed</source>
+        <translation>سرعة الجسيمات</translation>
+    </message>
+    <message>
+        <source>Particle style</source>
+        <translation>نمط الجسيمات</translation>
+    </message>
+    <message>
+        <source>partition</source>
+        <translation>قسم</translation>
+    </message>
+    <message>
+        <source>Partitions and free space</source>
+        <translation>الأقسام والمساحة الحرة</translation>
     </message>
     <message>
         <source>Password</source>
@@ -1637,6 +2603,18 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Pausing recording</source>
         <translation>جارٍ إيقاف التسجيل مؤقتًا</translation>
+    </message>
+    <message>
+        <source>PayPal (open in browser)</source>
+        <translation>PayPal (فتح في المتصفح)</translation>
+    </message>
+    <message>
+        <source>PayPal QR</source>
+        <translation>رمز QR لـ PayPal</translation>
+    </message>
+    <message>
+        <source>Percentage used</source>
+        <translation>النسبة المستخدمة</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -1655,6 +2633,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>المشغّلات المثبّتة تعرض نوافذها</translation>
     </message>
     <message>
+        <source>Pixel</source>
+        <translation>بكسل</translation>
+    </message>
+    <message>
         <source>Places</source>
         <translation>الأماكن</translation>
     </message>
@@ -1667,6 +2649,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>تشغيل التسجيل</translation>
     </message>
     <message>
+        <source>Plays Genesis with the saved settings.</source>
+        <translation>يشغّل Genesis بالإعدادات المحفوظة.</translation>
+    </message>
+    <message>
         <source>Please wait…</source>
         <translation>يرجى الانتظار…</translation>
     </message>
@@ -1675,16 +2661,24 @@ K — Knowledge (المعرفة)</translation>
         <translation>الموضع</translation>
     </message>
     <message>
-        <source>Position, height and icon size of the panel, if the theme has them.</source>
-        <translation>موضع اللوحة وارتفاعها وحجم أيقوناتها، إن كانت السمة تحتويها.</translation>
-    </message>
-    <message>
         <source>Power</source>
         <translation>الطاقة</translation>
     </message>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>إجراءات الطاقة معطلة في جلسة الاختبار.</translation>
+    </message>
+    <message>
+        <source>Power cycles</source>
+        <translation>دورات التشغيل</translation>
+    </message>
+    <message>
+        <source>Power-on hours</source>
+        <translation>ساعات التشغيل</translation>
+    </message>
+    <message>
+        <source>Power-on time</source>
+        <translation>مدة التشغيل</translation>
     </message>
     <message>
         <source>Preparing recording</source>
@@ -1699,12 +2693,30 @@ K — Knowledge (المعرفة)</translation>
         <translation>اضغط تركيبة المفاتيح؛ مفتاح Super وحده يُحتسب أيضًا. Esc للإلغاء.</translation>
     </message>
     <message>
+        <source>Press “Read SMART” to check the status (asks for administrator permissions).</source>
+        <translation>اضغط «قراءة SMART» للتحقق من الحالة (يطلب صلاحيات المسؤول).</translation>
+    </message>
+    <message>
         <source>Preview</source>
         <translation>معاينة</translation>
     </message>
     <message>
+        <source>Preview Genesis</source>
+        <translation>معاينة Genesis</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>السابق</translation>
+    </message>
+    <message>
+        <source>Previous categories</source>
+        <translation>الفئات السابقة</translation>
+    </message>
+    <message>
+        <source>Previous settings contained incompatible effects. Orbit and Dust were kept when possible. These options were disabled or reset:
+%1</source>
+        <translation>احتوت الإعدادات السابقة على تأثيرات غير متوافقة. تم الإبقاء على Orbit وDust عند الإمكان. تم تعطيل هذه الخيارات أو إعادة ضبطها:
+%1</translation>
     </message>
     <message>
         <source>Previous workspace</source>
@@ -1725,6 +2737,24 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
         <translation>Print — الشاشة كاملة · Alt+Print — النافذة النشطة · Shift+Print — اختيار منطقة. تُنسخ الصورة أيضًا إلى الحافظة.</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>الأولوية</translation>
+    </message>
+    <message>
+        <source>Process: %1
+User: %2</source>
+        <translation>العملية: %1
+المستخدم: %2</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>العمليات</translation>
+    </message>
+    <message>
+        <source>Processor: %1</source>
+        <translation>المعالج: %1</translation>
     </message>
     <message>
         <source>Program</source>
@@ -1751,8 +2781,52 @@ K — Knowledge (المعرفة)</translation>
         <translation>سمة Qt</translation>
     </message>
     <message>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <source>RAM memory</source>
+        <translation>ذاكرة RAM</translation>
+    </message>
+    <message>
+        <source>Raw</source>
+        <translation>الخام</translation>
+    </message>
+    <message>
         <source>Re&amp;size</source>
         <translation>تغيير ال&amp;حجم</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>قراءة</translation>
+    </message>
+    <message>
+        <source>Read (total)</source>
+        <translation>المقروء (الإجمالي)</translation>
+    </message>
+    <message>
+        <source>Read SMART</source>
+        <translation>قراءة SMART</translation>
+    </message>
+    <message>
+        <source>read SMART in Disk</source>
+        <translation>اقرأ SMART في تبويب القرص</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>للقراءة فقط</translation>
+    </message>
+    <message>
+        <source>Reads the SMART status with administrator privileges</source>
+        <translation>يقرأ حالة SMART بصلاحيات المسؤول</translation>
+    </message>
+    <message>
+        <source>Received</source>
+        <translation>المستلم</translation>
+    </message>
+    <message>
+        <source>Recent CPU and temperature history</source>
+        <translation>السجل الحديث للمعالج والحرارة</translation>
     </message>
     <message>
         <source>Recent notifications</source>
@@ -1819,6 +2893,22 @@ K — Knowledge (المعرفة)</translation>
         <translation>معدل التحديث</translation>
     </message>
     <message>
+        <source>remaining</source>
+        <translation>متبقية</translation>
+    </message>
+    <message>
+        <source>remaining life</source>
+        <translation>العمر المتبقي</translation>
+    </message>
+    <message>
+        <source>Remaining life is low: %1 %</source>
+        <translation>العمر المتبقي منخفض: %1 %</translation>
+    </message>
+    <message>
+        <source>Remaining life is very low: %1 %</source>
+        <translation>العمر المتبقي منخفض جدًا: %1 %</translation>
+    </message>
+    <message>
         <source>Remove</source>
         <translation>إزالة</translation>
     </message>
@@ -1836,8 +2926,16 @@ K — Knowledge (المعرفة)</translation>
         <translation>إزالة من اللوحة</translation>
     </message>
     <message>
+        <source>Rendering backend</source>
+        <translation>محرك التصيير</translation>
+    </message>
+    <message>
         <source>Resolution</source>
         <translation>الدقة</translation>
+    </message>
+    <message>
+        <source>Resolve incompatible effects before applying.</source>
+        <translation>عالج تعارض التأثيرات قبل التطبيق.</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -1852,6 +2950,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>استعادة</translation>
     </message>
     <message>
+        <source>Restore default layout</source>
+        <translation>استعادة الترتيب الافتراضي</translation>
+    </message>
+    <message>
         <source>Restore the default shortcuts? Your command shortcuts stay.</source>
         <translation>هل تريد استعادة الاختصارات الافتراضية؟ تبقى اختصارات أوامرك.</translation>
     </message>
@@ -1862,6 +2964,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Restore, minimize / bottom quarter</source>
         <translation>استعادة، تصغير / الربع السفلي</translation>
+    </message>
+    <message>
+        <source>Restoring animation</source>
+        <translation>حركة الاستعادة</translation>
     </message>
     <message>
         <source>Result — Enter copies it</source>
@@ -1884,16 +2990,36 @@ K — Knowledge (المعرفة)</translation>
         <translation>النصف الأيمن</translation>
     </message>
     <message>
+        <source>Rotate icons</source>
+        <translation>تدوير الأيقونات</translation>
+    </message>
+    <message>
         <source>Rotation</source>
         <translation>التدوير</translation>
+    </message>
+    <message>
+        <source>Rounded icons</source>
+        <translation>أيقونات مستديرة</translation>
     </message>
     <message>
         <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
         <translation>يتولى ROX-Filer2-Qt خلفية الشاشة وأيقونات سطح المكتب. تبقى تفضيلاته الخاصة بسطح المكتب هي المعتمدة.</translation>
     </message>
     <message>
-        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
-        <translation>يوفر ROX-Filer2-Qt الخلفية وأيقونات التخزين. يضيف LUVAREK أداة خفيفة للساعة أو مراقبة النظام فوق الخلفية وتحت النوافذ العادية. اختر الموضع والعرض وفترة التحديث ومعلومات المعالج والذاكرة والطقس الاختياري والألوان المستقلة. يوفر Picom زوايا مستديرة وظلالًا ناعمة وشفافية، وهو اختياري والنوافذ معتمة افتراضيًا.</translation>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>يوفر ROX-Filer2-Qt الخلفية وأيقونات التخزين. يضيف LUVAREK أداة خفيفة للساعة أو مراقبة النظام فوق الخلفية وتحت النوافذ العادية. اختر الموضع والعرض وفترة التحديث ومعلومات المعالج والذاكرة والطقس الاختياري والألوان المستقلة. يوفر Luvarek Compositor زوايا مستديرة وظلالًا ناعمة وشفافية، وهو اختياري والنوافذ معتمة افتراضيًا.</translation>
+    </message>
+    <message>
+        <source>RSS feed</source>
+        <translation>موجز RSS</translation>
+    </message>
+    <message>
+        <source>RSS feeds</source>
+        <translation>موجزات RSS</translation>
+    </message>
+    <message>
+        <source>RSS URL</source>
+        <translation>عنوان RSS</translation>
     </message>
     <message>
         <source>Run</source>
@@ -1916,8 +3042,8 @@ K — Knowledge (المعرفة)</translation>
         <translation>احفظ عملك قبل المتابعة.</translation>
     </message>
     <message>
-        <source>Saved, but Picom is not installed.</source>
-        <translation>تم الحفظ، لكن Picom غير مثبّت.</translation>
+        <source>Saved, but the native compositor is missing.</source>
+        <translation>تم الحفظ، لكن المركّب الأصلي غير موجود.</translation>
     </message>
     <message>
         <source>Saved. Appearance and window changes need a new login.</source>
@@ -1930,6 +3056,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Scale</source>
         <translation>المقياس</translation>
+    </message>
+    <message>
+        <source>Scan the code with your phone to donate with PayPal.</source>
+        <translation>امسح الرمز بهاتفك للتبرع عبر PayPal.</translation>
     </message>
     <message>
         <source>Screen</source>
@@ -1988,6 +3118,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>لقطات الشاشة</translation>
     </message>
     <message>
+        <source>Scroll to see more categories</source>
+        <translation>مرّر لرؤية المزيد من الفئات</translation>
+    </message>
+    <message>
         <source>Search applications…</source>
         <translation>بحث عن التطبيقات…</translation>
     </message>
@@ -2012,6 +3146,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>حدّد مشغّلًا وغيّر أيقونته، أو انقر نقرًا مزدوجًا لتحرير خصائصه.</translation>
     </message>
     <message>
+        <source>Select a process first</source>
+        <translation>حدّد عملية أولًا</translation>
+    </message>
+    <message>
         <source>Select font…</source>
         <translation>اختيار الخط…</translation>
     </message>
@@ -2020,12 +3158,36 @@ K — Knowledge (المعرفة)</translation>
         <translation>تحديد الأيقونة</translation>
     </message>
     <message>
+        <source>Send %1 to process %2?</source>
+        <translation>إرسال %1 إلى العملية %2؟</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>المرسل</translation>
+    </message>
+    <message>
+        <source>Sent to swap since boot</source>
+        <translation>المرسل إلى swap منذ الإقلاع</translation>
+    </message>
+    <message>
         <source>Separator</source>
         <translation>فاصل</translation>
     </message>
     <message>
+        <source>Serial number</source>
+        <translation>الرقم التسلسلي</translation>
+    </message>
+    <message>
+        <source>Session min: %1°C · max: %2°C</source>
+        <translation>أدنى حرارة خلال الجلسة: %1°C · الأعلى: %2°C</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>الإعدادات</translation>
+    </message>
+    <message>
+        <source>Shared (shmem)</source>
+        <translation>مشتركة (shmem)</translation>
     </message>
     <message>
         <source>Shortcut</source>
@@ -2040,12 +3202,32 @@ K — Knowledge (المعرفة)</translation>
         <translation>عرض صورة للنافذة (وأزرار التشغيل) عندما يستقر المؤشر على مهمة</translation>
     </message>
     <message>
+        <source>Show background</source>
+        <translation>إظهار الخلفية</translation>
+    </message>
+    <message>
+        <source>Show category names</source>
+        <translation>إظهار أسماء الفئات</translation>
+    </message>
+    <message>
         <source>Show desktop widget</source>
         <translation>عرض ودجة سطح المكتب</translation>
     </message>
     <message>
+        <source>Show frame</source>
+        <translation>إظهار الإطار</translation>
+    </message>
+    <message>
+        <source>Show full-screen windows without composition (games, video)</source>
+        <translation>عرض النوافذ بملء الشاشة دون تركيب (الألعاب، الفيديو)</translation>
+    </message>
+    <message>
         <source>Show hidden files</source>
         <translation>إظهار الملفات المخفية</translation>
+    </message>
+    <message>
+        <source>Show more categories in two rows.</source>
+        <translation>عرض المزيد من الفئات في صفين.</translation>
     </message>
     <message>
         <source>Show on</source>
@@ -2080,12 +3262,36 @@ K — Knowledge (المعرفة)</translation>
         <translation>إيقاف تشغيل الكمبيوتر؟</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>الحجم</translation>
+    </message>
+    <message>
         <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
         <translation>حجم النص وعناصر التحكم على كل الشاشات. تستخدمه البرامج التي تُفتح بعد ذلك.</translation>
     </message>
     <message>
         <source>Size on this screen</source>
         <translation>الحجم على هذه الشاشة</translation>
+    </message>
+    <message>
+        <source>Slide</source>
+        <translation>انزلاق</translation>
+    </message>
+    <message>
+        <source>SMART attributes</source>
+        <translation>سمات SMART</translation>
+    </message>
+    <message>
+        <source>SMART data from %1</source>
+        <translation>بيانات SMART بتاريخ %1</translation>
+    </message>
+    <message>
+        <source>SMART is disabled on this disk</source>
+        <translation>SMART معطّل في هذا القرص</translation>
+    </message>
+    <message>
+        <source>SMART not read yet. Open Luvarek System Monitor to check disk health.</source>
+        <translation>لم تُقرأ SMART بعد. افتح مراقب نظام Luvarek لفحص صحة الأقراص.</translation>
     </message>
     <message>
         <source>Smoke (dark, translucent)</source>
@@ -2100,8 +3306,24 @@ K — Knowledge (المعرفة)</translation>
         <translation>ظلال ناعمة</translation>
     </message>
     <message>
+        <source>Spare blocks running out: %1 % (minimum %2 %)</source>
+        <translation>الكتل الاحتياطية تنفد: %1 % (الحد الأدنى %2 %)</translation>
+    </message>
+    <message>
+        <source>Square icons</source>
+        <translation>أيقونات مربعة</translation>
+    </message>
+    <message>
         <source>Start recording</source>
         <translation>بدء التسجيل</translation>
+    </message>
+    <message>
+        <source>Startup animation duration (seconds)</source>
+        <translation>مدة حركة بدء التشغيل (ثوانٍ)</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>الحالة</translation>
     </message>
     <message>
         <source>Status</source>
@@ -2124,8 +3346,16 @@ K — Knowledge (المعرفة)</translation>
         <translation>إبراز خفيف للنافذة النشطة</translation>
     </message>
     <message>
+        <source>Summary</source>
+        <translation>ملخص</translation>
+    </message>
+    <message>
         <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
         <translation>يقفل Super+L الآن. يستخدم Luvarek برنامج قفل مجرّبًا بدل رسم برنامج خاص به، وxss-lock للقفل عند الخمول وقبل الإسباب (مع elogind). يجب ألا ينفصل البرنامج المخصّص (i3lock --nofork).</translation>
+    </message>
+    <message>
+        <source>Support Essora</source>
+        <translation>ادعم Essora</translation>
     </message>
     <message>
         <source>Supported languages</source>
@@ -2142,6 +3372,26 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Suspend when idle, plugged in</source>
         <translation>الإسباب عند الخمول، موصولًا بالكهرباء</translation>
+    </message>
+    <message>
+        <source>Swap activity</source>
+        <translation>نشاط swap</translation>
+    </message>
+    <message>
+        <source>Swap and zram</source>
+        <translation>swap وzram</translation>
+    </message>
+    <message>
+        <source>Swap file (wears like the disk it lives on)</source>
+        <translation>ملف swap (يتآكل مثل القرص الموجود عليه)</translation>
+    </message>
+    <message>
+        <source>Swap used</source>
+        <translation>swap المستخدم</translation>
+    </message>
+    <message>
+        <source>Swap wear</source>
+        <translation>تآكل swap</translation>
     </message>
     <message>
         <source>Switch windows</source>
@@ -2164,8 +3414,20 @@ K — Knowledge (المعرفة)</translation>
         <translation>النظام</translation>
     </message>
     <message>
+        <source>System indicators</source>
+        <translation>مؤشرات النظام</translation>
+    </message>
+    <message>
+        <source>System information</source>
+        <translation>معلومات النظام</translation>
+    </message>
+    <message>
         <source>System monitor</source>
         <translation>مراقب النظام</translation>
+    </message>
+    <message>
+        <source>System RAM</source>
+        <translation>ذاكرة النظام</translation>
     </message>
     <message>
         <source>System refresh (seconds)</source>
@@ -2192,6 +3454,22 @@ K — Knowledge (المعرفة)</translation>
         <translation>شريط المهام</translation>
     </message>
     <message>
+        <source>Tasks: %1   ·   Load: %2 %3 %4   ·   Uptime: %5d %6h %7m</source>
+        <translation>المهام: %1   ·   الحِمل: %2 %3 %4   ·   مدة التشغيل: %5ي %6س %7د</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>درجة الحرارة</translation>
+    </message>
+    <message>
+        <source>Temperature history</source>
+        <translation>سجل درجات الحرارة</translation>
+    </message>
+    <message>
+        <source>Temperature unavailable</source>
+        <translation>درجة الحرارة غير متاحة</translation>
+    </message>
+    <message>
         <source>Terminal</source>
         <translation>الطرفية</translation>
     </message>
@@ -2200,8 +3478,20 @@ K — Knowledge (المعرفة)</translation>
         <translation>إشعار تجريبي</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>نص</translation>
+    </message>
+    <message>
         <source>Text only</source>
         <translation>نص فقط</translation>
+    </message>
+    <message>
+        <source>The disk could not be opened</source>
+        <translation>تعذّر فتح القرص</translation>
+    </message>
+    <message>
+        <source>The drive predicts a failure (SCSI sense %1/%2)</source>
+        <translation>يتنبأ القرص بعطل (رمز SCSI %1/%2)</translation>
     </message>
     <message>
         <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
@@ -2218,6 +3508,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>The notification service is not running.</source>
         <translation>خدمة الإشعارات لا تعمل.</translation>
+    </message>
+    <message>
+        <source>The NVMe drive reports a critical warning (0x%1)</source>
+        <translation>يُبلغ قرص NVMe عن تحذير حرج (0x%1)</translation>
     </message>
     <message>
         <source>The operation could not be completed.</source>
@@ -2260,8 +3554,16 @@ K — Knowledge (المعرفة)</translation>
         <translation>السمة</translation>
     </message>
     <message>
+        <source>Theme accent</source>
+        <translation>لون التمييز في السمة</translation>
+    </message>
+    <message>
         <source>Theme created. Use Export… to share it.</source>
         <translation>تم إنشاء السمة. استخدم «تصدير…» لمشاركتها.</translation>
+    </message>
+    <message>
+        <source>Theme foreground</source>
+        <translation>لون المقدمة في السمة</translation>
     </message>
     <message>
         <source>Theme installed.</source>
@@ -2276,8 +3578,20 @@ K — Knowledge (المعرفة)</translation>
         <translation>شكر وتراخيص الأطراف الثالثة</translation>
     </message>
     <message>
+        <source>This disk does not expose SMART data</source>
+        <translation>هذا القرص لا يوفّر بيانات SMART</translation>
+    </message>
+    <message>
+        <source>This disk does not support SMART</source>
+        <translation>هذا القرص لا يدعم SMART</translation>
+    </message>
+    <message>
         <source>This is how notifications look now.</source>
         <translation>هكذا تبدو الإشعارات الآن.</translation>
+    </message>
+    <message>
+        <source>This RSS feed is already in the list.</source>
+        <translation>موجز RSS هذا موجود بالفعل في القائمة.</translation>
     </message>
     <message>
         <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
@@ -2286,6 +3600,14 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>This screen does not accept colour changes.</source>
         <translation>هذه الشاشة لا تقبل تغيير الألوان.</translation>
+    </message>
+    <message>
+        <source>Threads: %1</source>
+        <translation>الخيوط: %1</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>الحد</translation>
     </message>
     <message>
         <source>Title bar buttons on the left</source>
@@ -2304,6 +3626,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>أعلى</translation>
     </message>
     <message>
+        <source>Top CPU: %1 (%2%)   ·   Top RAM: %3 (%4%)</source>
+        <translation>أعلى استخدام للمعالج: %1 (%2%)   ·   أعلى استخدام للذاكرة: %3 (%4%)</translation>
+    </message>
+    <message>
         <source>Top left</source>
         <translation>أعلى اليسار</translation>
     </message>
@@ -2314,6 +3640,22 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Top-left corner of the screen opens the overview of windows and desktops</source>
         <translation>الزاوية العلوية اليسرى من الشاشة تفتح النظرة العامة على النوافذ وأسطح المكتب</translation>
+    </message>
+    <message>
+        <source>Total capacity</source>
+        <translation>السعة الكلية</translation>
+    </message>
+    <message>
+        <source>Total CPU</source>
+        <translation>إجمالي CPU</translation>
+    </message>
+    <message>
+        <source>Total RAM</source>
+        <translation>إجمالي RAM</translation>
+    </message>
+    <message>
+        <source>Total swap</source>
+        <translation>إجمالي swap</translation>
     </message>
     <message>
         <source>Transparent background (requires compositor)</source>
@@ -2328,6 +3670,14 @@ K — Knowledge (المعرفة)</translation>
         <translation>تجربة 5 ث</translation>
     </message>
     <message>
+        <source>Type</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>Type to search applications while the pointer rests on the categories</source>
+        <translation>اكتب للبحث عن التطبيقات عندما يكون المؤشر فوق الفئات</translation>
+    </message>
+    <message>
         <source>Type to search windows…</source>
         <translation>اكتب للبحث عن النوافذ…</translation>
     </message>
@@ -2340,8 +3690,20 @@ K — Knowledge (المعرفة)</translation>
         <translation>تعذر تشغيل البرنامج.</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>غير متاح</translation>
+    </message>
+    <message>
         <source>unknown author</source>
         <translation>مؤلف غير معروف</translation>
+    </message>
+    <message>
+        <source>Unlock dock</source>
+        <translation>إلغاء قفل الرصيف</translation>
+    </message>
+    <message>
+        <source>Unlocked, the modules move from any point and resize from their edges and corners. Right-click a module for more options.</source>
+        <translation>عند إلغاء القفل، تتحرك الوحدات من أي نقطة ويتغير حجمها من حوافها وزواياها. انقر بزر الفأرة الأيمن على وحدة لمزيد من الخيارات.</translation>
     </message>
     <message>
         <source>Unmaximize</source>
@@ -2352,8 +3714,20 @@ K — Knowledge (المعرفة)</translation>
         <translation>إلغاء الكتم</translation>
     </message>
     <message>
+        <source>Unsafe shutdowns</source>
+        <translation>إيقاف التشغيل غير الآمن</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>الرفع</translation>
+    </message>
+    <message>
         <source>Upside down</source>
         <translation>مقلوبة</translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation>مدة التشغيل</translation>
     </message>
     <message>
         <source>Use matching external themes</source>
@@ -2364,20 +3738,40 @@ K — Knowledge (المعرفة)</translation>
         <translation>استخدام سمات GTK والأيقونات المطابقة من Luvarek</translation>
     </message>
     <message>
+        <source>Used</source>
+        <translation>مستخدم</translation>
+    </message>
+    <message>
         <source>User</source>
         <translation>المستخدم</translation>
+    </message>
+    <message>
+        <source>User manual</source>
+        <translation>دليل المستخدم</translation>
     </message>
     <message>
         <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
         <translation>يستخدم خلفية ROX-Filer2-Qt الحالية عند الفتح. إن لم تتوفر صورة، يُستخدم العمل الفني الأصلي.</translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation>القيمة</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>الإصدار %1</translation>
     </message>
     <message>
+        <source>Vertical list</source>
+        <translation>قائمة عمودية</translation>
+    </message>
+    <message>
         <source>Video quality (CRF)</source>
         <translation>جودة الفيديو (CRF)</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>أسطح المكتب الافتراضية</translation>
     </message>
     <message>
         <source>Visible elements</source>
@@ -2404,6 +3798,14 @@ K — Knowledge (المعرفة)</translation>
         <translation>الصوت: مكتوم</translation>
     </message>
     <message>
+        <source>Vortex</source>
+        <translation>دوامة</translation>
+    </message>
+    <message>
+        <source>Waiting for administrator authorization…</source>
+        <translation>في انتظار تفويض المسؤول…</translation>
+    </message>
+    <message>
         <source>Warmer</source>
         <translation>أدفأ</translation>
     </message>
@@ -2414,6 +3816,10 @@ K — Knowledge (المعرفة)</translation>
     <message>
         <source>Warmth</source>
         <translation>الدفء</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>تحذير</translation>
     </message>
     <message>
         <source>Weather (wttr.in)</source>
@@ -2448,6 +3854,10 @@ K — Knowledge (المعرفة)</translation>
         <translation>تشمل عناصر التحكم تصغير النوافذ وتكبيرها وملء الشاشة وإبقاءها فوق غيرها ونقلها أو عرضها في كل مساحات العمل. يفتح النقر الأيمن على العنوان قائمة النافذة. ينتقل Super+الأسهم بين أنصاف الشاشة وأرباعها والتكبير. يضبط Config عرض الإطار وارتفاع العنوان والتمييز وموقع الأزرار. يراعي الموضع والحجم الشاشة وقيود التطبيق.</translation>
     </message>
     <message>
+        <source>Window decoration</source>
+        <translation>زخرفة النوافذ</translation>
+    </message>
+    <message>
         <source>Window frames</source>
         <translation>إطارات النوافذ</translation>
     </message>
@@ -2480,6 +3890,18 @@ K — Knowledge (المعرفة)</translation>
         <translation>مساحات العمل</translation>
     </message>
     <message>
+        <source>Worst</source>
+        <translation>الأسوأ</translation>
+    </message>
+    <message>
+        <source>Write</source>
+        <translation>كتابة</translation>
+    </message>
+    <message>
+        <source>Written (total)</source>
+        <translation>المكتوب (الإجمالي)</translation>
+    </message>
+    <message>
         <source>X (-1: right)</source>
         <translation>X (-1: يمين)</translation>
     </message>
@@ -2488,12 +3910,28 @@ K — Knowledge (المعرفة)</translation>
         <translation>برنامج xrandr غير مثبّت (الحزمة x11-xserver-utils): يمكن عرض الشاشات لكن لا يمكن تغييرها.</translation>
     </message>
     <message>
+        <source>XRender is the default renderer: it redraws only what changes. OpenGL and Orbit are optional. While Orbit is enabled, full-screen windows always go through the compositor.</source>
+        <translation>XRender هو المُصيِّر الافتراضي: يعيد رسم ما يتغير فقط. OpenGL وOrbit اختياريان. عند تفعيل Orbit تمرّ النوافذ بملء الشاشة دائمًا عبر المُركِّب.</translation>
+    </message>
+    <message>
         <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
         <translation>برنامج xss-lock غير مثبّت: تُقفل الشاشة عند الخمول، لكن ليس قبل الإسباب.</translation>
     </message>
     <message>
         <source>Yours: </source>
         <translation>خاصتك: </translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>تكبير وتصغير</translation>
+    </message>
+    <message>
+        <source>zram (no swap)</source>
+        <translation>zram (بدون swap)</translation>
+    </message>
+    <message>
+        <source>≈ %1 days of use at the current wear rate</source>
+        <translation>≈ %1 يوم استخدام بمعدل التآكل الحالي</translation>
     </message>
 </context>
 </TS>

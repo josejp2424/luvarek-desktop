@@ -3,6 +3,10 @@
 // by josejp2424 (Essora Project).
 #include "clockpopup.hpp"
 #include "core.hpp"
+#include "i18n.hpp"
+#include <QComboBox>
+#include <QCryptographicHash>
+#include <QSignalBlocker>
 #include "newstext.hpp"
 #include "notificationlist.hpp"
 #include <QApplication>
@@ -22,6 +26,7 @@
 #include <QScreen>
 #include <QStandardPaths>
 #include <QTextLayout>
+#include <QTextDocumentFragment>
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <QWheelEvent>
@@ -198,10 +203,13 @@ ClockPopup::ClockPopup(QWidget *parent) : QFrame(parent, Qt::Popup)
     setAttribute(Qt::WA_DeleteOnClose, false);
     feedFile = qEnvironmentVariable("LUVAREK_NEWS_FEED_FILE");
     network = new QNetworkAccessManager(this);
-    connect(network, &QNetworkAccessManager::finished, this, &ClockPopup::finished);
     autoRefresh.setInterval(kRefreshMinutes * 60 * 1000);
-    connect(&autoRefresh, &QTimer::timeout, this, &ClockPopup::refresh);
+    connect(&autoRefresh, &QTimer::timeout, this, [this] {
+        if (!fetched.isValid() || fetched.secsTo(QDateTime::currentDateTime()) >= (customSource() ? 60 : kRefreshMinutes) * 60)
+            refresh();
+    });
     buildUi();
+    syncSources();
     applyTexts();
 }
 
@@ -226,22 +234,83 @@ QString ClockPopup::effectiveRegion() const
 }
 QString ClockPopup::cachePath() const
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) +
-           "/luvarek/news/" + effectiveRegion() + ".xml";
+    const auto root = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/luvarek/news/";
+    if (customSource())
+        return root + "rss-" + QString::fromLatin1(QCryptographicHash::hash(activeSource.toUtf8(), QCryptographicHash::Sha256).toHex()) + ".xml";
+    return root + effectiveRegion() + ".xml";
 }
 
 void ClockPopup::setNews(bool enabled, const QString &newRegion)
 {
-    const QString before = effectiveRegion();
     region = newRegion.isEmpty() ? QStringLiteral("auto") : newRegion;
     newsEnabled = enabled;
-    if (effectiveRegion() != before)
-    {
-        items.clear();
-        fetched = {};
+    syncSources();
+}
+
+void ClockPopup::setRssFeeds(bool enabled, const QList<RssFeed> &feeds)
+{
+    rssEnabled = enabled;
+    rssFeeds = cleanRssFeeds(feeds);
+    syncSources();
+}
+
+void ClockPopup::setNewsSources(bool google, const QString &newRegion, bool rss, const QList<RssFeed> &feeds)
+{
+    region = newRegion.isEmpty() ? QStringLiteral("auto") : newRegion;
+    newsEnabled = google;
+    rssEnabled = rss;
+    rssFeeds = cleanRssFeeds(feeds);
+    syncSources();
+}
+
+bool ClockPopup::hasNews() const { return !activeSource.isEmpty(); }
+bool ClockPopup::customSource() const { return hasNews() && !activeSource.startsWith("google:"); }
+
+void ClockPopup::cancelRequest()
+{
+    if (auto *old = reply.data()) {
+        reply.clear();
+        disconnect(old, nullptr, this, nullptr);
+        old->abort();
+        old->deleteLater();
     }
-    newsFrame->setVisible(newsEnabled);
+    refreshButton->setEnabled(true);
+}
+
+void ClockPopup::syncSources()
+{
+    const QSignalBlocker block(sourceSelector);
+    sourceSelector->clear();
+    if (newsEnabled)
+        sourceSelector->addItem(ltr("Google News"), QStringLiteral("google:") + effectiveRegion());
+    if (rssEnabled)
+        for (const auto &feed : rssFeeds)
+            sourceSelector->addItem(feed.name, feed.url);
+    const int previous = sourceSelector->findData(activeSource);
+    sourceSelector->setCurrentIndex(previous >= 0 ? previous : (sourceSelector->count() ? 0 : -1));
+    sourceSelector->setVisible(rssEnabled && sourceSelector->count() > 0 && !rssFeeds.isEmpty());
+    selectSource();
+}
+
+void ClockPopup::selectSource()
+{
+    const auto selected = sourceSelector->currentData().toString();
+    if (activeSource != selected) {
+        cancelRequest();
+        activeSource = selected;
+        items.clear();
+        index = 0;
+        fetched = {};
+        status->clear();
+        if (hasNews()) loadCache();
+    }
+    newsFrame->setVisible(hasNews());
     applyTexts();
+    if (isVisible() && hasNews()) {
+        if (!fetched.isValid() || fetched.secsTo(QDateTime::currentDateTime()) >= (customSource() ? 60 : kRefreshMinutes) * 60)
+            refresh();
+        autoRefresh.start();
+    } else autoRefresh.stop();
     adjustSize();
 }
 
@@ -272,6 +341,7 @@ void ClockPopup::buildUi()
     auto *titles = new QVBoxLayout;
     titles->setSpacing(0);
     brand = new QLabel;
+    brand->setTextFormat(Qt::PlainText);
     QFont bf = font();
     bf.setPointSizeF(font().pointSizeF() * 1.15);
     bf.setWeight(QFont::ExtraBold);
@@ -338,7 +408,15 @@ void ClockPopup::buildUi()
     auto *nv = new QVBoxLayout(nf);
     nv->setContentsMargins(8, 8, 8, 8);
     nv->setSpacing(5);
+    sourceSelector = new QComboBox(nf);
+    sourceSelector->setObjectName("calendarNewsSource");
+    sourceSelector->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    sourceSelector->setMinimumContentsLength(15);
+    sourceSelector->setToolTip(ltr("RSS feeds"));
+    nv->addWidget(sourceSelector);
+    connect(sourceSelector, &QComboBox::currentIndexChanged, this, &ClockPopup::selectSource);
     headline = new QLabel;
+    headline->setTextFormat(Qt::PlainText);
     QFont hf = font();
     hf.setWeight(QFont::DemiBold);
     headline->setFont(hf);
@@ -348,7 +426,15 @@ void ClockPopup::buildUi()
     headline->setCursor(Qt::PointingHandCursor);
     headline->installEventFilter(this);
     nv->addWidget(headline);
+    summary = new QLabel(nf);
+    summary->setTextFormat(Qt::PlainText);
+    summary->setFont(sf);
+    summary->setWordWrap(true);
+    summary->setFixedHeight(QFontMetrics(sf).lineSpacing() * 2 + 2);
+    summary->hide();
+    nv->addWidget(summary);
     meta = new QLabel;
+    meta->setTextFormat(Qt::PlainText);
     meta->setFont(sf);
     nv->addWidget(meta);
     status = new QLabel;
@@ -406,9 +492,9 @@ void ClockPopup::applyTexts()
         b->setToolTip(t(S_NEXT));
     }
     const QLocale locale = QLocale::system();
-    if (newsEnabled)
+    if (hasNews())
     {
-        brand->setText(newsHeader());
+        brand->setText(customSource() ? sourceSelector->currentText().left(24).toUpper() : newsHeader());
         subtitle->setText(t(S_LIVE_HEADLINES));
     }
     else
@@ -417,8 +503,8 @@ void ClockPopup::applyTexts()
         brand->setText(capitalized(locale.toString(QDate::currentDate(), QLocale::LongFormat)));
         subtitle->clear();
     }
-    refreshButton->setVisible(newsEnabled);
-    subtitle->setVisible(newsEnabled);
+    refreshButton->setVisible(hasNews());
+    subtitle->setVisible(hasNews());
     todayButton->setText(t(S_TODAY));
     openButton->setToolTip(t(S_OPEN));
     refreshButton->setToolTip(t(S_REFRESH));
@@ -428,10 +514,10 @@ void ClockPopup::applyTexts()
     accent.setColor(QPalette::Window, pal.color(QPalette::Highlight));
     accentBar->setPalette(accent);
     QPalette bp = brand->palette();
-    bp.setColor(QPalette::WindowText, newsEnabled ? brandColor() : pal.color(QPalette::WindowText));
+    bp.setColor(QPalette::WindowText, hasNews() ? brandColor() : pal.color(QPalette::WindowText));
     brand->setPalette(bp);
     const QColor fg = pal.color(QPalette::WindowText), bg = pal.color(QPalette::Window);
-    for (auto *l : {subtitle, meta, status, counter})
+    for (auto *l : {subtitle, meta, status, counter, summary})
     {
         QPalette lp = l->palette();
         lp.setColor(QPalette::WindowText, faded(fg, 0.68, bg));
@@ -478,6 +564,8 @@ void ClockPopup::updateNews()
     {
         headline->setText(reply ? QString() : t(S_NO_NEWS));
         headline->setToolTip({});
+        summary->clear();
+        summary->hide();
         meta->clear();
         counter->clear();
         openButton->setEnabled(false);
@@ -488,7 +576,11 @@ void ClockPopup::updateNews()
     const int width = headline->contentsRect().width() > 0 ? headline->contentsRect().width()
                                                            : this->width() - 40;
     headline->setText(elideLines(it.title, headline->font(), width, 3));
-    headline->setToolTip(it.title);
+    headline->setToolTip(it.title.toHtmlEscaped());
+    const auto description = customSource() ? QTextDocumentFragment::fromHtml(it.description).toPlainText().simplified() : QString();
+    summary->setText(elideLines(description, summary->font(), width, 2));
+    summary->setToolTip(description.toHtmlEscaped());
+    summary->setVisible(!description.isEmpty());
     QStringList parts;
     if (!it.source.isEmpty())
         parts << t(S_SOURCE) + ": " + it.source;
@@ -521,6 +613,7 @@ bool ClockPopup::loadCache()
     QFile f(cachePath());
     if (!f.open(QIODevice::ReadOnly))
         return false;
+    if (f.size() > kMaxFeedBytes) return false;
     const auto result = news::parseFeed(f.read(kMaxFeedBytes));
     if (!result.error.isEmpty())
         return false;
@@ -532,10 +625,10 @@ bool ClockPopup::loadCache()
 
 void ClockPopup::refresh()
 {
-    if (!newsEnabled || reply)
+    if (!hasNews() || reply)
         return;
     status->setText(t(S_LOADING));
-    if (!feedFile.isEmpty())
+    if (!customSource() && !feedFile.isEmpty())
     {
         QFile f(feedFile);
         const auto result = f.open(QIODevice::ReadOnly) ? news::parseFeed(f.read(kMaxFeedBytes))
@@ -554,13 +647,14 @@ void ClockPopup::refresh()
         return;
     }
     refreshButton->setEnabled(false);
-    QNetworkRequest request{QUrl(news::feedUrlForLocale(effectiveRegion()))};
+    QNetworkRequest request{QUrl(customSource() ? activeSource : news::feedUrlForLocale(effectiveRegion()))};
     request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Luvarek-Panel"));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
                          QNetworkRequest::NoLessSafeRedirectPolicy);
     request.setMaximumRedirectsAllowed(5);
     request.setTransferTimeout(15000);
     reply = network->get(request);
+    connect(reply.data(), &QNetworkReply::finished, this, [this, r = reply.data()] { finished(r); });
     connect(reply, &QNetworkReply::downloadProgress, reply,
             [r = reply.data()](qint64 received, qint64)
             {
@@ -573,6 +667,8 @@ void ClockPopup::refresh()
 void ClockPopup::finished(QNetworkReply *r)
 {
     r->deleteLater();
+    if (reply.data() != r) return;
+    reply.clear();
     refreshButton->setEnabled(true);
     const int http = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     QByteArray data;
@@ -582,7 +678,8 @@ void ClockPopup::finished(QNetworkReply *r)
     else if (http >= 400)
         error = QStringLiteral("HTTP %1").arg(http);
     else
-        data = r->readAll();
+        data = r->read(kMaxFeedBytes + 1);
+    if (data.size() > kMaxFeedBytes) error = QStringLiteral("RSS feed too large");
     news::FeedResult result;
     if (error.isEmpty())
     {
@@ -629,13 +726,13 @@ void ClockPopup::showAt(const QRect &clock, bool panelOnTop)
     goToday();
     applyTexts();
     notifications->refresh();
-    if (newsEnabled)
+    if (hasNews())
     {
         if (items.isEmpty())
             loadCache();
         updateNews();
         if (!fetched.isValid() ||
-            fetched.secsTo(QDateTime::currentDateTime()) > kRefreshMinutes * 60)
+            fetched.secsTo(QDateTime::currentDateTime()) >= (customSource() ? 60 : kRefreshMinutes) * 60)
             refresh();
         else
             status->clear();

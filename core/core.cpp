@@ -9,10 +9,13 @@
 #include <QProcess>
 #include <QHash>
 #include <algorithm>
+#ifndef LUVAREK_RELEASE
+#define LUVAREK_RELEASE "0.1.7"
+#endif
 namespace luvarek {
-void setupApplication(){QCoreApplication::setOrganizationName("Luvarek");QCoreApplication::setApplicationName("luvarek");QCoreApplication::setApplicationVersion("0.1.4-11");installTranslations();}
+void setupApplication(){QCoreApplication::setOrganizationName("Luvarek");QCoreApplication::setApplicationName("luvarek");QCoreApplication::setApplicationVersion(QStringLiteral(LUVAREK_RELEASE));installTranslations();}
 static QString configFile(){return QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)+"/luvarek/desktop.conf";}
-int desktopCount(){QSettings s(configFile(),QSettings::IniFormat);return std::clamp(s.value("Windows/Desktops",2).toInt(),1,12);}
+int desktopCount(){QSettings s(configFile(),QSettings::IniFormat);const bool cube=s.value("Compositor/Enabled",false).toBool()&&s.value("Compositor/Backend","xrender").toString()=="opengl"&&s.value("Compositor/Orbit",false).toBool()&&s.value("Compositor/OrbitDrag",false).toBool();return std::clamp(s.value("Windows/Desktops",2).toInt(),cube?4:1,12);}
 QString roxExecutable(){QSettings s(configFile(),QSettings::IniFormat);return QStandardPaths::findExecutable(s.value("Desktop/Executable","rox-filer2-qt").toString());}
 QString sibling(const QString& name){return QCoreApplication::applicationDirPath()+"/"+name;}
 QStringList commandLine(const QString& command){return QProcess::splitCommand(command.trimmed());}

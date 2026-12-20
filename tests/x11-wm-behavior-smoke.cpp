@@ -468,13 +468,23 @@ int main()
     // 12f. dev30: Super tapped alone opens the overview (XInput 2 raw events, nothing
     //      grabbed); Super+key, Ctrl+Super and a held Super do not; Super+W does.
     int overviews = 0;
-    wm.launchOverview = [&] { ++overviews; };
+    int overviewGrabFailures = 0;
+    wm.launchOverview = [&] {
+        ++overviews;
+        // Mimic the real panel's keyboardFree check on a separate X connection.
+        auto g = GET(xcb_grab_keyboard_reply_t, xcb_grab_keyboard_reply(c,
+            xcb_grab_keyboard(c, 0, root, XCB_CURRENT_TIME, XCB_GRAB_MODE_ASYNC,
+                              XCB_GRAB_MODE_ASYNC), nullptr));
+        if (!g || g->status != XCB_GRAB_STATUS_SUCCESS) ++overviewGrabFailures;
+        else { xcb_ungrab_keyboard(c, XCB_CURRENT_TIME); xcb_flush(c); }
+    };
     if (wm.tapsAvailable())
     {
         const auto kW = keycode(0x77);
         CHECK(kW);
         chord({kSuper});
         CHECK(overviews == 1);
+        CHECK(overviewGrabFailures == 0);
         chord({kSuper, kLeft});
         chord({kSuper, kRight}); // undo the tile
         CHECK(overviews == 1);
@@ -485,8 +495,37 @@ int main()
         fake(XCB_KEY_RELEASE, kSuper);
         wait();
         CHECK(overviews == 1);
-        chord({kSuper, kW});
+        fake(XCB_KEY_PRESS, kSuper);
+        fake(XCB_KEY_PRESS, kW);
+        wait(170); // hold through autorepeat: no opening until release
+        CHECK(overviews == 1);
+        fake(XCB_KEY_RELEASE, kW);
+        wait();
         CHECK(overviews == 2);
+        CHECK(overviewGrabFailures == 0);
+        fake(XCB_KEY_RELEASE, kSuper);
+        wait();
+        CHECK(overviews == 2); // no second activation on Super release
+        // Releasing the modifier before W must not lose or double-fire the shortcut.
+        fake(XCB_KEY_PRESS, kSuper);
+        fake(XCB_KEY_PRESS, kW);
+        fake(XCB_KEY_RELEASE, kSuper);
+        CHECK(overviews == 2);
+        fake(XCB_KEY_RELEASE, kW);
+        wait();
+        CHECK(overviews == 3);
+        CHECK(overviewGrabFailures == 0);
+        chord({kSuper, kW});
+        CHECK(overviews == 4);
+        CHECK(overviewGrabFailures == 0);
+        // Fast tap: the WM may see all four events in a single dispatch batch.
+        xcb_test_fake_input(c, XCB_KEY_PRESS, kSuper, XCB_CURRENT_TIME, root, 0, 0, 0);
+        xcb_test_fake_input(c, XCB_KEY_PRESS, kW, XCB_CURRENT_TIME, root, 0, 0, 0);
+        xcb_test_fake_input(c, XCB_KEY_RELEASE, kW, XCB_CURRENT_TIME, root, 0, 0, 0);
+        xcb_test_fake_input(c, XCB_KEY_RELEASE, kSuper, XCB_CURRENT_TIME, root, 0, 0, 0);
+        wait();
+        CHECK(overviews == 5);
+        CHECK(overviewGrabFailures == 0);
     }
     else
         std::cout << "SKIP 12f: no XInput 2.1 here\n";

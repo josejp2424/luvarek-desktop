@@ -56,7 +56,7 @@ cat > "$full/theme.json" <<JSON
  "colors":{"Window":"#1e2a1e","WindowText":"#e8f0e8","Base":"#162016","Text":"#f0f8f0",
            "Highlight":"#a1c124","HighlightedText":"#101010","Button":"#2a3a2a","ButtonText":"#e8f0e8"},
  "decoration":{"title_height":30,"border":3,"buttons":"left","corner_radius":8},
- "panel":{"position":"top","height":40,"icon_size":24},
+ "panel":{"position":"top","height":40,"icon_size":24,"menu_icon_size":26,"style":"essora"},
  "menu":{"name":"Completo","layout":"outline","window":{"width":600,"height":480,"icon_size":40}},
  "notifications":"smoke"}
 JSON
@@ -68,7 +68,7 @@ conf=$XDG_CONFIG_HOME/luvarek/desktop.conf
 grep -q '^Theme=external:global-completo$' "$conf" || fail "Appearance/Theme"
 grep -q '^ButtonsLeft=true$' "$conf" || fail "Windows/ButtonsLeft"
 grep -q '^TitleHeight=30$' "$conf" || fail "Windows/TitleHeight"
-grep -q '^Radius=8$' "$conf" || fail "Picom/Radius"
+grep -q '^Radius=8$' "$conf" || fail "Compositor/Radius"
 [ -f "$XDG_DATA_HOME/luvarek/themes/qt/global-completo.json" ] || fail "Qt external theme"
 css=$XDG_DATA_HOME/themes/Luvarek-Global-Completo/gtk-3.0/gtk.css
 grep -qx 'legacy marker' "$XDG_DATA_HOME/themes/Luvarek-Completo/gtk-3.0/gtk.css" || fail "legacy theme overwritten"
@@ -81,6 +81,35 @@ grep -q '^GtkTheme=Luvarek-Global-Completo$' "$conf" && grep -q '^SyncGtk=true$'
 grep -q 'global-completo.json' "$XDG_CONFIG_HOME/luvarek/menu.json" || fail "menu.json preset"
 grep -q '^Theme=smoke$' "$XDG_CONFIG_HOME/luvarek/notifications.conf" || fail "notification theme"
 grep -q 'Position=top' "$XDG_CONFIG_HOME/luvarek/panel.conf" 2>/dev/null || grep -rq 'top' "$XDG_CONFIG_HOME/luvarek/panel.conf" || fail "panel layout"
+
+# The panel theme is opt-in, survives theme export, and does not affect frame styles.
+grep -q '^Style=essora$' "$XDG_CONFIG_HOME/luvarek/panel.conf" || fail "panel style"
+grep -q '^MenuIconSize=26$' "$XDG_CONFIG_HOME/luvarek/panel.conf" || fail "panel menu icon size"
+"$tool" create "Panel snapshot" --panel >/dev/null 2>&1 || fail "create with panel style"
+python3 - "$themes/panel-snapshot/theme.json" <<'PYTEST'
+import json,sys
+p=json.load(open(sys.argv[1]))['panel']
+assert p['style']=='essora' and p['menu_icon_size']==26
+PYTEST
+rm -rf "$themes/panel-snapshot"
+
+# 4b. 0.1.4-44: the window decoration. A theme names one ("decoration.style"); a theme
+# without one gets the built-in title bar; a bad id is refused; a created theme keeps it.
+grep -q '^Decoration=' "$conf" && fail "a theme without decoration.style left Windows/Decoration"
+deco=$themes/decorado
+mkdir -p "$deco"; cp "$full/LICENSE" "$deco/"
+sed 's/"completo"/"decorado"/;s/"corner_radius":8}/"corner_radius":8,"style":"marge"}/' "$full/theme.json" > "$deco/theme.json"
+grep -q '"style":"marge"' "$deco/theme.json" || fail "test fixture"
+"$tool" apply decorado >/dev/null 2>&1 || fail "apply decorado"
+grep -q '^Decoration=marge$' "$conf" || fail "Windows/Decoration not set by the theme"
+"$tool" create "Con decoracion" >/dev/null 2>&1 || fail "create with decoration"
+grep -q '"style": "marge"' "$themes/con-decoracion/theme.json" || fail "created theme lost its decoration"
+"$tool" apply completo >/dev/null 2>&1 || fail "apply completo again"
+grep -q '^Decoration=' "$conf" && fail "the previous theme's decoration stayed"
+bad=$themes/maldeco; mkdir -p "$bad"; cp "$full/LICENSE" "$bad/"
+sed 's/"completo"/"maldeco"/;s/"corner_radius":8}/"corner_radius":8,"style":"..\/x"}/' "$full/theme.json" > "$bad/theme.json"
+"$tool" validate "$bad" >/dev/null 2>&1 && fail "a decoration.style that is not an id was accepted"
+rm -rf "$bad" "$themes/con-decoracion" "$deco"
 
 # 5. Creating while a GPL-3.0-only theme is active gives GPL-3.0-only.
 "$tool" create "Derivado" >/dev/null 2>&1 || fail "create derived"
@@ -122,4 +151,24 @@ LC_ALL=pt_BR.UTF-8 "$tool" info "$tr" 2>/dev/null | grep -q 'shown as: Aço escu
 LC_ALL=C "$tool" info "$tr" 2>/dev/null | grep -q 'shown as' && fail "C locale must show the original"
 LC_ALL=C "$tool" info "$tr" 2>/dev/null | grep -q '^translations: es, pt_BR$' || fail "invalid code kept"
 "$tool" validate "$tr" --catalog 2>&1 | grep -q 'translation "Español" ignored' || fail "catalog does not report the bad code"
+# dev20: apply a theme wallpaper without changing the user's scaling mode.
+mkdir -p "$XDG_CONFIG_HOME/ROX-Filer2" "$tmp/bin"
+roxconf=$XDG_CONFIG_HOME/ROX-Filer2/rox-filer2-qt.conf
+printf '[desktop-shell]\nwallpaper=original.png\nwallpaperMode=fit\n' > "$roxconf"
+cp "$themes/prueba-uno/preview.png" "$full/wallpaper.png"
+cat > "$tmp/bin/rox-filer2-qt" <<'FAKE'
+#!/bin/sh
+printf '%s\n' "$@" > "$LUVAREK_TEST_ROX_CALL"
+FAKE
+chmod +x "$tmp/bin/rox-filer2-qt"
+export LUVAREK_TEST_ROX_CALL="$tmp/rox-call"
+PATH="$tmp/bin:$PATH" DISPLAY=:dev20-test "$tool" apply completo --no-wallpaper >/dev/null 2>&1 || fail "apply without wallpaper"
+grep -qx 'wallpaper=original.png' "$roxconf" || fail "opt-out changed wallpaper"
+[ ! -e "$LUVAREK_TEST_ROX_CALL" ] || fail "opt-out called ROX"
+PATH="$tmp/bin:$PATH" DISPLAY=:dev20-test "$tool" apply completo >/dev/null 2>&1 || fail "apply wallpaper"
+grep -Fxq "wallpaper=$full/wallpaper.png" "$roxconf" || fail "theme wallpaper path"
+grep -qx 'wallpaperMode=fit' "$roxconf" || fail "ROX wallpaper scaling changed"
+grep -qx 'externalRefresh=true' "$roxconf" || fail "ROX external refresh not enabled"
+for _ in $(seq 1 30); do [ -s "$LUVAREK_TEST_ROX_CALL" ] && break; sleep .1; done
+grep -Fxq -- '--desktop-refresh' "$LUVAREK_TEST_ROX_CALL" || fail "ROX refresh not requested"
 echo "globaltheme smoke OK"

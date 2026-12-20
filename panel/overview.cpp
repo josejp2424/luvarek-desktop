@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "overview.hpp"
+#include "panorama.hpp"
+#include <QPropertyAnimation>
+#include <QEasingCurve>
+#include <QSet>
 #include "../core/i18n.hpp"
 #include <QApplication>
 #include <QDrag>
@@ -139,11 +143,12 @@ class OverviewCard : public QWidget
   protected:
     void resizeEvent(QResizeEvent *) override
     {
-        closeButton->move(width() - 32, 4);
+        closeButton->move(std::max(0, width() - 32), 4);
     }
     void enterEvent(QEnterEvent *) override
     {
-        closeButton->show();
+        if (width() >= 60 && height() >= 40)
+            closeButton->show();
         update();
     }
     void leaveEvent(QEvent *) override
@@ -166,6 +171,8 @@ class OverviewCard : public QWidget
             return;
         pressed = false;
         auto *drag = new QDrag(this);
+        Overview *overview = o;
+        overview->dragging = true;
         auto *mime = new QMimeData;
         mime->setData(Mime, QByteArray::number(qulonglong(w.id)));
         drag->setMimeData(mime);
@@ -176,6 +183,8 @@ class OverviewCard : public QWidget
         drag->setPixmap(pm);
         drag->setHotSpot(QPoint(pm.width() / 2, pm.height() / 2));
         drag->exec(Qt::MoveAction);
+        drag->deleteLater();
+        overview->finishDrag();
     }
     void mouseReleaseEvent(QMouseEvent *e) override
     {
@@ -199,11 +208,13 @@ class OverviewCard : public QWidget
         p.setRenderHint(QPainter::Antialiasing);
         p.setRenderHint(QPainter::SmoothPixmapTransform);
         const QImage img = o->pics.value(w.id);
-        const QRect r = rect().adjusted(4, 4, -4, -4);
+        const int inset = std::min(4, std::max(0, (std::min(width(), height())-1)/2));
+        const QRect r = rect().adjusted(inset, inset, -inset, -inset);
         if (!img.isNull())
         {
             p.setOpacity(w.minimized ? 0.6 : 1.0);
-            p.drawImage(r, img);
+            const QSize fitted = img.size().scaled(r.size(), Qt::KeepAspectRatio);
+            p.drawImage(QRect(r.center() - QPoint(fitted.width()/2, fitted.height()/2), fitted), img);
             p.setOpacity(1);
         }
         else
@@ -219,6 +230,8 @@ class OverviewCard : public QWidget
             p.setBrush(Qt::NoBrush);
             p.drawRoundedRect(QRectF(rect()).adjusted(2, 2, -2, -2), 6, 6);
         }
+        if (r.width() < 75 || r.height() < 45)
+            return;
         // The title on a pill at the bottom, with the program's icon.
         QString title = w.title.isEmpty() ? w.app : w.title;
         if (w.minimized)
@@ -287,8 +300,13 @@ class DesktopThumb : public QWidget
     {
         hover = false;
         update();
-        const auto id = xcb_window_t(e->mimeData()->data(Mime).toULongLong());
-        if (id && o->moveToDesktop)
+        bool valid = false;
+        const auto raw = e->mimeData()->data(Mime).toULongLong(&valid);
+        const auto id = xcb_window_t(raw);
+        const auto known = std::find_if(o->current.windows.cbegin(), o->current.windows.cend(),
+            [id](const OverviewWindow &w) { return w.id == id; });
+        if (valid && raw == id && id && known != o->current.windows.cend() &&
+            desktop >= 0 && desktop < o->current.desktops && o->moveToDesktop)
         {
             e->acceptProposedAction();
             o->moveToDesktop(id, desktop);
@@ -307,6 +325,8 @@ class DesktopThumb : public QWidget
         // Opaque enough that the blurred screen behind does not look like windows on it.
         p.setBrush(current ? QColor(44, 50, 62, 240) : QColor(28, 32, 40, 235));
         p.drawRoundedRect(box, 6, 6);
+        // In Panorama, real interactive cards occupy the workspace instead.
+        if (!o->panoramaEnabled) {
         // Its windows, bottom of the stack first, scaled from this screen.
         const double kx = double(box.width()) / std::max(1, screenArea.width()),
                      ky = double(box.height()) / std::max(1, screenArea.height());
@@ -336,6 +356,7 @@ class DesktopThumb : public QWidget
             p.drawRect(r);
         }
         p.restore();
+        }
         if (current || hover || underMouse())
         {
             p.setPen(QPen(hl, current ? 3 : 2));
@@ -377,7 +398,7 @@ class OverviewScreen : public QWidget
           o(overview), screenRef(s), primary(isPrimary)
     {
         setAttribute(Qt::WA_DeleteOnClose);
-        setWindowTitle("Luvarek Overview");
+        setWindowTitle(o->panoramaEnabled ? "Luvarek Panorama" : "Luvarek Overview");
         setGeometry(s->geometry());
         if (o->composited && o->composited())
             setAttribute(Qt::WA_TranslucentBackground);
@@ -452,10 +473,12 @@ class OverviewScreen : public QWidget
             y = desktops.first()->geometry().bottom();
         return y;
     }
-    void rebuild()
+    void rebuild(bool animate = false)
     {
         const QRect area = screenRef->geometry();
         // The desktops row, only when there is more than one.
+        qDeleteAll(cards); // cards may be children of the workspace tiles
+        cards.clear();
         qDeleteAll(desktops);
         desktops.clear();
         int y = 24;
@@ -465,7 +488,21 @@ class OverviewScreen : public QWidget
             y += search->sizeHint().height() + 16;
         }
         const int n = o->current.desktops;
-        if (n > 1)
+        if (o->panoramaEnabled)
+        {
+            const int margin = std::min(32, std::max(8, width()/30));
+            const auto tiles = panorama::grid(n, {margin, y, width()-2*margin, height()-y-margin},
+                18, double(area.width()) / std::max(1, area.height()));
+            for (int d = 0; d < int(tiles.size()); ++d)
+            {
+                const auto &r = tiles[d];
+                auto *thumb = new DesktopThumb(o, d, area, this);
+                thumb->setGeometry(r.x, r.y, r.w, r.h);
+                thumb->show();
+                desktops << thumb;
+            }
+        }
+        else if (n > 1)
         {
             const int labelH = fontMetrics().height() + 6;
             int w = std::min(200, (width() - 96 - (n - 1) * 16) / n);
@@ -481,7 +518,7 @@ class OverviewScreen : public QWidget
                 x += w + 16;
             }
         }
-        layoutCards();
+        layoutCards(animate);
     }
     QList<OverviewWindow> mine() const
     {
@@ -490,7 +527,7 @@ class OverviewScreen : public QWidget
         const bool onlyScreen = QGuiApplication::screens().size() > 1;
         for (const auto &w : o->current.windows)
         {
-            if (!w.sticky && w.desktop != o->current.current)
+            if (!o->panoramaEnabled && !w.sticky && w.desktop != o->current.current)
                 continue;
             if (onlyScreen)
             {
@@ -518,11 +555,61 @@ class OverviewScreen : public QWidget
                          });
         return list;
     }
-    void layoutCards()
+    void layoutCards(bool animate = false)
     {
         qDeleteAll(cards);
         cards.clear();
         const auto list = mine();
+        if (o->panoramaEnabled)
+        {
+            hint->hide();
+            if (list.isEmpty() && !o->filter.trimmed().isEmpty())
+            {
+                hint->setText(luvarek::ltr("No window matches. Enter searches “%1” in the launcher.").arg(o->filter.trimmed()));
+                hint->setGeometry(24, height()/2-32, width()-48, 64);
+                hint->show();
+                hint->raise();
+            }
+            for (auto *thumb : desktops)
+            {
+                QList<OverviewWindow> group;
+                for (const auto &w : list)
+                    if (panorama::workspace(w.desktop, w.sticky, o->current.current,
+                                            o->current.desktops) == thumb->desktop)
+                        group << w;
+                const int labelH = thumb->fontMetrics().height() + 8;
+                const QRect available = thumb->rect().adjusted(8, 8, -8, -labelH-5);
+                const auto cells = panorama::grid(int(group.size()),
+                    {available.x(), available.y(), available.width(), available.height()}, 8, 1.6);
+                for (int i = 0; i < int(cells.size()); ++i)
+                {
+                    const auto &r = cells[i];
+                    auto *card = new OverviewCard(o, group[i], thumb);
+                    QSize fit = group[i].geometry.size();
+                    if (fit.isEmpty()) fit = QSize(640, 400);
+                    fit.scale(r.w, r.h, Qt::KeepAspectRatio);
+                    fit = fit.expandedTo(QSize(1,1));
+                    QRect target(r.x+(r.w-fit.width())/2, r.y+(r.h-fit.height())/2,
+                                 fit.width(), fit.height());
+                    card->setGeometry(target);
+                    if (animate && target.width() >= 24 && target.height() >= 24)
+                    {
+                        const QRect start = target.adjusted(target.width()/9, target.height()/9,
+                                                           -target.width()/9, -target.height()/9);
+                        card->setGeometry(start);
+                        auto *motion = new QPropertyAnimation(card, "geometry", card);
+                        motion->setDuration(std::clamp(o->panoramaDuration, 100, 500));
+                        motion->setEasingCurve(QEasingCurve::OutCubic);
+                        motion->setStartValue(start);
+                        motion->setEndValue(target);
+                        motion->start(QAbstractAnimation::DeleteWhenStopped);
+                    }
+                    card->show();
+                    cards << card;
+                }
+            }
+            return;
+        }
         QList<QSize> sizes;
         for (const auto &w : list)
             sizes << (w.geometry.isEmpty() ? QSize(640, 400) : w.geometry.size());
@@ -700,7 +787,7 @@ void Overview::open()
     {
         auto *w = new OverviewScreen(this, s, s == primary);
         screens << w;
-        w->rebuild();
+        w->rebuild(panoramaEnabled);
     }
     for (auto &s : screens)
         s->show();
@@ -723,6 +810,8 @@ void Overview::close()
 {
     if (!isOpen())
         return;
+    if (dragging)
+        return; // Qt is running the drag loop; do not destroy its source
     pictures->stop();
     onTop->stop();
     for (auto &s : screens)
@@ -734,6 +823,8 @@ void Overview::close()
             s->deleteLater();
         }
     screens.clear();
+    pics.clear();
+    refreshPending = false;
     if (closed)
         closed();
 }
@@ -747,8 +838,23 @@ void Overview::refresh()
 {
     if (!isOpen() || !state)
         return;
+    if (dragging) { refreshPending = true; return; }
     const auto keep = shown().value(selected);
-    current = state();
+    const auto next = state();
+    if (panoramaEnabled && next.current == current.current && next.desktops == current.desktops &&
+        next.windows.size() == current.windows.size() &&
+        std::equal(next.windows.cbegin(), next.windows.cend(), current.windows.cbegin(),
+            [](const OverviewWindow &a, const OverviewWindow &b) {
+                return a.id == b.id && a.desktop == b.desktop && a.sticky == b.sticky &&
+                    a.geometry == b.geometry && a.title == b.title && a.app == b.app &&
+                    a.minimized == b.minimized;
+            }))
+        return;
+    current = next;
+    QSet<xcb_window_t> alive;
+    for (const auto &w : current.windows) alive.insert(w.id);
+    for (auto it = pics.begin(); it != pics.end(); )
+        if (!alive.contains(it.key())) it = pics.erase(it); else ++it;
     for (auto &s : screens)
         if (s)
         {
@@ -759,20 +865,35 @@ void Overview::refresh()
     select(0);
 }
 
+void Overview::finishDrag()
+{
+    dragging = false;
+    if (refreshPending) {
+        refreshPending = false;
+        QTimer::singleShot(0, this, [this] { refresh(); });
+    }
+}
+
 void Overview::updatePictures()
 {
     if (isOpen() && ++rounds == 1)
         pictures->setInterval(1500);
     for (const auto &w : current.windows)
     {
+        if (panoramaEnabled && pics.size() >= 64 && !pics.contains(w.id))
+            continue;
         const bool visible = (w.sticky || w.desktop == current.current) && !w.minimized;
         if (visible && prepare)
             prepare(w.id);
         if (picture)
         {
-            QImage img = picture(w.id, QSize(800, 520));
-            if (!img.isNull())
+            const QSize limit = panoramaEnabled ? QSize(480, 300) : QSize(800, 520);
+            QImage img = picture(w.id, limit);
+            if (!img.isNull()) {
+                if (panoramaEnabled && (img.width() > limit.width() || img.height() > limit.height()))
+                    img = img.scaled(limit, Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 pics.insert(w.id, img);
+            }
         }
     }
     for (auto &s : screens)
@@ -787,6 +908,7 @@ void Overview::updatePictures()
 
 void Overview::setFilter(const QString &text)
 {
+    if (dragging) return;
     filter = text;
     for (auto &s : screens)
         if (s)
@@ -820,14 +942,14 @@ void Overview::select(int step)
     {
         // Up/down: the nearest card above or below, on the same screen.
         OverviewCard *from = all[selected];
-        const QPoint c = from->geometry().center();
+        const QPoint c = from->mapToGlobal(from->rect().center());
         int best = -1;
         double bestD = 1e18;
         for (int i = 0; i < all.size(); ++i)
         {
-            if (all[i]->parentWidget() != from->parentWidget())
+            if (all[i]->window() != from->window())
                 continue;
-            const QPoint d = all[i]->geometry().center() - c;
+            const QPoint d = all[i]->mapToGlobal(all[i]->rect().center()) - c;
             if ((step > 0 && d.y() <= 10) || (step < 0 && d.y() >= -10))
                 continue;
             const double dist = d.y() * double(d.y()) + 4.0 * d.x() * d.x();

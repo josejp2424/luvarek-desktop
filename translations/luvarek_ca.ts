@@ -4,12 +4,40 @@
 <context>
     <name>Luvarek</name>
     <message>
+        <source>
+
+It belongs to another user: administrator authorization will be requested.</source>
+        <translation>
+
+És d&apos;un altre usuari: es demanarà autorització d&apos;administrador.</translation>
+    </message>
+    <message>
+        <source>
+
+SIGKILL gives the process no chance to save data or clean up. Use it only if SIGTERM did not work.</source>
+        <translation>
+
+SIGKILL no deixa que el procés desi dades ni netegi. Fes-la servir només si SIGTERM no ha funcionat.</translation>
+    </message>
+    <message>
+        <source>
+
+This is a system process: ending it may leave the session unstable.</source>
+        <translation>
+
+És un procés del sistema: acabar-lo pot deixar la sessió inestable.</translation>
+    </message>
+    <message>
         <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
         <translation>  (no és GPL-3: no pot anar al catàleg del Luvarek)</translation>
     </message>
     <message>
         <source>  (recommended)</source>
         <translation>  (recomanat)</translation>
+    </message>
+    <message>
+        <source> (limits unavailable)</source>
+        <translation> (límits no disponibles)</translation>
     </message>
     <message>
         <source> (not installed)</source>
@@ -44,6 +72,14 @@
         <translation>S’ha aplicat %1. El Luvarek i els programes Qt canvien ara; els programes GTK quan es reiniciïn (instal·la xsettingsd perquè també canviïn de seguida).</translation>
     </message>
     <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>%1 h (≈ %2 days)</source>
+        <translation>%1 h (≈ %2 dies)</translation>
+    </message>
+    <message>
         <source>%1 is not installed</source>
         <translation>%1 no està instal·lat</translation>
     </message>
@@ -56,16 +92,60 @@
         <translation>en queden %1</translation>
     </message>
     <message>
+        <source>%1 link CRC errors (usually a cable or connector)</source>
+        <translation>%1 errors CRC a l&apos;enllaç (normalment el cable o el connector)</translation>
+    </message>
+    <message>
+        <source>%1 media or data integrity errors</source>
+        <translation>%1 errors de suport o d&apos;integritat de dades</translation>
+    </message>
+    <message>
         <source>%1 min</source>
         <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 reallocated sectors: the drive is remapping damaged areas</source>
+        <translation>%1 sectors reassignats: el disc està remapant zones danyades</translation>
+    </message>
+    <message>
+        <source>%1 reported uncorrectable errors</source>
+        <translation>%1 errors incorregibles informats</translation>
+    </message>
+    <message>
+        <source>%1 sectors pending reallocation</source>
+        <translation>%1 sectors pendents de reassignar</translation>
+    </message>
+    <message>
+        <source>%1 sent to process %2</source>
+        <translation>%1 enviat al procés %2</translation>
+    </message>
+    <message>
+        <source>%1 uncorrectable offline sectors</source>
+        <translation>%1 sectors incorregibles (fora de línia)</translation>
     </message>
     <message>
         <source>%1 until full</source>
         <translation>%1 fins a la càrrega completa</translation>
     </message>
     <message>
+        <source>%1 was not found</source>
+        <translation>No s’ha trobat %1</translation>
+    </message>
+    <message>
+        <source>%1 · %2 compressed to %3 (%4:1) · actual RAM used: %5</source>
+        <translation>%1 · %2 comprimits a %3 (%4:1) · RAM real ocupada: %5</translation>
+    </message>
+    <message>
+        <source>%1 · empty for now</source>
+        <translation>%1 · buit de moment</translation>
+    </message>
+    <message>
         <source>%1% left. Connect the charger.</source>
         <translation>Queda un %1%. Connecta el carregador.</translation>
+    </message>
+    <message>
+        <source>%1% life</source>
+        <translation>%1% de vida</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -88,6 +168,18 @@
         <translation>(els colors actuals provenen d’un tema GPL-3.0-only, així que aquest també ho és)</translation>
     </message>
     <message>
+        <source>100 − percentage used (ATA Device Statistics)</source>
+        <translation>100 − percentatge utilitzat (estadístiques de dispositiu ATA)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (NVMe)</source>
+        <translation>100 − percentatge usat (NVMe)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (SCSI)</source>
+        <translation>100 − percentatge utilitzat (SCSI)</translation>
+    </message>
+    <message>
         <source>3 updates available</source>
         <translation>3 actualitzacions disponibles</translation>
     </message>
@@ -100,8 +192,16 @@
         <translation>90° a la dreta</translation>
     </message>
     <message>
+        <source>A decoration draws the title bar and its buttons, the same with or without the compositor. Choosing one also puts its buttons on the side it was designed for; the switch above can still move them.</source>
+        <translation>Una decoració dibuixa la barra de títol i els seus botons, igual amb compositor o sense. En triar-la, els botons es posen al costat per al qual es va dissenyar; l’interruptor de dalt encara els pot moure.</translation>
+    </message>
+    <message>
         <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
         <translation>Un tema global ho canvia tot alhora: colors (Qt i un tema GTK3 a joc), marcs de les finestres, menú, icones, cursor i notificacions. Els temes fets amb el Luvarek són GPL-3 i es poden compartir com a fitxers .luvarek-theme.</translation>
+    </message>
+    <message>
+        <source>A healthy SMART status does not guarantee the disk will not fail.</source>
+        <translation>Un estat SMART sa no garanteix que el disc no falli.</translation>
     </message>
     <message>
         <source>A launcher needs a command.</source>
@@ -118,6 +218,10 @@
     <message>
         <source>About LUVAREK</source>
         <translation>Quant a LUVAREK</translation>
+    </message>
+    <message>
+        <source>Acting on process 1 (init) is not allowed</source>
+        <translation>No es permet actuar sobre el procés 1 (init)</translation>
     </message>
     <message>
         <source>Action</source>
@@ -142,6 +246,10 @@
     <message>
         <source>Add to panel</source>
         <translation>Afegeix al tauler</translation>
+    </message>
+    <message>
+        <source>Administrator permissions are needed to read SMART</source>
+        <translation>Calen permisos d’administrador per llegir SMART</translation>
     </message>
     <message>
         <source>After</source>
@@ -184,8 +292,24 @@
         <translation>Sempre</translation>
     </message>
     <message>
+        <source>Always visible</source>
+        <translation>Sempre visible</translation>
+    </message>
+    <message>
         <source>An independent desktop environment</source>
         <translation>Un entorn d’escriptori independent</translation>
+    </message>
+    <message>
+        <source>Animate icons (needs the compositor, XRender or OpenGL)</source>
+        <translation>Anima les icones (cal el compositor, XRender o OpenGL)</translation>
+    </message>
+    <message>
+        <source>Animation duration</source>
+        <translation>Durada de l’animació</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>Animacions</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -224,16 +348,52 @@
         <translation>Aplica i envia una notificació de prova</translation>
     </message>
     <message>
+        <source>Apply theme wallpaper</source>
+        <translation>Aplica el fons del tema</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>Arc</translation>
+    </message>
+    <message>
+        <source>Architecture</source>
+        <translation>Arquitectura</translation>
+    </message>
+    <message>
         <source>As the scale (sharp)</source>
         <translation>Com l’escala (nítid)</translation>
+    </message>
+    <message>
+        <source>Asks the process to end cleanly (Delete key)</source>
+        <translation>Demana al procés que acabi netament (tecla Supr)</translation>
     </message>
     <message>
         <source>At least one screen has to stay on.</source>
         <translation>Com a mínim una pantalla ha de quedar encesa.</translation>
     </message>
     <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>attribute %1 %2 (normalized value)</source>
+        <translation>atribut %1 %2 (valor normalitzat)</translation>
+    </message>
+    <message>
+        <source>Attribute %1 fell below its threshold in the past</source>
+        <translation>L&apos;atribut %1 va caure per sota del llindar en el passat</translation>
+    </message>
+    <message>
+        <source>Attribute %1 is failing now</source>
+        <translation>L&apos;atribut %1 està fallant ara</translation>
+    </message>
+    <message>
         <source>Audio mixer</source>
         <translation>Mesclador d’àudio</translation>
+    </message>
+    <message>
+        <source>Aura intensity</source>
+        <translation>Intensitat d’Aura</translation>
     </message>
     <message>
         <source>Authenticate</source>
@@ -269,8 +429,20 @@
         <translation>Automàtic: xsecurelock, i3lock o slock</translation>
     </message>
     <message>
+        <source>Automatically when the pointer leaves</source>
+        <translation>Automàticament quan el punter surt</translation>
+    </message>
+    <message>
         <source>Autostart</source>
         <translation>Inici automàtic</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>Disponible</translation>
+    </message>
+    <message>
+        <source>Available spare</source>
+        <translation>Reserva disponible</translation>
     </message>
     <message>
         <source>Back</source>
@@ -283,6 +455,18 @@
     <message>
         <source>Background</source>
         <translation>Fons</translation>
+    </message>
+    <message>
+        <source>Background and frame</source>
+        <translation>Fons i marc</translation>
+    </message>
+    <message>
+        <source>Background only</source>
+        <translation>Només fons</translation>
+    </message>
+    <message>
+        <source>Background opacity</source>
+        <translation>Opacitat del fons</translation>
     </message>
     <message>
         <source>Based on: </source>
@@ -321,12 +505,20 @@
         <translation>A baix a la dreta</translation>
     </message>
     <message>
+        <source>Bounce</source>
+        <translation>Rebot</translation>
+    </message>
+    <message>
         <source>Bright</source>
         <translation>Clar</translation>
     </message>
     <message>
         <source>Browse</source>
         <translation>Navega</translation>
+    </message>
+    <message>
+        <source>Browse categories with arrows or the mouse wheel.</source>
+        <translation>Navega per les categories amb les fletxes o la roda del ratolí.</translation>
     </message>
     <message>
         <source>buttons on the left</source>
@@ -339,6 +531,10 @@
     <message>
         <source>By schedule</source>
         <translation>Segons un horari</translation>
+    </message>
+    <message>
+        <source>Cache + buffers</source>
+        <translation>Memòria cau + buffers</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -361,6 +557,14 @@
         <translation>Mode de captura</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>Categories</translation>
+    </message>
+    <message>
+        <source>Category layout</source>
+        <translation>Disposició de categories</translation>
+    </message>
+    <message>
         <source>Center</source>
         <translation>Centre</translation>
     </message>
@@ -371,6 +575,14 @@
     <message>
         <source>charging</source>
         <translation>carregant</translation>
+    </message>
+    <message>
+        <source>Choose a feed in the calendar. RSS is disabled by default; selected feeds are cached for offline reading.</source>
+        <translation>Trieu un canal al calendari. RSS està desactivat per defecte; els canals seleccionats es desen per llegir-los sense connexió.</translation>
+    </message>
+    <message>
+        <source>Choose file</source>
+        <translation>Tria un fitxer</translation>
     </message>
     <message>
         <source>Choose file…</source>
@@ -401,8 +613,16 @@
         <translation>Tria…</translation>
     </message>
     <message>
+        <source>Circular indicators</source>
+        <translation>Indicadors circulars</translation>
+    </message>
+    <message>
         <source>City</source>
         <translation>Ciutat</translation>
+    </message>
+    <message>
+        <source>Classic panel</source>
+        <translation>Tauler clàssic</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -461,8 +681,20 @@
         <translation>Tanca-les totes</translation>
     </message>
     <message>
+        <source>Close category popups</source>
+        <translation>Tanca els desplegables de categories</translation>
+    </message>
+    <message>
+        <source>Close delay</source>
+        <translation>Retard de tancament</translation>
+    </message>
+    <message>
         <source>Close window</source>
         <translation>Tanca la finestra</translation>
+    </message>
+    <message>
+        <source>Closing animation</source>
+        <translation>Animació de tancament</translation>
     </message>
     <message>
         <source>Colours and GTK</source>
@@ -475,6 +707,14 @@
     <message>
         <source>Command shortcut</source>
         <translation>Drecera d’ordre</translation>
+    </message>
+    <message>
+        <source>Complete Dock</source>
+        <translation>Dock complet</translation>
+    </message>
+    <message>
+        <source>Compositor</source>
+        <translation>Compositor</translation>
     </message>
     <message>
         <source>Configure panel</source>
@@ -493,8 +733,16 @@
         <translation>Més freda</translation>
     </message>
     <message>
+        <source>Copied to clipboard</source>
+        <translation>Copiat al porta-retalls</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Copia</translation>
+    </message>
+    <message>
+        <source>Cores: %1 · Threads: %2</source>
+        <translation>Nuclis: %1 · Fils: %2</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -521,6 +769,10 @@
         <translation>No s’ha pogut esborrar l’historial del porta-retalls</translation>
     </message>
     <message>
+        <source>Could not determine the physical disk</source>
+        <translation>No s&apos;ha pogut determinar el disc físic</translation>
+    </message>
+    <message>
         <source>Could not find the system audio source</source>
         <translation>No s’ha pogut trobar la font d’àudio del sistema</translation>
     </message>
@@ -531,6 +783,10 @@
     <message>
         <source>Could not open screenshot folder</source>
         <translation>No s’ha pogut obrir la carpeta de captures</translation>
+    </message>
+    <message>
+        <source>Could not read SMART (authorization cancelled?) %1</source>
+        <translation>No s’ha pogut llegir SMART (s’ha cancel·lat l’autorització?) %1</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -565,12 +821,36 @@
         <translation>No s’ha pogut desar l’enregistrament</translation>
     </message>
     <message>
+        <source>Could not send %1 to process %2 (authorization cancelled?) %3</source>
+        <translation>No s&apos;ha pogut enviar %1 al procés %2 (autorització cancel·lada?) %3</translation>
+    </message>
+    <message>
+        <source>Could not send %1 to process %2: %3</source>
+        <translation>No s&apos;ha pogut enviar %1 al procés %2: %3</translation>
+    </message>
+    <message>
         <source>CPU and memory</source>
         <translation>CPU i memòria</translation>
     </message>
     <message>
+        <source>CPU frequency unavailable</source>
+        <translation>Freqüència CPU no disponible</translation>
+    </message>
+    <message>
+        <source>CPU frequency: %1 MHz</source>
+        <translation>Freqüència de la CPU: %1 MHz</translation>
+    </message>
+    <message>
         <source>CPU monitor</source>
         <translation>Monitor de CPU</translation>
+    </message>
+    <message>
+        <source>CPU temperature</source>
+        <translation>Temperatura de la CPU</translation>
+    </message>
+    <message>
+        <source>CPU usage history</source>
+        <translation>Historial d’ús de CPU</translation>
     </message>
     <message>
         <source>CPU: %1 %</source>
@@ -583,6 +863,18 @@
     <message>
         <source>Create from my desktop…</source>
         <translation>Crea a partir del meu escriptori…</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>CRÍTIC</translation>
+    </message>
+    <message>
+        <source>Critical space</source>
+        <translation>Espai crític</translation>
+    </message>
+    <message>
+        <source>Critical warning</source>
+        <translation>Avís crític</translation>
     </message>
     <message>
         <source>Current desktop wallpaper</source>
@@ -625,6 +917,10 @@
         <translation>Data sota el rellotge</translation>
     </message>
     <message>
+        <source>Default</source>
+        <translation>Per defecte</translation>
+    </message>
+    <message>
         <source>Default cursor (default)</source>
         <translation>Cursor per defecte (default)</translation>
     </message>
@@ -657,16 +953,68 @@
         <translation>Escriptori %1</translation>
     </message>
     <message>
+        <source>Desktop mode</source>
+        <translation>Mode de l’escriptori</translation>
+    </message>
+    <message>
         <source>Desktop Settings</source>
         <translation>Configurar escriptori</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Detalls</translation>
     </message>
     <message>
         <source>Detect screens</source>
         <translation>Detecta les pantalles</translation>
     </message>
     <message>
+        <source>Device</source>
+        <translation>Dispositiu</translation>
+    </message>
+    <message>
         <source>Dimensions and position</source>
         <translation>Dimensions i posició</translation>
+    </message>
+    <message>
+        <source>Direct full-screen display</source>
+        <translation>Pantalla completa sense composició</translation>
+    </message>
+    <message>
+        <source>Disk</source>
+        <translation>Disc</translation>
+    </message>
+    <message>
+        <source>disk %1 (%2)</source>
+        <translation>disc %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Disk activity</source>
+        <translation>Activitat del disc</translation>
+    </message>
+    <message>
+        <source>Disk details</source>
+        <translation>Detalls del disc</translation>
+    </message>
+    <message>
+        <source>Disk health is read with luvarek-smart, Luvarek&apos;s own library: no smartctl or hdsentinel.</source>
+        <translation>La salut dels discos es llegeix amb luvarek-smart, la biblioteca pròpia de Luvarek: sense smartctl ni hdsentinel.</translation>
+    </message>
+    <message>
+        <source>Disk health, memory, swap/zram and process monitor for Luvarek.</source>
+        <translation>Monitor de salut dels discos, memòria, swap/zram i processos per a Luvarek.</translation>
+    </message>
+    <message>
+        <source>Disk status</source>
+        <translation>Estat del disc</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation>Discos</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>Distribució</translation>
     </message>
     <message>
         <source>Do not disturb</source>
@@ -689,6 +1037,18 @@
         <translation>No fer res</translation>
     </message>
     <message>
+        <source>Dock only</source>
+        <translation>Només dock</translation>
+    </message>
+    <message>
+        <source>Dock overflow</source>
+        <translation>Desbordament del dock</translation>
+    </message>
+    <message>
+        <source>Dock presentation</source>
+        <translation>Disposició del Dock</translation>
+    </message>
+    <message>
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
@@ -697,8 +1057,20 @@
         <translation>Documents — ROX</translation>
     </message>
     <message>
+        <source>does not wear an SSD</source>
+        <translation>no desgasta un SSD</translation>
+    </message>
+    <message>
+        <source>Donate</source>
+        <translation>Fes una donació</translation>
+    </message>
+    <message>
         <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
         <translation>Fes doble clic en una drecera per canviar-la. Els canvis funcionen tan bon punt prems Aplica, sense tancar la sessió.</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Baixada</translation>
     </message>
     <message>
         <source>Downloads</source>
@@ -709,8 +1081,24 @@
         <translation>Arrossega les pantalles per ordenar-les. El Luvarek recorda la configuració de cada conjunt de monitors i l’aplica quan els tornes a connectar.</translation>
     </message>
     <message>
+        <source>Drag to rotate, release to select, Escape to cancel. Unvisited workspaces show the wallpaper.</source>
+        <translation>Arrossegueu per girar, deixeu anar per seleccionar i premeu Esc per cancel·lar. Els espais de treball no visitats mostren el fons de pantalla.</translation>
+    </message>
+    <message>
         <source>Drag to select an area · Esc cancels</source>
         <translation>Arrossega per seleccionar una àrea · Esc cancel·la</translation>
+    </message>
+    <message>
+        <source>Drives</source>
+        <translation>Unitats</translation>
+    </message>
+    <message>
+        <source>Drop floating icons with gravity and bounce. Without animation, show two rows.</source>
+        <translation>Deixa caure icones flotants amb gravetat i rebot. Sense animació, mostra dues files.</translation>
+    </message>
+    <message>
+        <source>Dust</source>
+        <translation>Pols</translation>
     </message>
     <message>
         <source>e.g. es,us — empty: keep the system&apos;s layout</source>
@@ -741,6 +1129,18 @@
         <translation>Editor</translation>
     </message>
     <message>
+        <source>Effect compatibility</source>
+        <translation>Compatibilitat dels efectes</translation>
+    </message>
+    <message>
+        <source>Elastic strength</source>
+        <translation>Intensitat de l’elasticitat</translation>
+    </message>
+    <message>
+        <source>eMMC life time estimate</source>
+        <translation>Estimació de vida útil eMMC</translation>
+    </message>
+    <message>
         <source>Empty: just NEWS</source>
         <translation>Buit: només NEWS</translation>
     </message>
@@ -753,8 +1153,30 @@
         <translation>Activa o desactiva entrades XDG per al proper inici de sessió. Els fitxers del sistema no es modifiquen.</translation>
     </message>
     <message>
+        <source>Enable RSS news</source>
+        <translation>Activa les notícies RSS</translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Enabling %1 requires disabling or resetting these options:
+%2
+
+Continue?</source>
+        <translation>Activar %1 requereix desactivar o restablir aquestes opcions:
+%2
+
+Voleu continuar?</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Finalitza</translation>
+    </message>
+    <message>
+        <source>End (SIGTERM)</source>
+        <translation>Finalitza (SIGTERM)</translation>
     </message>
     <message>
         <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
@@ -769,6 +1191,10 @@
         <translation>Introdueix un programa i els seus arguments:</translation>
     </message>
     <message>
+        <source>Enter a valid HTTP or HTTPS RSS URL.</source>
+        <translation>Introduïu un URL RSS HTTP o HTTPS vàlid.</translation>
+    </message>
+    <message>
         <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
         <translation>Retorn o clic: copia · Ctrl+P: fixa · Supr: treu</translation>
     </message>
@@ -777,8 +1203,20 @@
         <translation>Entrades de l’historial</translation>
     </message>
     <message>
+        <source>Error log entries</source>
+        <translation>Entrades del registre d&apos;errors</translation>
+    </message>
+    <message>
         <source>Essora</source>
         <translation>Essora</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>estimada</translation>
+    </message>
+    <message>
+        <source>Estimated remaining lifetime</source>
+        <translation>Vida útil restant estimada</translation>
     </message>
     <message>
         <source>Export the theme</source>
@@ -801,8 +1239,20 @@
         <translation>Estendre-hi l’escriptori</translation>
     </message>
     <message>
+        <source>Fade</source>
+        <translation>Fosa</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Ventall</translation>
+    </message>
+    <message>
         <source>Favorites</source>
         <translation>Preferits</translation>
+    </message>
+    <message>
+        <source>file</source>
+        <translation>fitxer</translation>
     </message>
     <message>
         <source>File name</source>
@@ -811,6 +1261,18 @@
     <message>
         <source>Files</source>
         <translation>Fitxers</translation>
+    </message>
+    <message>
+        <source>Filesystem</source>
+        <translation>Sistema de fitxers</translation>
+    </message>
+    <message>
+        <source>Filter by name, user or PID…</source>
+        <translation>Filtra per nom, usuari o PID…</translation>
+    </message>
+    <message>
+        <source>Firmware</source>
+        <translation>Microprogramari</translation>
     </message>
     <message>
         <source>Fixed: the window switcher ends when Alt is released.</source>
@@ -823,6 +1285,14 @@
     <message>
         <source>Flexible space</source>
         <translation>Espai flexible</translation>
+    </message>
+    <message>
+        <source>Flow duration</source>
+        <translation>Durada de Flow</translation>
+    </message>
+    <message>
+        <source>Fold</source>
+        <translation>Plegament</translation>
     </message>
     <message>
         <source>Folder</source>
@@ -849,8 +1319,24 @@
         <translation>Per ajustar una finestra, arrossega-la per la barra de títol. Les vores esquerra i dreta ocupen mitja pantalla, les cantonades un quart i la vora superior maximitza. Un contorn mostra la destinació. Separa la finestra per restaurar-la o redimensiona una vora compartida per ajustar finestres veïnes alhora. Alt+Tab canvia de finestra, Super+D mostra l&apos;escriptori i Super+Maj+Esquerra/Dreta mou finestres entre monitors.</translation>
     </message>
     <message>
-        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
-        <translation>Els canvis del marc s’apliquen al proper inici de sessió. Les cantonades arrodonides i les ombres són a Picom.</translation>
+        <source>Forces the process to die immediately</source>
+        <translation>Força la mort immediata del procés</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Compositor.</source>
+        <translation>Els canvis del marc s’apliquen al proper inici de sessió. Les cantonades arrodonides i les ombres són a Compositor.</translation>
+    </message>
+    <message>
+        <source>Frame color</source>
+        <translation>Color del marc</translation>
+    </message>
+    <message>
+        <source>Frame only</source>
+        <translation>Només marc</translation>
+    </message>
+    <message>
+        <source>Frame opacity</source>
+        <translation>Opacitat del marc</translation>
     </message>
     <message>
         <source>Frame rate</source>
@@ -861,12 +1347,48 @@
         <translation>Amplada del marc</translation>
     </message>
     <message>
+        <source>Free layout</source>
+        <translation>Disposició lliure</translation>
+    </message>
+    <message>
+        <source>Free space</source>
+        <translation>Espai lliure</translation>
+    </message>
+    <message>
+        <source>Free: %1 of %2 (%3%)</source>
+        <translation>Lliure: %1 de %2 (%3%)</translation>
+    </message>
+    <message>
+        <source>Frequency: %1 / %2 MHz (current / maximum)</source>
+        <translation>Freqüència: %1 / %2 MHz (actual / màxima)</translation>
+    </message>
+    <message>
         <source>From</source>
         <translation>De</translation>
     </message>
     <message>
+        <source>Frost blur radius</source>
+        <translation>Radi de desenfocament Frost</translation>
+    </message>
+    <message>
+        <source>Frost intensity</source>
+        <translation>Intensitat de Frost</translation>
+    </message>
+    <message>
+        <source>Frost normal window opacity</source>
+        <translation>Opacitat de les finestres normals (Frost)</translation>
+    </message>
+    <message>
+        <source>Frost panel and menu opacity</source>
+        <translation>Opacitat dels plafons i menús (Frost)</translation>
+    </message>
+    <message>
         <source>fully charged</source>
         <translation>completament carregada</translation>
+    </message>
+    <message>
+        <source>Fully transparent</source>
+        <translation>Totalment transparent</translation>
     </message>
     <message>
         <source>Global themes</source>
@@ -881,8 +1403,24 @@
         <translation>Torna enrere</translation>
     </message>
     <message>
+        <source>Good space</source>
+        <translation>Espai suficient</translation>
+    </message>
+    <message>
+        <source>Google News</source>
+        <translation>Google News</translation>
+    </message>
+    <message>
         <source>Google News headlines under the calendar</source>
         <translation>Titulars de Google Notícies sota el calendari</translation>
+    </message>
+    <message>
+        <source>Gravity</source>
+        <translation>Gravetat</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Graella</translation>
     </message>
     <message>
         <source>GTK animations</source>
@@ -901,8 +1439,52 @@
         <translation>El mode GTK3 agafa els colors del tema quan GTK3 està disponible. Qt manté el seu propi dibuix dels controls; el CSS de GTK no és un estil Qt. Un connector de plataforma compatible és opcional.</translation>
     </message>
     <message>
-        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
-        <translation>Els titulars es baixen de news.google.com només quan s’obre el calendari, com a molt cada 30 minuts, i es guarden per consultar-los sense connexió. Desactiva-ho i el rellotge no fa cap petició a la xarxa.</translation>
+        <source>Hardware critical limit: %1°C</source>
+        <translation>Límit crític del maquinari: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware high limit: %1°C</source>
+        <translation>Límit alt del maquinari: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware limits: high %1°C · critical %2°C</source>
+        <translation>Límits del maquinari: alt %1°C · crític %2°C</translation>
+    </message>
+    <message>
+        <source>Hardware sensors</source>
+        <translation>Sensors de maquinari</translation>
+    </message>
+    <message>
+        <source>Hardware temperature limits unavailable</source>
+        <translation>Límits de temperatura del maquinari no disponibles</translation>
+    </message>
+    <message>
+        <source>HDD: no wear data</source>
+        <translation>HDD: sense dades de desgast</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off to disable Google News.</source>
+        <translation>Els titulars es baixen de news.google.com en obrir el calendari, com a màxim cada 30 minuts, i es desen per llegir-los sense connexió. Desactiveu aquesta opció per desactivar Google News.</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Salut</translation>
+    </message>
+    <message>
+        <source>health %1%</source>
+        <translation>salut %1%</translation>
+    </message>
+    <message>
+        <source>HEALTHY</source>
+        <translation>SA</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ajuda</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Ocult</translation>
     </message>
     <message>
         <source>Hidden files</source>
@@ -913,8 +1495,20 @@
         <translation>Amaga després de</translation>
     </message>
     <message>
+        <source>Hide when empty</source>
+        <translation>Amaga quan estigui buit</translation>
+    </message>
+    <message>
         <source>High contrast</source>
         <translation>Contrast alt</translation>
+    </message>
+    <message>
+        <source>High temperature: %1 °C</source>
+        <translation>Temperatura alta: %1 °C</translation>
+    </message>
+    <message>
+        <source>Hold Alt and press Tab to use Flow; release Alt to select, or Escape to cancel.</source>
+        <translation>Manteniu Alt i premeu Tab per utilitzar Flow; deixeu anar Alt per seleccionar o Escape per cancel·lar.</translation>
     </message>
     <message>
         <source>Home</source>
@@ -934,6 +1528,10 @@
         <translation>Icones i text</translation>
     </message>
     <message>
+        <source>Icon magnification</source>
+        <translation>Ampliació de les icones</translation>
+    </message>
+    <message>
         <source>Icon name or file</source>
         <translation>Nom o fitxer de la icona</translation>
     </message>
@@ -949,6 +1547,14 @@
         <source>Icon only</source>
         <comment>open windows</comment>
         <translation>Només icones</translation>
+    </message>
+    <message>
+        <source>Icon shape</source>
+        <translation>Forma de les icones</translation>
+    </message>
+    <message>
+        <source>Icon spacing</source>
+        <translation>Separació entre icones</translation>
     </message>
     <message>
         <source>Icon theme</source>
@@ -991,6 +1597,14 @@
         <translation>Imatges (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</translation>
     </message>
     <message>
+        <source>In</source>
+        <translation>Entra</translation>
+    </message>
+    <message>
+        <source>In use (excluding cache)</source>
+        <translation>En ús (sense memòria cau)</translation>
+    </message>
+    <message>
         <source>Inactive opacity</source>
         <translation>Opacitat inactiva</translation>
     </message>
@@ -1001,6 +1615,10 @@
     <message>
         <source>Includes: </source>
         <translation>Inclou: </translation>
+    </message>
+    <message>
+        <source>Independent</source>
+        <translation>Independent</translation>
     </message>
     <message>
         <source>Install</source>
@@ -1031,8 +1649,24 @@
         <translation>Instal·lat: </translation>
     </message>
     <message>
+        <source>Integrated</source>
+        <translation>Integrat</translation>
+    </message>
+    <message>
         <source>Integration</source>
         <translation>Integració</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit (Ctrl+Alt+left mouse button)</source>
+        <translation>Orbit interactiu (Ctrl+Alt+botó esquerre del ratolí)</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit requires four workspaces. The number will be increased automatically.</source>
+        <translation>Orbit interactiu requereix quatre espais de treball. El nombre augmentarà automàticament.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interfície</translation>
     </message>
     <message>
         <source>Invalid logout background image</source>
@@ -1071,6 +1705,10 @@
         <translation>Vols mantenir aquesta configuració de pantalles? Es tornarà enrere d’aquí a %1 s.</translation>
     </message>
     <message>
+        <source>Kernel</source>
+        <translation>Nucli</translation>
+    </message>
+    <message>
         <source>Keyboard</source>
         <translation>Teclat</translation>
     </message>
@@ -1081,6 +1719,14 @@
     <message>
         <source>Keyboard: %1 — click for the next layout</source>
         <translation>Teclat: %1 — fes clic per a la distribució següent</translation>
+    </message>
+    <message>
+        <source>Kill</source>
+        <translation>Força la finalització</translation>
+    </message>
+    <message>
+        <source>Kill (SIGKILL)</source>
+        <translation>Mata (SIGKILL)</translation>
     </message>
     <message>
         <source>L — Liberty
@@ -1097,6 +1743,10 @@ A — Autonomy (Autonomia)
 R — Respect (Respecte)
 E — Exploration (Exploració)
 K — Knowledge (Coneixement)</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Idioma</translation>
     </message>
     <message>
         <source>Languages and future</source>
@@ -1135,6 +1785,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Meitat esquerra</translation>
     </message>
     <message>
+        <source>Left module</source>
+        <translation>Mòdul esquerre</translation>
+    </message>
+    <message>
         <source>Left to right, as on the panel. Drag them to change the order.</source>
         <translation>D’esquerra a dreta, com al tauler. Arrossega-les per canviar l’ordre.</translation>
     </message>
@@ -1149,6 +1803,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Licence: </source>
         <translation>Llicència: </translation>
+    </message>
+    <message>
+        <source>Life remaining</source>
+        <translation>Vida restant</translation>
     </message>
     <message>
         <source>List</source>
@@ -1167,6 +1825,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Bloqueja abans de suspendre</translation>
     </message>
     <message>
+        <source>Lock dock</source>
+        <translation>Bloqueja el Dock</translation>
+    </message>
+    <message>
         <source>Lock program</source>
         <translation>Programa de bloqueig</translation>
     </message>
@@ -1177,6 +1839,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Lock the screen when the computer is idle</source>
         <translation>Bloqueja la pantalla quan l’ordinador està inactiu</translation>
+    </message>
+    <message>
+        <source>Lock this module</source>
+        <translation>Bloca aquest mòdul</translation>
     </message>
     <message>
         <source>Lock, power &amp; keyboard</source>
@@ -1203,12 +1869,28 @@ K — Knowledge (Coneixement)</translation>
         <translation>Diàleg de tancament de sessió</translation>
     </message>
     <message>
+        <source>Logout icon</source>
+        <translation>Icona de tancament de sessió</translation>
+    </message>
+    <message>
+        <source>Low space</source>
+        <translation>Poc espai</translation>
+    </message>
+    <message>
         <source>Lower values give higher video quality.</source>
         <translation>Els valors més baixos donen més qualitat de vídeo.</translation>
     </message>
     <message>
+        <source>Luvarek (built-in)</source>
+        <translation>Luvarek (integrada)</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (colors del tema)</translation>
+    </message>
+    <message>
+        <source>Luvarek Aura - active window glow</source>
+        <translation>Luvarek Aura - resplendor de la finestra activa</translation>
     </message>
     <message>
         <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
@@ -1217,6 +1899,30 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
         <translation>LUVAREK funciona actualment amb X11. El suport natiu de Wayland encara no està disponible; es considera per al futur. La prioritat és millorar l’estabilitat, el rendiment, l’accessibilitat i la personalització sense perdre la senzillesa.</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust</source>
+        <translation>Luvarek Dust</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust - closing particles</source>
+        <translation>Luvarek Dust - partícules en tancar</translation>
+    </message>
+    <message>
+        <source>Luvarek Elastic - elastic windows</source>
+        <translation>Luvarek Elastic - finestres elàstiques</translation>
+    </message>
+    <message>
+        <source>Luvarek Flow - 3D window switcher</source>
+        <translation>Luvarek Flow - selector 3D de finestres</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost</source>
+        <translation>Luvarek Frost</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost - background blur</source>
+        <translation>Luvarek Frost - desenfocament del fons</translation>
     </message>
     <message>
         <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
@@ -1235,8 +1941,32 @@ K — Knowledge (Coneixement)</translation>
         <translation>LUVAREK es desenvolupa a Essora GNU/Linux però no s&apos;hi limita. Compila amb Qt 6.4 o posterior, des de /opt/essora/qt6, Qt del sistema o un prefix personalitzat. X11 és l&apos;arquitectura actual; Wayland natiu requeriria un compositor nou i integració, sense data promesa. Proves, traduccions, accessibilitat, eficiència i temes comunitaris són línies importants.</translation>
     </message>
     <message>
+        <source>Luvarek Motion FX - window animations</source>
+        <translation>Luvarek Motion FX - animacions de finestres</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit</source>
+        <translation>Luvarek Orbit</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit - 3D workspace transition</source>
+        <translation>Luvarek Orbit - Transició 3D entre espais de treball</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama</source>
+        <translation>Luvarek Panorama</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama - all workspaces</source>
+        <translation>Luvarek Panorama - tots els escriptoris</translation>
+    </message>
+    <message>
         <source>Luvarek settings</source>
         <translation>Configuració del Luvarek</translation>
+    </message>
+    <message>
+        <source>Luvarek System Monitor</source>
+        <translation>Monitor del sistema Luvarek</translation>
     </message>
     <message>
         <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
@@ -1251,8 +1981,16 @@ K — Knowledge (Coneixement)</translation>
         <translation>Ma&amp;ximitza</translation>
     </message>
     <message>
+        <source>Magic lamp</source>
+        <translation>Làmpada màgica</translation>
+    </message>
+    <message>
         <source>Main menu button</source>
         <translation>Botó del menú principal</translation>
+    </message>
+    <message>
+        <source>Marbles</source>
+        <translation>Bales</translation>
     </message>
     <message>
         <source>Maximize</source>
@@ -1261,6 +1999,22 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Maximize / top quarter</source>
         <translation>Maximitza / quart superior</translation>
+    </message>
+    <message>
+        <source>Media and data integrity errors</source>
+        <translation>Errors de suport i d&apos;integritat de dades</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>Memòria</translation>
+    </message>
+    <message>
+        <source>Memory details</source>
+        <translation>Detalls de la memòria</translation>
+    </message>
+    <message>
+        <source>Memory usage</source>
+        <translation>Ús de memòria</translation>
     </message>
     <message>
         <source>Menu</source>
@@ -1315,6 +2069,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Minimitza-les totes</translation>
     </message>
     <message>
+        <source>Minimizing animation</source>
+        <translation>Animació de minimització</translation>
+    </message>
+    <message>
         <source>Mirror all</source>
         <translation>Emmiralla-ho tot</translation>
     </message>
@@ -1327,12 +2085,48 @@ K — Knowledge (Coneixement)</translation>
         <translation>Emmirallada dalt–baix</translation>
     </message>
     <message>
+        <source>Model</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <source>Modular Dock</source>
+        <translation>Dock modular</translation>
+    </message>
+    <message>
+        <source>Module</source>
+        <translation>Mòdul</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>Mòduls</translation>
+    </message>
+    <message>
         <source>Monitor</source>
         <translation>Monitor</translation>
     </message>
     <message>
         <source>Monitor with the mouse pointer</source>
         <translation>Monitor amb el punter del ratolí</translation>
+    </message>
+    <message>
+        <source>more than %1 days of use</source>
+        <translation>més de %1 dies d’ús</translation>
+    </message>
+    <message>
+        <source>Motion FX closing style</source>
+        <translation>Estil de tancament de Motion FX</translation>
+    </message>
+    <message>
+        <source>Motion FX uses fade on XRender or when shaders are unavailable. Dust takes priority over the fade when closing. Other effects remain available.</source>
+        <translation>Motion FX utilitza la fosa amb XRender o si els shaders no estan disponibles. Dust té prioritat sobre la fosa en tancar. La resta d’efectes continuen disponibles.</translation>
+    </message>
+    <message>
+        <source>Motor spin retries: %1</source>
+        <translation>Reintents d&apos;arrencada del motor: %1</translation>
+    </message>
+    <message>
+        <source>Mounted on</source>
+        <translation>Muntat a</translation>
     </message>
     <message>
         <source>Move down</source>
@@ -1363,6 +2157,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Silencia</translation>
     </message>
     <message>
+        <source>n/a</source>
+        <translation>n/d</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
@@ -1375,8 +2173,24 @@ K — Knowledge (Coneixement)</translation>
         <translation>Narrador</translation>
     </message>
     <message>
-        <source>Needs a compositor (Picom).</source>
-        <translation>Necessita un compositor (Picom).</translation>
+        <source>Needs a compositor.</source>
+        <translation>Necessita un compositor.</translation>
+    </message>
+    <message>
+        <source>Needs a dock and animated icons, with the compositor running. Save the settings first.</source>
+        <translation>Cal un dock i icones animades, amb el compositor actiu. Desa primer la configuració.</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Xarxa</translation>
+    </message>
+    <message>
+        <source>Network activity</source>
+        <translation>Activitat de xarxa</translation>
+    </message>
+    <message>
+        <source>Network: %1</source>
+        <translation>Xarxa: %1</translation>
     </message>
     <message>
         <source>Never</source>
@@ -1399,6 +2213,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Següent</translation>
     </message>
     <message>
+        <source>Next categories</source>
+        <translation>Categories següents</translation>
+    </message>
+    <message>
         <source>Next workspace</source>
         <translation>Espai de treball següent</translation>
     </message>
@@ -1407,8 +2225,24 @@ K — Knowledge (Coneixement)</translation>
         <translation>Llum nocturna</translation>
     </message>
     <message>
+        <source>no active swap</source>
+        <translation>sense intercanvi actiu</translation>
+    </message>
+    <message>
         <source>No applications found</source>
         <translation>Cap aplicació</translation>
+    </message>
+    <message>
+        <source>No disks found.</source>
+        <translation>No s&apos;ha trobat cap disc.</translation>
+    </message>
+    <message>
+        <source>no flash wear</source>
+        <translation>sense desgast de flaix</translation>
+    </message>
+    <message>
+        <source>No gksu, pkexec or sudo available to ask for authorization</source>
+        <translation>No hi ha gksu, pkexec ni sudo per demanar autorització</translation>
     </message>
     <message>
         <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
@@ -1427,12 +2261,28 @@ K — Knowledge (Coneixement)</translation>
         <translation>Cap notificació.</translation>
     </message>
     <message>
+        <source>No problems detected by SMART.</source>
+        <translation>SMART no ha detectat cap problema.</translation>
+    </message>
+    <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>No hi ha cap bloquejador de pantalla instal·lat: instal·la i3lock o xsecurelock.</translation>
     </message>
     <message>
         <source>No screenshot yet</source>
         <translation>Encara no hi ha cap captura</translation>
+    </message>
+    <message>
+        <source>NO SMART DATA</source>
+        <translation>SENSE DADES SMART</translation>
+    </message>
+    <message>
+        <source>No SMART data for this disk.</source>
+        <translation>No hi ha dades SMART per a aquest disc.</translation>
+    </message>
+    <message>
+        <source>no wear data</source>
+        <translation>sense dades de desgast</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1453,6 +2303,14 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Normal</source>
         <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Normal space</source>
+        <translation>Espai normal</translation>
+    </message>
+    <message>
+        <source>not mounted</source>
+        <translation>no muntat</translation>
     </message>
     <message>
         <source>Nothing copied yet.</source>
@@ -1503,12 +2361,28 @@ K — Knowledge (Coneixement)</translation>
         <translation>Encesa</translation>
     </message>
     <message>
+        <source>on %1 (%2): remaining life %3 %</source>
+        <translation>a %1 (%2): vida restant %3 %</translation>
+    </message>
+    <message>
+        <source>on %1 (%2): remaining life unknown (read SMART in Disk)</source>
+        <translation>a %1 (%2): vida restant desconeguda (llegeix SMART a Disc)</translation>
+    </message>
+    <message>
+        <source>on %1 (HDD): no wear from writes</source>
+        <translation>a %1 (HDD): sense desgast per escriptura</translation>
+    </message>
+    <message>
         <source>On &amp;all desktops</source>
         <translation>A &amp;tots els escriptoris</translation>
     </message>
     <message>
         <source>on battery</source>
         <translation>amb bateria</translation>
+    </message>
+    <message>
+        <source>Only by click or Escape</source>
+        <translation>Només amb clic o Escapada</translation>
     </message>
     <message>
         <source>Opacity</source>
@@ -1523,12 +2397,24 @@ K — Knowledge (Coneixement)</translation>
         <translation>Obre %1</translation>
     </message>
     <message>
+        <source>Open applications module</source>
+        <translation>Mòdul d’aplicacions obertes</translation>
+    </message>
+    <message>
         <source>Open autostart folder</source>
         <translation>Obre la carpeta d’inici automàtic</translation>
     </message>
     <message>
         <source>Open folder</source>
         <translation>Obre la carpeta</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>Obre l’enllaç</translation>
+    </message>
+    <message>
+        <source>Open Panorama with Super+W; drag windows between workspaces.</source>
+        <translation>Obre Panorama amb Super+W; arrossega finestres entre escriptoris.</translation>
     </message>
     <message>
         <source>Open ROX-Filer2-Qt</source>
@@ -1551,12 +2437,32 @@ K — Knowledge (Coneixement)</translation>
         <translation>S’obre des de la icona de volum (clic dret o el botó de la seva finestra). Buit: essora-audio; si no està instal·lat, pavucontrol-qt o pavucontrol.</translation>
     </message>
     <message>
-        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
-        <translation>Executable del Picom opcional. Les finestres actives continuen opaques; l’opacitat inactiva per defecte és el 100%. Sense desenfocament ni animacions.</translation>
+        <source>OpenGL (experimental)</source>
+        <translation>OpenGL (experimental)</translation>
+    </message>
+    <message>
+        <source>Opening animation</source>
+        <translation>Animació d’obertura</translation>
     </message>
     <message>
         <source>Optional voice engine</source>
         <translation>Motor de veu opcional</translation>
+    </message>
+    <message>
+        <source>Orbit duration</source>
+        <translation>Durada d’Orbit</translation>
+    </message>
+    <message>
+        <source>Orbit mouse sensitivity</source>
+        <translation>Sensibilitat del ratolí a Orbit</translation>
+    </message>
+    <message>
+        <source>Orbit requires OpenGL and at least two workspaces. Interactive Orbit automatically expands to four if needed.</source>
+        <translation>Orbit requereix OpenGL i almenys dos espais de treball. Orbit interactiu els amplia automàticament a quatre si cal.</translation>
+    </message>
+    <message>
+        <source>Original icons</source>
+        <translation>Icones originals</translation>
     </message>
     <message>
         <source>Original Luvarek background</source>
@@ -1565,6 +2471,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
         <translation>El nostre objectiu és un escriptori GNU/Linux modern, lleuger i configurable, desenvolupat en C++20, Qt6 i XCB. Està pensat per a Essora i altres distribucions, sense requerir KDE Frameworks ni systemd.</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Surt</translation>
     </message>
     <message>
         <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
@@ -1583,12 +2493,24 @@ K — Knowledge (Coneixement)</translation>
         <translation>Format de sortida</translation>
     </message>
     <message>
+        <source>Overall SMART: FAILED. The drive predicts a failure; back up your data now</source>
+        <translation>SMART global: FALLA. El disc preveu una fallada; fes una còpia de seguretat ara</translation>
+    </message>
+    <message>
         <source>Overview of windows and desktops</source>
         <translation>Vista general de finestres i escriptoris</translation>
     </message>
     <message>
         <source>Panel</source>
         <translation>Tauler</translation>
+    </message>
+    <message>
+        <source>Panel and dock</source>
+        <translation>Plafó i dock</translation>
+    </message>
+    <message>
+        <source>Panel dimensions and position are set on the Panel settings page.</source>
+        <translation>Les dimensions i la posició del tauler es defineixen a la pàgina de configuració del tauler.</translation>
     </message>
     <message>
         <source>Panel height</source>
@@ -1615,6 +2537,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Tauler a cada monitor</translation>
     </message>
     <message>
+        <source>Panel only</source>
+        <translation>Només plafó</translation>
+    </message>
+    <message>
         <source>Panel pieces</source>
         <translation>Peces del tauler</translation>
     </message>
@@ -1623,8 +2549,48 @@ K — Knowledge (Coneixement)</translation>
         <translation>Configuració del tauler</translation>
     </message>
     <message>
+        <source>Panel style, position, height and icon sizes, if provided by the theme.</source>
+        <translation>Estil, posició, alçada i mides de les icones del tauler, si el tema els proporciona.</translation>
+    </message>
+    <message>
+        <source>Panel theme</source>
+        <translation>Tema del tauler</translation>
+    </message>
+    <message>
         <source>Panel width</source>
         <translation>Amplada del tauler</translation>
+    </message>
+    <message>
+        <source>Panorama duration</source>
+        <translation>Durada de Panorama</translation>
+    </message>
+    <message>
+        <source>Particle count</source>
+        <translation>Nombre de partícules</translation>
+    </message>
+    <message>
+        <source>Particle duration</source>
+        <translation>Durada de partícules</translation>
+    </message>
+    <message>
+        <source>Particle size</source>
+        <translation>Mida de partícules</translation>
+    </message>
+    <message>
+        <source>Particle speed</source>
+        <translation>Velocitat de partícules</translation>
+    </message>
+    <message>
+        <source>Particle style</source>
+        <translation>Estil de partícules</translation>
+    </message>
+    <message>
+        <source>partition</source>
+        <translation>partició</translation>
+    </message>
+    <message>
+        <source>Partitions and free space</source>
+        <translation>Particions i espai lliure</translation>
     </message>
     <message>
         <source>Password</source>
@@ -1637,6 +2603,18 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Pausing recording</source>
         <translation>S’està posant en pausa l’enregistrament</translation>
+    </message>
+    <message>
+        <source>PayPal (open in browser)</source>
+        <translation>PayPal (obre al navegador)</translation>
+    </message>
+    <message>
+        <source>PayPal QR</source>
+        <translation>QR de PayPal</translation>
+    </message>
+    <message>
+        <source>Percentage used</source>
+        <translation>Percentatge usat</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -1655,6 +2633,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Els llançadors fixats mostren les seves finestres</translation>
     </message>
     <message>
+        <source>Pixel</source>
+        <translation>Píxel</translation>
+    </message>
+    <message>
         <source>Places</source>
         <translation>Llocs</translation>
     </message>
@@ -1667,6 +2649,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Reprodueix l’enregistrament</translation>
     </message>
     <message>
+        <source>Plays Genesis with the saved settings.</source>
+        <translation>Reprodueix Genesis amb la configuració desada.</translation>
+    </message>
+    <message>
         <source>Please wait…</source>
         <translation>Espera…</translation>
     </message>
@@ -1675,16 +2661,24 @@ K — Knowledge (Coneixement)</translation>
         <translation>Posició</translation>
     </message>
     <message>
-        <source>Position, height and icon size of the panel, if the theme has them.</source>
-        <translation>Posició, alçada i mida de les icones del tauler, si el tema en té.</translation>
-    </message>
-    <message>
         <source>Power</source>
         <translation>Energia</translation>
     </message>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Les accions d’energia estan desactivades a la sessió de prova.</translation>
+    </message>
+    <message>
+        <source>Power cycles</source>
+        <translation>Cicles d’encesa</translation>
+    </message>
+    <message>
+        <source>Power-on hours</source>
+        <translation>Hores de funcionament</translation>
+    </message>
+    <message>
+        <source>Power-on time</source>
+        <translation>Temps encès</translation>
     </message>
     <message>
         <source>Preparing recording</source>
@@ -1699,12 +2693,30 @@ K — Knowledge (Coneixement)</translation>
         <translation>Prem la combinació de tecles; Super sola també compta. Esc cancel·la.</translation>
     </message>
     <message>
+        <source>Press “Read SMART” to check the status (asks for administrator permissions).</source>
+        <translation>Prem «Llegeix SMART» per comprovar l&apos;estat (demana permisos d&apos;administrador).</translation>
+    </message>
+    <message>
         <source>Preview</source>
         <translation>Previsualització</translation>
     </message>
     <message>
+        <source>Preview Genesis</source>
+        <translation>Previsualitza Genesis</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Previous categories</source>
+        <translation>Categories anteriors</translation>
+    </message>
+    <message>
+        <source>Previous settings contained incompatible effects. Orbit and Dust were kept when possible. These options were disabled or reset:
+%1</source>
+        <translation>La configuració anterior contenia efectes incompatibles. S’han conservat Orbit i Dust quan ha estat possible. S’han desactivat o restablert aquestes opcions:
+%1</translation>
     </message>
     <message>
         <source>Previous workspace</source>
@@ -1725,6 +2737,24 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
         <translation>Impr Pant — tota la pantalla · Alt+Impr Pant — finestra activa · Maj+Impr Pant — tria una àrea. La imatge també es copia al porta-retalls.</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>Prioritat</translation>
+    </message>
+    <message>
+        <source>Process: %1
+User: %2</source>
+        <translation>Procés: %1
+Usuari: %2</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>Processos</translation>
+    </message>
+    <message>
+        <source>Processor: %1</source>
+        <translation>Processador: %1</translation>
     </message>
     <message>
         <source>Program</source>
@@ -1751,8 +2781,52 @@ K — Knowledge (Coneixement)</translation>
         <translation>Tema Qt</translation>
     </message>
     <message>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <source>RAM memory</source>
+        <translation>Memòria RAM</translation>
+    </message>
+    <message>
+        <source>Raw</source>
+        <translation>Brut</translation>
+    </message>
+    <message>
         <source>Re&amp;size</source>
         <translation>Re&amp;dimensiona</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lectura</translation>
+    </message>
+    <message>
+        <source>Read (total)</source>
+        <translation>Llegit (total)</translation>
+    </message>
+    <message>
+        <source>Read SMART</source>
+        <translation>Llegeix SMART</translation>
+    </message>
+    <message>
+        <source>read SMART in Disk</source>
+        <translation>llegeix SMART a Disc</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Només lectura</translation>
+    </message>
+    <message>
+        <source>Reads the SMART status with administrator privileges</source>
+        <translation>Llegeix l&apos;estat SMART amb privilegis d&apos;administrador</translation>
+    </message>
+    <message>
+        <source>Received</source>
+        <translation>Rebut</translation>
+    </message>
+    <message>
+        <source>Recent CPU and temperature history</source>
+        <translation>Historial recent de CPU i temperatura</translation>
     </message>
     <message>
         <source>Recent notifications</source>
@@ -1819,6 +2893,22 @@ K — Knowledge (Coneixement)</translation>
         <translation>Freqüència de refresc</translation>
     </message>
     <message>
+        <source>remaining</source>
+        <translation>restant</translation>
+    </message>
+    <message>
+        <source>remaining life</source>
+        <translation>vida restant</translation>
+    </message>
+    <message>
+        <source>Remaining life is low: %1 %</source>
+        <translation>La vida restant és baixa: %1 %</translation>
+    </message>
+    <message>
+        <source>Remaining life is very low: %1 %</source>
+        <translation>La vida restant és molt baixa: %1 %</translation>
+    </message>
+    <message>
         <source>Remove</source>
         <translation>Treu</translation>
     </message>
@@ -1836,8 +2926,16 @@ K — Knowledge (Coneixement)</translation>
         <translation>Treu del tauler</translation>
     </message>
     <message>
+        <source>Rendering backend</source>
+        <translation>Motor de renderització</translation>
+    </message>
+    <message>
         <source>Resolution</source>
         <translation>Resolució</translation>
+    </message>
+    <message>
+        <source>Resolve incompatible effects before applying.</source>
+        <translation>Resoleu els efectes incompatibles abans d’aplicar.</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -1852,6 +2950,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Restaura</translation>
     </message>
     <message>
+        <source>Restore default layout</source>
+        <translation>Restaura la disposició predeterminada</translation>
+    </message>
+    <message>
         <source>Restore the default shortcuts? Your command shortcuts stay.</source>
         <translation>Vols restaurar les dreceres per defecte? Les teves dreceres d’ordre es mantenen.</translation>
     </message>
@@ -1862,6 +2964,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Restore, minimize / bottom quarter</source>
         <translation>Restaura, minimitza / quart inferior</translation>
+    </message>
+    <message>
+        <source>Restoring animation</source>
+        <translation>Animació de restauració</translation>
     </message>
     <message>
         <source>Result — Enter copies it</source>
@@ -1884,16 +2990,36 @@ K — Knowledge (Coneixement)</translation>
         <translation>Meitat dreta</translation>
     </message>
     <message>
+        <source>Rotate icons</source>
+        <translation>Gira les icones</translation>
+    </message>
+    <message>
         <source>Rotation</source>
         <translation>Rotació</translation>
+    </message>
+    <message>
+        <source>Rounded icons</source>
+        <translation>Icones arrodonides</translation>
     </message>
     <message>
         <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
         <translation>El ROX-Filer2-Qt gestiona el fons de pantalla i les icones de l’escriptori. Les seves preferències d’escriptori continuen sent les que valen.</translation>
     </message>
     <message>
-        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
-        <translation>ROX-Filer2-Qt proporciona el fons i les icones d&apos;emmagatzematge. LUVAREK afegeix un giny lleuger de rellotge o monitor del sistema per sobre del fons i sota les finestres. Tria posició, amplada, interval d&apos;actualització, CPU i memòria, temps opcional i colors independents. Picom permet cantonades arrodonides, ombres suaus i transparència; és opcional i les finestres són opaques per defecte.</translation>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>ROX-Filer2-Qt proporciona el fons i les icones d&apos;emmagatzematge. LUVAREK afegeix un giny lleuger de rellotge o monitor del sistema per sobre del fons i sota les finestres. Tria posició, amplada, interval d&apos;actualització, CPU i memòria, temps opcional i colors independents. Luvarek Compositor permet cantonades arrodonides, ombres suaus i transparència; és opcional i les finestres són opaques per defecte.</translation>
+    </message>
+    <message>
+        <source>RSS feed</source>
+        <translation>Canal RSS</translation>
+    </message>
+    <message>
+        <source>RSS feeds</source>
+        <translation>Canals RSS</translation>
+    </message>
+    <message>
+        <source>RSS URL</source>
+        <translation>URL RSS</translation>
     </message>
     <message>
         <source>Run</source>
@@ -1916,8 +3042,8 @@ K — Knowledge (Coneixement)</translation>
         <translation>Desa la feina abans de continuar.</translation>
     </message>
     <message>
-        <source>Saved, but Picom is not installed.</source>
-        <translation>Desat, però el Picom no està instal·lat.</translation>
+        <source>Saved, but the native compositor is missing.</source>
+        <translation>Desat, però falta el compositor natiu.</translation>
     </message>
     <message>
         <source>Saved. Appearance and window changes need a new login.</source>
@@ -1930,6 +3056,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Scale</source>
         <translation>Escala</translation>
+    </message>
+    <message>
+        <source>Scan the code with your phone to donate with PayPal.</source>
+        <translation>Escaneja el codi amb el telèfon per fer una donació amb PayPal.</translation>
     </message>
     <message>
         <source>Screen</source>
@@ -1988,6 +3118,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Captures de pantalla</translation>
     </message>
     <message>
+        <source>Scroll to see more categories</source>
+        <translation>Desplaça per veure més categories</translation>
+    </message>
+    <message>
         <source>Search applications…</source>
         <translation>Cerca aplicacions…</translation>
     </message>
@@ -2012,6 +3146,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Selecciona un llançador i canvia’n la icona, o fes-hi doble clic per editar-ne les propietats.</translation>
     </message>
     <message>
+        <source>Select a process first</source>
+        <translation>Selecciona primer un procés</translation>
+    </message>
+    <message>
         <source>Select font…</source>
         <translation>Selecciona el tipus de lletra…</translation>
     </message>
@@ -2020,12 +3158,36 @@ K — Knowledge (Coneixement)</translation>
         <translation>Selecciona la icona</translation>
     </message>
     <message>
+        <source>Send %1 to process %2?</source>
+        <translation>Enviar %1 al procés %2?</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>Enviat</translation>
+    </message>
+    <message>
+        <source>Sent to swap since boot</source>
+        <translation>Enviat a l&apos;intercanvi des de l&apos;arrencada</translation>
+    </message>
+    <message>
         <source>Separator</source>
         <translation>Separador</translation>
     </message>
     <message>
+        <source>Serial number</source>
+        <translation>Número de sèrie</translation>
+    </message>
+    <message>
+        <source>Session min: %1°C · max: %2°C</source>
+        <translation>Mín. sessió: %1°C · màx.: %2°C</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>Configuració</translation>
+    </message>
+    <message>
+        <source>Shared (shmem)</source>
+        <translation>Compartida (shmem)</translation>
     </message>
     <message>
         <source>Shortcut</source>
@@ -2040,12 +3202,32 @@ K — Knowledge (Coneixement)</translation>
         <translation>Mostra una imatge de la finestra (i controls de reproducció) quan el punter s’atura sobre una tasca</translation>
     </message>
     <message>
+        <source>Show background</source>
+        <translation>Mostra el fons</translation>
+    </message>
+    <message>
+        <source>Show category names</source>
+        <translation>Mostra els noms de les categories</translation>
+    </message>
+    <message>
         <source>Show desktop widget</source>
         <translation>Mostra el giny de l’escriptori</translation>
     </message>
     <message>
+        <source>Show frame</source>
+        <translation>Mostra el marc</translation>
+    </message>
+    <message>
+        <source>Show full-screen windows without composition (games, video)</source>
+        <translation>Mostra les finestres a pantalla completa sense composició (jocs, vídeo)</translation>
+    </message>
+    <message>
         <source>Show hidden files</source>
         <translation>Mostra els fitxers ocults</translation>
+    </message>
+    <message>
+        <source>Show more categories in two rows.</source>
+        <translation>Mostra més categories en dues files.</translation>
     </message>
     <message>
         <source>Show on</source>
@@ -2080,12 +3262,36 @@ K — Knowledge (Coneixement)</translation>
         <translation>Apagar l’ordinador?</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Mida</translation>
+    </message>
+    <message>
         <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
         <translation>Mida del text i dels controls a totes les pantalles. Els programes que s’obrin després la fan servir.</translation>
     </message>
     <message>
         <source>Size on this screen</source>
         <translation>Mida en aquesta pantalla</translation>
+    </message>
+    <message>
+        <source>Slide</source>
+        <translation>Lliscament</translation>
+    </message>
+    <message>
+        <source>SMART attributes</source>
+        <translation>Atributs SMART</translation>
+    </message>
+    <message>
+        <source>SMART data from %1</source>
+        <translation>Dades SMART de %1</translation>
+    </message>
+    <message>
+        <source>SMART is disabled on this disk</source>
+        <translation>SMART està desactivat en aquest disc</translation>
+    </message>
+    <message>
+        <source>SMART not read yet. Open Luvarek System Monitor to check disk health.</source>
+        <translation>Encara no s’ha llegit SMART. Obriu el Monitor del sistema Luvarek per comprovar la salut dels discos.</translation>
     </message>
     <message>
         <source>Smoke (dark, translucent)</source>
@@ -2100,8 +3306,24 @@ K — Knowledge (Coneixement)</translation>
         <translation>Ombres suaus</translation>
     </message>
     <message>
+        <source>Spare blocks running out: %1 % (minimum %2 %)</source>
+        <translation>Els blocs de reserva s&apos;estan esgotant: %1 % (mínim %2 %)</translation>
+    </message>
+    <message>
+        <source>Square icons</source>
+        <translation>Icones quadrades</translation>
+    </message>
+    <message>
         <source>Start recording</source>
         <translation>Inicia l’enregistrament</translation>
+    </message>
+    <message>
+        <source>Startup animation duration (seconds)</source>
+        <translation>Durada de l’animació inicial (segons)</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estat</translation>
     </message>
     <message>
         <source>Status</source>
@@ -2124,8 +3346,16 @@ K — Knowledge (Coneixement)</translation>
         <translation>Accent subtil de la finestra activa</translation>
     </message>
     <message>
+        <source>Summary</source>
+        <translation>Resum</translation>
+    </message>
+    <message>
         <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
         <translation>Super+L bloqueja ara. El Luvarek fa servir un bloquejador provat en lloc de dibuixar-ne un de propi, i xss-lock per bloquejar per inactivitat i abans de suspendre (amb elogind). Un programa personalitzat no s’ha de bifurcar (i3lock --nofork).</translation>
+    </message>
+    <message>
+        <source>Support Essora</source>
+        <translation>Dona suport a Essora</translation>
     </message>
     <message>
         <source>Supported languages</source>
@@ -2142,6 +3372,26 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Suspend when idle, plugged in</source>
         <translation>Suspèn quan estigui inactiu, endollat</translation>
+    </message>
+    <message>
+        <source>Swap activity</source>
+        <translation>Activitat d&apos;intercanvi</translation>
+    </message>
+    <message>
+        <source>Swap and zram</source>
+        <translation>Intercanvi i zram</translation>
+    </message>
+    <message>
+        <source>Swap file (wears like the disk it lives on)</source>
+        <translation>Fitxer d&apos;intercanvi (es desgasta com el disc on és)</translation>
+    </message>
+    <message>
+        <source>Swap used</source>
+        <translation>Intercanvi usat</translation>
+    </message>
+    <message>
+        <source>Swap wear</source>
+        <translation>Desgast de l&apos;intercanvi</translation>
     </message>
     <message>
         <source>Switch windows</source>
@@ -2164,8 +3414,20 @@ K — Knowledge (Coneixement)</translation>
         <translation>Sistema</translation>
     </message>
     <message>
+        <source>System indicators</source>
+        <translation>Indicadors del sistema</translation>
+    </message>
+    <message>
+        <source>System information</source>
+        <translation>Informació del sistema</translation>
+    </message>
+    <message>
         <source>System monitor</source>
         <translation>Monitor del sistema</translation>
+    </message>
+    <message>
+        <source>System RAM</source>
+        <translation>RAM del sistema</translation>
     </message>
     <message>
         <source>System refresh (seconds)</source>
@@ -2192,6 +3454,22 @@ K — Knowledge (Coneixement)</translation>
         <translation>Barra de tasques</translation>
     </message>
     <message>
+        <source>Tasks: %1   ·   Load: %2 %3 %4   ·   Uptime: %5d %6h %7m</source>
+        <translation>Tasques: %1   ·   Càrrega: %2 %3 %4   ·   Temps actiu: %5d %6h %7m</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <source>Temperature history</source>
+        <translation>Historial de temperatura</translation>
+    </message>
+    <message>
+        <source>Temperature unavailable</source>
+        <translation>Temperatura no disponible</translation>
+    </message>
+    <message>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
@@ -2200,8 +3478,20 @@ K — Knowledge (Coneixement)</translation>
         <translation>Notificació de prova</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
         <source>Text only</source>
         <translation>Només text</translation>
+    </message>
+    <message>
+        <source>The disk could not be opened</source>
+        <translation>No s’ha pogut obrir el disc</translation>
+    </message>
+    <message>
+        <source>The drive predicts a failure (SCSI sense %1/%2)</source>
+        <translation>El disc preveu una fallada (sentit SCSI %1/%2)</translation>
     </message>
     <message>
         <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
@@ -2218,6 +3508,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>The notification service is not running.</source>
         <translation>El servei de notificacions no s’està executant.</translation>
+    </message>
+    <message>
+        <source>The NVMe drive reports a critical warning (0x%1)</source>
+        <translation>El disc NVMe informa d&apos;un avís crític (0x%1)</translation>
     </message>
     <message>
         <source>The operation could not be completed.</source>
@@ -2260,8 +3554,16 @@ K — Knowledge (Coneixement)</translation>
         <translation>Tema</translation>
     </message>
     <message>
+        <source>Theme accent</source>
+        <translation>Color d’accent del tema</translation>
+    </message>
+    <message>
         <source>Theme created. Use Export… to share it.</source>
         <translation>S’ha creat el tema. Fes servir Exporta… per compartir-lo.</translation>
+    </message>
+    <message>
+        <source>Theme foreground</source>
+        <translation>Primer pla del tema</translation>
     </message>
     <message>
         <source>Theme installed.</source>
@@ -2276,8 +3578,20 @@ K — Knowledge (Coneixement)</translation>
         <translation>Crèdits i llicències de tercers</translation>
     </message>
     <message>
+        <source>This disk does not expose SMART data</source>
+        <translation>Aquest disc no exposa dades SMART</translation>
+    </message>
+    <message>
+        <source>This disk does not support SMART</source>
+        <translation>Aquest disc no admet SMART</translation>
+    </message>
+    <message>
         <source>This is how notifications look now.</source>
         <translation>Així es veuen ara les notificacions.</translation>
+    </message>
+    <message>
+        <source>This RSS feed is already in the list.</source>
+        <translation>Aquest canal RSS ja és a la llista.</translation>
     </message>
     <message>
         <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
@@ -2286,6 +3600,14 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>This screen does not accept colour changes.</source>
         <translation>Aquesta pantalla no accepta canvis de color.</translation>
+    </message>
+    <message>
+        <source>Threads: %1</source>
+        <translation>Fils: %1</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>Llindar</translation>
     </message>
     <message>
         <source>Title bar buttons on the left</source>
@@ -2304,6 +3626,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>A dalt</translation>
     </message>
     <message>
+        <source>Top CPU: %1 (%2%)   ·   Top RAM: %3 (%4%)</source>
+        <translation>Ús màxim de CPU: %1 (%2%)   ·   Ús màxim de RAM: %3 (%4%)</translation>
+    </message>
+    <message>
         <source>Top left</source>
         <translation>A dalt a l’esquerra</translation>
     </message>
@@ -2314,6 +3640,22 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Top-left corner of the screen opens the overview of windows and desktops</source>
         <translation>La cantonada superior esquerra de la pantalla obre la vista general de finestres i escriptoris</translation>
+    </message>
+    <message>
+        <source>Total capacity</source>
+        <translation>Capacitat total</translation>
+    </message>
+    <message>
+        <source>Total CPU</source>
+        <translation>CPU total</translation>
+    </message>
+    <message>
+        <source>Total RAM</source>
+        <translation>RAM total</translation>
+    </message>
+    <message>
+        <source>Total swap</source>
+        <translation>Intercanvi total</translation>
     </message>
     <message>
         <source>Transparent background (requires compositor)</source>
@@ -2328,6 +3670,14 @@ K — Knowledge (Coneixement)</translation>
         <translation>Prova 5 s</translation>
     </message>
     <message>
+        <source>Type</source>
+        <translation>Tipus</translation>
+    </message>
+    <message>
+        <source>Type to search applications while the pointer rests on the categories</source>
+        <translation>Escriure per cercar aplicacions amb el punter sobre les categories</translation>
+    </message>
+    <message>
         <source>Type to search windows…</source>
         <translation>Escriu per cercar finestres…</translation>
     </message>
@@ -2340,8 +3690,20 @@ K — Knowledge (Coneixement)</translation>
         <translation>No s&apos;ha pogut iniciar el programa.</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
         <source>unknown author</source>
         <translation>autor desconegut</translation>
+    </message>
+    <message>
+        <source>Unlock dock</source>
+        <translation>Desbloca el Dock</translation>
+    </message>
+    <message>
+        <source>Unlocked, the modules move from any point and resize from their edges and corners. Right-click a module for more options.</source>
+        <translation>Desblocats, els mòduls es mouen des de qualsevol punt i canvien de mida des de les vores i cantonades. Clic dret en un mòdul per a més opcions.</translation>
     </message>
     <message>
         <source>Unmaximize</source>
@@ -2352,8 +3714,20 @@ K — Knowledge (Coneixement)</translation>
         <translation>Activa el so</translation>
     </message>
     <message>
+        <source>Unsafe shutdowns</source>
+        <translation>Apagades no segures</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Pujada</translation>
+    </message>
+    <message>
         <source>Upside down</source>
         <translation>Cap per avall</translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation>Temps de funcionament</translation>
     </message>
     <message>
         <source>Use matching external themes</source>
@@ -2364,20 +3738,40 @@ K — Knowledge (Coneixement)</translation>
         <translation>Fes servir els temes GTK i d’icones del Luvarek corresponents</translation>
     </message>
     <message>
+        <source>Used</source>
+        <translation>Utilitzat</translation>
+    </message>
+    <message>
         <source>User</source>
         <translation>Usuari</translation>
+    </message>
+    <message>
+        <source>User manual</source>
+        <translation>Manual d’usuari</translation>
     </message>
     <message>
         <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
         <translation>En obrir-se fa servir el fons de pantalla actual del ROX-Filer2-Qt. Si no hi ha cap imatge disponible, es fa servir la il·lustració original.</translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>Versió %1</translation>
     </message>
     <message>
+        <source>Vertical list</source>
+        <translation>Llista vertical</translation>
+    </message>
+    <message>
         <source>Video quality (CRF)</source>
         <translation>Qualitat de vídeo (CRF)</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>Escriptoris virtuals</translation>
     </message>
     <message>
         <source>Visible elements</source>
@@ -2404,6 +3798,14 @@ K — Knowledge (Coneixement)</translation>
         <translation>Volum: silenciat</translation>
     </message>
     <message>
+        <source>Vortex</source>
+        <translation>Remolí</translation>
+    </message>
+    <message>
+        <source>Waiting for administrator authorization…</source>
+        <translation>Esperant l&apos;autorització de l&apos;administrador…</translation>
+    </message>
+    <message>
         <source>Warmer</source>
         <translation>Més càlida</translation>
     </message>
@@ -2414,6 +3816,10 @@ K — Knowledge (Coneixement)</translation>
     <message>
         <source>Warmth</source>
         <translation>Calidesa</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>AVÍS</translation>
     </message>
     <message>
         <source>Weather (wttr.in)</source>
@@ -2448,6 +3854,10 @@ K — Knowledge (Coneixement)</translation>
         <translation>Les finestres es poden minimitzar, maximitzar, mostrar a pantalla completa, mantenir a sobre, moure o mostrar a tots els espais. Clic dret al títol obre el menú. Super+fletxes alterna mitges pantalles, quarts i maximització. Config ajusta vora, alçada del títol, accent i botons a esquerra o dreta. Posició i mida respecten el monitor i els límits de l&apos;aplicació.</translation>
     </message>
     <message>
+        <source>Window decoration</source>
+        <translation>Decoració de les finestres</translation>
+    </message>
+    <message>
         <source>Window frames</source>
         <translation>Marcs de les finestres</translation>
     </message>
@@ -2480,6 +3890,18 @@ K — Knowledge (Coneixement)</translation>
         <translation>Espais de treball</translation>
     </message>
     <message>
+        <source>Worst</source>
+        <translation>Pitjor</translation>
+    </message>
+    <message>
+        <source>Write</source>
+        <translation>Escriptura</translation>
+    </message>
+    <message>
+        <source>Written (total)</source>
+        <translation>Escrit (total)</translation>
+    </message>
+    <message>
         <source>X (-1: right)</source>
         <translation>X (-1: dreta)</translation>
     </message>
@@ -2488,12 +3910,28 @@ K — Knowledge (Coneixement)</translation>
         <translation>El xrandr no està instal·lat (paquet x11-xserver-utils): les pantalles es poden mostrar però no canviar.</translation>
     </message>
     <message>
+        <source>XRender is the default renderer: it redraws only what changes. OpenGL and Orbit are optional. While Orbit is enabled, full-screen windows always go through the compositor.</source>
+        <translation>XRender és el renderitzador predeterminat: només redibuixa el que canvia. OpenGL i Orbit són opcionals. Amb Orbit activat, les finestres a pantalla completa sempre passen pel compositor.</translation>
+    </message>
+    <message>
         <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
         <translation>El xss-lock no està instal·lat: la pantalla es bloqueja per inactivitat, però no abans de suspendre.</translation>
     </message>
     <message>
         <source>Yours: </source>
         <translation>Teu: </translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <source>zram (no swap)</source>
+        <translation>zram (sense intercanvi)</translation>
+    </message>
+    <message>
+        <source>≈ %1 days of use at the current wear rate</source>
+        <translation>≈ %1 dies d’ús al ritme de desgast actual</translation>
     </message>
 </context>
 </TS>

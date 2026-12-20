@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "globaltheme.hpp"
+#include "decorations.hpp"
 #include "appearance.hpp"
 #include "catalog.hpp"
 #include "core.hpp"
@@ -11,6 +12,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QImageReader>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLocale>
@@ -322,6 +324,8 @@ std::optional<GlobalTheme> GlobalTheme::fromJson(const QJsonObject &o, QString *
         if (!colorPattern().match(it.value().toString()).hasMatch())
             return fail(QStringLiteral("theme.json: colour \"%1\" is not #rrggbb").arg(it.key()));
     t.decoration = o.value("decoration").toObject();
+    if (t.decoration.contains("style") && !validDecorationId(t.decoration.value("style").toString()))
+        return fail(QStringLiteral("theme.json: decoration.style must be a decoration id"));
     t.panel = o.value("panel").toObject();
     t.menu = o.value("menu").toObject();
     auto name = [](const QString &v)
@@ -379,7 +383,8 @@ QList<GlobalTheme> globalThemes()
     for (const auto &root : globalThemeRoots())
         for (const auto &entry :
              QDir(root).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
-            if (auto t = loadGlobalTheme(entry.absoluteFilePath()); t && !seen.contains(t->id))
+            if (auto t = loadGlobalTheme(entry.absoluteFilePath());
+                t && t->id != QLatin1String(LegacyDefaultGlobalTheme) && !seen.contains(t->id))
             {
                 seen << t->id;
                 out << *t;
@@ -391,13 +396,61 @@ QList<GlobalTheme> globalThemes()
 std::optional<GlobalTheme> findGlobalTheme(const QString &id)
 {
     for (const auto &t : globalThemes())
-        if (t.id == id)
+        if (t.id == (id == QLatin1String(LegacyDefaultGlobalTheme)
+                         ? QString::fromLatin1(DefaultGlobalTheme)
+                         : id))
             return t;
     return std::nullopt;
 }
+namespace
+{
+// 0.1.6-dev8: files Luvarek itself generated for the legacy "luverak" ID. They are removed
+// once nothing points at them, so Config does not list a second "Luvarek" with the old colours.
+void removeLegacyDefaultThemeFiles(const QSettings &desktop)
+{
+    const QString legacy = QStringLiteral("global-") + QLatin1String(LegacyDefaultGlobalTheme);
+    if (desktop.value("Appearance/Theme").toString() != QStringLiteral("external:") + legacy)
+        QFile::remove(dataDir() + "/luvarek/themes/qt/" + legacy + ".json");
+    if (readJson(configFile("menu.json"), 1024 * 1024).value("preset").toString() !=
+        legacy + ".json")
+        QFile::remove(dataDir() + "/luvarek/menu/presets/" + legacy + ".json");
+}
+} // namespace
 QString applyDefaultGlobalThemeOnce(QString *error)
 {
     QSettings desktop(configFile("desktop.conf"), QSettings::IniFormat);
+    struct Cleanup
+    {
+        QSettings &desktop;
+        ~Cleanup()
+        {
+            desktop.sync();
+            removeLegacyDefaultThemeFiles(desktop);
+        }
+    } cleanup{desktop};
+    // Migrate only the old official theme; preserve unrelated appearance choices.
+    if (desktop.value("Appearance/Theme").toString() ==
+        QStringLiteral("external:global-") + QLatin1String(LegacyDefaultGlobalTheme))
+    {
+        const auto theme = findGlobalTheme(QString::fromLatin1(DefaultGlobalTheme));
+        if (!theme)
+            return {};
+        ApplyOptions options;
+        options.windows = options.icons = options.notifications = options.panel = options.wallpaper = false;
+        options.menu = readJson(configFile("menu.json"), 1024 * 1024).value("preset").toString() ==
+                       QStringLiteral("global-") + QLatin1String(LegacyDefaultGlobalTheme) + ".json";
+        if (!applyGlobalTheme(*theme, options, error))
+            return {};
+        desktop.sync();
+        desktop.setValue("Appearance/DefaultTheme", QString::fromLatin1(DefaultGlobalTheme));
+        desktop.sync();
+        return QStringLiteral("migrated luvarek");
+    }
+    if (desktop.value("Appearance/DefaultTheme").toString() == QLatin1String(LegacyDefaultGlobalTheme))
+    {
+        desktop.setValue("Appearance/DefaultTheme", QString::fromLatin1(DefaultGlobalTheme));
+        desktop.sync();
+    }
     if (desktop.contains("Appearance/DefaultTheme"))
         return QStringLiteral("already done");
     if (desktop.contains("Appearance/Theme"))
@@ -440,6 +493,15 @@ QString adwGtk3Dir()
 }
 
 // ---------------------------------------------------------------- apply
+
+QString GlobalTheme::wallpaper() const
+{
+    for(const auto &name: {"wallpaper.jpg", "wallpaper.png", "wallpaper.svg", "wallpaper.jpeg", "wallpaper.webp"}) {
+        const QString path=QDir(dir).absoluteFilePath(name);
+        if(QFileInfo(path).isFile() && QImageReader(path).canRead()) return path;
+    }
+    return {};
+}
 
 bool applyGlobalTheme(const GlobalTheme &t, const ApplyOptions &opt, QString *error)
 {
@@ -551,7 +613,18 @@ bool applyGlobalTheme(const GlobalTheme &t, const ApplyOptions &opt, QString *er
         if (d.contains("buttons"))
             desktop.setValue("Windows/ButtonsLeft", d.value("buttons").toString() == "left");
         if (d.contains("corner_radius"))
-            desktop.setValue("Picom/Radius", std::clamp(d.value("corner_radius").toInt(12), 0, 30));
+            desktop.setValue("Compositor/Radius", std::clamp(d.value("corner_radius").toInt(12), 0, 30));
+    }
+    if (opt.windows)
+    {
+        // 0.1.4-44: the theme's window decoration (themes/decorations); a theme without one
+        // gets the built-in title bar, as its author saw it. A missing decoration is not an
+        // error: the window manager falls back to the built-in one.
+        const QString style = t.decoration.value("style").toString();
+        if (validDecorationId(style))
+            desktop.setValue("Windows/Decoration", style);
+        else
+            desktop.remove("Windows/Decoration");
     }
     desktop.sync();
     if (opt.menu && !t.menu.isEmpty())
@@ -576,6 +649,10 @@ bool applyGlobalTheme(const GlobalTheme &t, const ApplyOptions &opt, QString *er
     {
         auto p = PanelSettings::read();
         const auto j = t.panel;
+        if (j.value("style").toString() == "classic" || j.value("style").toString() == "essora")
+            p.style = j.value("style").toString();
+        if (j.contains("menu_icon_size"))
+            p.menuSize = std::clamp(j.value("menu_icon_size").toInt(38), 16, 64);
         if (j.value("position").toString() == "top" || j.value("position").toString() == "bottom")
             p.position = j.value("position").toString();
         if (j.contains("height"))
@@ -583,6 +660,19 @@ bool applyGlobalTheme(const GlobalTheme &t, const ApplyOptions &opt, QString *er
         if (j.contains("icon_size"))
             p.icons = std::clamp(j.value("icon_size").toInt(32), 16, 64);
         p.write();
+    }
+    if(opt.wallpaper && !t.wallpaper().isEmpty()) {
+        // ROX owns the desktop. Persist its known wallpaper setting, not the X root pixmap.
+        QSettings rox(QSettings::NativeFormat,QSettings::UserScope,"ROX-Filer2","rox-filer2-qt");
+        rox.setValue("desktop-shell/wallpaper",t.wallpaper());
+        // Current ROX Qt reads external preferences on its existing 4.5 s poll.
+        // Keep the user's scaling mode and request an immediate desktop refresh as well.
+        rox.setValue("desktop-shell/externalRefresh",true);
+        rox.sync();
+        if(rox.status()!=QSettings::NoError){if(error)*error=QStringLiteral("Could not save ROX wallpaper settings");return false;}
+        const auto executable=QStandardPaths::findExecutable(QStringLiteral("rox-filer2-qt"));
+        if(!executable.isEmpty() && !qEnvironmentVariableIsEmpty("DISPLAY"))
+            QProcess::startDetached(executable,{QStringLiteral("--desktop-refresh")});
     }
     return true;
 }
@@ -611,7 +701,7 @@ bool allowedFile(const QString &relative)
 {
     static const QRegularExpression ok(
         QStringLiteral("^(theme\\.json|LICENSE|CREDITS(\\.md)?|README(\\.md)?|preview\\.png|"
-                       "wallpaper\\.(png|jpg|svg)|source/[A-Za-z0-9._ -]+)$"));
+                       "wallpaper\\.(png|jpg|jpeg|webp|svg)|source/[A-Za-z0-9._ -]+)$"));
     return ok.match(relative).hasMatch();
 }
 } // namespace
@@ -679,6 +769,11 @@ bool installGlobalTheme(const QString &input, QString *error, QString *installed
     auto t = loadGlobalTheme(source, &why);
     if (!t)
         return fail(why);
+    if (t->id == QLatin1String(LegacyDefaultGlobalTheme))
+        return fail(QStringLiteral("\"%1\" is the old copy of the official Luvarek theme; "
+                                   "the installed \"%2\" theme replaces it")
+                        .arg(QLatin1String(LegacyDefaultGlobalTheme),
+                             QLatin1String(DefaultGlobalTheme)));
     // Copy only the files a theme may contain.
     const QString target = userGlobalThemeDir() + "/" + t->id;
     if (QFileInfo(target).absoluteFilePath() == QFileInfo(source).absoluteFilePath())
@@ -827,7 +922,9 @@ GlobalTheme globalThemeFromCurrent(const QString &name, const QString &author,
         {"title_height", desktop.value("Windows/TitleHeight", 36).toInt()},
         {"border", desktop.value("Windows/Border", 2).toInt()},
         {"buttons", desktop.value("Windows/ButtonsLeft", false).toBool() ? "left" : "right"},
-        {"corner_radius", desktop.value("Picom/Radius", 12).toInt()}};
+        {"corner_radius", desktop.value("Compositor/Radius", 12).toInt()}};
+    if (const QString style = desktop.value("Windows/Decoration").toString(); validDecorationId(style))
+        t.decoration.insert("style", style);
     const auto menu = menu::theme();
     for (const char *k : {"layout", "window", "colors"})
         if (menu.contains(k))
@@ -842,7 +939,8 @@ GlobalTheme globalThemeFromCurrent(const QString &name, const QString &author,
     {
         const auto panel = PanelSettings::read();
         t.panel = QJsonObject{
-            {"position", panel.position}, {"height", panel.height}, {"icon_size", panel.icons}};
+            {"position", panel.position}, {"height", panel.height}, {"icon_size", panel.icons},
+            {"menu_icon_size", panel.menuSize}, {"style", panel.style}};
     }
     return t;
 }

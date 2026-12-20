@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "core.hpp"
+#include "windowfit.hpp"
 #include "appearance.hpp"
 #include "i18n.hpp"
 #include <QtWidgets>
@@ -8,6 +9,7 @@
 #include <QTimer>
 #include <QStandardPaths>
 #include <QDesktopServices>
+#include "donate.hpp"
 
 namespace {
 // These paragraphs use the same Qt Linguist catalog as the rest of the desktop.
@@ -20,7 +22,7 @@ static const char *const details[] = {
     LTR_NOOP("The menu groups applications by category and offers favorites, recommendations, search and alternative layouts. The resident menu refreshes when applications are installed or removed. Alt+Space or Alt+F2 opens the command launcher: search programs, recent files and configuration pages, calculate expressions, convert units, or run a command. The task previews show media playback controls when the application provides MPRIS."),
     LTR_NOOP("Click the clock for the calendar, recent notifications and optional Google News headlines by region. Scroll over the volume icon to adjust sound by five percent per step, middle-click to mute, or open the mixer and select an output. Battery information, brightness, keyboard layouts and hardware media keys appear or work when the relevant services and tools are available."),
     LTR_NOOP("Global themes coordinate Qt6 colors, matching GTK3 styles, window decorations, menu, icons, cursors, notifications and optionally the panel. Luvarek is the default for new users; Marge, Ned, four Aquarelle Dyno variants and Dark Teal Collection are also included. Existing preferences are preserved. Preview changes in Config, create a theme from your desktop, and import or export .luvarek-theme files with author credits and licenses. GTK4/libadwaita is not fully themed."),
-    LTR_NOOP("ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default."),
+    LTR_NOOP("ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default."),
     LTR_NOOP("Notifications have configurable position, monitor, duration, opacity and styles, with recent history and scheduled Do Not Disturb; critical alerts still appear. Super+V opens searchable clipboard history: restore, pin or delete entries and choose whether text is retained across sessions. Images stay in memory, and copies marked as secret by supported password managers are excluded. Clear saved history also removes pinned entries."),
     LTR_NOOP("The Screens page arranges monitors graphically and sets resolution, refresh rate, rotation, reflection, mirroring, extension and scaling where the driver supports them. Profiles remember connected monitor sets, and an unconfirmed change reverts. Night light uses XRandR gamma to warm the colors on a schedule or permanently; hardware and virtual machine support may vary."),
     LTR_NOOP("Print captures the whole screen, Alt+Print the active window and Shift+Print a selected area. Screenshots are saved as PNG and copied to the clipboard. In Shortcuts you can edit bindings and add commands. Autostart follows XDG entries. The session includes a Polkit authentication agent, configurable keyboard layouts, screen locking through an external locker, idle suspend and logout, restart or shutdown through supported system services."),
@@ -240,6 +242,7 @@ int main(int argc, char **argv)
     auto *footer = new QHBoxLayout;
     auto *site = new QLabel("<a href=\"https://essora.org\">essora.org</a>"); site->setOpenExternalLinks(true);
     footer->addWidget(site); footer->addStretch();
+    footer->addWidget(luvarek::donate::button(&window)); // 0.1.6-dev22
     auto *credits = new QPushButton(luvarek::ltr("Third-party credits and licenses"));
     const auto licensePath = QStandardPaths::locate(QStandardPaths::GenericDataLocation,"luvarek/LICENSES.md");
     credits->setEnabled(!licensePath.isEmpty());
@@ -251,8 +254,7 @@ int main(int argc, char **argv)
     split->setSizes({205,655});
     const auto screen = QGuiApplication::primaryScreen();
     const auto area = screen ? screen->availableGeometry() : QRect(0,0,900,640);
-    window.resize(qMin(900,area.width()),qMin(650,area.height()));
-    window.move(area.center()-window.rect().center()); window.show();
+    window.resize(900,650); luvarek::fitInWorkArea(window,area); window.show();
     if (app.arguments().contains("--self-test")) {
         // Exercise all pages and their labels, including the diagram paint paths.
         if (pages->count()!=10 || nav->count()!=10) return 1;

@@ -49,13 +49,18 @@ int main(int argc, char **argv)
     CHECK(pieceName("tasks").size() > 3 && pieceName("cpu").size() > 3);
     // Settings: the default layout, a round trip, and the old switches moved over.
     PanelSettings p = PanelSettings::read();
-    CHECK(p.layout == d && p.menu && p.clock);
+    CHECK(p.layout == d && p.menu && p.clock && p.style == "classic");
+    p.style = "essora";
+    p.height = 24; p.icons = 32; p.menuSize = 38;
+    CHECK(p.effectiveHeight() == 52);
     p.layout = {"clock", "menu", "cpu", "tasks", "spacer"};
     p.syncPieces();
     CHECK(!p.tray && !p.launchers && p.menu);
     p.write();
     PanelSettings back = PanelSettings::read();
-    CHECK(back.layout == QStringList({"clock", "menu", "cpu", "tasks", "spacer"}) && !back.tray);
+    CHECK(back.layout == QStringList({"clock", "menu", "cpu", "tasks", "spacer"}) && !back.tray && back.style == "essora");
+    p.style = "unknown"; p.write();
+    CHECK(PanelSettings::read().style == "classic");
     QFile::remove(home.path() + "/luvarek/panel.conf");
     QDir().mkpath(home.path() + "/luvarek");
     {

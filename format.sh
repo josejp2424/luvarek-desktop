@@ -7,4 +7,4 @@ case ${1:---check} in
   --apply) args=(-i);;
   *) echo 'Usage: ./format.sh [--check|--apply]' >&2; exit 1;;
 esac
-find core wm session run panel menu autostart notifications style tests polkit -path polkit/legacy-credits -prune -o \( -name '*.cpp' -o -name '*.hpp' \) -type f -print0 | xargs -0 -r clang-format "${args[@]}"
+find core wm session run panel menu autostart notifications style tests polkit config compositor systemmonitor settingsd screenshot narrator widgets tools -path polkit/legacy-credits -prune -o \( -name '*.cpp' -o -name '*.hpp' \) -type f -print0 | xargs -0 -r clang-format "${args[@]}"

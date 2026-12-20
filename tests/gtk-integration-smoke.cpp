@@ -21,7 +21,10 @@ int main(int argc,char** argv){
  if(!read(gtk2).contains("include \"custom.rc\"")||!read(gtk2).contains("gtk-icon-theme-name = \"Neon-Luvarek\"")||!read(xs).contains("Xft/Antialias 1")||!read(xs).contains("Gtk/EnableAnimations 0"))return 6;
  auto before=read(gtk3);if(!p.write()||read(gtk3)!=before)return 7;
  qputenv("LUVAREK_GTK_PALETTE","{\"theme_bg_color\":\"#123456\",\"theme_selected_bg_color\":\"#a1c124\"}");auto colors=luvarek::gtkPalette();if(colors.color(QPalette::Window)!=QColor("#123456")||colors.color(QPalette::Highlight)!=QColor("#a1c124"))return 8;
- const auto root=t.path()+"/custom-cursors";QDir().mkpath(root+"/TestCustom/cursors");QDir().mkpath(root+"/NotACursor");QDir().mkpath(t.path()+"/.icons/LocalCursor/cursors");qputenv("XCURSOR_PATH",root.toUtf8());auto themes=luvarek::installedCursorThemes();if(!themes.contains("TestCustom")||!themes.contains("LocalCursor")||themes.contains("NotACursor"))return 9;
+ const auto root=t.path()+"/custom-cursors";QDir().mkpath(root+"/TestCustom/cursors");QDir().mkpath(root+"/Luvarek-Essence-Forest/cursors");QDir().mkpath(root+"/NotACursor");QDir().mkpath(t.path()+"/.icons/LocalCursor/cursors");qputenv("XCURSOR_PATH",root.toUtf8());auto themes=luvarek::installedCursorThemes();if(!themes.contains("TestCustom")||!themes.contains("LocalCursor")||themes.contains("NotACursor"))return 9;
  auto loaded=luvarek::GtkPreferences::read();if(loaded.cursor!="Test"||loaded.cursorSize!=32)return 10;
+ // A fresh profile uses Forest when available, but a saved GTK cursor must survive.
+ if(!QFile::remove(gtk3))return 11;
+ if(luvarek::GtkPreferences::read().cursor!="Luvarek-Essence-Forest")return 12;
  return 0;
 }

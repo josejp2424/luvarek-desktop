@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "i18n.hpp"
+#include "docksettings.hpp"
+#include "rsssettings.hpp"
 #include <QFileInfo>
 #include <QDir>
 #include <QHash>
@@ -27,6 +29,17 @@ inline QString defaultMenuIcon()
 {
     const QString icon = menuIconDir() + "/luvarek-menu-amarillo-lima.png";
     return QFileInfo::exists(icon) ? icon : QStringLiteral("/usr/share/luvarek/luvarek-menu.svg");
+}
+// The Essora panel uses its leaf logo only when the user has not chosen one.
+inline QString panelMenuIcon(const QString &style, const QString &custom)
+{
+    if (!custom.isEmpty()) return custom;
+    if (style == "essora") {
+        const auto leaf = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+            "icons/Luvarek-Essora/scalable/apps/luvarek.svg");
+        if (!leaf.isEmpty()) return leaf;
+    }
+    return defaultMenuIcon();
 }
 inline QString configDir()
 {
@@ -144,10 +157,12 @@ inline QString name(const QString &id)
 
 struct PanelSettings
 {
+    DockSettings dock;
     QList<PanelLauncher> programs = defaultLaunchers();
     int width = 100, height = 48, icons = 32, menuSize = 38;
     QString position = "bottom", alignment = "center", mode = "both", taskMode = "both",
             text = "LUVAREK", icon;
+    QString style = "classic";
     bool menu = true, workspaces = true, launchers = true, tasks = true, tray = true, clock = true;
     // dev31: order and presence of the pieces. menu, launchers, tasks, tray and clock above
     // follow it (they are kept for the code that reads them and for older versions).
@@ -171,11 +186,14 @@ struct PanelSettings
     QString newsRegion = "auto";
     // dev31: the name in the news header ("LUVAREK / NEWS"); another distribution puts its own.
     QString newsName = "Luvarek";
+    bool rssEnabled = false;
+    QList<RssFeed> rssFeeds = defaultRssFeeds();
     // dev25: the panel handles the volume and brightness keys (with an OSD).
     bool mediaKeys = true;
     // dev26: the program the volume applet opens ("Mixer…"); essora-audio by default.
     QString mixer = "essora-audio";
     // dev29: clipboard history in the tray; how many entries; kept across sessions.
+    bool systemMonitor = false;
     bool clipboard = true, clipboardRemember = true;
     int clipboardSize = 30;
     // dev30: a picture of the window (and playback controls) when the pointer rests on a
@@ -183,14 +201,21 @@ struct PanelSettings
     bool previews = true, hotCorner = true;
     int effectiveHeight() const
     {
+        if (style == "essora")
+            return std::max({height, icons + 14, menu && mode != "text" ? menuSize + 14 : 0});
         return std::max({height, icons + 6, menu && mode != "text" ? menuSize + 10 : 0});
     }
     bool operator==(const PanelSettings &) const = default;
     static PanelSettings read()
     {
         QSettings s(configDir() + "/panel.conf", QSettings::IniFormat);
+        s.sync(); // import changes written by the running configuration dialog
         PanelSettings p;
+        p.dock = DockSettings::read(s);
+        const bool factoryDock=p.dock.mode=="dock" && p.dock.presentation!="complete";
+        if(factoryDock){p.height=40;p.icons=24;p.menuSize=36;p.mode="icon";}
         s.beginGroup("Panel");
+        p.style = s.value("Style", factoryDock?"essora":"classic").toString() == "essora" ? "essora" : "classic";
         p.width = std::clamp(s.value("Width", p.width).toInt(), 30, 100);
         p.height = std::clamp(s.value("Height", p.height).toInt(), 24, 100);
         p.icons = std::clamp(s.value("IconSize", p.icons).toInt(), 16, 64);
@@ -216,8 +241,11 @@ struct PanelSettings
         p.news = s.value("ShowNews", true).toBool();
         p.newsRegion = s.value("NewsRegion", p.newsRegion).toString();
         p.newsName = s.value("NewsName", p.newsName).toString().simplified().left(24);
+        p.rssEnabled = s.value("ShowRss", false).toBool();
+        p.rssFeeds = decodeRssFeeds(s.value("RssFeeds", encodeRssFeeds(defaultRssFeeds())).toByteArray());
         p.mediaKeys = s.value("MediaKeys", true).toBool();
         p.mixer = s.value("AudioMixer", p.mixer).toString().trimmed();
+        p.systemMonitor = s.value("SystemMonitor", false).toBool();
         p.clipboard = s.value("Clipboard", true).toBool();
         p.clipboardRemember = s.value("ClipboardRemember", true).toBool();
         p.clipboardSize = std::clamp(s.value("ClipboardSize", 30).toInt(), 5, 200);
@@ -259,6 +287,7 @@ struct PanelSettings
     {
         QSettings s(configDir() + "/panel.conf", QSettings::IniFormat);
         s.beginGroup("Panel");
+        s.setValue("Style", style == "essora" ? "essora" : "classic");
         s.setValue("Width", width);
         s.setValue("Height", height);
         s.setValue("IconSize", icons);
@@ -282,8 +311,11 @@ struct PanelSettings
         s.setValue("ShowNews", news);
         s.setValue("NewsRegion", newsRegion);
         s.setValue("NewsName", newsName.simplified().left(24));
+        s.setValue("ShowRss", rssEnabled);
+        s.setValue("RssFeeds", encodeRssFeeds(rssFeeds));
         s.setValue("MediaKeys", mediaKeys);
         s.setValue("AudioMixer", mixer);
+        s.setValue("SystemMonitor", systemMonitor);
         s.setValue("Clipboard", clipboard);
         s.setValue("ClipboardRemember", clipboardRemember);
         s.setValue("ClipboardSize", clipboardSize);

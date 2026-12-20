@@ -1,6 +1,8 @@
 # LUVAREK Desktop Environment
 
-**Essora Project · 0.1.4-11**
+**Essora Project · 0.1.7**
+
+Optional RSS news: enable it in Luvarek Config → Panel → RSS feeds. Essora News is supplied by default but disabled; add, edit or remove channels and choose one in the clock calendar. Google News remains independent.
 
 *Freedom to Create. Freedom to Explore.*
 
@@ -44,6 +46,10 @@ The panel can be arranged in Config: choose its position, width, height, icon si
 
 Task buttons can show icons alone or names with icons. Windows are grouped by application inside each workspace, with an optional mode that merges pinned launchers and running tasks. Hover over a task for thumbnails; click a thumbnail to activate its window or close it from the preview. Multiple monitors can have their own panels and task lists, while the main panel hosts the system tray.
 
+## Luvarek Dock
+
+Choose Panel only, Dock only or Panel + Dock in Config. Dock only includes Complete Dock, Modular Dock and Free Layout. Independent modules in the last two layouts allow per-screen positioning, sizing, locking and theme-aware surfaces. Nova, Expand and Carousel handle category overflow; application popups support search, paging and different arrangements. Genesis provides an optional two-stage startup animation.
+
 ## Application menu and command launcher
 
 The menu groups applications by category and offers favorites, recommendations, search and alternative layouts. The resident menu refreshes when applications are installed or removed. Alt+Space or Alt+F2 opens the command launcher: search programs, recent files and configuration pages, calculate expressions, convert units, or run a command. The task previews show media playback controls when the application provides MPRIS.
@@ -56,11 +62,11 @@ Click the clock for the calendar, recent notifications and optional Google News 
 
 Global themes coordinate Qt6 colors, matching GTK3 styles, window decorations, menu, icons, cursors, notifications and optionally the panel. Luvarek is the default for new users; Marge, Ned, four Aquarelle Dyno variants and Dark Teal Collection are also included. Existing preferences are preserved. Preview changes in Config, create a theme from your desktop, and import or export .luvarek-theme files with author credits and licenses. GTK4/libadwaita is not fully themed.
 
-Appearance is not limited to a single theme. Choose independent Qt and GTK themes, fonts, icon and cursor themes, cursor size and menu presets. The Follow GTK3 colors mode derives a Qt palette from GTK colors rather than interpreting all GTK CSS. Luvarek's matching GTK3 themes and Neon-Luvarek / Neon-Marge artwork retain upstream credits. Global themes do not change the ROX wallpaper automatically.
+Appearance is not limited to a single theme. Choose independent Qt and GTK themes, fonts, icon and cursor themes, cursor size and menu presets. The Follow GTK3 colors mode derives a Qt palette from GTK colors rather than interpreting all GTK CSS. Luvarek's matching GTK3 themes and Neon-Luvarek / Neon-Marge artwork retain upstream credits. When enabled, global themes can also apply their bundled wallpaper through ROX-Filer2-Qt and request a desktop refresh. Apply a selected theme from the page or with Config’s Apply or OK buttons.
 
-## Desktop widgets and Picom
+## Desktop widgets and Luvarek Compositor
 
-ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.
+ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor is enabled by default with XRender and can add rounded corners, soft shadows and transparency. OpenGL and advanced desktop effects are optional.
 
 ## Notifications and clipboard
 
@@ -90,6 +96,6 @@ GNU GPL-3.0-or-later · [essora.org](https://essora.org) · [LICENSES.md](LICENS
 
 ## Official appearance
 
-The default global theme is **Luvarek** (ID `luverak`), preserving the supplied palette, menu layout and dimensions, with `Luvarek-Dark-Teal` icons, `Neon-Marge` cursors and `essora-outline-teal` GTK3. Existing appearance settings are preserved. The bundled wallpaper is a reference; ROX controls the actual wallpaper. The white selection text on teal is preserved as supplied and has lower contrast than the catalog target of 4.5:1.
+The default global theme is **Luvarek** (ID `luvarek`), preserving the supplied palette, menu layout and dimensions, with `Luvarek-Dark-Teal` icons, `Luvarek-Essence-Forest` cursors and `essora-outline-teal` GTK3. Existing appearance settings are preserved. The bundled wallpaper is a reference; ROX controls the actual wallpaper. The selection palette targets at least 4.5:1 contrast.
 
 In the compact menu, the wheel over the category tabs navigates categories; over the application grid it pages the current category only. The vertical application scrollbar and up/down controls move within that category.

@@ -22,6 +22,7 @@ struct PreviewState
     // and button side; the GTK window is drawn from the GTK theme it would generate.
     QJsonObject colors;
     bool buttonsLeft = false;
+    QString decoration; // 0.1.4-44: window decoration id, empty = built-in
     bool operator==(const PreviewState &) const = default;
 };
 
@@ -40,7 +41,7 @@ QPalette previewPalette(const QString &theme, const QString &gtk);
 
 // A miniature desktop drawn with the real pieces: the window manager's own title
 // bar renderer, real Qt widgets in the chosen palette and style, icons from the
-// chosen icon theme, and Picom's corner radius and shadow.
+// chosen icon theme, and the compositor's corner radius and shadow.
 class ThemePreview final : public QWidget
 {
   public:

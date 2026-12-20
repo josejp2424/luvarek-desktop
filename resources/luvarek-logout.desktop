@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Luvarek Logout
+Name[es]=Cerrar sesión
+Name[ca]=Tanca la sessió
+Name[de]=Abmelden
+Name[fr]=Fermer la session
+Name[it]=Termina sessione
+Name[pt]=Terminar sessão
+Name[hu]=Kijelentkezés
+Name[ru]=Выйти из сеанса
+Name[ar]=تسجيل الخروج
+Name[ja]=ログアウト
+Name[zh]=注销
+Exec=luvarek-logout
+Icon=luvarek-logout
+Terminal=false
+Categories=System;
+StartupNotify=false

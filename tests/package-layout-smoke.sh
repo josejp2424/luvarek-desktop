@@ -6,12 +6,14 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/source/packaging" "$tmp/build" "$tmp/tree/usr/bin" "$tmp/tree/usr/share/luvarek/menu" "$tmp/tree/usr/share/luvarek/themes" "$tmp/tree/usr/lib/luvarek/qt6-plugins/styles" "$tmp/tree/usr/share/xsessions" "$tmp/tree/usr/share/doc/luvarek-polkit/legacy"
 cp "$root/packaging/package-deb.sh" "$tmp/source/packaging/"
 cp "$root/packaging/artwork-copyright" "$tmp/source/packaging/"
-cp "$root/LICENSE" "$root/LICENSES.md" "$root/VERSION" "$root/install.sh" "$tmp/source/"
+cp "$root/LICENSE" "$root/LICENSES.md" "$root/VERSION" "$root/README.md" "$root/ABOUT.md" "$root/ABOUT.es.md" "$root/CHANGELOG.md" "$root/install.sh" "$tmp/source/"
+mkdir -p "$tmp/source/compositor"
+cp "$root/compositor/README.md" "$tmp/source/compositor/"
 mkdir -p "$tmp/art/usr/share/icons/Neon-Luvarek" "$tmp/art/usr/share/themes/Luvarek-Outline" "$tmp/art/usr/share/themes/Luvarek-Steel-Green"
 echo neon > "$tmp/art/usr/share/icons/Neon-Luvarek/index.theme"
 echo gtk > "$tmp/art/usr/share/themes/Luvarek-Outline/index.theme"
 echo gtk > "$tmp/art/usr/share/themes/Luvarek-Steel-Green/index.theme"
-for n in luvarek-run luvarek-wm luvarek-menu luvarek-xdg luvarek-panel luvarek-session luvarek-autostart luvarek-logout luvarek-polkit luvarek-notifications luvarek-config luvarek-widgets; do cp /bin/true "$tmp/tree/usr/bin/$n"; done
+for n in luvarek-compositor luvarek-system-monitor luvarek-disk-probe luvarek-monitor-helper luvarek-studio luvarek-recorder luvarek-narrator luvarek-about luvarek-run luvarek-wm luvarek-menu luvarek-xdg luvarek-panel luvarek-session luvarek-autostart luvarek-logout luvarek-polkit luvarek-notifications luvarek-config luvarek-widgets; do cp /bin/true "$tmp/tree/usr/bin/$n"; done
 for n in startluvarek luvarek-test-session; do printf '#!/bin/sh\nexit 0\n' > "$tmp/tree/usr/bin/$n"; chmod +x "$tmp/tree/usr/bin/$n"; done
 for n in desktop.conf panel.conf README.md LICENSE menu/test themes/test; do touch "$tmp/tree/usr/share/luvarek/$n"; done
 touch "$tmp/tree/usr/share/xsessions/luvarek.desktop" "$tmp/tree/usr/share/doc/luvarek-polkit/legacy/AUTHORS"

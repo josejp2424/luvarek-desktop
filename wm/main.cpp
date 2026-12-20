@@ -2,6 +2,7 @@
 #include "appearance.hpp"
 #include "core.hpp"
 #include "decoration.hpp"
+#include "decorations.hpp"
 #include "engine.hpp"
 #include "panelsettings.hpp"
 #include "ui.hpp"
@@ -15,6 +16,7 @@
 #include <QSocketNotifier>
 #include "shortcuts.hpp"
 #include <QDateTime>
+#include <QDir>
 #include <QFileInfo>
 #include <QTimer>
 #include <csignal>
@@ -69,6 +71,8 @@ int main(int argc, char **argv)
         };
         const auto bg = p.color(QPalette::Active, QPalette::Window),
                    text = p.color(QPalette::Active, QPalette::WindowText);
+        wm.publishAuraColor(rgb(p.color(QPalette::Active, QPalette::Highlight)));
+        wm.accentColor = rgb(p.color(QPalette::Active, QPalette::Highlight));
         wm.activeColor = rgb(bg);
         wm.activeText = rgb(text);
         wm.inactiveColor = rgb(p.color(QPalette::Inactive, QPalette::Window));
@@ -80,7 +84,50 @@ int main(int argc, char **argv)
                                : wm.outlineColor;
     };
     palette();
-    wm.paintTitle = luvarek::renderDecoration;
+    // 0.1.4-44: the decoration chosen in Config or by a global theme (Windows/Decoration);
+    // empty, missing or broken means the built-in one. Reloaded when the setting or any of
+    // its files change, like the other frame settings.
+    std::shared_ptr<const luvarek::DecorationTheme> decoration;
+    QString decorationKey = QStringLiteral("unset");
+    auto refreshDecoration = [&]() -> bool
+    {
+        const QString id = cfg.value("Windows/Decoration").toString().trimmed();
+        QString stamp;
+        if (!id.isEmpty() && luvarek::validDecorationId(id))
+            for (const auto &root : luvarek::decorationRoots())
+            {
+                const QDir dir(root + "/" + id);
+                if (!QFileInfo(dir.filePath("decoration.json")).isFile())
+                    continue;
+                stamp = dir.absolutePath();
+                for (const auto &f : dir.entryInfoList(QDir::Files, QDir::Name))
+                    stamp += '|' + f.fileName() + ':' + QString::number(f.size()) + ':' +
+                             QString::number(f.lastModified().toMSecsSinceEpoch());
+                break;
+            }
+        const QString key = id + '#' + stamp;
+        if (key == decorationKey)
+            return false;
+        decorationKey = key;
+        std::shared_ptr<const luvarek::DecorationTheme> next;
+        if (!id.isEmpty())
+        {
+            QString why;
+            next = luvarek::findDecoration(id, &why);
+            if (!next)
+                std::cerr << "luvarek-wm: " << why.toStdString() << "; using the built-in decoration\n";
+        }
+        decoration = next;
+        luvarek::Engine::Decoration g{};
+        luvarek::applyDecorationGeometry(g, decoration.get());
+        wm.buttonSlot = g.slot;
+        wm.buttonMargin = g.margin;
+        wm.buttonRank = g.rank;
+        return true;
+    };
+    wm.paintTitle = [&](const luvarek::Engine::Decoration &d)
+    { return luvarek::renderDecoration(d, decoration.get()); };
+    refreshDecoration(); // before start(): adopted windows get the right frames at once
     PaletteWatcher paletteWatcher(
         [&]()
         {
@@ -93,14 +140,18 @@ int main(int argc, char **argv)
         std::cerr << wm.error << '\n';
         return 1;
     }
+    wm.publishAuraColor(app.palette().color(QPalette::Active, QPalette::Highlight).rgb() & 0xffffffu);
     auto refreshCorners = [&]()
     {
         cfg.sync();
+        const bool cube=cfg.value("Compositor/Enabled",false).toBool()&&cfg.value("Compositor/Backend","xrender").toString()=="opengl"&&cfg.value("Compositor/Orbit",false).toBool()&&cfg.value("Compositor/OrbitDrag",false).toBool();
+        if(cube)wm.ensureDesktopCount(4);
         const int next = cfg.value("Picom/Enabled", false).toBool() && wm.compositorActive()
                              ? qBound(0, cfg.value("Picom/Radius", 12).toInt(), 30)
                              : 0;
         const bool left = cfg.value("Windows/ButtonsLeft", false).toBool();
-        if (next != wm.cornerRadius || left != wm.buttonsLeft)
+        const bool newDecoration = refreshDecoration();
+        if (next != wm.cornerRadius || left != wm.buttonsLeft || newDecoration)
         {
             wm.cornerRadius = next;
             wm.buttonsLeft = left;
@@ -201,7 +252,13 @@ int main(int argc, char **argv)
 
     luvarek::Switcher switcher(wm);
     wm.switcherShow = [&](const std::vector<luvarek::Engine::WindowInfo> &list, int index)
-    { switcher.present(list, index); };
+    {
+        cfg.sync();
+        switcher.setFlow(cfg.value("Compositor/Enabled", true).toBool() &&
+                         cfg.value("Compositor/Flow", false).toBool() && wm.compositorActive(),
+                         cfg.value("Compositor/FlowDuration",180).toInt());
+        switcher.present(list, index);
+    };
     wm.switcherSelect = [&](int index) { switcher.select(index); };
     wm.switcherHide = [&]() { switcher.dismiss(); };
     // The menu runs a nested event loop: never open it from inside Engine::dispatch().

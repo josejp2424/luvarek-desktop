@@ -5,6 +5,7 @@
 // another window covers it, and the last picture must stay after it is unmapped.
 #include "thumbnails.hpp"
 #include <QGuiApplication>
+#include <xcb/composite.h>
 #include <chrono>
 #include <iostream>
 #include <thread>
@@ -52,6 +53,7 @@ int main(int argc, char **argv)
     xcb_map_window(c, w);
     settle();
 
+    {
     luvarek::Thumbnails thumbs(c, s->root);
     CHECK(thumbs.available()); // Xvfb has Composite and Render
     CHECK(luvarek::Thumbnails::fitted(QSize(400, 300), QSize(200, 200)) == QSize(200, 150));
@@ -94,6 +96,26 @@ int main(int argc, char **argv)
     CHECK(img.size() == QSize(100, 75) && isRed(img.pixel(10, 37)) && !thumbs.redirected(w));
     // 7. A window that does not exist.
     CHECK(thumbs.grab(0x7fffff, QSize(90, 90)).isNull());
+    // 8. A second connection can read an already-composited window without
+    // adding its own automatic redirection (the Flow path).
+    auto *redirectError = xcb_request_check(c, xcb_composite_redirect_window_checked(
+        c, w, XCB_COMPOSITE_REDIRECT_MANUAL));
+    CHECK(!redirectError);
+    xcb_clear_area(c, 0, w, 0, 0, W, H);
+    settle();
+    auto *reader = xcb_connect(nullptr, nullptr);
+    CHECK(reader && !xcb_connection_has_error(reader));
+    {
+        luvarek::Thumbnails flow(reader, s->root);
+        img = flow.composedSnapshot(w, QSize(100,100));
+        CHECK(img.size() == QSize(100,75));
+        CHECK(isRed(img.pixel(10,37)) && isBlue(img.pixel(90,37)));
+        CHECK(!flow.redirected(w));
+        CHECK(flow.composedSnapshot(0x7fffff, QSize(100,100)).isNull());
+    }
+    xcb_disconnect(reader);
+    xcb_composite_unredirect_window(c,w,XCB_COMPOSITE_REDIRECT_MANUAL);
+    } // destroy Thumbnails before disconnecting its borrowed XCB connection
     xcb_disconnect(c);
     std::cout << "PASS: window thumbnails\n";
     return 0;

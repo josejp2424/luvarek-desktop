@@ -94,21 +94,50 @@ class Engine
         int borderWidth = 2;
         // dev27: buttons on the left (close outermost), from a global theme or Config.
         bool buttonsLeft = false;
+        // 0.1.4-44: the decoration's button slot width, the gap between the frame edge and
+        // the outermost button, the slot of each button (rank[i], 0 = outermost) and the
+        // accent colour for decorations that use it. Defaults are the built-in look.
+        int slot = 32, margin = 0;
+        std::array<uint8_t, 3> rank{0, 1, 2};
+        uint32_t accent = 0x1e9ab0;
         int buttonWidth() const
         {
-            return std::min(32, width / 3);
+            return std::max(0, std::min(slot, (width - 2 * margin) / 3));
         }
         int buttonCenter(int i) const
         {
-            return buttonsLeft ? i * buttonWidth() + buttonWidth() / 2
-                               : width - (i + 1) * buttonWidth() + buttonWidth() / 2;
+            const int bw = buttonWidth(), k = rank[size_t(i)];
+            return buttonsLeft ? margin + k * bw + bw / 2 : width - margin - (k + 1) * bw + bw / 2;
+        }
+        // The button under x (title bar coordinates), or -1. Painting and clicking share it.
+        int buttonAt(int x) const
+        {
+            const int bw = buttonWidth();
+            if (bw <= 0)
+                return -1;
+            const int from = buttonsLeft ? x - margin : width - 1 - margin - x;
+            if (from < 0 || from >= 3 * bw)
+                return -1;
+            const int k = from / bw;
+            for (int i = 0; i < 3; ++i)
+                if (rank[size_t(i)] == k)
+                    return i;
+            return -1;
+        }
+        // Space the buttons take on their side, margin included.
+        int buttonArea() const
+        {
+            return margin + 3 * buttonWidth();
         }
     };
     // RGB888 packed in uint32_t, row-major; Qt supplies an antialiased title image.
     std::function<std::vector<uint32_t>(const Decoration &)> paintTitle;
     void repaint();
+    void publishAuraColor(uint32_t rgb);
     // dev28: title height and frame border change live; every frame is rebuilt.
     void setFrameMetrics(int frameBorder, int titleHeight);
+    // Grow the workspace set without hiding or moving existing clients.
+    void ensureDesktopCount(int minimum);
     int currentTitleHeight() const
     {
         return titleHeight;
@@ -120,6 +149,10 @@ class Engine
     bool compositorActive();
     int cornerRadius = 0;
     bool buttonsLeft = false; // Windows/ButtonsLeft
+    // 0.1.4-44: geometry of the selected decoration (Windows/Decoration), see Decoration.
+    int buttonSlot = 32, buttonMargin = 0;
+    std::array<uint8_t, 3> buttonRank{0, 1, 2};
+    uint32_t accentColor = 0x1e9ab0;
     uint32_t activeColor = 0x30363d, inactiveColor = 0x30363d, activeText = 0xffffff,
              inactiveText = 0xc0c5cc, outlineColor = 0x4b5159, activeOutline = 0x789b77;
     // Modifier for move (button 1) and resize (button 3) anywhere inside a window.
@@ -132,6 +165,7 @@ class Engine
         xcb_window_t win = 0;
         std::string title, wmClass;
         bool minimized = false;
+        xcb_window_t frame = 0; // composited surface, including decorations
     };
     std::function<void(const std::vector<WindowInfo> &, int)> switcherShow;
     std::function<void(int)> switcherSelect;
@@ -259,6 +293,9 @@ class Engine
     uint32_t tapSym = 0;        // Super_L/Super_R held, maybe a tap
     uint32_t tapTime = 0;
     bool tapClean = false;      // nothing else pressed since
+    uint8_t overviewKeyPending = 0; // launch only after the passive grab has ended
+    bool detectableRepeat = false; // per-client XKB flag
+    void finishOverviewKey();
     void raw(xcb_generic_event_t *);
     Drag drag;
     // Title bar clicks: double click, deferred window menu.

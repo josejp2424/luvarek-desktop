@@ -3,18 +3,40 @@
   <h1>LUVAREK</h1>
   <p><strong>Desktop Environment</strong><br>by Essora Project</p>
   <p>Freedom to Create. Freedom to Explore.</p>
-  <p><strong>Version 0.1.4-11</strong> · C++20 · Qt6 · X11 · GPL-3.0-or-later</p>
+  <p><strong>Version 0.1.7</strong> · C++20 · Qt6 · X11 · GPL-3.0-or-later</p>
   <p><a href="https://essora.org">Website</a> · <a href="https://github.com/josejp2424/Rox-Filer2-QT">ROX-Filer2-Qt</a> · <a href="ABOUT.md">Project guide</a> · <a href="ABOUT.es.md">Guía en español</a> · <a href="CHANGELOG.md">Release notes</a> · <a href="https://sourceforge.net/projects/essora/files/Excalibur/Essora_Eos_Luvarek_beta-20261202_0158.iso">ISO Essora Luvarek</a></p>
 </div>
 
-For consistent ROX administrative-window colors and application icons, use ROX-Filer2-QT 1.0.18 or later together with Luvarek 0.1.3. The root launcher passes literal palette values rather than loading the user’s configuration as root.
+For consistent ROX administrative-window colors and application icons, use ROX-Filer2-QT 1.0.18 or later together with Luvarek. The root launcher passes literal palette values rather than loading the user’s configuration as root.
 
-In Config → Menu, choose a design from the live visual gallery. All 17 built-in presets are retained; the thumbnails use the same Qt6 widgets as the actual menu, the current theme and the pending icon size and dimensions. The active Qt6 palette is used by default; turn off **Follow active Qt6 theme** to use the selected preset's legacy colors. The cascade menu retains the native Qt menu sizing. This development revision remains X11/XLibre only.
+In Config → Menu, choose a design from the visual gallery. The bundled static thumbnails provide a quick preview without launching menus. The active Qt6 palette is used by default; turn off **Follow active Qt6 theme** to use the selected preset's legacy colors. The cascade menu retains the native Qt menu sizing. This release remains X11/XLibre only.
 
 
 <p align="center">
   <img src="resources/about/desktop_main.jpg" width="900" alt="LUVAREK running on Essora GNU/Linux with its desktop widget and panel">
 </p>
+
+## LUVAREK 0.1.7 — Luvarek Dock
+
+LUVAREK 0.1.7 brings together the 0.1.6 development series: Complete Dock, Modular Dock and Free Layout, configurable system indicators, category search, the restored Genesis startup animation and global theme integration. See the [release notes](CHANGELOG.md#017--luvarek-dock-and-desktop-integration) and [release validation notes](RELEASE-VALIDATION.md).
+
+Genesis runs in two stages: dock surfaces settle first, then category, workspace, launcher and task buttons fall and bounce independently.
+
+Open **Luvarek Config → Panel → Luvarek Dock - Panel**. Choose the traditional panel (default), Dock only (the existing panel pieces in a separate translucent, inset dock style with application categories), or Panel and dock (a separate category dock on the opposite edge of the primary display). Dock settings are saved immediately when accepting this dialog. Existing panel dimensions, theme, visible pieces and launchers remain configurable on the Panel page.
+
+The dock uses the installed XDG menu categories and menu favorites, including Desktop, System and All; pinned launchers also appear in Favorites. When categories exceed the available strip width, choose Luvarek Carousel (arrows and wheel, animated scrolling), Luvarek Expand (a floating two-row category picker with paging), or Luvarek Nova (floating falling and bouncing category icons with bounded physics; without composition or animation, uses Expand). The overflow picker does not change panel struts or move the system tray. Clicking a category opens applications in a fan, grid, vertical list or arc. Larger groups have page controls. Category popups use transparent ARGB windows with floating icons when a compositor is active; the fallback uses shaped static popups. The dock base follows the palette with translucency, independently of the traditional panel style. Hover magnification works like the macOS Dock: icon size follows the pointer continuously, neighbours move apart instead of overlapping and a label shows the name. It works in every mode, also on a single traditional panel (launchers, icon-only tasks and categories), with the XRender or OpenGL backend: it needs a running compositor and the animation option. One input-transparent layer draws the zoomed row while the real buttons keep clicks, drag and context menus; the bar keeps free room beside each zoomed row so its ends never cover other panel pieces. The fan opens as a curved column with names, grid and vertical list open on a plate pointing at the icon. The dock does not require Orbit to be enabled.
+
+Modular Dock and Free Layout have independent theme-aware surfaces, configurable opacity, frames, spacing and radius, and text, circular or Marbles system indicators. Modules can be moved or resized, snapped to other modules or screen edges, and saved per screen. Modular Dock supports all four screen edges; Free Layout supports floating desktop widgets as well. Empty task modules can be hidden, and the dock layouts no longer create internal divider widgets. Traditional panels retain their optional separators.
+
+Horizontal magnification is suspended on vertical and multi-lane strips. Autohide, independent applet placement across multiple docks and compositor-specific reflections are not implemented. The latest source still requires full Qt6 build and real-session validation, including GLX on hardware.
+
+## LUVAREK 0.1.5 — Desktop in motion
+
+<p align="center"><img src="resources/about/cubo-htop.webp" width="1000" alt="Luvarek Orbit interactive desktop cube with htop running on Essora"></p>
+
+*Luvarek Orbit running on Essora GNU/Linux with htop visible during a workspace transition. This is a real session capture, not a benchmark.*
+
+Version 0.1.5 introduced the native compositor, optional OpenGL effects, native window decorations, panel themes, system monitor and an illustrated offline guide. See [the consolidated changelog](CHANGELOG.md#015--native-compositor-desktop-effects-and-system-integration).
 
 ## About LUVAREK
 
@@ -54,7 +76,7 @@ The native panel supports configurable position, width, height, alignment, icon 
 
 Applications can be pinned from the menu or from running tasks. Launchers can be edited, removed, reordered or created manually; local `.desktop` files, scripts, executables and AppImages can be dropped onto the panel. Structural panel settings are handled in Luvarek Config rather than a separate edit mode.
 
-Hover over a running task to see window thumbnails and, for compatible applications, MPRIS media controls. Scroll over the audio icon to adjust the volume in 5% steps or middle-click it to mute. Battery, brightness and keyboard-layout indicators depend on the available hardware and services. The clock popup includes a calendar, notification history and optional news headlines.
+Hover over a running task to see window thumbnails and, for compatible applications, MPRIS media controls. Scroll over the audio icon to adjust the volume in 5% steps or middle-click it to mute. Battery, brightness and keyboard-layout indicators depend on the available hardware and services. The clock popup includes a calendar, notification history and optional news headlines. In Config → Panel, enable RSS news to add up to 20 RSS 2.0 channels. Essora News is preconfigured but RSS is off by default; select a channel in the calendar, alongside Google News. Each channel has an independent offline cache.
 
 <p align="center"><img src="resources/about/menu.jpg" width="720" alt="LUVAREK application menu with categories, pinned applications and recommendations"></p>
 
@@ -66,13 +88,13 @@ The command launcher (Alt+Space or Alt+F2 by default) can find applications, rec
 
 <p align="center"><img src="resources/about/panel_config.jpg" width="900" alt="Luvarek Config panel settings with live preview"></p>
 
-Luvarek Config brings together global themes, appearance, windows, panel, menu, workspaces, desktop, Picom, widgets, autostart, notifications, lock and power, screens, shortcuts and logout settings.
+Luvarek Config brings together global themes, appearance, windows, panel, menu, workspaces, desktop, Compositor, widgets, autostart, notifications, lock and power, screens, shortcuts and logout settings.
 
-Global themes coordinate Qt6 palettes, GTK3 styles, icons, cursors, window decorations, menus and notification styles. Panel settings can also be included. Users can preview appearance changes, create a theme from their desktop, import or export `.luvarek-theme` files and select individual components. GTK3 colors can be used as the basis of a Qt palette; this is not a full CSS-to-Qt conversion. GTK4/libadwaita theming is not complete.
+Global themes coordinate Qt6 palettes, GTK3 styles, icons, cursors, window decorations, menus and notification styles. Panel settings can also be included. Users can preview appearance changes, create a theme from their desktop, import or export `.luvarek-theme` files and select individual components. GTK3 colors can be used as the basis of a Qt palette; this is not a full CSS-to-Qt conversion. GTK4/libadwaita theming is not complete. The page’s Apply button, double-click, and the configuration window’s Apply or OK button can apply a selected global theme. Bundled wallpapers are integrated with ROX-Filer2-Qt’s desktop refresh when the wallpaper option is enabled.
 
-The official global theme is **Luvarek**, with the supplied dark teal palette, `essora-outline-teal` GTK3 style, `Luvarek-Dark-Teal` icons and `Neon-Marge` cursors. A first login applies the default once; existing users keep their chosen appearance. See [artwork licensing notes](LICENSES.md) for the current redistribution status of the supplied resources.
+The official global theme is **Luvarek**, with the supplied dark teal palette, `essora-outline-teal` GTK3 style, `Luvarek-Dark-Teal` icons and `Luvarek-Essence-Forest` cursors. A first login applies the default once; existing users keep their chosen appearance. See [artwork licensing notes](LICENSES.md) for the current redistribution status of the supplied resources.
 
-Other bundled global themes include Marge, Ned, Aquarelle Dyno (dark, light and left-button variants) and Dark Teal Collection. Picom is optional and can provide rounded corners, soft shadows and configurable inactive-window opacity.
+Other bundled global themes include Marge, Ned, Aquarelle Dyno (dark, light and left-button variants) and Dark Teal Collection. The native Luvarek compositor is enabled by default with XRender; OpenGL and advanced effects are optional.
 
 ## Desktop, files and widgets
 
@@ -83,6 +105,10 @@ Other bundled global themes include Marge, Ned, Aquarelle Dyno (dark, light and 
 <p align="center"><img src="resources/about/wallpaper_dialog.jpg" width="900" alt="ROX-Filer2-Qt desktop context menu and wallpaper chooser"></p>
 
 LUVAREK provides its own desktop widget with mini-clock and system-monitor layouts, CPU and RAM usage, optional weather, customizable colors, width, position and refresh interval. Transparency is optional and requires a compositor.
+
+## Native system monitor
+
+Luvarek System Monitor provides CPU, memory, processes, sensors, storage and network views. Its read-only luvarek-smart engine reads supported disk diagnostics; health and remaining lifetime estimates depend on the device and available data. An optional panel applet shows live resource usage and storage information. See [system monitor documentation](systemmonitor/README.md).
 
 ## Notifications, displays and session tools
 
@@ -113,7 +139,7 @@ The current focus is improving the desktop's stability, efficiency, accessibilit
 
 ## Build from source
 
-A C++20 compiler, CMake, pkg-config, Qt 6.4 or later, Qt translation tools, the XCB development libraries and Polkit agent development headers are required. ROX-Filer2-Qt is required for the complete desktop session. Picom, audio utilities and other desktop services are optional or needed for specific features.
+A C++20 compiler, CMake, pkg-config, Qt 6.4 or later, Qt translation tools, the XCB development libraries and Polkit agent development headers are required. ROX-Filer2-Qt is required for the complete desktop session. Audio utilities and other desktop services are optional or needed for specific features.
 
 Check dependencies and display the Debian/Devuan dependency command:
 
@@ -148,14 +174,16 @@ The build script runs automated tests. With Xvfb and xauth available it runs the
 
 On Debian-based distributions, the build produces the following packages (architecture shown for amd64):
 
-- `luvarek-desktop_0.1.4-11_amd64.deb` — desktop programs and configuration.
-- `luvarek-artwork_0.1.4-11_all.deb` — artwork and global themes.
+- `luvarek-desktop_0.1.7_amd64.deb` — desktop programs and configuration.
+- `luvarek-artwork_0.1.7_all.deb` — artwork and global themes.
 
 The packages are placed in `output/`. Run `./install.sh` as root on a Debian-based system to install the generated packages. Install [ROX-Filer2-Qt](https://github.com/josejp2424/Rox-Filer2-QT) separately, then select LUVAREK in an X11-compatible login manager or start a LUVAREK session using `startluvarek`.
 
 ## Contributing
 
 Testing, bug reports, translations and improvements are welcome. When reporting a problem, include your distribution, Qt version, LUVAREK version, relevant logs and the steps needed to reproduce it. Please preserve the attribution and license of any third-party contribution.
+
+The About application and the About page in Config also include a Donate menu for supporting Essora.
 
 ## License and credits
 
@@ -169,4 +197,34 @@ The LUVAREK code is licensed under the [GNU General Public License v3.0 or later
   <a href="https://essora.org">essora.org</a>
 </div>
 
+### Menu layout gallery
 
+The 17 menu designs use bundled static PNG illustrations in Config, not live widgets or screenshots. The actual menu still follows the selected Qt6 palette (or preset colors). Selecting a different design loads its default dimensions; existing saved dimensions are retained on opening Config. Panorama presets default to 800 × 600.
+
+### Native compositor
+
+<p align="center"><img src="resources/manual/images/en/04-compositor.jpg" width="900" alt="Native compositor settings and effect controls"></p>
+
+LUVAREK 0.1.5 includes its own `luvarek-compositor`, replacing the previous external compositor integration. It is enabled by default with the XRender renderer, which redraws only damaged, visible pixels and shows solid full-screen windows without composition; it includes optional window fade animations with configurable duration and an experimental native OpenGL backend with original GLSL antialiased corners and analytic shadows, fixed-function OpenGL fallback and XRender fallback. Luvarek Orbit adds an optional 3D workspace transition and interactive workspace cube (Ctrl+Alt+left mouse button), with adjustable duration and mouse sensitivity. Interactive Orbit automatically expands smaller workspace sets to four, uses wallpaper on uncached faces and caps, and displays the LUVAREK logo on the upper cap. The normal transition remains available with two workspaces. Luvarek Elastic adds optional elastic deformation when moving normal windows, with adjustable strength, using the GLSL renderer. Luvarek Aura adds an optional theme-colored halo around the active window, with adjustable intensity and GLSL rendering. Luvarek Dust adds optional particles when closing visible framed windows, with four styles and adjustable duration, density, size and speed. Luvarek Flow adds an optional animated perspective window switcher with bounded snapshots, native Qt6 painting and the existing Alt+Tab controls, on either compositor backend. Luvarek Frost adds optional GLSL backdrop blur for translucent windows with adjustable blur radius, intensity and independent normal-window and panel/menu opacity. Luvarek Panorama is the optional all-workspace overview. Motion FX adds selectable opening, closing, minimizing and restoring styles: fade, zoom, slide, fold and magic lamp. The compatibility manager warns before replacing conflicting choices and repairs legacy settings, keeping Orbit and Dust where possible. See [architecture, build and testing notes](compositor/README.md).
+
+Window decorations are Luvarek's own Emerald-style format: `decoration.json` plus SVG images that follow the theme colours, with button order, sizes and an optional title background. Six ship with the global themes and can be chosen in Config → Windows; the window manager draws them itself, so they look the same with XRender, OpenGL or no compositor. See [themes/README.md](themes/README.md).
+
+### Luvarek Panorama
+
+<p align="center"><img src="resources/manual/images/en/03-overview.jpg" width="900" alt="Panorama workspace overview with window previews"></p>
+
+Enable Panorama in Config → Compositor, then press Super+W (or use the existing overview shortcut/hot corner). All workspaces are shown in a responsive grid, with selectable window previews and drag-and-drop between workspaces. Search spans all workspaces; sticky windows appear once in the current workspace. Opening animation: 100–500 ms. Supports both native renderers and can run without composition. The classic overview remains the default. Unavailable or minimized window snapshots use cached previews or application icons. Panorama is implemented in the existing Qt6 panel, not a new compositor or external program.
+
+### Offline help
+
+<p align="center"><img src="resources/manual/images/en/06-shortcuts.jpg" width="900" alt="Keyboard shortcut configuration"></p>
+
+Open Luvarek Config → Help (`luvarek-config --page help`) for the illustrated user guide in English and all eleven translated languages. It is embedded in the application and also installed in `share/doc/luvarek-desktop/manual/`. Super+W opens the overview on release of W; the shortcut remains editable.
+
+[Luvarek Theme Creator 1.1.0](https://github.com/josejp2424/Luvarek-Theme-Creator) can import and edit native decorations. Optional format-1 fields preserve separate active/inactive backgrounds and caption colors, plus preferred frame metrics. Existing decorations remain valid.
+
+### Panel themes
+
+<p align="center"><img src="resources/manual/images/en/02-panel.jpg" width="900" alt="Panel configuration in Luvarek Config"></p>
+
+Config → Panel → Panel theme selects **Classic** (default, existing palette and workspace groups) or **Luvarek Essora** (forest green gradient controls and a numbered workspace strip). Select Panel layout when applying the Essora global theme to also use its panel style and dimensions. Install the independent `luvarek-essora-theme` DEB (1.1.0-1 or later) for its GTK3 theme, SVG icons, native decoration, global theme and `/usr/share/backgrounds/luvarek-essora.jpg`. Since 0.1.5 these files are no longer owned by `luvarek-artwork`; install the standalone DEB before updating artwork 0.1.4-46 if you wish to keep the theme. The wallpaper is selected from the desktop separately. No existing user configuration is changed at installation.

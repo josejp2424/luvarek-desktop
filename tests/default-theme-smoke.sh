@@ -22,11 +22,11 @@ conf() { cat "$XDG_CONFIG_HOME/luvarek/desktop.conf" 2>/dev/null; }
 # 1. A new user: Luvarek, with Luvarek-Dark-Teal icons and its GTK theme; only once.
 user new
 export XDG_DATA_DIRS="$work/share"
-[[ $("$settingsd" --default-theme) == "applied luverak" ]] || fail "Luvarek not applied for a new user"
-conf | grep -qx "Theme=external:global-luverak" || fail "Theme: $(conf)"
+[[ $("$settingsd" --default-theme) == "applied luvarek" ]] || fail "Luvarek not applied for a new user"
+conf | grep -qx "Theme=external:global-luvarek" || fail "Theme: $(conf)"
 conf | grep -qx "IconTheme=Luvarek-Dark-Teal" || fail "icons: $(conf)"
-conf | grep -qx "CursorTheme=Neon-Marge" || fail "cursor: $(conf)"  # dev33: white cursors
-conf | grep -qx "DefaultTheme=luverak" || fail "not marked"
+conf | grep -qx "CursorTheme=Luvarek-Essence-Forest" || fail "cursor: $(conf)"  # default Essence Forest
+conf | grep -qx "DefaultTheme=luvarek" || fail "not marked"
 grep -qx "gtk-icon-theme-name=Luvarek-Dark-Teal" "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" || fail "GTK icons"
 conf | grep -qx "GtkTheme=essora-outline-teal" || fail "GTK theme: $(conf)"
 grep -qx "gtk-theme-name=essora-outline-teal" "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" || fail "GTK theme not selected"
@@ -48,5 +48,24 @@ out=$("$settingsd" --default-theme); rc=$?
 [[ $rc != 0 && $out == "not applied" ]] || fail "without Luvarek: $out ($rc)"
 conf | grep -q "DefaultTheme" && fail "marked although Luvarek was missing"
 export XDG_DATA_DIRS="$work/share"
-[[ $("$settingsd" --default-theme) == "applied luverak" ]] || fail "not applied once Luvarek is there"
+[[ $("$settingsd" --default-theme) == "applied luvarek" ]] || fail "not applied once Luvarek is there"
+
+# 4. 0.1.6-dev8: a user of the old ID "luverak" who still has an old copy of the theme in
+# ~/.local is migrated to the corrected official palette; the old copy cannot hide it and the
+# files generated for the old ID are removed, so Config lists only one "Luvarek".
+user legacy
+export XDG_DATA_DIRS="$work/share"
+mkdir -p "$XDG_DATA_HOME/luvarek/global-themes/luverak" "$XDG_DATA_HOME/luvarek/themes/qt" "$XDG_DATA_HOME/luvarek/menu/presets"
+cp "$src/themes/global-themes/luvarek/LICENSE" "$XDG_DATA_HOME/luvarek/global-themes/luverak/"
+sed -e 's/"id": "luvarek"/"id": "luverak"/' -e 's/#146d80/#1e9ab0/g' "$src/themes/global-themes/luvarek/theme.json" > "$XDG_DATA_HOME/luvarek/global-themes/luverak/theme.json"
+echo '{"id":"global-luverak","palette":{"Highlight":"#1e9ab0"}}' > "$XDG_DATA_HOME/luvarek/themes/qt/global-luverak.json"
+echo '{}' > "$XDG_DATA_HOME/luvarek/menu/presets/global-luverak.json"
+printf '[Appearance]\nTheme=external:global-luverak\nDefaultTheme=luverak\n' > "$XDG_CONFIG_HOME/luvarek/desktop.conf"
+[[ $("$settingsd" --default-theme) == "migrated luvarek" ]] || fail "legacy user not migrated"
+conf | grep -qx "Theme=external:global-luvarek" || fail "legacy Theme: $(conf)"
+conf | grep -qx "DefaultTheme=luvarek" || fail "legacy not marked"
+grep -q '#146d80' "$XDG_DATA_HOME/luvarek/themes/qt/global-luvarek.json" || fail "the old copy's palette was applied"
+[[ ! -e $XDG_DATA_HOME/luvarek/themes/qt/global-luverak.json ]] || fail "old Qt theme file left behind"
+[[ ! -e $XDG_DATA_HOME/luvarek/menu/presets/global-luverak.json ]] || fail "old menu preset left behind"
+[[ $("$settingsd" --default-theme) == "already done" ]] || fail "legacy migrated twice"
 echo "default theme smoke OK"

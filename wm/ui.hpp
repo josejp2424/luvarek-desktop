@@ -2,9 +2,15 @@
 #pragma once
 #include "engine.hpp"
 #include <QPixmap>
+#include <QElapsedTimer>
+#include <QTimer>
+#include <memory>
+#include "../core/thumbnails.hpp"
 #include <QString>
 #include <QVector>
 #include <QWidget>
+
+class QPainter;
 
 namespace luvarek
 {
@@ -14,6 +20,8 @@ class Switcher final : public QWidget
 {
   public:
     explicit Switcher(Engine &engine);
+    ~Switcher() override;
+    void setFlow(bool enabled, int duration);
     void present(const std::vector<Engine::WindowInfo> &windows, int index);
     void select(int index);
     void dismiss();
@@ -24,7 +32,9 @@ class Switcher final : public QWidget
   private:
     struct Item
     {
-        QPixmap icon;
+        QPixmap icon, preview;
+        xcb_window_t surface = 0;
+        bool attempted = false;
         QString title;
         bool minimized = false;
     };
@@ -34,6 +44,17 @@ class Switcher final : public QWidget
     int first = 0;
     int visibleCount() const;
     void layoutWindow();
+    void paintFlow(QPainter &p);
+    void captureNearby();
+    void releasePreviews();
+    double phase() const;
+    bool flowEnabled = false, flowActive = false;
+    int flowDuration = 180;
+    double from = 0., to = 0.;
+    QElapsedTimer motionClock;
+    QTimer motionTimer;
+    xcb_connection_t *previewConnection = nullptr;
+    std::unique_ptr<Thumbnails> thumbnails;
 };
 
 // Window operations menu: minimize, maximize, keep above, all desktops,

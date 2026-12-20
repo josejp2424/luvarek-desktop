@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ja" dir="ltr"><head><meta charset="UTF-8"><title>ユーザーガイド</title></head><body dir="ltr">
+<h1>ユーザーガイド</h1><p>LUVAREK Desktop Environment · @LUVAREK_RELEASE@。このガイドはオフラインで利用できます。画像はこのバージョンを既定のテーマで表示したもので、メニューのアプリは例です。</p><hr>
+<h2>1. はじめに</h2><p>パネルのメニューからアプリを起動します。Alt+Space または Alt+F2 でコマンドランチャーを開きます。Luvarek Config でデスクトップを設定できます。「適用」で保存します。一部の外観設定には再ログインが必要です。</p>
+<p align="center"><img src="images/ja/01-menu.jpg" width="640" /></p>
+<h2>2. パネルと外観</h2><p>パネルを右クリックして設定を開きます。位置、幅、高さ、アイコン、ランチャーを変更できます。外観とグローバルテーマで Qt、アイコン、GTK を設定します。ファイルと壁紙は ROX-Filer2-Qt が管理します。壁紙の設定ダイアログを使用してください。</p>
+<p align="center"><img src="images/ja/02-panel.jpg" width="640" /></p>
+<h2>3. ワークスペースと Panorama</h2><p>Ctrl+Alt+左/右でワークスペースを切り替えます。コンポジター設定で Panorama を有効にし、必要に応じて Orbit の無効化を承認します。適用後、Super（Windows キー）を押しながら W を押して離します。Super 単独または有効な左上のホットコーナーでも概要を開けます。ウィンドウを別のワークスペースへドラッグできます。入力して検索し、クリックまたは Enter で選択します。Escape で終了します（まず検索を消去）。Panorama が無効なら従来の概要を使用します。</p>
+<p align="center"><img src="images/ja/03-overview.jpg" width="640" /></p>
+<h2>4. コンポジターと効果</h2><p>内蔵コンポジターは既定で有効で、変化した部分だけを再描画する軽量な XRender を使います。OpenGL（Config → コンポジター）に対応していれば高度な GLSL 効果を使えます。Orbit、Elastic、Aura、Dust、Frost には OpenGL が必要で、XRender ではそれらの設定は無効のままです。Orbit はワークスペースを回転させます。対話型 Orbit は Ctrl+Alt+マウス左ボタンのドラッグで 4 つのワークスペースを回します（必要なら Config が追加します）。Elastic は移動中のウィンドウを変形し、Aura はアクティブなウィンドウを発光させます。Dust は閉じる際の 4 種類の粒子効果、Frost は半透明背景のぼかしです。Flow は Alt+Tab を遠近感のある切り替え画面にします。Panorama と Flow は OpenGL なしでも使えます。Motion FX で開く・閉じる・最小化・復元のアニメーションを選べます。XRender ではフェードになります。効果は個別に試してください。</p>
+<p align="center"><img src="images/ja/04-compositor.jpg" width="640" /></p>
+<h2>5. 互換性と性能</h2><p>Orbit と Panorama は排他的です。Orbit は直接全画面表示と、Dust はフェード以外の終了アニメーションと競合します。変更を承認するかキャンセルしてください。以前の競合は Orbit と Dust を優先して修正します。動作が遅い場合は重い効果を無効にするか XRender を選びます。OpenGL は XRender に切り替わる場合があります。不透明な全画面ウィンドウ（ゲーム、動画）は、Orbit が有効なとき以外、最大速度のため合成せずに表示されます。</p>
+<p align="center"><img src="images/ja/05-compatibility.jpg" width="640" /></p>
+<h2>6. キーボードショートカット</h2><p>Alt+Tab でウィンドウを選び、Alt を離して確定します。Alt+Shift+Tab で逆順、Super+Space でメニュー、Super+D でデスクトップを表示します。Print は全画面、Alt+Print はウィンドウ、Shift+Print は範囲を撮影します。Super+L で画面をロック、Super+V でクリップボード履歴、Super+矢印キーでウィンドウを配置、Alt+F4 でアクティブなウィンドウを閉じ、Ctrl+Alt+Escape でログアウトダイアログを開きます。Config でキー割り当てを変更できます。</p>
+<p align="center"><img src="images/ja/06-shortcuts.jpg" width="640" /></p>
+<h2>7. トラブルシューティング</h2><p>Super+W で開かない場合は W を離し、ショートカットの概要アクションを確認します。通常のセッションユーザーとして端末で luvarek-panel --overview を試します。パネルの動作と画面ロックや他アプリによるキーボードの占有を確認してください。更新後は再ログインします。描画の問題には XRender を選び、任意の効果を無効にします。</p>
+</body></html>

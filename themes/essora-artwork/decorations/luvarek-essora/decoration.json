@@ -1,0 +1,73 @@
+{
+  "id": "luvarek-essora",
+  "name": "Luvarek Essora",
+  "version": "1.1.0",
+  "author": "Essora Project",
+  "license": "GPL-3.0-or-later",
+  "description": "Forest green, dark surfaces and lime accents.",
+  "translations": {
+    "es": {
+      "description": "Verde bosque, superficies oscuras y detalles lima."
+    },
+    "pt": {
+      "description": "Verde floresta, superfícies escuras e detalhes lima."
+    },
+    "fr": {
+      "description": "Vert forêt, surfaces sombres et accents citron vert."
+    },
+    "de": {
+      "description": "Waldgrün, dunkle Oberflächen und limettengrüne Akzente."
+    },
+    "it": {
+      "description": "Verde foresta, superfici scure e dettagli lime."
+    },
+    "ca": {
+      "description": "Verd bosc, superfícies fosques i accents llima."
+    },
+    "hu": {
+      "description": "Erdőzöld, sötét felületek és limezöld kiemelések."
+    },
+    "ru": {
+      "description": "Лесной зелёный, тёмные поверхности и лаймовые акценты."
+    },
+    "ar": {
+      "description": "أخضر الغابة وأسطح داكنة ولمسات بلون الليمون الأخضر."
+    },
+    "ja": {
+      "description": "深い森の緑、暗い背景、ライムグリーンのアクセント。"
+    },
+    "zh": {
+      "description": "森林绿、深色界面与青柠绿点缀。"
+    }
+  },
+  "format": 1,
+  "layout": ":T:NXC",
+  "geometry": {
+    "title_height": 34,
+    "border": 2,
+    "corner_radius": 10
+  },
+  "title": {
+    "align": "left",
+    "weight": "medium",
+    "outline": false,
+    "separator": false,
+    "mirror": false,
+    "background": "title.svg",
+    "inactive_background": "title-inactive.svg",
+    "slice": [
+      10,
+      10
+    ],
+    "active_text": "#E4ECE7",
+    "inactive_text": "#A7B8B1"
+  },
+  "buttons": {
+    "width": 28,
+    "margin": 3,
+    "close": "close.svg",
+    "maximize": "maximize.svg",
+    "minimize": "minimize.svg",
+    "restore": "restore.svg"
+  }
+}

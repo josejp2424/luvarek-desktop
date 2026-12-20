@@ -118,4 +118,34 @@ sleep 0.3
 xdotool mousemove 0 0
 sleep 0.7
 [[ $(count "$work/panel.log" "LUVAREK_OVERVIEW open") -eq $((before + 1)) ]] || fail "the corner works while turned off"
-echo "overview smoke OK"
+# 6. Panorama: use the actual Super+W shortcut, not the panel CLI.
+# The window moved to workspace 2 must be shown without switching.
+printf '[Compositor]\nPanorama=true\nPanoramaDuration=100\n' > "$work/config/luvarek/desktop.conf"
+xdotool mousemove 500 300
+before=$(count "$work/panel.log" "LUVAREK_OVERVIEW open")
+xdotool keydown Super_L keydown w
+sleep 0.25
+[[ $(count "$work/panel.log" "LUVAREK_OVERVIEW open") -eq $before ]] || fail "Panorama opened before release"
+xdotool keyup w keyup Super_L
+for _ in $(seq 30); do [[ $(count "$work/panel.log" "LUVAREK_OVERVIEW open") -gt $before ]] && break; sleep 0.1; done
+[[ $(count "$work/panel.log" "LUVAREK_OVERVIEW open") -eq $((before + 1)) ]] || fail "Super+W did not open Panorama exactly once"
+[[ $(grep 'LUVAREK_OVERVIEW open' "$work/panel.log" | tail -1) == *'open 3' ]] || fail "Panorama did not show all workspaces"
+sleep 0.6
+card=$(grep "LUVAREK_OVERVIEW card $((uno)) " "$work/panel.log" | tail -1 | awk '{print $4}')
+desk=$(grep "LUVAREK_OVERVIEW desktop 0 " "$work/panel.log" | tail -1 | awk '{print $4}')
+[[ -n $card && -n $desk ]] || fail "Panorama missing card or workspace"
+x0=${card%,*} y0=${card#*,} x1=${desk%,*} y1=${desk#*,}
+xdotool mousemove "$x0" "$y0"; sleep 0.2; xdotool mousedown 1
+for i in 1 2 3 4 5 6 7 8; do
+    xdotool mousemove $((x0 + (x1 - x0) * i / 8)) $((y0 + (y1 - y0) * i / 8))
+    sleep 0.05
+done
+sleep 0.3; xdotool mouseup 1; sleep 0.8
+xprop -id "$uno" _NET_WM_DESKTOP | grep -q '= 0' || fail "Panorama cross-workspace drag failed"
+xdotool key Escape; sleep 0.4
+# Restore classic mode and verify that the existing path still opens.
+printf '[Compositor]\nPanorama=false\n' > "$work/config/luvarek/desktop.conf"
+"$panel" --overview; sleep 0.6
+[[ $(grep 'LUVAREK_OVERVIEW open' "$work/panel.log" | tail -1) == *'open 3' ]] || fail "classic overview did not return"
+xdotool key Escape
+echo "overview and Panorama smoke OK"

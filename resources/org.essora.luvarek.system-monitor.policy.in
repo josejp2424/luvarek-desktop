@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Luvarek System Monitor 0.1.4-17: the two root actions it may request. -->
+<policyconfig>
+  <vendor>Essora Project</vendor>
+  <vendor_url>https://www.essora.org</vendor_url>
+  <icon_name>luvarek-system-monitor</icon_name>
+
+  <action id="org.essora.luvarek.system-monitor.disk-probe">
+    <description>Read the health of the disks</description>
+    <description xml:lang="es">Leer la salud de los discos</description>
+    <message>Luvarek System Monitor needs administrator rights to read the SMART data of the disks</message>
+    <message xml:lang="es">El Monitor del sistema Luvarek necesita permisos de administrador para leer los datos SMART de los discos</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@CMAKE_INSTALL_PREFIX@/bin/luvarek-disk-probe</annotate>
+  </action>
+
+  <action id="org.essora.luvarek.system-monitor.signal">
+    <description>End a process of another user</description>
+    <description xml:lang="es">Terminar un proceso de otro usuario</description>
+    <message>Luvarek System Monitor needs administrator rights to end a process of another user</message>
+    <message xml:lang="es">El Monitor del sistema Luvarek necesita permisos de administrador para terminar un proceso de otro usuario</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@CMAKE_INSTALL_PREFIX@/bin/luvarek-monitor-helper</annotate>
+  </action>
+</policyconfig>

@@ -1,6 +1,8 @@
 # LUVAREK Desktop Environment
 
-**Essora Project · 0.1.4-11**
+**Essora Project · 0.1.7**
+
+Noticias RSS opcionales: activalas en Luvarek Config → Panel → Canales RSS. Essora News viene configurado, pero la función está desactivada de forma predeterminada. Podés añadir, editar o eliminar canales y elegir uno en el calendario. Google News sigue siendo independiente.
 
 *Freedom to Create. Freedom to Explore.*
 
@@ -44,6 +46,10 @@ El panel se organiza desde Config: posición, ancho, altura, tamaños de iconos 
 
 Las tareas pueden mostrar solo iconos o iconos con texto. Las ventanas se agrupan por aplicación dentro de cada escritorio, con un modo opcional que une lanzadores anclados y tareas abiertas. Dejá el puntero sobre una tarea para ver miniaturas; pulsá una para activar la ventana o cerrala desde la vista previa. Cada monitor puede tener su propio panel y lista de tareas, mientras el principal aloja la bandeja.
 
+## Luvarek Dock
+
+Desde Config elegí solo panel, solo dock o panel y dock. El modo solo dock incluye Dock completo, Dock modular y Diseño libre. Los dos últimos permiten mover, redimensionar y bloquear módulos independientes por pantalla, con superficies adaptadas al tema. Nova, Expand y Carousel organizan las categorías que no caben en la barra; los grupos de aplicaciones ofrecen búsqueda, paginación y distintas distribuciones. Genesis agrega una animación de inicio opcional en dos etapas.
+
 ## Menú de aplicaciones y lanzador de comandos
 
 El menú agrupa aplicaciones por categorías y ofrece favoritos, recomendados, búsqueda y diseños alternativos. Se actualiza al instalar o quitar aplicaciones. Alt+Espacio o Alt+F2 abre el lanzador: buscá programas, archivos recientes y páginas de configuración, calculá expresiones, convertí unidades o ejecutá un comando. Las vistas previas de tareas muestran controles multimedia si la aplicación ofrece MPRIS.
@@ -56,11 +62,11 @@ Pulsá el reloj para abrir el calendario, las notificaciones recientes y, opcion
 
 Los temas globales coordinan colores Qt6, estilos GTK3, marcos de ventanas, menú, iconos, cursores, notificaciones y, opcionalmente, el panel. Luvarek es el predeterminado para usuarios nuevos; también se incluyen Marge, Ned, cuatro variantes de Aquarelle Dyno y Dark Teal Collection. Se conservan las preferencias existentes. Previsualizá los cambios en Config, creá un tema desde tu escritorio e importá o exportá archivos .luvarek-theme con créditos y licencias. GTK4/libadwaita no se tematiza por completo.
 
-La apariencia no está limitada a un solo tema. Elegí independientemente los temas Qt y GTK, fuentes, iconos, cursores, tamaño del cursor y diseños del menú. Seguir colores GTK3 deriva una paleta Qt a partir de colores GTK, sin interpretar todo su CSS. Los temas GTK3 propios y Neon-Luvarek / Neon-Marge conservan los créditos originales. Los temas globales no cambian automáticamente el fondo de ROX.
+La apariencia no está limitada a un solo tema. Elegí independientemente los temas Qt y GTK, fuentes, iconos, cursores, tamaño del cursor y diseños del menú. Seguir colores GTK3 deriva una paleta Qt a partir de colores GTK, sin interpretar todo su CSS. Los temas GTK3 propios y Neon-Luvarek / Neon-Marge conservan los créditos originales. Cuando está habilitada la opción, los temas globales pueden aplicar el fondo incluido mediante ROX-Filer2-Qt y solicitar la actualización del escritorio. Aplicá un tema desde su página o mediante Aplicar o Aceptar de Config.
 
-## Widgets de escritorio y Picom
+## Widgets de escritorio y Luvarek Compositor
 
-ROX-Filer2-Qt proporciona el fondo y los iconos de almacenamiento. LUVAREK agrega un widget ligero de reloj o monitor del sistema por encima del fondo y debajo de las ventanas normales. Elegí su posición, ancho, intervalo de actualización, información de CPU y RAM, clima opcional y colores independientes. Picom permite esquinas redondeadas, sombras suaves y transparencia; es opcional y las ventanas son opacas por defecto.
+ROX-Filer2-Qt proporciona el fondo y los iconos de almacenamiento. LUVAREK agrega un widget ligero de reloj o monitor del sistema por encima del fondo y debajo de las ventanas normales. Elegí su posición, ancho, intervalo de actualización, información de CPU y RAM, clima opcional y colores independientes. Luvarek Compositor está habilitado de forma predeterminada con XRender y permite esquinas redondeadas, sombras suaves y transparencia. OpenGL y los efectos avanzados son opcionales.
 
 ## Notificaciones y portapapeles
 
@@ -90,6 +96,6 @@ GNU GPL-3.0-or-later · [essora.org](https://essora.org) · [LICENSES.md](LICENS
 
 ## Apariencia oficial
 
-El tema global Luvarek (`luverak`) usa la paleta exportada, los iconos Luvarek-Dark-Teal, los cursores Neon-Marge y GTK3 essora-outline-teal. Se conservan las preferencias existentes. ROX sigue controlando el fondo de pantalla. La rueda sobre las aplicaciones recorre las páginas de la categoría actual; sobre las pestañas superiores cambia de categoría.
+El tema global Luvarek (`luvarek`) usa la paleta exportada, los iconos Luvarek-Dark-Teal, los cursores Luvarek-Essence-Forest y GTK3 essora-outline-teal. Se conservan las preferencias existentes. ROX sigue controlando el fondo de pantalla. La rueda sobre las aplicaciones recorre las páginas de la categoría actual; sobre las pestañas superiores cambia de categoría.
 
 La herramienta de capturas incluye una pestaña de grabación de pantalla con FFmpeg para X11/XLibre.

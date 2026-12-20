@@ -38,6 +38,8 @@ class Thumbnails
     // for a window on top (the active one) the copy is right at once, and nothing stays
     // redirected (which would cost an extra copy of every frame it draws).
     QImage snapshot(xcb_window_t w, QSize box);
+    // Read a surface already redirected by the compositor; never change its redirection.
+    QImage composedSnapshot(xcb_window_t w, QSize box);
     // Starts keeping the window's contents (redirects it) without reading them yet: a window
     // that was covered gets its picture right only after it has repainted (about 0.1 s).
     void prepare(xcb_window_t w);
@@ -64,6 +66,7 @@ class Thumbnails
     QHash<xcb_window_t, qint64> lastUse; // redirected windows, ms since epoch
     QHash<xcb_window_t, QImage> cache;
     void unredirect(xcb_window_t w);
+    QImage readWindow(xcb_window_t w, QSize box);
     QImage readPixmap(uint32_t pixmap, int depth, QSize size);
 };
 } // namespace luvarek

@@ -17,6 +17,7 @@ struct NewsItem
     QString link;   // http(s) only; empty when the feed gave anything else
     QString source; // publisher name
     QDateTime published;
+    QString description;
 };
 
 struct FeedResult

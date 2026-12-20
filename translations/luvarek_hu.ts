@@ -4,12 +4,40 @@
 <context>
     <name>Luvarek</name>
     <message>
+        <source>
+
+It belongs to another user: administrator authorization will be requested.</source>
+        <translation>
+
+Más felhasználóhoz tartozik: rendszergazdai engedély szükséges.</translation>
+    </message>
+    <message>
+        <source>
+
+SIGKILL gives the process no chance to save data or clean up. Use it only if SIGTERM did not work.</source>
+        <translation>
+
+A SIGKILL nem hagy időt a folyamatnak az adatok mentésére vagy a takarításra. Csak akkor használja, ha a SIGTERM nem működött.</translation>
+    </message>
+    <message>
+        <source>
+
+This is a system process: ending it may leave the session unstable.</source>
+        <translation>
+
+Ez egy rendszerfolyamat: leállítása instabillá teheti a munkamenetet.</translation>
+    </message>
+    <message>
         <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
         <translation>  (nem GPL-3: nem kerülhet a Luvarek katalógusába)</translation>
     </message>
     <message>
         <source>  (recommended)</source>
         <translation>  (ajánlott)</translation>
+    </message>
+    <message>
+        <source> (limits unavailable)</source>
+        <translation> (határértékek nem érhetők el)</translation>
     </message>
     <message>
         <source> (not installed)</source>
@@ -44,6 +72,14 @@
         <translation>%1 alkalmazva. A Luvarek és a Qt programok most változnak; a GTK programok újraindításkor (telepítse az xsettingsd-t, hogy azonnal azok is változzanak).</translation>
     </message>
     <message>
+        <source>%1 bytes</source>
+        <translation>%1 bájt</translation>
+    </message>
+    <message>
+        <source>%1 h (≈ %2 days)</source>
+        <translation>%1 óra (≈ %2 nap)</translation>
+    </message>
+    <message>
         <source>%1 is not installed</source>
         <translation>%1 nincs telepítve</translation>
     </message>
@@ -56,16 +92,60 @@
         <translation>%1 van hátra</translation>
     </message>
     <message>
+        <source>%1 link CRC errors (usually a cable or connector)</source>
+        <translation>%1 CRC-hiba a kapcsolaton (általában kábel vagy csatlakozó)</translation>
+    </message>
+    <message>
+        <source>%1 media or data integrity errors</source>
+        <translation>%1 adathordozó- vagy adatintegritási hiba</translation>
+    </message>
+    <message>
         <source>%1 min</source>
         <translation>%1 perce</translation>
+    </message>
+    <message>
+        <source>%1 reallocated sectors: the drive is remapping damaged areas</source>
+        <translation>%1 újraosztott szektor: a lemez sérült területeket térképez át</translation>
+    </message>
+    <message>
+        <source>%1 reported uncorrectable errors</source>
+        <translation>%1 jelentett nem javítható hiba</translation>
+    </message>
+    <message>
+        <source>%1 sectors pending reallocation</source>
+        <translation>%1 újraosztásra váró szektor</translation>
+    </message>
+    <message>
+        <source>%1 sent to process %2</source>
+        <translation>%1 elküldve a(z) %2 folyamatnak</translation>
+    </message>
+    <message>
+        <source>%1 uncorrectable offline sectors</source>
+        <translation>%1 nem javítható offline szektor</translation>
     </message>
     <message>
         <source>%1 until full</source>
         <translation>%1 a teljes töltésig</translation>
     </message>
     <message>
+        <source>%1 was not found</source>
+        <translation>%1 nem található</translation>
+    </message>
+    <message>
+        <source>%1 · %2 compressed to %3 (%4:1) · actual RAM used: %5</source>
+        <translation>%1 · %2 tömörítve %3 méretre (%4:1) · ténylegesen használt RAM: %5</translation>
+    </message>
+    <message>
+        <source>%1 · empty for now</source>
+        <translation>%1 · egyelőre üres</translation>
+    </message>
+    <message>
         <source>%1% left. Connect the charger.</source>
         <translation>%1% van hátra. Csatlakoztassa a töltőt.</translation>
+    </message>
+    <message>
+        <source>%1% life</source>
+        <translation>%1% élettartam</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -88,6 +168,18 @@
         <translation>(a jelenlegi színek egy GPL-3.0-only témából származnak, ezért ez is az)</translation>
     </message>
     <message>
+        <source>100 − percentage used (ATA Device Statistics)</source>
+        <translation>100 − felhasznált százalék (ATA eszközstatisztika)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (NVMe)</source>
+        <translation>100 − felhasznált százalék (NVMe)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (SCSI)</source>
+        <translation>100 − felhasznált százalék (SCSI)</translation>
+    </message>
+    <message>
         <source>3 updates available</source>
         <translation>3 frissítés érhető el</translation>
     </message>
@@ -100,8 +192,16 @@
         <translation>90° jobbra</translation>
     </message>
     <message>
+        <source>A decoration draws the title bar and its buttons, the same with or without the compositor. Choosing one also puts its buttons on the side it was designed for; the switch above can still move them.</source>
+        <translation>A dekoráció rajzolja a címsort és a gombjait, kompozitorral és anélkül is ugyanúgy. Kiválasztásakor a gombok arra az oldalra kerülnek, amelyre tervezték; a fenti kapcsolóval továbbra is áthelyezhetők.</translation>
+    </message>
+    <message>
         <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
         <translation>A globális téma egyszerre mindent megváltoztat: színeket (Qt és egy hozzáillő GTK3-téma), ablakkereteket, menüt, ikonokat, kurzort és értesítéseket. A Luvarekkel készült témák GPL-3 licencűek, és .luvarek-theme fájlként megoszthatók.</translation>
+    </message>
+    <message>
+        <source>A healthy SMART status does not guarantee the disk will not fail.</source>
+        <translation>Az egészséges SMART-állapot nem garantálja, hogy a lemez nem fog meghibásodni.</translation>
     </message>
     <message>
         <source>A launcher needs a command.</source>
@@ -118,6 +218,10 @@
     <message>
         <source>About LUVAREK</source>
         <translation>A LUVAREK névjegye</translation>
+    </message>
+    <message>
+        <source>Acting on process 1 (init) is not allowed</source>
+        <translation>Az 1-es folyamaton (init) nem végezhető művelet</translation>
     </message>
     <message>
         <source>Action</source>
@@ -142,6 +246,10 @@
     <message>
         <source>Add to panel</source>
         <translation>Hozzáadás a panelhez</translation>
+    </message>
+    <message>
+        <source>Administrator permissions are needed to read SMART</source>
+        <translation>A SMART olvasásához rendszergazdai jogosultság kell</translation>
     </message>
     <message>
         <source>After</source>
@@ -184,8 +292,24 @@
         <translation>Mindig</translation>
     </message>
     <message>
+        <source>Always visible</source>
+        <translation>Mindig látható</translation>
+    </message>
+    <message>
         <source>An independent desktop environment</source>
         <translation>Független asztali környezet</translation>
+    </message>
+    <message>
+        <source>Animate icons (needs the compositor, XRender or OpenGL)</source>
+        <translation>Ikonok animálása (kompozitor szükséges, XRender vagy OpenGL)</translation>
+    </message>
+    <message>
+        <source>Animation duration</source>
+        <translation>Animáció időtartama</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>Animációk</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -224,16 +348,52 @@
         <translation>Alkalmazás és tesztértesítés küldése</translation>
     </message>
     <message>
+        <source>Apply theme wallpaper</source>
+        <translation>Téma háttérképének alkalmazása</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>Ív</translation>
+    </message>
+    <message>
+        <source>Architecture</source>
+        <translation>Architektúra</translation>
+    </message>
+    <message>
         <source>As the scale (sharp)</source>
         <translation>Mint a méretezés (éles)</translation>
+    </message>
+    <message>
+        <source>Asks the process to end cleanly (Delete key)</source>
+        <translation>Megkéri a folyamatot, hogy szabályosan álljon le (Delete billentyű)</translation>
     </message>
     <message>
         <source>At least one screen has to stay on.</source>
         <translation>Legalább egy képernyőnek bekapcsolva kell maradnia.</translation>
     </message>
     <message>
+        <source>Attribute</source>
+        <translation>Attribútum</translation>
+    </message>
+    <message>
+        <source>attribute %1 %2 (normalized value)</source>
+        <translation>%1. attribútum, %2 (normalizált érték)</translation>
+    </message>
+    <message>
+        <source>Attribute %1 fell below its threshold in the past</source>
+        <translation>A(z) %1 attribútum a múltban küszöb alá esett</translation>
+    </message>
+    <message>
+        <source>Attribute %1 is failing now</source>
+        <translation>A(z) %1 attribútum jelenleg hibás</translation>
+    </message>
+    <message>
         <source>Audio mixer</source>
         <translation>Hangkeverő</translation>
+    </message>
+    <message>
+        <source>Aura intensity</source>
+        <translation>Aura intenzitása</translation>
     </message>
     <message>
         <source>Authenticate</source>
@@ -269,8 +429,20 @@
         <translation>Automatikus: xsecurelock, i3lock vagy slock</translation>
     </message>
     <message>
+        <source>Automatically when the pointer leaves</source>
+        <translation>Automatikusan, amikor a mutató elhagyja</translation>
+    </message>
+    <message>
         <source>Autostart</source>
         <translation>Automatikus indítás</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>Elérhető</translation>
+    </message>
+    <message>
+        <source>Available spare</source>
+        <translation>Elérhető tartalék</translation>
     </message>
     <message>
         <source>Back</source>
@@ -283,6 +455,18 @@
     <message>
         <source>Background</source>
         <translation>Háttér</translation>
+    </message>
+    <message>
+        <source>Background and frame</source>
+        <translation>Háttér és keret</translation>
+    </message>
+    <message>
+        <source>Background only</source>
+        <translation>Csak háttér</translation>
+    </message>
+    <message>
+        <source>Background opacity</source>
+        <translation>Háttér átlátszatlansága</translation>
     </message>
     <message>
         <source>Based on: </source>
@@ -321,12 +505,20 @@
         <translation>Jobb alsó</translation>
     </message>
     <message>
+        <source>Bounce</source>
+        <translation>Pattogás</translation>
+    </message>
+    <message>
         <source>Bright</source>
         <translation>Világos</translation>
     </message>
     <message>
         <source>Browse</source>
         <translation>Tallózás</translation>
+    </message>
+    <message>
+        <source>Browse categories with arrows or the mouse wheel.</source>
+        <translation>Kategóriák böngészése a nyilakkal vagy az egérgörgővel.</translation>
     </message>
     <message>
         <source>buttons on the left</source>
@@ -339,6 +531,10 @@
     <message>
         <source>By schedule</source>
         <translation>Ütemezés szerint</translation>
+    </message>
+    <message>
+        <source>Cache + buffers</source>
+        <translation>Gyorsítótár + pufferek</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -361,6 +557,14 @@
         <translation>Rögzítési mód</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>Kategóriák</translation>
+    </message>
+    <message>
+        <source>Category layout</source>
+        <translation>Kategóriaelrendezés</translation>
+    </message>
+    <message>
         <source>Center</source>
         <translation>Közép</translation>
     </message>
@@ -371,6 +575,14 @@
     <message>
         <source>charging</source>
         <translation>töltés</translation>
+    </message>
+    <message>
+        <source>Choose a feed in the calendar. RSS is disabled by default; selected feeds are cached for offline reading.</source>
+        <translation>Válasszon hírcsatornát a naptárban. Az RSS alapértelmezésben ki van kapcsolva; a kiválasztott csatornák kapcsolat nélküli olvasáshoz tárolódnak.</translation>
+    </message>
+    <message>
+        <source>Choose file</source>
+        <translation>Fájl kiválasztása</translation>
     </message>
     <message>
         <source>Choose file…</source>
@@ -401,8 +613,16 @@
         <translation>Kiválasztás…</translation>
     </message>
     <message>
+        <source>Circular indicators</source>
+        <translation>Kör alakú kijelzők</translation>
+    </message>
+    <message>
         <source>City</source>
         <translation>Város</translation>
+    </message>
+    <message>
+        <source>Classic panel</source>
+        <translation>Klasszikus panel</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -461,8 +681,20 @@
         <translation>Mind bezárása</translation>
     </message>
     <message>
+        <source>Close category popups</source>
+        <translation>Kategória-menük bezárása</translation>
+    </message>
+    <message>
+        <source>Close delay</source>
+        <translation>Bezárási késleltetés</translation>
+    </message>
+    <message>
         <source>Close window</source>
         <translation>Ablak bezárása</translation>
+    </message>
+    <message>
+        <source>Closing animation</source>
+        <translation>Bezárási animáció</translation>
     </message>
     <message>
         <source>Colours and GTK</source>
@@ -475,6 +707,14 @@
     <message>
         <source>Command shortcut</source>
         <translation>Parancs-gyorsbillentyű</translation>
+    </message>
+    <message>
+        <source>Complete Dock</source>
+        <translation>Teljes dokk</translation>
+    </message>
+    <message>
+        <source>Compositor</source>
+        <translation>Kompozitor</translation>
     </message>
     <message>
         <source>Configure panel</source>
@@ -493,8 +733,16 @@
         <translation>Hidegebb</translation>
     </message>
     <message>
+        <source>Copied to clipboard</source>
+        <translation>Vágólapra másolva</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Másolás</translation>
+    </message>
+    <message>
+        <source>Cores: %1 · Threads: %2</source>
+        <translation>Magok: %1 · Szálak: %2</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -521,6 +769,10 @@
         <translation>A vágólapelőzmények nem törölhetők</translation>
     </message>
     <message>
+        <source>Could not determine the physical disk</source>
+        <translation>A fizikai lemez nem állapítható meg</translation>
+    </message>
+    <message>
         <source>Could not find the system audio source</source>
         <translation>Nem található a rendszerhang forrása</translation>
     </message>
@@ -531,6 +783,10 @@
     <message>
         <source>Could not open screenshot folder</source>
         <translation>Nem sikerült megnyitni a képernyőképek mappáját</translation>
+    </message>
+    <message>
+        <source>Could not read SMART (authorization cancelled?) %1</source>
+        <translation>A SMART nem olvasható (megszakadt a hitelesítés?) %1</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -565,12 +821,36 @@
         <translation>Nem sikerült menteni a felvételt</translation>
     </message>
     <message>
+        <source>Could not send %1 to process %2 (authorization cancelled?) %3</source>
+        <translation>A(z) %1 nem küldhető el a(z) %2 folyamatnak (megszakított engedélyezés?) %3</translation>
+    </message>
+    <message>
+        <source>Could not send %1 to process %2: %3</source>
+        <translation>A(z) %1 nem küldhető el a(z) %2 folyamatnak: %3</translation>
+    </message>
+    <message>
         <source>CPU and memory</source>
         <translation>CPU és memória</translation>
     </message>
     <message>
+        <source>CPU frequency unavailable</source>
+        <translation>CPU-frekvencia nem érhető el</translation>
+    </message>
+    <message>
+        <source>CPU frequency: %1 MHz</source>
+        <translation>CPU-frekvencia: %1 MHz</translation>
+    </message>
+    <message>
         <source>CPU monitor</source>
         <translation>CPU-figyelő</translation>
+    </message>
+    <message>
+        <source>CPU temperature</source>
+        <translation>CPU-hőmérséklet</translation>
+    </message>
+    <message>
+        <source>CPU usage history</source>
+        <translation>CPU-használat előzményei</translation>
     </message>
     <message>
         <source>CPU: %1 %</source>
@@ -583,6 +863,18 @@
     <message>
         <source>Create from my desktop…</source>
         <translation>Létrehozás az asztalomból…</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>KRITIKUS</translation>
+    </message>
+    <message>
+        <source>Critical space</source>
+        <translation>Kritikus tárterület</translation>
+    </message>
+    <message>
+        <source>Critical warning</source>
+        <translation>Kritikus figyelmeztetés</translation>
     </message>
     <message>
         <source>Current desktop wallpaper</source>
@@ -625,6 +917,10 @@
         <translation>Dátum az óra alatt</translation>
     </message>
     <message>
+        <source>Default</source>
+        <translation>Alapértelmezett</translation>
+    </message>
+    <message>
         <source>Default cursor (default)</source>
         <translation>Alapértelmezett kurzor (default)</translation>
     </message>
@@ -657,16 +953,68 @@
         <translation>%1. asztal</translation>
     </message>
     <message>
+        <source>Desktop mode</source>
+        <translation>Asztali mód</translation>
+    </message>
+    <message>
         <source>Desktop Settings</source>
         <translation>Asztal beállításai</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Részletek</translation>
     </message>
     <message>
         <source>Detect screens</source>
         <translation>Képernyők felismerése</translation>
     </message>
     <message>
+        <source>Device</source>
+        <translation>Eszköz</translation>
+    </message>
+    <message>
         <source>Dimensions and position</source>
         <translation>Méretek és pozíció</translation>
+    </message>
+    <message>
+        <source>Direct full-screen display</source>
+        <translation>Teljes képernyő kompozitálás nélkül</translation>
+    </message>
+    <message>
+        <source>Disk</source>
+        <translation>Lemez</translation>
+    </message>
+    <message>
+        <source>disk %1 (%2)</source>
+        <translation>%1 lemez (%2)</translation>
+    </message>
+    <message>
+        <source>Disk activity</source>
+        <translation>Lemezaktivitás</translation>
+    </message>
+    <message>
+        <source>Disk details</source>
+        <translation>Lemez adatai</translation>
+    </message>
+    <message>
+        <source>Disk health is read with luvarek-smart, Luvarek&apos;s own library: no smartctl or hdsentinel.</source>
+        <translation>A lemezek állapotát a luvarek-smart, a Luvarek saját könyvtára olvassa: smartctl és hdsentinel nélkül.</translation>
+    </message>
+    <message>
+        <source>Disk health, memory, swap/zram and process monitor for Luvarek.</source>
+        <translation>Lemezállapot-, memória-, swap/zram- és folyamatfigyelő a Luvarekhez.</translation>
+    </message>
+    <message>
+        <source>Disk status</source>
+        <translation>Lemez állapota</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation>Lemezek</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>Disztribúció</translation>
     </message>
     <message>
         <source>Do not disturb</source>
@@ -689,6 +1037,18 @@
         <translation>Ne tegyen semmit</translation>
     </message>
     <message>
+        <source>Dock only</source>
+        <translation>Csak dokk</translation>
+    </message>
+    <message>
+        <source>Dock overflow</source>
+        <translation>Dokktúlcsordulás</translation>
+    </message>
+    <message>
+        <source>Dock presentation</source>
+        <translation>Dokk elrendezése</translation>
+    </message>
+    <message>
         <source>Documents</source>
         <translation>Dokumentumok</translation>
     </message>
@@ -697,8 +1057,20 @@
         <translation>Dokumentumok — ROX</translation>
     </message>
     <message>
+        <source>does not wear an SSD</source>
+        <translation>nem koptat SSD-t</translation>
+    </message>
+    <message>
+        <source>Donate</source>
+        <translation>Adományozás</translation>
+    </message>
+    <message>
         <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
         <translation>Kattintson duplán egy gyorsbillentyűre a módosításához. A változások az Alkalmaz megnyomásakor azonnal működnek, kijelentkezés nélkül.</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Letöltés</translation>
     </message>
     <message>
         <source>Downloads</source>
@@ -709,8 +1081,24 @@
         <translation>Húzza a képernyőket az elrendezésükhöz. A Luvarek megjegyzi a beállítást minden monitorkészlethez, és alkalmazza, amikor újra csatlakoztatja őket.</translation>
     </message>
     <message>
+        <source>Drag to rotate, release to select, Escape to cancel. Unvisited workspaces show the wallpaper.</source>
+        <translation>Húzással forgathat, felengedéssel választhat, az Esc billentyűvel megszakíthatja. A még nem látogatott munkaterületek a háttérképet mutatják.</translation>
+    </message>
+    <message>
         <source>Drag to select an area · Esc cancels</source>
         <translation>Húzza egy terület kijelöléséhez · Az Esc megszakítja</translation>
+    </message>
+    <message>
+        <source>Drives</source>
+        <translation>Meghajtók</translation>
+    </message>
+    <message>
+        <source>Drop floating icons with gravity and bounce. Without animation, show two rows.</source>
+        <translation>Lebegő ikonok ejtése gravitációval és visszapattanással. Animáció nélkül két sor jelenik meg.</translation>
+    </message>
+    <message>
+        <source>Dust</source>
+        <translation>Por</translation>
     </message>
     <message>
         <source>e.g. es,us — empty: keep the system&apos;s layout</source>
@@ -741,6 +1129,18 @@
         <translation>Szerkesztő</translation>
     </message>
     <message>
+        <source>Effect compatibility</source>
+        <translation>Effektusok kompatibilitása</translation>
+    </message>
+    <message>
+        <source>Elastic strength</source>
+        <translation>Rugalmasság erőssége</translation>
+    </message>
+    <message>
+        <source>eMMC life time estimate</source>
+        <translation>eMMC élettartam-becslés</translation>
+    </message>
+    <message>
         <source>Empty: just NEWS</source>
         <translation>Üres: csak NEWS</translation>
     </message>
@@ -753,8 +1153,30 @@
         <translation>XDG-bejegyzések engedélyezése vagy letiltása a következő bejelentkezésre. A rendszerfájlok nem módosulnak.</translation>
     </message>
     <message>
+        <source>Enable RSS news</source>
+        <translation>RSS-hírek engedélyezése</translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>Engedélyezve</translation>
+    </message>
+    <message>
+        <source>Enabling %1 requires disabling or resetting these options:
+%2
+
+Continue?</source>
+        <translation>A(z) %1 bekapcsolásához ki kell kapcsolni vagy alaphelyzetbe kell állítani ezeket a beállításokat:
+%2
+
+Folytatja?</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Leállítás</translation>
+    </message>
+    <message>
+        <source>End (SIGTERM)</source>
+        <translation>Leállítás (SIGTERM)</translation>
     </message>
     <message>
         <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
@@ -769,6 +1191,10 @@
         <translation>Adjon meg egy programot és argumentumait:</translation>
     </message>
     <message>
+        <source>Enter a valid HTTP or HTTPS RSS URL.</source>
+        <translation>Adjon meg érvényes HTTP vagy HTTPS RSS URL-t.</translation>
+    </message>
+    <message>
         <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
         <translation>Enter vagy kattintás: másolás · Ctrl+P: rögzítés · Delete: eltávolítás</translation>
     </message>
@@ -777,8 +1203,20 @@
         <translation>Bejegyzések az előzményekben</translation>
     </message>
     <message>
+        <source>Error log entries</source>
+        <translation>Hibanapló-bejegyzések</translation>
+    </message>
+    <message>
         <source>Essora</source>
         <translation>Essora</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>becsült</translation>
+    </message>
+    <message>
+        <source>Estimated remaining lifetime</source>
+        <translation>Becsült hátralévő élettartam</translation>
     </message>
     <message>
         <source>Export the theme</source>
@@ -801,8 +1239,20 @@
         <translation>Az asztal kiterjesztése rá</translation>
     </message>
     <message>
+        <source>Fade</source>
+        <translation>Elhalványítás</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Legyező</translation>
+    </message>
+    <message>
         <source>Favorites</source>
         <translation>Kedvencek</translation>
+    </message>
+    <message>
+        <source>file</source>
+        <translation>fájl</translation>
     </message>
     <message>
         <source>File name</source>
@@ -811,6 +1261,18 @@
     <message>
         <source>Files</source>
         <translation>Fájlok</translation>
+    </message>
+    <message>
+        <source>Filesystem</source>
+        <translation>Fájlrendszer</translation>
+    </message>
+    <message>
+        <source>Filter by name, user or PID…</source>
+        <translation>Szűrés név, felhasználó vagy PID szerint…</translation>
+    </message>
+    <message>
+        <source>Firmware</source>
+        <translation>Firmware</translation>
     </message>
     <message>
         <source>Fixed: the window switcher ends when Alt is released.</source>
@@ -823,6 +1285,14 @@
     <message>
         <source>Flexible space</source>
         <translation>Rugalmas hely</translation>
+    </message>
+    <message>
+        <source>Flow duration</source>
+        <translation>A Flow időtartama</translation>
+    </message>
+    <message>
+        <source>Fold</source>
+        <translation>Hajtogatás</translation>
     </message>
     <message>
         <source>Folder</source>
@@ -849,8 +1319,24 @@
         <translation>Illesztéshez húzd az ablakot a címsoránál fogva. A bal és jobb szélen fél képernyőt, a négy sarokban negyedet foglal el, felül maximalizálódik. A körvonal előre jelzi a célt. Elhúzással visszaállítható; közös él átméretezésével a szomszédos ablakok együtt módosíthatók. Alt+Tab vált ablakot, Super+D megjeleníti az asztalt, Super+Shift+Balra/Jobbra monitorok között mozgat.</translation>
     </message>
     <message>
-        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
-        <translation>A keret változásai a következő bejelentkezéskor érvényesek. A lekerekített sarkok és az árnyékok a Picom alatt vannak.</translation>
+        <source>Forces the process to die immediately</source>
+        <translation>Azonnal kényszeríti a folyamat leállítását</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Compositor.</source>
+        <translation>A keret változásai a következő bejelentkezéskor érvényesek. A lekerekített sarkok és az árnyékok a Kompozitor alatt vannak.</translation>
+    </message>
+    <message>
+        <source>Frame color</source>
+        <translation>Keret színe</translation>
+    </message>
+    <message>
+        <source>Frame only</source>
+        <translation>Csak keret</translation>
+    </message>
+    <message>
+        <source>Frame opacity</source>
+        <translation>Keret átlátszatlansága</translation>
     </message>
     <message>
         <source>Frame rate</source>
@@ -861,12 +1347,48 @@
         <translation>Keret szélessége</translation>
     </message>
     <message>
+        <source>Free layout</source>
+        <translation>Szabad elrendezés</translation>
+    </message>
+    <message>
+        <source>Free space</source>
+        <translation>Szabad hely</translation>
+    </message>
+    <message>
+        <source>Free: %1 of %2 (%3%)</source>
+        <translation>Szabad: %1 / %2 (%3%)</translation>
+    </message>
+    <message>
+        <source>Frequency: %1 / %2 MHz (current / maximum)</source>
+        <translation>Frekvencia: %1 / %2 MHz (jelenlegi / maximális)</translation>
+    </message>
+    <message>
         <source>From</source>
         <translation>Ettől</translation>
     </message>
     <message>
+        <source>Frost blur radius</source>
+        <translation>Frost elmosási sugár</translation>
+    </message>
+    <message>
+        <source>Frost intensity</source>
+        <translation>Frost intenzitása</translation>
+    </message>
+    <message>
+        <source>Frost normal window opacity</source>
+        <translation>Normál ablakok átlátszatlansága (Frost)</translation>
+    </message>
+    <message>
+        <source>Frost panel and menu opacity</source>
+        <translation>Panelek és menük átlátszatlansága (Frost)</translation>
+    </message>
+    <message>
         <source>fully charged</source>
         <translation>teljesen feltöltve</translation>
+    </message>
+    <message>
+        <source>Fully transparent</source>
+        <translation>Teljesen átlátszó</translation>
     </message>
     <message>
         <source>Global themes</source>
@@ -881,8 +1403,24 @@
         <translation>Vissza</translation>
     </message>
     <message>
+        <source>Good space</source>
+        <translation>Elegendő tárhely</translation>
+    </message>
+    <message>
+        <source>Google News</source>
+        <translation>Google Hírek</translation>
+    </message>
+    <message>
         <source>Google News headlines under the calendar</source>
         <translation>Google Hírek főcímek a naptár alatt</translation>
+    </message>
+    <message>
+        <source>Gravity</source>
+        <translation>Gravitáció</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Rács</translation>
     </message>
     <message>
         <source>GTK animations</source>
@@ -901,8 +1439,52 @@
         <translation>A GTK3 mód átveszi a téma színeit, ha a GTK3 elérhető. A Qt megtartja a vezérlők saját megjelenítését; a GTK CSS nem Qt-stílus. Egy kompatibilis platformbővítmény opcionális.</translation>
     </message>
     <message>
-        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
-        <translation>A főcímek csak a naptár megnyitásakor töltődnek le a news.google.com oldalról, legfeljebb 30 percenként, és offline használatra tárolódnak. Kapcsolja ki, és az óra nem kezdeményez hálózati kérést.</translation>
+        <source>Hardware critical limit: %1°C</source>
+        <translation>Kritikus hardverhatár: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware high limit: %1°C</source>
+        <translation>Magas hardverhatár: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware limits: high %1°C · critical %2°C</source>
+        <translation>Hardverkorlátok: magas %1°C · kritikus %2°C</translation>
+    </message>
+    <message>
+        <source>Hardware sensors</source>
+        <translation>Hardverérzékelők</translation>
+    </message>
+    <message>
+        <source>Hardware temperature limits unavailable</source>
+        <translation>A hardver hőmérsékleti határértékei nem érhetők el</translation>
+    </message>
+    <message>
+        <source>HDD: no wear data</source>
+        <translation>HDD: nincs kopási adat</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off to disable Google News.</source>
+        <translation>A hírcímek a naptár megnyitásakor, legfeljebb 30 percenként töltődnek le a news.google.com oldalról, és kapcsolat nélkül is olvashatók. Kapcsolja ki ezt a Google Hírek letiltásához.</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>health %1%</source>
+        <translation>állapot %1%</translation>
+    </message>
+    <message>
+        <source>HEALTHY</source>
+        <translation>EGÉSZSÉGES</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Súgó</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Rejtett</translation>
     </message>
     <message>
         <source>Hidden files</source>
@@ -913,8 +1495,20 @@
         <translation>Elrejtés ennyi után</translation>
     </message>
     <message>
+        <source>Hide when empty</source>
+        <translation>Elrejtés, ha üres</translation>
+    </message>
+    <message>
         <source>High contrast</source>
         <translation>Nagy kontraszt</translation>
+    </message>
+    <message>
+        <source>High temperature: %1 °C</source>
+        <translation>Magas hőmérséklet: %1 °C</translation>
+    </message>
+    <message>
+        <source>Hold Alt and press Tab to use Flow; release Alt to select, or Escape to cancel.</source>
+        <translation>Tartsa lenyomva az Alt billentyűt, és nyomja meg a Tabot; az Alt felengedésével választhat, az Escape billentyűvel megszakíthatja.</translation>
     </message>
     <message>
         <source>Home</source>
@@ -934,6 +1528,10 @@
         <translation>Ikonok és szöveg</translation>
     </message>
     <message>
+        <source>Icon magnification</source>
+        <translation>Ikonnagyítás</translation>
+    </message>
+    <message>
         <source>Icon name or file</source>
         <translation>Ikon neve vagy fájlja</translation>
     </message>
@@ -949,6 +1547,14 @@
         <source>Icon only</source>
         <comment>open windows</comment>
         <translation>Csak ikonok</translation>
+    </message>
+    <message>
+        <source>Icon shape</source>
+        <translation>Ikonforma</translation>
+    </message>
+    <message>
+        <source>Icon spacing</source>
+        <translation>Ikonok közötti távolság</translation>
     </message>
     <message>
         <source>Icon theme</source>
@@ -991,6 +1597,14 @@
         <translation>Képek (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</translation>
     </message>
     <message>
+        <source>In</source>
+        <translation>Be</translation>
+    </message>
+    <message>
+        <source>In use (excluding cache)</source>
+        <translation>Használatban (gyorsítótár nélkül)</translation>
+    </message>
+    <message>
         <source>Inactive opacity</source>
         <translation>Inaktív átlátszatlanság</translation>
     </message>
@@ -1001,6 +1615,10 @@
     <message>
         <source>Includes: </source>
         <translation>Tartalmazza: </translation>
+    </message>
+    <message>
+        <source>Independent</source>
+        <translation>Független</translation>
     </message>
     <message>
         <source>Install</source>
@@ -1031,8 +1649,24 @@
         <translation>Telepítve: </translation>
     </message>
     <message>
+        <source>Integrated</source>
+        <translation>Integrált</translation>
+    </message>
+    <message>
         <source>Integration</source>
         <translation>Integráció</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit (Ctrl+Alt+left mouse button)</source>
+        <translation>Interaktív Orbit (Ctrl+Alt+bal egérgomb)</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit requires four workspaces. The number will be increased automatically.</source>
+        <translation>Az interaktív Orbit négy munkaterületet igényel. A számuk automatikusan növekszik.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interfész</translation>
     </message>
     <message>
         <source>Invalid logout background image</source>
@@ -1071,6 +1705,10 @@
         <translation>Megtartja ezt a képernyőbeállítást? Visszaállás %1 mp múlva.</translation>
     </message>
     <message>
+        <source>Kernel</source>
+        <translation>Kernel</translation>
+    </message>
+    <message>
         <source>Keyboard</source>
         <translation>Billentyűzet</translation>
     </message>
@@ -1081,6 +1719,14 @@
     <message>
         <source>Keyboard: %1 — click for the next layout</source>
         <translation>Billentyűzet: %1 — kattintson a következő kiosztásért</translation>
+    </message>
+    <message>
+        <source>Kill</source>
+        <translation>Kényszerített leállítás</translation>
+    </message>
+    <message>
+        <source>Kill (SIGKILL)</source>
+        <translation>Kilövés (SIGKILL)</translation>
     </message>
     <message>
         <source>L — Liberty
@@ -1097,6 +1743,10 @@ A — Autonomy (Önállóság)
 R — Respect (Tisztelet)
 E — Exploration (Felfedezés)
 K — Knowledge (Tudás)</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Nyelv</translation>
     </message>
     <message>
         <source>Languages and future</source>
@@ -1135,6 +1785,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Bal fele</translation>
     </message>
     <message>
+        <source>Left module</source>
+        <translation>Bal oldali modul</translation>
+    </message>
+    <message>
         <source>Left to right, as on the panel. Drag them to change the order.</source>
         <translation>Balról jobbra, mint a panelen. Húzza őket a sorrend módosításához.</translation>
     </message>
@@ -1149,6 +1803,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Licence: </source>
         <translation>Licenc: </translation>
+    </message>
+    <message>
+        <source>Life remaining</source>
+        <translation>Hátralévő élettartam</translation>
     </message>
     <message>
         <source>List</source>
@@ -1167,6 +1825,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Zárolás felfüggesztés előtt</translation>
     </message>
     <message>
+        <source>Lock dock</source>
+        <translation>Dokkoló zárolása</translation>
+    </message>
+    <message>
         <source>Lock program</source>
         <translation>Zároló program</translation>
     </message>
@@ -1177,6 +1839,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Lock the screen when the computer is idle</source>
         <translation>A képernyő zárolása, ha a számítógép tétlen</translation>
+    </message>
+    <message>
+        <source>Lock this module</source>
+        <translation>Modul zárolása</translation>
     </message>
     <message>
         <source>Lock, power &amp; keyboard</source>
@@ -1203,12 +1869,28 @@ K — Knowledge (Tudás)</translation>
         <translation>Kijelentkezési párbeszédablak</translation>
     </message>
     <message>
+        <source>Logout icon</source>
+        <translation>Kijelentkezés ikonja</translation>
+    </message>
+    <message>
+        <source>Low space</source>
+        <translation>Kevés tárhely</translation>
+    </message>
+    <message>
         <source>Lower values give higher video quality.</source>
         <translation>Az alacsonyabb értékek jobb videóminőséget adnak.</translation>
     </message>
     <message>
+        <source>Luvarek (built-in)</source>
+        <translation>Luvarek (beépített)</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (a téma színei)</translation>
+    </message>
+    <message>
+        <source>Luvarek Aura - active window glow</source>
+        <translation>Luvarek Aura - aktív ablak ragyogása</translation>
     </message>
     <message>
         <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
@@ -1217,6 +1899,30 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
         <translation>A LUVAREK jelenleg X11-en fut. A natív Wayland-támogatás még nem érhető el; a jövőben mérlegeljük. Elsődleges célunk a stabilitás, a teljesítmény, a hozzáférhetőség és a testreszabhatóság javítása az egyszerűség megőrzésével.</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust</source>
+        <translation>Luvarek Dust</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust - closing particles</source>
+        <translation>Luvarek Dust - részecskék bezáráskor</translation>
+    </message>
+    <message>
+        <source>Luvarek Elastic - elastic windows</source>
+        <translation>Luvarek Elastic - rugalmas ablakok</translation>
+    </message>
+    <message>
+        <source>Luvarek Flow - 3D window switcher</source>
+        <translation>Luvarek Flow - 3D ablakváltó</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost</source>
+        <translation>Luvarek Frost</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost - background blur</source>
+        <translation>Luvarek Frost - háttérelmosás</translation>
     </message>
     <message>
         <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
@@ -1235,8 +1941,32 @@ K — Knowledge (Tudás)</translation>
         <translation>A LUVAREK Essora GNU/Linux alatt készül, de nem korlátozódik arra. Qt 6.4 vagy újabb verzióval fordítható az /opt/essora/qt6, a rendszer Qt vagy egyéni útvonal használatával. A jelenlegi architektúra X11; a natív Wayland új kompozitort és integrációt igényelne, ígért határidő nélkül. Tesztelés, fordítások, akadálymentesség, hatékonyság és közösségi témák fontos irányok.</translation>
     </message>
     <message>
+        <source>Luvarek Motion FX - window animations</source>
+        <translation>Luvarek Motion FX - ablakanimációk</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit</source>
+        <translation>Luvarek Orbit</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit - 3D workspace transition</source>
+        <translation>Luvarek Orbit – 3D munkaterületváltás</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama</source>
+        <translation>Luvarek Panorama</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama - all workspaces</source>
+        <translation>Luvarek Panorama - összes munkaterület</translation>
+    </message>
+    <message>
         <source>Luvarek settings</source>
         <translation>Luvarek-beállítások</translation>
+    </message>
+    <message>
+        <source>Luvarek System Monitor</source>
+        <translation>Luvarek rendszerfigyelő</translation>
     </message>
     <message>
         <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
@@ -1251,8 +1981,16 @@ K — Knowledge (Tudás)</translation>
         <translation>&amp;Teljes méret</translation>
     </message>
     <message>
+        <source>Magic lamp</source>
+        <translation>Varázslámpa</translation>
+    </message>
+    <message>
         <source>Main menu button</source>
         <translation>Főmenü gombja</translation>
+    </message>
+    <message>
+        <source>Marbles</source>
+        <translation>Üveggolyók</translation>
     </message>
     <message>
         <source>Maximize</source>
@@ -1261,6 +1999,22 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Maximize / top quarter</source>
         <translation>Teljes méret / felső negyed</translation>
+    </message>
+    <message>
+        <source>Media and data integrity errors</source>
+        <translation>Adathordozó- és adatintegritási hibák</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>Memória</translation>
+    </message>
+    <message>
+        <source>Memory details</source>
+        <translation>Memória részletei</translation>
+    </message>
+    <message>
+        <source>Memory usage</source>
+        <translation>Memóriahasználat</translation>
     </message>
     <message>
         <source>Menu</source>
@@ -1315,6 +2069,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Mind kis méretre</translation>
     </message>
     <message>
+        <source>Minimizing animation</source>
+        <translation>Kis méretre állítás animációja</translation>
+    </message>
+    <message>
         <source>Mirror all</source>
         <translation>Mind tükrözése</translation>
     </message>
@@ -1327,12 +2085,48 @@ K — Knowledge (Tudás)</translation>
         <translation>Tükrözve fel–le</translation>
     </message>
     <message>
+        <source>Model</source>
+        <translation>Modell</translation>
+    </message>
+    <message>
+        <source>Modular Dock</source>
+        <translation>Moduláris dokk</translation>
+    </message>
+    <message>
+        <source>Module</source>
+        <translation>Modul</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>Modulok</translation>
+    </message>
+    <message>
         <source>Monitor</source>
         <translation>Monitor</translation>
     </message>
     <message>
         <source>Monitor with the mouse pointer</source>
         <translation>Az egérmutatót tartalmazó monitor</translation>
+    </message>
+    <message>
+        <source>more than %1 days of use</source>
+        <translation>több mint %1 nap használat</translation>
+    </message>
+    <message>
+        <source>Motion FX closing style</source>
+        <translation>A Motion FX bezárási stílusa</translation>
+    </message>
+    <message>
+        <source>Motion FX uses fade on XRender or when shaders are unavailable. Dust takes priority over the fade when closing. Other effects remain available.</source>
+        <translation>A Motion FX XRender használatakor vagy shaderek hiányában elhalványítást alkalmaz. Bezáráskor a Dust elsőbbséget élvez az elhalványítással szemben. A többi effektus elérhető marad.</translation>
+    </message>
+    <message>
+        <source>Motor spin retries: %1</source>
+        <translation>Motorindítási újrapróbálkozások: %1</translation>
+    </message>
+    <message>
+        <source>Mounted on</source>
+        <translation>Csatolási pont</translation>
     </message>
     <message>
         <source>Move down</source>
@@ -1363,6 +2157,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Némítás</translation>
     </message>
     <message>
+        <source>n/a</source>
+        <translation>n/a</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Név</translation>
     </message>
@@ -1375,8 +2173,24 @@ K — Knowledge (Tudás)</translation>
         <translation>Narrátor</translation>
     </message>
     <message>
-        <source>Needs a compositor (Picom).</source>
-        <translation>Kompozitor szükséges (Picom).</translation>
+        <source>Needs a compositor.</source>
+        <translation>Kompozitor szükséges.</translation>
+    </message>
+    <message>
+        <source>Needs a dock and animated icons, with the compositor running. Save the settings first.</source>
+        <translation>Dokk és animált ikonok kellenek, futó kompozitorral. Előbb mentse a beállításokat.</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Hálózat</translation>
+    </message>
+    <message>
+        <source>Network activity</source>
+        <translation>Hálózati forgalom</translation>
+    </message>
+    <message>
+        <source>Network: %1</source>
+        <translation>Hálózat: %1</translation>
     </message>
     <message>
         <source>Never</source>
@@ -1399,6 +2213,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Következő</translation>
     </message>
     <message>
+        <source>Next categories</source>
+        <translation>Következő kategóriák</translation>
+    </message>
+    <message>
         <source>Next workspace</source>
         <translation>Következő munkaterület</translation>
     </message>
@@ -1407,8 +2225,24 @@ K — Knowledge (Tudás)</translation>
         <translation>Éjszakai fény</translation>
     </message>
     <message>
+        <source>no active swap</source>
+        <translation>nincs aktív swap</translation>
+    </message>
+    <message>
         <source>No applications found</source>
         <translation>Nincs alkalmazás</translation>
+    </message>
+    <message>
+        <source>No disks found.</source>
+        <translation>Nem található lemez.</translation>
+    </message>
+    <message>
+        <source>no flash wear</source>
+        <translation>nincs flash-kopás</translation>
+    </message>
+    <message>
+        <source>No gksu, pkexec or sudo available to ask for authorization</source>
+        <translation>Nincs gksu, pkexec vagy sudo az engedély kéréséhez</translation>
     </message>
     <message>
         <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
@@ -1427,12 +2261,28 @@ K — Knowledge (Tudás)</translation>
         <translation>Nincs értesítés.</translation>
     </message>
     <message>
+        <source>No problems detected by SMART.</source>
+        <translation>A SMART nem észlelt problémát.</translation>
+    </message>
+    <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>Nincs képernyőzároló telepítve: telepítse az i3lock vagy az xsecurelock csomagot.</translation>
     </message>
     <message>
         <source>No screenshot yet</source>
         <translation>Még nincs képernyőkép</translation>
+    </message>
+    <message>
+        <source>NO SMART DATA</source>
+        <translation>NINCS SMART-ADAT</translation>
+    </message>
+    <message>
+        <source>No SMART data for this disk.</source>
+        <translation>Ehhez a lemezhez nincs SMART-adat.</translation>
+    </message>
+    <message>
+        <source>no wear data</source>
+        <translation>nincs kopási adat</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1453,6 +2303,14 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Normal</source>
         <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Normal space</source>
+        <translation>Normál tárhely</translation>
+    </message>
+    <message>
+        <source>not mounted</source>
+        <translation>nincs csatolva</translation>
     </message>
     <message>
         <source>Nothing copied yet.</source>
@@ -1503,12 +2361,28 @@ K — Knowledge (Tudás)</translation>
         <translation>Bekapcsolva</translation>
     </message>
     <message>
+        <source>on %1 (%2): remaining life %3 %</source>
+        <translation>itt: %1 (%2): hátralévő élettartam %3 %</translation>
+    </message>
+    <message>
+        <source>on %1 (%2): remaining life unknown (read SMART in Disk)</source>
+        <translation>itt: %1 (%2): a hátralévő élettartam ismeretlen (olvassa be a SMART-ot a Lemez lapon)</translation>
+    </message>
+    <message>
+        <source>on %1 (HDD): no wear from writes</source>
+        <translation>itt: %1 (HDD): az írás nem okoz kopást</translation>
+    </message>
+    <message>
         <source>On &amp;all desktops</source>
         <translation>Minden &amp;asztalon</translation>
     </message>
     <message>
         <source>on battery</source>
         <translation>akkumulátorról</translation>
+    </message>
+    <message>
+        <source>Only by click or Escape</source>
+        <translation>Csak kattintással vagy Esc-kel</translation>
     </message>
     <message>
         <source>Opacity</source>
@@ -1523,12 +2397,24 @@ K — Knowledge (Tudás)</translation>
         <translation>%1 megnyitása</translation>
     </message>
     <message>
+        <source>Open applications module</source>
+        <translation>Megnyitott alkalmazások modulja</translation>
+    </message>
+    <message>
         <source>Open autostart folder</source>
         <translation>Az automatikus indítás mappájának megnyitása</translation>
     </message>
     <message>
         <source>Open folder</source>
         <translation>Mappa megnyitása</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>Hivatkozás megnyitása</translation>
+    </message>
+    <message>
+        <source>Open Panorama with Super+W; drag windows between workspaces.</source>
+        <translation>Nyisd meg a Panoramát a Super+W billentyűkkel; húzd át az ablakokat a munkaterületek között.</translation>
     </message>
     <message>
         <source>Open ROX-Filer2-Qt</source>
@@ -1551,12 +2437,32 @@ K — Knowledge (Tudás)</translation>
         <translation>A hangerő ikonjáról nyílik meg (jobb kattintás vagy az ablakában lévő gomb). Üres: essora-audio; ha nincs telepítve, pavucontrol-qt vagy pavucontrol.</translation>
     </message>
     <message>
-        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
-        <translation>Opcionális Picom futtatható fájl. Az aktív ablakok átlátszatlanok maradnak; az alapértelmezett inaktív átlátszatlanság 100%. Nincs elmosás és animáció.</translation>
+        <source>OpenGL (experimental)</source>
+        <translation>OpenGL (kísérleti)</translation>
+    </message>
+    <message>
+        <source>Opening animation</source>
+        <translation>Megnyitási animáció</translation>
     </message>
     <message>
         <source>Optional voice engine</source>
         <translation>Opcionális beszédmotor</translation>
+    </message>
+    <message>
+        <source>Orbit duration</source>
+        <translation>Orbit időtartama</translation>
+    </message>
+    <message>
+        <source>Orbit mouse sensitivity</source>
+        <translation>Orbit egérérzékenysége</translation>
+    </message>
+    <message>
+        <source>Orbit requires OpenGL and at least two workspaces. Interactive Orbit automatically expands to four if needed.</source>
+        <translation>Az Orbit OpenGL-t és legalább két munkaterületet igényel. Az interaktív Orbit szükség esetén automatikusan négyre bővíti a számukat.</translation>
+    </message>
+    <message>
+        <source>Original icons</source>
+        <translation>Eredeti ikonok</translation>
     </message>
     <message>
         <source>Original Luvarek background</source>
@@ -1565,6 +2471,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
         <translation>Célunk egy modern, könnyű és testreszabható GNU/Linux asztal C++20, Qt6 és XCB alapokon. Az Essora és más disztribúciók számára készült, KDE Frameworks és systemd nélkül.</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ki</translation>
     </message>
     <message>
         <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
@@ -1583,12 +2493,24 @@ K — Knowledge (Tudás)</translation>
         <translation>Kimeneti formátum</translation>
     </message>
     <message>
+        <source>Overall SMART: FAILED. The drive predicts a failure; back up your data now</source>
+        <translation>Általános SMART: HIBA. A lemez meghibásodást jelez előre; készítsen biztonsági mentést most</translation>
+    </message>
+    <message>
         <source>Overview of windows and desktops</source>
         <translation>Ablakok és asztalok áttekintése</translation>
     </message>
     <message>
         <source>Panel</source>
         <translation>Panel</translation>
+    </message>
+    <message>
+        <source>Panel and dock</source>
+        <translation>Panel és dokk</translation>
+    </message>
+    <message>
+        <source>Panel dimensions and position are set on the Panel settings page.</source>
+        <translation>A panel mérete és helyzete a panelbeállítások oldalán adható meg.</translation>
     </message>
     <message>
         <source>Panel height</source>
@@ -1615,6 +2537,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Panel minden monitoron</translation>
     </message>
     <message>
+        <source>Panel only</source>
+        <translation>Csak panel</translation>
+    </message>
+    <message>
         <source>Panel pieces</source>
         <translation>Panelelemek</translation>
     </message>
@@ -1623,8 +2549,48 @@ K — Knowledge (Tudás)</translation>
         <translation>Panelbeállítások</translation>
     </message>
     <message>
+        <source>Panel style, position, height and icon sizes, if provided by the theme.</source>
+        <translation>A panel stílusa, helye, magassága és ikonméretei, ha a téma megadja őket.</translation>
+    </message>
+    <message>
+        <source>Panel theme</source>
+        <translation>Paneltéma</translation>
+    </message>
+    <message>
         <source>Panel width</source>
         <translation>Panel szélessége</translation>
+    </message>
+    <message>
+        <source>Panorama duration</source>
+        <translation>Panorama időtartama</translation>
+    </message>
+    <message>
+        <source>Particle count</source>
+        <translation>Részecskék száma</translation>
+    </message>
+    <message>
+        <source>Particle duration</source>
+        <translation>Részecskék időtartama</translation>
+    </message>
+    <message>
+        <source>Particle size</source>
+        <translation>Részecskeméret</translation>
+    </message>
+    <message>
+        <source>Particle speed</source>
+        <translation>Részecskesebesség</translation>
+    </message>
+    <message>
+        <source>Particle style</source>
+        <translation>Részecskestílus</translation>
+    </message>
+    <message>
+        <source>partition</source>
+        <translation>partíció</translation>
+    </message>
+    <message>
+        <source>Partitions and free space</source>
+        <translation>Partíciók és szabad terület</translation>
     </message>
     <message>
         <source>Password</source>
@@ -1637,6 +2603,18 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Pausing recording</source>
         <translation>Felvétel szüneteltetése</translation>
+    </message>
+    <message>
+        <source>PayPal (open in browser)</source>
+        <translation>PayPal (megnyitás böngészőben)</translation>
+    </message>
+    <message>
+        <source>PayPal QR</source>
+        <translation>PayPal QR-kód</translation>
+    </message>
+    <message>
+        <source>Percentage used</source>
+        <translation>Felhasznált százalék</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -1655,6 +2633,10 @@ K — Knowledge (Tudás)</translation>
         <translation>A rögzített indítók mutatják az ablakaikat</translation>
     </message>
     <message>
+        <source>Pixel</source>
+        <translation>Pixel</translation>
+    </message>
+    <message>
         <source>Places</source>
         <translation>Helyek</translation>
     </message>
@@ -1667,6 +2649,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Felvétel lejátszása</translation>
     </message>
     <message>
+        <source>Plays Genesis with the saved settings.</source>
+        <translation>Lejátssza a Genesist a mentett beállításokkal.</translation>
+    </message>
+    <message>
         <source>Please wait…</source>
         <translation>Kérjük, várjon…</translation>
     </message>
@@ -1675,16 +2661,24 @@ K — Knowledge (Tudás)</translation>
         <translation>Pozíció</translation>
     </message>
     <message>
-        <source>Position, height and icon size of the panel, if the theme has them.</source>
-        <translation>A panel pozíciója, magassága és ikonmérete, ha a téma tartalmazza.</translation>
-    </message>
-    <message>
         <source>Power</source>
         <translation>Energia</translation>
     </message>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Az energiagazdálkodási műveletek le vannak tiltva a tesztmunkamenetben.</translation>
+    </message>
+    <message>
+        <source>Power cycles</source>
+        <translation>Bekapcsolási ciklusok</translation>
+    </message>
+    <message>
+        <source>Power-on hours</source>
+        <translation>Üzemórák</translation>
+    </message>
+    <message>
+        <source>Power-on time</source>
+        <translation>Üzemidő</translation>
     </message>
     <message>
         <source>Preparing recording</source>
@@ -1699,12 +2693,30 @@ K — Knowledge (Tudás)</translation>
         <translation>Nyomja le a billentyűkombinációt; a magában lenyomott Super is számít. Az Esc megszakítja.</translation>
     </message>
     <message>
+        <source>Press “Read SMART” to check the status (asks for administrator permissions).</source>
+        <translation>Kattintson a „SMART beolvasása” gombra az állapot ellenőrzéséhez (rendszergazdai jogot kér).</translation>
+    </message>
+    <message>
         <source>Preview</source>
         <translation>Előnézet</translation>
     </message>
     <message>
+        <source>Preview Genesis</source>
+        <translation>Genesis előnézete</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Előző</translation>
+    </message>
+    <message>
+        <source>Previous categories</source>
+        <translation>Előző kategóriák</translation>
+    </message>
+    <message>
+        <source>Previous settings contained incompatible effects. Orbit and Dust were kept when possible. These options were disabled or reset:
+%1</source>
+        <translation>A korábbi beállítások inkompatibilis effektusokat tartalmaztak. Az Orbit és a Dust lehetőség szerint megmaradt. Ezeket a beállításokat kikapcsoltuk vagy alaphelyzetbe állítottuk:
+%1</translation>
     </message>
     <message>
         <source>Previous workspace</source>
@@ -1725,6 +2737,24 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
         <translation>Print — teljes képernyő · Alt+Print — aktív ablak · Shift+Print — terület kiválasztása. A kép a vágólapra is másolódik.</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>Prioritás</translation>
+    </message>
+    <message>
+        <source>Process: %1
+User: %2</source>
+        <translation>Folyamat: %1
+Felhasználó: %2</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>Folyamatok</translation>
+    </message>
+    <message>
+        <source>Processor: %1</source>
+        <translation>Processzor: %1</translation>
     </message>
     <message>
         <source>Program</source>
@@ -1751,8 +2781,52 @@ K — Knowledge (Tudás)</translation>
         <translation>Qt-téma</translation>
     </message>
     <message>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <source>RAM memory</source>
+        <translation>RAM-memória</translation>
+    </message>
+    <message>
+        <source>Raw</source>
+        <translation>Nyers</translation>
+    </message>
+    <message>
         <source>Re&amp;size</source>
         <translation>Átmérete&amp;zés</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Olvasás</translation>
+    </message>
+    <message>
+        <source>Read (total)</source>
+        <translation>Olvasott adat (összes)</translation>
+    </message>
+    <message>
+        <source>Read SMART</source>
+        <translation>SMART beolvasása</translation>
+    </message>
+    <message>
+        <source>read SMART in Disk</source>
+        <translation>olvassa be a SMART-ot a Lemez lapon</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Csak olvasható</translation>
+    </message>
+    <message>
+        <source>Reads the SMART status with administrator privileges</source>
+        <translation>Rendszergazdai jogosultsággal olvassa be a SMART-állapotot</translation>
+    </message>
+    <message>
+        <source>Received</source>
+        <translation>Fogadott</translation>
+    </message>
+    <message>
+        <source>Recent CPU and temperature history</source>
+        <translation>CPU- és hőmérséklet-előzmények</translation>
     </message>
     <message>
         <source>Recent notifications</source>
@@ -1819,6 +2893,22 @@ K — Knowledge (Tudás)</translation>
         <translation>Frissítési gyakoriság</translation>
     </message>
     <message>
+        <source>remaining</source>
+        <translation>hátralévő</translation>
+    </message>
+    <message>
+        <source>remaining life</source>
+        <translation>hátralévő élettartam</translation>
+    </message>
+    <message>
+        <source>Remaining life is low: %1 %</source>
+        <translation>A hátralévő élettartam alacsony: %1 %</translation>
+    </message>
+    <message>
+        <source>Remaining life is very low: %1 %</source>
+        <translation>A hátralévő élettartam nagyon alacsony: %1 %</translation>
+    </message>
+    <message>
         <source>Remove</source>
         <translation>Eltávolítás</translation>
     </message>
@@ -1836,8 +2926,16 @@ K — Knowledge (Tudás)</translation>
         <translation>Eltávolítás a panelről</translation>
     </message>
     <message>
+        <source>Rendering backend</source>
+        <translation>Megjelenítési motor</translation>
+    </message>
+    <message>
         <source>Resolution</source>
         <translation>Felbontás</translation>
+    </message>
+    <message>
+        <source>Resolve incompatible effects before applying.</source>
+        <translation>Alkalmazás előtt oldja fel az effektusütközéseket.</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -1852,6 +2950,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Visszaállítás</translation>
     </message>
     <message>
+        <source>Restore default layout</source>
+        <translation>Alapértelmezett elrendezés visszaállítása</translation>
+    </message>
+    <message>
         <source>Restore the default shortcuts? Your command shortcuts stay.</source>
         <translation>Visszaállítja az alapértelmezett gyorsbillentyűket? A parancs-gyorsbillentyűi megmaradnak.</translation>
     </message>
@@ -1862,6 +2964,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Restore, minimize / bottom quarter</source>
         <translation>Visszaállítás, kis méret / alsó negyed</translation>
+    </message>
+    <message>
+        <source>Restoring animation</source>
+        <translation>Visszaállítási animáció</translation>
     </message>
     <message>
         <source>Result — Enter copies it</source>
@@ -1884,16 +2990,36 @@ K — Knowledge (Tudás)</translation>
         <translation>Jobb fele</translation>
     </message>
     <message>
+        <source>Rotate icons</source>
+        <translation>Ikonok forgatása</translation>
+    </message>
+    <message>
         <source>Rotation</source>
         <translation>Elforgatás</translation>
+    </message>
+    <message>
+        <source>Rounded icons</source>
+        <translation>Lekerekített ikonok</translation>
     </message>
     <message>
         <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
         <translation>A ROX-Filer2-Qt kezeli a háttérképet és az asztali ikonokat. A saját asztali beállításai maradnak a mérvadók.</translation>
     </message>
     <message>
-        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
-        <translation>A ROX-Filer2-Qt biztosítja a hátteret és meghajtóikonokat. A LUVAREK könnyű óra- vagy rendszerfigyelő widgetet helyez a háttér fölé, a normál ablakok alá. Beállítható a hely, szélesség, frissítési idő, CPU és memória, opcionális időjárás és külön színek. A Picom lekerekített sarkokat, lágy árnyékot és átlátszóságot adhat; opcionális, az ablakok alapból átlátszatlanok.</translation>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>A ROX-Filer2-Qt biztosítja a hátteret és meghajtóikonokat. A LUVAREK könnyű óra- vagy rendszerfigyelő widgetet helyez a háttér fölé, a normál ablakok alá. Beállítható a hely, szélesség, frissítési idő, CPU és memória, opcionális időjárás és külön színek. A Luvarek Compositor lekerekített sarkokat, lágy árnyékot és átlátszóságot adhat; opcionális, az ablakok alapból átlátszatlanok.</translation>
+    </message>
+    <message>
+        <source>RSS feed</source>
+        <translation>RSS-csatorna</translation>
+    </message>
+    <message>
+        <source>RSS feeds</source>
+        <translation>RSS-csatornák</translation>
+    </message>
+    <message>
+        <source>RSS URL</source>
+        <translation>RSS URL</translation>
     </message>
     <message>
         <source>Run</source>
@@ -1916,8 +3042,8 @@ K — Knowledge (Tudás)</translation>
         <translation>Mentse munkáját a folytatás előtt.</translation>
     </message>
     <message>
-        <source>Saved, but Picom is not installed.</source>
-        <translation>Mentve, de a Picom nincs telepítve.</translation>
+        <source>Saved, but the native compositor is missing.</source>
+        <translation>Mentve, de a natív kompozitor hiányzik.</translation>
     </message>
     <message>
         <source>Saved. Appearance and window changes need a new login.</source>
@@ -1930,6 +3056,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Scale</source>
         <translation>Méretezés</translation>
+    </message>
+    <message>
+        <source>Scan the code with your phone to donate with PayPal.</source>
+        <translation>Olvasd be a kódot a telefonoddal, hogy PayPalon adományozz.</translation>
     </message>
     <message>
         <source>Screen</source>
@@ -1988,6 +3118,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Képernyőképek</translation>
     </message>
     <message>
+        <source>Scroll to see more categories</source>
+        <translation>Görgessen további kategóriákhoz</translation>
+    </message>
+    <message>
         <source>Search applications…</source>
         <translation>Alkalmazások keresése…</translation>
     </message>
@@ -2012,6 +3146,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Jelöljön ki egy indítót és cserélje le az ikonját, vagy kattintson duplán a tulajdonságai szerkesztéséhez.</translation>
     </message>
     <message>
+        <source>Select a process first</source>
+        <translation>Először válasszon ki egy folyamatot</translation>
+    </message>
+    <message>
         <source>Select font…</source>
         <translation>Betűtípus kiválasztása…</translation>
     </message>
@@ -2020,12 +3158,36 @@ K — Knowledge (Tudás)</translation>
         <translation>Ikon kijelölése</translation>
     </message>
     <message>
+        <source>Send %1 to process %2?</source>
+        <translation>Elküldi a(z) %1 jelet a(z) %2 folyamatnak?</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>Küldött</translation>
+    </message>
+    <message>
+        <source>Sent to swap since boot</source>
+        <translation>A rendszerindítás óta swapba írt adat</translation>
+    </message>
+    <message>
         <source>Separator</source>
         <translation>Elválasztó</translation>
     </message>
     <message>
+        <source>Serial number</source>
+        <translation>Sorozatszám</translation>
+    </message>
+    <message>
+        <source>Session min: %1°C · max: %2°C</source>
+        <translation>Munkamenet min.: %1°C · max.: %2°C</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Shared (shmem)</source>
+        <translation>Megosztott (shmem)</translation>
     </message>
     <message>
         <source>Shortcut</source>
@@ -2040,12 +3202,32 @@ K — Knowledge (Tudás)</translation>
         <translation>Az ablak képének (és a lejátszásvezérlőknek) megjelenítése, amikor a mutató egy feladaton időzik</translation>
     </message>
     <message>
+        <source>Show background</source>
+        <translation>Háttér megjelenítése</translation>
+    </message>
+    <message>
+        <source>Show category names</source>
+        <translation>Kategórianevek megjelenítése</translation>
+    </message>
+    <message>
         <source>Show desktop widget</source>
         <translation>Asztali widget megjelenítése</translation>
     </message>
     <message>
+        <source>Show frame</source>
+        <translation>Keret megjelenítése</translation>
+    </message>
+    <message>
+        <source>Show full-screen windows without composition (games, video)</source>
+        <translation>Teljes képernyős ablakok megjelenítése kompozitálás nélkül (játékok, videó)</translation>
+    </message>
+    <message>
         <source>Show hidden files</source>
         <translation>Rejtett fájlok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Show more categories in two rows.</source>
+        <translation>További kategóriák megjelenítése két sorban.</translation>
     </message>
     <message>
         <source>Show on</source>
@@ -2080,12 +3262,36 @@ K — Knowledge (Tudás)</translation>
         <translation>Kikapcsolja a számítógépet?</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Méret</translation>
+    </message>
+    <message>
         <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
         <translation>A szöveg és a vezérlők mérete minden képernyőn. Az utána megnyitott programok ezt használják.</translation>
     </message>
     <message>
         <source>Size on this screen</source>
         <translation>Méret ezen a képernyőn</translation>
+    </message>
+    <message>
+        <source>Slide</source>
+        <translation>Csúsztatás</translation>
+    </message>
+    <message>
+        <source>SMART attributes</source>
+        <translation>SMART-attribútumok</translation>
+    </message>
+    <message>
+        <source>SMART data from %1</source>
+        <translation>SMART-adatok: %1</translation>
+    </message>
+    <message>
+        <source>SMART is disabled on this disk</source>
+        <translation>A SMART ki van kapcsolva ezen a lemezen</translation>
+    </message>
+    <message>
+        <source>SMART not read yet. Open Luvarek System Monitor to check disk health.</source>
+        <translation>A SMART még nincs beolvasva. Nyissa meg a Luvarek rendszerfigyelőt a lemezek állapotának ellenőrzéséhez.</translation>
     </message>
     <message>
         <source>Smoke (dark, translucent)</source>
@@ -2100,8 +3306,24 @@ K — Knowledge (Tudás)</translation>
         <translation>Lágy árnyékok</translation>
     </message>
     <message>
+        <source>Spare blocks running out: %1 % (minimum %2 %)</source>
+        <translation>Fogynak a tartalék blokkok: %1 % (minimum %2 %)</translation>
+    </message>
+    <message>
+        <source>Square icons</source>
+        <translation>Négyzetes ikonok</translation>
+    </message>
+    <message>
         <source>Start recording</source>
         <translation>Felvétel indítása</translation>
+    </message>
+    <message>
+        <source>Startup animation duration (seconds)</source>
+        <translation>Indítási animáció időtartama (másodperc)</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
     </message>
     <message>
         <source>Status</source>
@@ -2124,8 +3346,16 @@ K — Knowledge (Tudás)</translation>
         <translation>Az aktív ablak finom kiemelése</translation>
     </message>
     <message>
+        <source>Summary</source>
+        <translation>Összefoglaló</translation>
+    </message>
+    <message>
         <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
         <translation>A Super+L azonnal zárol. A Luvarek saját rajzolás helyett bevált zárolót használ, valamint az xss-lock-ot a tétlenségi és a felfüggesztés előtti zároláshoz (elogind-dal). Az egyéni program nem válhat le (i3lock --nofork).</translation>
+    </message>
+    <message>
+        <source>Support Essora</source>
+        <translation>Essora támogatása</translation>
     </message>
     <message>
         <source>Supported languages</source>
@@ -2142,6 +3372,26 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Suspend when idle, plugged in</source>
         <translation>Felfüggesztés tétlenségkor, hálózatról</translation>
+    </message>
+    <message>
+        <source>Swap activity</source>
+        <translation>Swap-aktivitás</translation>
+    </message>
+    <message>
+        <source>Swap and zram</source>
+        <translation>Swap és zram</translation>
+    </message>
+    <message>
+        <source>Swap file (wears like the disk it lives on)</source>
+        <translation>Swapfájl (úgy kopik, mint a lemez, amelyen van)</translation>
+    </message>
+    <message>
+        <source>Swap used</source>
+        <translation>Használt swap</translation>
+    </message>
+    <message>
+        <source>Swap wear</source>
+        <translation>Swap kopása</translation>
     </message>
     <message>
         <source>Switch windows</source>
@@ -2164,8 +3414,20 @@ K — Knowledge (Tudás)</translation>
         <translation>Rendszer</translation>
     </message>
     <message>
+        <source>System indicators</source>
+        <translation>Rendszerjelzők</translation>
+    </message>
+    <message>
+        <source>System information</source>
+        <translation>Rendszerinformációk</translation>
+    </message>
+    <message>
         <source>System monitor</source>
         <translation>Rendszerfigyelő</translation>
+    </message>
+    <message>
+        <source>System RAM</source>
+        <translation>Rendszermemória</translation>
     </message>
     <message>
         <source>System refresh (seconds)</source>
@@ -2192,6 +3454,22 @@ K — Knowledge (Tudás)</translation>
         <translation>Tálca</translation>
     </message>
     <message>
+        <source>Tasks: %1   ·   Load: %2 %3 %4   ·   Uptime: %5d %6h %7m</source>
+        <translation>Feladatok: %1   ·   Terhelés: %2 %3 %4   ·   Üzemidő: %5n %6o %7p</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Hőmérséklet</translation>
+    </message>
+    <message>
+        <source>Temperature history</source>
+        <translation>Hőmérséklet-előzmények</translation>
+    </message>
+    <message>
+        <source>Temperature unavailable</source>
+        <translation>Hőmérséklet nem érhető el</translation>
+    </message>
+    <message>
         <source>Terminal</source>
         <translation>Terminál</translation>
     </message>
@@ -2200,8 +3478,20 @@ K — Knowledge (Tudás)</translation>
         <translation>Tesztértesítés</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Szöveg</translation>
+    </message>
+    <message>
         <source>Text only</source>
         <translation>Csak szöveg</translation>
+    </message>
+    <message>
+        <source>The disk could not be opened</source>
+        <translation>A lemez nem nyitható meg</translation>
+    </message>
+    <message>
+        <source>The drive predicts a failure (SCSI sense %1/%2)</source>
+        <translation>A meghajtó hibát jelez előre (SCSI-kód: %1/%2)</translation>
     </message>
     <message>
         <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
@@ -2218,6 +3508,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>The notification service is not running.</source>
         <translation>Az értesítési szolgáltatás nem fut.</translation>
+    </message>
+    <message>
+        <source>The NVMe drive reports a critical warning (0x%1)</source>
+        <translation>Az NVMe meghajtó kritikus figyelmeztetést jelez (0x%1)</translation>
     </message>
     <message>
         <source>The operation could not be completed.</source>
@@ -2260,8 +3554,16 @@ K — Knowledge (Tudás)</translation>
         <translation>Téma</translation>
     </message>
     <message>
+        <source>Theme accent</source>
+        <translation>Téma kiemelőszíne</translation>
+    </message>
+    <message>
         <source>Theme created. Use Export… to share it.</source>
         <translation>A téma létrehozva. A megosztáshoz használja az Exportálás… lehetőséget.</translation>
+    </message>
+    <message>
+        <source>Theme foreground</source>
+        <translation>Téma előtérszíne</translation>
     </message>
     <message>
         <source>Theme installed.</source>
@@ -2276,8 +3578,20 @@ K — Knowledge (Tudás)</translation>
         <translation>Harmadik felek közreműködői és licencei</translation>
     </message>
     <message>
+        <source>This disk does not expose SMART data</source>
+        <translation>Ez a lemez nem szolgáltat SMART-adatokat</translation>
+    </message>
+    <message>
+        <source>This disk does not support SMART</source>
+        <translation>Ez a lemez nem támogatja a SMART-ot</translation>
+    </message>
+    <message>
         <source>This is how notifications look now.</source>
         <translation>Most így néznek ki az értesítések.</translation>
+    </message>
+    <message>
+        <source>This RSS feed is already in the list.</source>
+        <translation>Ez az RSS-csatorna már szerepel a listában.</translation>
     </message>
     <message>
         <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
@@ -2286,6 +3600,14 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>This screen does not accept colour changes.</source>
         <translation>Ez a képernyő nem fogadja el a színváltoztatást.</translation>
+    </message>
+    <message>
+        <source>Threads: %1</source>
+        <translation>Szálak: %1</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>Küszöb</translation>
     </message>
     <message>
         <source>Title bar buttons on the left</source>
@@ -2304,6 +3626,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Felül</translation>
     </message>
     <message>
+        <source>Top CPU: %1 (%2%)   ·   Top RAM: %3 (%4%)</source>
+        <translation>Legnagyobb CPU-használat: %1 (%2%)   ·   Legnagyobb RAM-használat: %3 (%4%)</translation>
+    </message>
+    <message>
         <source>Top left</source>
         <translation>Bal felső</translation>
     </message>
@@ -2314,6 +3640,22 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Top-left corner of the screen opens the overview of windows and desktops</source>
         <translation>A képernyő bal felső sarka megnyitja az ablakok és asztalok áttekintését</translation>
+    </message>
+    <message>
+        <source>Total capacity</source>
+        <translation>Teljes kapacitás</translation>
+    </message>
+    <message>
+        <source>Total CPU</source>
+        <translation>Teljes CPU</translation>
+    </message>
+    <message>
+        <source>Total RAM</source>
+        <translation>Teljes RAM</translation>
+    </message>
+    <message>
+        <source>Total swap</source>
+        <translation>Teljes swap</translation>
     </message>
     <message>
         <source>Transparent background (requires compositor)</source>
@@ -2328,6 +3670,14 @@ K — Knowledge (Tudás)</translation>
         <translation>Kipróbálás 5 mp-ig</translation>
     </message>
     <message>
+        <source>Type</source>
+        <translation>Típus</translation>
+    </message>
+    <message>
+        <source>Type to search applications while the pointer rests on the categories</source>
+        <translation>Gépeléssel alkalmazáskeresés, amíg a mutató a kategóriákon áll</translation>
+    </message>
+    <message>
         <source>Type to search windows…</source>
         <translation>Gépeljen az ablakok kereséséhez…</translation>
     </message>
@@ -2340,8 +3690,20 @@ K — Knowledge (Tudás)</translation>
         <translation>A program nem indítható.</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>Nem elérhető</translation>
+    </message>
+    <message>
         <source>unknown author</source>
         <translation>ismeretlen szerző</translation>
+    </message>
+    <message>
+        <source>Unlock dock</source>
+        <translation>Dokk feloldása</translation>
+    </message>
+    <message>
+        <source>Unlocked, the modules move from any point and resize from their edges and corners. Right-click a module for more options.</source>
+        <translation>Feloldva a modulok bármely pontjukról mozgathatók, széleiknél és sarkaiknál átméretezhetők. Jobb kattintás egy modulra további lehetőségekért.</translation>
     </message>
     <message>
         <source>Unmaximize</source>
@@ -2352,8 +3714,20 @@ K — Knowledge (Tudás)</translation>
         <translation>Némítás feloldása</translation>
     </message>
     <message>
+        <source>Unsafe shutdowns</source>
+        <translation>Nem biztonságos leállítások</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Feltöltés</translation>
+    </message>
+    <message>
         <source>Upside down</source>
         <translation>Fejjel lefelé</translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation>Üzemidő</translation>
     </message>
     <message>
         <source>Use matching external themes</source>
@@ -2364,20 +3738,40 @@ K — Knowledge (Tudás)</translation>
         <translation>A hozzáillő Luvarek GTK- és ikontémák használata</translation>
     </message>
     <message>
+        <source>Used</source>
+        <translation>Használt</translation>
+    </message>
+    <message>
         <source>User</source>
         <translation>Felhasználó</translation>
+    </message>
+    <message>
+        <source>User manual</source>
+        <translation>Felhasználói kézikönyv</translation>
     </message>
     <message>
         <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
         <translation>Megnyitáskor a ROX-Filer2-Qt jelenlegi háttérképét használja. Ha nincs elérhető kép, az eredeti grafikát használja.</translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation>Érték</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>Verzió: %1</translation>
     </message>
     <message>
+        <source>Vertical list</source>
+        <translation>Függőleges lista</translation>
+    </message>
+    <message>
         <source>Video quality (CRF)</source>
         <translation>Videóminőség (CRF)</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>Virtuális asztalok</translation>
     </message>
     <message>
         <source>Visible elements</source>
@@ -2404,6 +3798,14 @@ K — Knowledge (Tudás)</translation>
         <translation>Hangerő: némítva</translation>
     </message>
     <message>
+        <source>Vortex</source>
+        <translation>Örvény</translation>
+    </message>
+    <message>
+        <source>Waiting for administrator authorization…</source>
+        <translation>Várakozás a rendszergazdai engedélyre…</translation>
+    </message>
+    <message>
         <source>Warmer</source>
         <translation>Melegebb</translation>
     </message>
@@ -2414,6 +3816,10 @@ K — Knowledge (Tudás)</translation>
     <message>
         <source>Warmth</source>
         <translation>Melegség</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>FIGYELEM</translation>
     </message>
     <message>
         <source>Weather (wttr.in)</source>
@@ -2448,6 +3854,10 @@ K — Knowledge (Tudás)</translation>
         <translation>Az ablakok minimalizálhatók, maximalizálhatók, teljes képernyőre tehetők, felül tarthatók, másik vagy minden munkaterületen megjeleníthetők. Jobb kattintás a címsoron ablakmenüt nyit. Super+nyilak fél-, negyedképernyős és maximalizált állapotok között váltanak. A Config beállítja a keretet, címsormagasságot, kiemelést és gombok oldalát. A méret és hely figyelembe veszi a monitort és az alkalmazás korlátait.</translation>
     </message>
     <message>
+        <source>Window decoration</source>
+        <translation>Ablakdekoráció</translation>
+    </message>
+    <message>
         <source>Window frames</source>
         <translation>Ablakkeretek</translation>
     </message>
@@ -2480,6 +3890,18 @@ K — Knowledge (Tudás)</translation>
         <translation>Munkaterületek</translation>
     </message>
     <message>
+        <source>Worst</source>
+        <translation>Legrosszabb</translation>
+    </message>
+    <message>
+        <source>Write</source>
+        <translation>Írás</translation>
+    </message>
+    <message>
+        <source>Written (total)</source>
+        <translation>Írt adat (összes)</translation>
+    </message>
+    <message>
         <source>X (-1: right)</source>
         <translation>X (-1: jobb)</translation>
     </message>
@@ -2488,12 +3910,28 @@ K — Knowledge (Tudás)</translation>
         <translation>Az xrandr nincs telepítve (x11-xserver-utils csomag): a képernyők megjeleníthetők, de nem módosíthatók.</translation>
     </message>
     <message>
+        <source>XRender is the default renderer: it redraws only what changes. OpenGL and Orbit are optional. While Orbit is enabled, full-screen windows always go through the compositor.</source>
+        <translation>Az XRender az alapértelmezett megjelenítő: csak azt rajzolja újra, ami változik. Az OpenGL és az Orbit opcionális. Bekapcsolt Orbit mellett a teljes képernyős ablakok mindig a kompozitoron keresztül jelennek meg.</translation>
+    </message>
+    <message>
         <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
         <translation>Az xss-lock nincs telepítve: a képernyő tétlenségkor zárol, de felfüggesztés előtt nem.</translation>
     </message>
     <message>
         <source>Yours: </source>
         <translation>Saját: </translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Nagyítás</translation>
+    </message>
+    <message>
+        <source>zram (no swap)</source>
+        <translation>zram (swap nélkül)</translation>
+    </message>
+    <message>
+        <source>≈ %1 days of use at the current wear rate</source>
+        <translation>≈ %1 nap használat a jelenlegi kopási ütem mellett</translation>
     </message>
 </context>
 </TS>

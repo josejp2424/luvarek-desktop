@@ -51,6 +51,7 @@ QPixmap thumbnail(const GlobalTheme &theme, const QSize &size)
         s.title = theme.decoration.value("title_height").toInt(36);
         s.border = theme.decoration.value("border").toInt(2);
         s.buttonsLeft = theme.decoration.value("buttons").toString() == "left";
+        s.decoration = theme.decoration.value("style").toString();
         ThemePreview preview;
         preview.resize(ThemePreview::Width, ThemePreview::Height);
         preview.setState(s);
@@ -94,12 +95,14 @@ GlobalThemesPage::GlobalThemesPage(QWidget *parent) : ExtraPage(parent)
     menu = new QCheckBox(luvarek::ltr("Menu"));
     icons = new QCheckBox(luvarek::ltr("Icons and cursor"));
     notifications = new QCheckBox(luvarek::ltr("Notifications"));
+    wallpaper = new QCheckBox(luvarek::ltr("Apply theme wallpaper"));
+    wallpaper->setChecked(true);
     panel = new QCheckBox(luvarek::ltr("Panel layout"));
     for (auto *c : {colors, windows, menu, icons, notifications})
         c->setChecked(true);
-    panel->setToolTip(luvarek::ltr("Position, height and icon size of the panel, if the theme has them."));
+    panel->setToolTip(luvarek::ltr("Panel style, position, height and icon sizes, if provided by the theme."));
     int at = 0;
-    for (auto *c : {colors, windows, menu, icons, notifications, panel})
+    for (auto *c : {colors, windows, menu, icons, notifications, panel, wallpaper})
         options->addWidget(c, at / 3, at % 3), ++at;
     options->setColumnStretch(3, 1);
     box->addLayout(options);
@@ -117,7 +120,14 @@ GlobalThemesPage::GlobalThemesPage(QWidget *parent) : ExtraPage(parent)
     buttons->addStretch();
     box->addLayout(buttons);
 
-    connect(list, &QListWidget::currentItemChanged, this, [this] { refreshDetails(); });
+    connect(list, &QListWidget::currentItemChanged, this, [this]
+            {
+                refreshDetails();
+                if (!loading)
+                    pending = list->currentItem() != nullptr;
+            });
+    for (auto *c : {colors, windows, menu, icons, notifications, panel, wallpaper})
+        connect(c, &QCheckBox::toggled, this, [this] { if (!loading && list->currentItem()) pending = true; });
     connect(list, &QListWidget::itemDoubleClicked, this, [this] { apply(); });
     connect(applyButton, &QPushButton::clicked, this, &GlobalThemesPage::apply);
     connect(installButton, &QPushButton::clicked, this, &GlobalThemesPage::install);
@@ -135,6 +145,7 @@ QString GlobalThemesPage::selectedId() const
 
 void GlobalThemesPage::load()
 {
+    loading = true;
     const QString keep = selectedId(), current = currentGlobalThemeId();
     list->clear();
     for (const auto &theme : globalThemes())
@@ -154,11 +165,38 @@ void GlobalThemesPage::load()
               ".luvarek-theme "
               "file, or install the luvarek-extra-themes package."));
     refreshDetails();
+    // A selection kept across a reload is only pending if it is not the theme in use.
+    pending = pending && selectedId() != current;
+    loading = false;
 }
 
-bool GlobalThemesPage::save(QString *)
+// 0.1.6-dev22: Config's Apply and OK call this. In dev21 it did nothing ("themes are
+// applied with their own button"), so a theme chosen in the list was only applied by the
+// Apply button of this page.
+bool GlobalThemesPage::save(QString *error)
 {
-    return true; // themes are applied with their own button
+    if (!pending || !findGlobalTheme(selectedId()))
+        return true;
+    QString message;
+    if (!applySelected(&message))
+    {
+        if (error)
+            *error = message;
+        return false;
+    }
+    appliedBySave = true;
+    appliedMessage = message;
+    return true;
+}
+
+bool GlobalThemesPage::takeApplied(QString *message)
+{
+    if (!appliedBySave)
+        return false;
+    appliedBySave = false;
+    if (message)
+        *message = appliedMessage;
+    return true;
 }
 
 void GlobalThemesPage::refreshDetails()
@@ -167,6 +205,7 @@ void GlobalThemesPage::refreshDetails()
     applyButton->setEnabled(theme.has_value());
     exportButton->setEnabled(theme.has_value());
     removeButton->setEnabled(theme && !theme->system);
+    wallpaper->setEnabled(theme && !theme->wallpaper().isEmpty());
     if (!theme)
         return;
     QStringList lines;
@@ -207,31 +246,46 @@ void GlobalThemesPage::refreshDetails()
 
 void GlobalThemesPage::apply()
 {
+    QString message;
+    if (!applySelected(&message))
+    {
+        if (!message.isEmpty())
+            QMessageBox::warning(this, luvarek::ltr("Global themes"), message);
+        return;
+    }
+    if (reloadAll)
+        reloadAll();
+    if (showStatus)
+        showStatus(message);
+}
+
+bool GlobalThemesPage::applySelected(QString *message)
+{
     const auto theme = findGlobalTheme(selectedId());
     if (!theme)
-        return;
+        return false;
     ApplyOptions o;
     o.colors = colors->isChecked();
     o.windows = windows->isChecked();
     o.menu = menu->isChecked() && menu->isEnabled();
     o.icons = icons->isChecked();
     o.notifications = notifications->isChecked();
+    o.wallpaper = wallpaper->isChecked() && wallpaper->isEnabled();
     o.panel = panel->isChecked() && panel->isEnabled();
     QString error;
     if (!applyGlobalTheme(*theme, o, &error))
     {
-        QMessageBox::warning(this, luvarek::ltr("Global themes"), error);
-        return;
+        *message = error;
+        return false;
     }
-    if (reloadAll)
-        reloadAll();
-    if (showStatus)
-        showStatus(
+    pending = false;
+    *message =
             QStandardPaths::findExecutable("xsettingsd").isEmpty()
                 ? luvarek::ltr("%1 applied. Luvarek and Qt programs change now; GTK programs when restarted "
                     "(install xsettingsd to change them at once too).")
                       .arg(theme->displayName())
-                : luvarek::ltr("%1 applied.").arg(theme->displayName()));
+                : luvarek::ltr("%1 applied.").arg(theme->displayName());
+    return true;
 }
 
 void GlobalThemesPage::install()

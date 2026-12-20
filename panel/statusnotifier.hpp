@@ -19,6 +19,7 @@ public:
  ~StatusTray() override;
  void start();
  void setExtent(int size);
+ void setVertical(bool on);
  QStringList registeredItems() const { return items.keys(); }
  bool hostRegistered() const {return watching;}
  int protocolVersion() const {return 0;}
@@ -37,7 +38,7 @@ private:
  QHBoxLayout* row;
  QTimer* timer;
  int extent=24;
- bool watching=false;
+ bool watching=false, vertical=false;
  void addItem(const QString& service,const QString& path);
  void removeItem(const QString& key);
  void refresh();

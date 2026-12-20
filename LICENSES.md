@@ -241,8 +241,26 @@ launcher icon paths are now recovered generically.
 
 ## Official theme supplied by Essora Project
 
-`themes/global-themes/luverak` retains the supplied GPL-3.0-or-later declaration, full licence and upstream credit. Its `based_on` attribution says Adwaita / PapirusDevelopmentTeam / gpl3; that claim has not been independently verified. The associated wallpaper rights are not documented. `resources/icons/Luvarek-Dark-Teal` and `resources/gtk-themes/essora-outline-teal` were supplied separately; no complete upstream licence or attribution file was found in either archive. GTK CSS references the Arc theme resource path. These assets are included for the project owner’s local testing; confirm the upstream sources, permissions, notices and any corresponding-source obligations before distributing this build publicly. Existing third-party licence files are unchanged.
+`themes/global-themes/luvarek` (ID `luverak` until 0.1.6-dev6) retains the supplied GPL-3.0-or-later declaration, full licence and upstream credit. Its `based_on` attribution says Adwaita / PapirusDevelopmentTeam / gpl3; that claim has not been independently verified. The associated wallpaper rights are not documented. `resources/icons/Luvarek-Dark-Teal` and `resources/gtk-themes/essora-outline-teal` were supplied separately; no complete upstream licence or attribution file was found in either archive. GTK CSS references the Arc theme resource path. These assets are included for the project owner’s local testing; confirm the upstream sources, permissions, notices and any corresponding-source obligations before distributing this build publicly. Existing third-party licence files are unchanged.
 
 ### Luvarek Screenshot screen recorder
 
 The Qt6 recorder in `screenshot/recorder.cpp` and `screenshot/recorder.hpp` is inspired by the recording workflow of Essora Lumivio and Essora Screen Recorder, by josejp2424 (GPL-3.0). The new implementation is GPL-3.0-or-later, like the rest of Luvarek. FFmpeg is invoked as an external runtime program and is not bundled.
+
+## Native compositor
+
+`compositor/main.cpp` and the native compositor smoke tests are original additions for LUVAREK, licensed GPL-3.0-or-later. They link to the system X11 libraries (Xlib, Composite, Damage, Fixes, Render); those libraries remain separately licensed. No source from Fusilli, Compiz or Picom is included in the new engine. See `compositor/README.md` for scope and provenance.
+
+`compositor/gl_backend.hpp` and the GL-specific smoke test are original GPL-3.0-or-later additions. GLX/OpenGL are system interfaces; their implementations retain their own licenses. The renderer uses public GLX_EXT_texture_from_pixmap interface documentation, not source code of other compositors.
+
+`compositor/orbit.hpp` and the Orbit-specific smoke tests are original Essora Project GPL-3.0-or-later additions, using standard OpenGL and X11 interfaces. No external compositor effect code was incorporated.
+
+`compositor/orbit_drag.hpp` and `tests/compositor-orbit-drag-smoke.*` are original Essora Project GPL-3.0-or-later additions using public X11 and OpenGL interfaces. No compositor implementation was imported.
+
+`compositor/frost.hpp` and `tests/compositor-frost-*` are original Essora Project additions under GPL-3.0-or-later, using system OpenGL/GLX and X11 interfaces. No third-party compositor code or shaders were imported for Frost.
+
+The original Motion FX parameters and GLSL additions, compatibility policy and new tests in version 0.1.4-38 are GPL-3.0-or-later. They use existing Luvarek infrastructure and public X11/OpenGL/Qt APIs; no external compositor code was incorporated.
+
+## Luvarek Essence cursor themes — *artwork*
+
+Essora Project, GPL-3.0-or-later. The supplied cursor package documentation and license are retained in `resources/cursor-credits/` and installed with artwork. The SVG previews and generated Xcursor files are included; the original generator was not present in the supplied binary package.

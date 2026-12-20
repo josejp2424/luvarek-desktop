@@ -3,6 +3,7 @@
 #include <QDateTime>
 #include <cstdlib>
 #include <memory>
+#include <vector>
 #include <xcb/composite.h>
 #include <xcb/render.h>
 
@@ -168,6 +169,17 @@ QImage Thumbnails::grab(xcb_window_t w, QSize box)
     prepare(w);
     if (!lastUse.contains(w))
         return {};
+    return readWindow(w, box);
+}
+
+QImage Thumbnails::composedSnapshot(xcb_window_t w, QSize box)
+{
+    if (!composite || !w || box.isEmpty()) return {};
+    return readWindow(w, box);
+}
+
+QImage Thumbnails::readWindow(xcb_window_t w, QSize box)
+{
     auto attr = REPLY(xcb_get_window_attributes_reply_t,
                       xcb_get_window_attributes_reply(c, xcb_get_window_attributes(c, w), nullptr));
     auto geo =
@@ -228,7 +240,9 @@ QImage Thumbnails::grab(xcb_window_t w, QSize box)
     }
     else
     {
-        img = readPixmap(pixmap, geo->depth, size);
+        // Guard against a very large allocation when server-side scaling is unavailable.
+        if (int64_t(size.width()) * size.height() <= 16LL * 1024 * 1024)
+            img = readPixmap(pixmap, geo->depth, size);
         if (!img.isNull() && img.size() != want)
             img = img.scaled(want, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
     }

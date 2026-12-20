@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "ned",
+  "name": "Ned",
+  "version": "3.1.0",
+  "author": "Essora Project",
+  "license": "GPL-3.0-or-later",
+  "description": "Square engraved buttons and grip lines, a sturdy classic look.",
+  "translations": {
+    "es": {
+      "description": "Botones cuadrados grabados y líneas de agarre, un aspecto clásico y firme."
+    }
+  },
+  "layout": ":T:NXC",
+  "title": {
+    "align": "left",
+    "weight": "bold",
+    "outline": true,
+    "separator": true,
+    "mirror": false,
+    "background": "title.svg",
+    "slice": [
+      0,
+      140
+    ]
+  },
+  "buttons": {
+    "width": 28,
+    "margin": 2,
+    "close": "close.svg",
+    "maximize": "maximize.svg",
+    "restore": "restore.svg",
+    "minimize": "minimize.svg"
+  }
+}

@@ -21,7 +21,7 @@ int usage()
                  "  list                              installed global themes\n"
                  "  info ID|DIR                       details of a theme\n"
                  "  apply ID [--panel] [--no-colors] [--no-windows] [--no-menu] [--no-icons] "
-                 "[--no-notifications]\n"
+                 "[--no-notifications] [--no-wallpaper]\n"
                  "  install FILE.luvarek-theme|DIR    install for this user\n"
                  "  remove ID                         remove a theme installed by this user\n"
                  "  export ID FILE.luvarek-theme      share a theme\n"
@@ -53,6 +53,7 @@ QImage render(const GlobalTheme &t)
     s.border = t.decoration.value("border").toInt(2);
     s.radius = t.decoration.value("corner_radius").toInt(12);
     s.buttonsLeft = t.decoration.value("buttons").toString() == "left";
+    s.decoration = t.decoration.value("style").toString();
     ThemePreview preview;
     preview.resize(ThemePreview::Width, ThemePreview::Height);
     preview.setState(s);
@@ -157,6 +158,7 @@ int main(int argc, char **argv)
         o.menu = !flag("--no-menu");
         o.icons = !flag("--no-icons");
         o.notifications = !flag("--no-notifications");
+        o.wallpaper = !flag("--no-wallpaper");
         if (args.size() != 1)
             return usage();
         const auto t = resolve(args[0], &error);

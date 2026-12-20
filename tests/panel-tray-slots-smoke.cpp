@@ -14,13 +14,20 @@ xcb_atom_t atom(xcb_connection_t* c,const char* n){auto r=R(xcb_intern_atom_repl
 bool check(xcb_connection_t* c,xcb_void_cookie_t req){auto r=R(xcb_generic_error_t,xcb_request_check(c,req));return !r;}
 xcb_window_t parent(xcb_connection_t* c,xcb_window_t w){auto r=R(xcb_query_tree_reply_t,xcb_query_tree_reply(c,xcb_query_tree(c,w),nullptr));return r?r->parent:0;}
 }
-int main(){
+int main(int argc,char **argv){
     auto* c=xcb_connect(nullptr,nullptr);if(!c||xcb_connection_has_error(c))return 1;
     auto* screen=xcb_setup_roots_iterator(xcb_get_setup(c)).data;
     const auto selection=atom(c,"_NET_SYSTEM_TRAY_S0"),opcode=atom(c,"_NET_SYSTEM_TRAY_OPCODE"),info=atom(c,"_XEMBED_INFO");
     auto owner=R(xcb_get_selection_owner_reply_t,xcb_get_selection_owner_reply(c,xcb_get_selection_owner(c,selection),nullptr));
     if(!owner||!owner->owner)return 2;
     auto host=owner->owner;
+    if(argc==2&&std::strcmp(argv[1],"--owner")==0){
+        auto g=R(xcb_get_geometry_reply_t,xcb_get_geometry_reply(c,xcb_get_geometry(c,host),nullptr));
+        auto a=R(xcb_get_window_attributes_reply_t,xcb_get_window_attributes_reply(c,xcb_get_window_attributes(c,host),nullptr));
+        auto v=R(xcb_get_property_reply_t,xcb_get_property_reply(c,xcb_get_property(c,0,host,atom(c,"_NET_SYSTEM_TRAY_VISUAL"),XCB_ATOM_VISUALID,0,1),nullptr));
+        if(!g||!a||!v||g->depth!=32||v->format!=32||xcb_get_property_value_length(v.get())!=4||*static_cast<uint32_t*>(xcb_get_property_value(v.get()))!=a->visual)return 10;
+        std::cout<<host<<'\n';xcb_disconnect(c);return 0;
+    }
     std::vector<xcb_window_t> clients;
     for(int i=0;i<3;++i){
         auto visual=screen->root_visual;int depth=screen->root_depth;auto cmap=screen->default_colormap;

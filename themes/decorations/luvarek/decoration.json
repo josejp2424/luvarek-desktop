@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "luvarek",
+  "name": "Luvarek",
+  "version": "3.1.0",
+  "author": "Essora Project",
+  "license": "GPL-3.0-or-later",
+  "description": "The official Luvarek title bar: thin chevrons, accent-coloured highlight on hover.",
+  "translations": {
+    "es": {
+      "description": "La barra de título oficial de Luvarek: chevrones finos y realce en el color de acento al pasar el puntero."
+    }
+  },
+  "layout": ":T:NXC",
+  "title": {
+    "align": "center",
+    "weight": "medium",
+    "outline": true,
+    "separator": true
+  },
+  "buttons": {
+    "width": 32,
+    "margin": 2,
+    "close": "close.svg",
+    "maximize": "maximize.svg",
+    "restore": "restore.svg",
+    "minimize": "minimize.svg"
+  }
+}

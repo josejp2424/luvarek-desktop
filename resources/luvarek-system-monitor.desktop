@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Luvarek System Monitor
+Name[es]=Monitor del sistema Luvarek
+Exec=luvarek-system-monitor
+Icon=luvarek-system-monitor
+Terminal=false
+Categories=System;Monitor;Settings;

@@ -71,6 +71,8 @@ GtkPreferences GtkPreferences::read(){
  }
  if(p.theme.startsWith("Luvarek-")&&!installedGtkThemes().contains(p.theme)){p.theme="Luvarek-Outline";p.migrated=true;}
  p.cursor=s.value("Appearance/CursorTheme",old.value("Settings/gtk-cursor-theme-name")).toString();
+ // Use the bundled cursor for a fresh Luvarek profile; preserve existing selections.
+ if(p.cursor.isEmpty()&&!s.contains("Appearance/CursorTheme")&&!s.contains("Appearance/Theme")&&!s.contains("Appearance/DefaultTheme")&&installedCursorThemes().contains("Luvarek-Essence-Forest"))p.cursor="Luvarek-Essence-Forest";
  if(!s.contains("Appearance/CursorTheme")&&p.cursor.isEmpty()){
   const auto x=readFile(conf()+"/xsettingsd/xsettingsd.conf");const auto match=QRegularExpression(QStringLiteral("(?m)^\\s*Gtk/CursorThemeName\\s+\"([^\"\\r\\n]+)\"\\s*$")).match(x);p.cursor=match.captured(1).trimmed();
   if(p.cursor.isEmpty())p.cursor=qEnvironmentVariable("XCURSOR_THEME");if(p.cursor.isEmpty())p.cursor=defaultCursorTheme();

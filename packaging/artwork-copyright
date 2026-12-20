@@ -46,6 +46,15 @@ Comment: dev32: the seven global themes formerly packaged as luvarek-extra-theme
  generator and the attribution notes are in
  /usr/share/doc/luvarek-artwork/global-themes.
 
+Files: usr/share/luvarek/decorations/*
+Copyright: 2026 Essora Project
+           kr0s — Aquarelle Dyno 2.0 (tile mosaic and band of the Aquarelle decorations)
+License: GPL-3
+Comment: 0.1.4-44: the window decorations (decoration.json and SVG images), generated
+ by themes/tools/decorations.py in the luvarek-desktop source. Aquarelle and
+ Aquarelle Left are GPL-3.0-only; Luvarek, Marge, Ned and Dark Teal are
+ GPL-3.0-or-later. Each decoration has its LICENSE and CREDITS.md.
+
 Files: usr/share/themes/Luvarek-Steel-Green/* usr/share/themes/Luvarek-Outline/*
 Copyright: adw-gtk3 authors: Lassekongo83 and contributors, https://github.com/lassekongo83/adw-gtk3
            GNOME Project (libadwaita and Adwaita stylesheets that adw-gtk3 ports)
@@ -83,7 +92,7 @@ License: UNKNOWN
 Comment: Supplied by the project owner for local testing. Verify upstream authors,
  licence and redistribution rights before public release. See LICENSES.md.
 
-Files: usr/share/luvarek/global-themes/luverak/*
+Files: usr/share/luvarek/global-themes/luvarek/*
 Copyright: essora-project (as declared by the supplied theme)
 License: GPL-3+ (as declared; wallpaper and upstream attribution unverified)
 Comment: Original licence and credits retained in the theme directory.

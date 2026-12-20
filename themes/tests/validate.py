@@ -4,6 +4,7 @@
 # Luvarek. If LUVAREK_THEME points to luvarek-theme, the desktop's own checker runs too
 # (ctest does that). 3.0.0: no legacy files; Marge (the default) uses Neon-Marge icons.
 # 3.0.1: and Neon-Marge's own (white) cursors.
+# 3.1.0 (0.1.4-44): the window decorations (decorations/), and each theme names one.
 from pathlib import Path
 import json, os, re, subprocess, sys
 root = Path(__file__).resolve().parents[1]
@@ -12,6 +13,8 @@ from generate import contrast  # same formula as the generator and the desktop
 
 ALLOWED = re.compile(r'(theme\.json|LICENSE|CREDITS(\.md)?|README(\.md)?|preview\.png|wallpaper\.(png|jpg|svg)|source/[A-Za-z0-9._ -]+)')
 GPL3 = {'GPL-3.0-only', 'GPL-3.0-or-later'}
+OFFICIAL = 'luvarek'  # supplied official theme (ID luverak until 0.1.6-dev6)
+assert not (root / 'global-themes' / 'luverak').exists(), 'legacy luverak folder must not be shipped'
 COLOR = re.compile(r'#[0-9a-fA-F]{6}')
 gpl_text = (root / 'LICENSE').read_text(encoding='utf-8')
 ids = set()
@@ -21,7 +24,7 @@ for d in sorted((root / 'global-themes').iterdir()):
     assert t['format'] == 2, where + 'format must be 2'
     assert re.fullmatch('[a-z0-9][a-z0-9-]{0,47}', t['id']) and t['id'] == d.name and t['id'] not in ids, where + 'id'
     ids.add(t['id'])
-    assert t['name'] and t['author'] and (t['version'] == '1.0.0' if d.name == 'luverak' else t['version'] == (root / 'VERSION').read_text().strip()), where + 'name/author/version'
+    assert t['name'] and t['author'] and (t['version'] == '1.0.0' if d.name == OFFICIAL else t['version'] == (root / 'VERSION').read_text().strip()), where + 'name/author/version'
     assert t['license'] in GPL3, where + 'catalog themes are GPL-3'
     assert (d / 'LICENSE').read_text(encoding='utf-8') == gpl_text, where + 'LICENSE must be the GPL-3 text'
     p = d / 'preview.png'
@@ -33,13 +36,12 @@ for d in sorted((root / 'global-themes').iterdir()):
     assert {'Window', 'WindowText', 'Base', 'Text', 'Button', 'ButtonText', 'Highlight', 'HighlightedText'} <= c.keys(), where + 'colors'
     assert all(COLOR.fullmatch(v) for v in c.values()), where + 'colors must be #rrggbb'
     for a, b in (('Window', 'WindowText'), ('Base', 'Text'), ('Highlight', 'HighlightedText'), ('Button', 'ButtonText')):
-        if d.name == 'luverak' and (a,b) == ('Highlight','HighlightedText'):
-            # User's exact official colours; known catalog contrast warning, not a relaxed general rule.
-            assert c[a] == '#1e9ab0' and c[b] == '#ffffff'
-            print(f'NOTICE: official theme selection contrast {contrast(c[a], c[b]):.2f}:1 (preserved as supplied)')
-        else:
-            assert contrast(c[a], c[b]) >= 4.5, where + f'contrast {a}/{b}'
+        assert contrast(c[a], c[b]) >= 4.5, where + f'contrast {a}/{b}'
+    if d.name == OFFICIAL:  # 0.1.6-dev7: links readable and disabled text distinct
+        assert contrast(c['Link'], c['Base']) >= 4.5 and contrast(c['LinkVisited'], c['Base']) >= 4.5, where + 'link contrast'
+        assert c['DisabledText'] != c['Text'] and c['DisabledText'] != c['WindowText'], where + 'disabled text must differ'
     assert t['decoration']['buttons'] in ('left', 'right'), where + 'decoration.buttons'
+    assert (root / 'decorations' / t['decoration'].get('style', '-') / 'decoration.json').is_file(), where + 'decoration.style must be a shipped decoration'
     m = t['menu']['colors']
     assert m['background'] == c['Window'] and m['selected_background'] == c['Highlight'] and m['selected_text'] == c['HighlightedText'], where + 'menu colours'
     for lang, tr in t.get('translations', {}).items():  # 2.0.3, same rules as luvarek-theme --catalog
@@ -48,10 +50,10 @@ for d in sorted((root / 'global-themes').iterdir()):
         assert len(tr.get('name', 'x')) <= 80 and tr.get('name', 'x').strip() and len(tr.get('description', '')) <= 600, where + f'translation {lang} length'
     assert 'es' in t.get('translations', {}), where + 'Spanish description missing'
     if t.get('based_on'):
-        assert t['based_on']['author'] and (t['based_on']['license'] in GPL3 or (d.name == 'luverak' and t['based_on']['license'] == 'gpl3')), where + 'based_on must name a GPL-3 author'
+        assert t['based_on']['author'] and (t['based_on']['license'] in GPL3 or (d.name == OFFICIAL and t['based_on']['license'] == 'gpl3')), where + 'based_on must name a GPL-3 author'
     own = 'Neon-Marge' if d.name == 'marge' else 'Neon-Luvarek'
-    if d.name == 'luverak':
-        assert (t['icons'],t['cursor'],t['gtk_theme']) == ('Luvarek-Dark-Teal','Neon-Marge','essora-outline-teal'), where + 'official artwork'
+    if d.name == OFFICIAL:
+        assert (t['icons'],t['cursor'],t['gtk_theme']) == ('Luvarek-Dark-Teal','Luvarek-Essence-Forest','essora-outline-teal'), where + 'official artwork'
     else:
         assert t['icons'] == own and t['cursor'] == own, where + 'icons/cursor'
     icons = os.environ.get('LUVAREK_ICONS')  # resources/icons of the source tree
@@ -59,14 +61,56 @@ for d in sorted((root / 'global-themes').iterdir()):
         assert (Path(icons) / t['icons'] / 'index.theme').is_file(), where + f"icon theme {t['icons']} not shipped"
         assert (Path(icons) / t['cursor'] / 'cursors' / 'left_ptr').exists(), where + f"cursor theme {t['cursor']} has no cursors"
 assert len(ids) == 8, ids
+
+# Window decorations: data only, GPL-3, generated by tools/decorations.py and up to date.
+import tempfile, filecmp
+DECO_FILES = re.compile(r'(decoration\.json|LICENSE|CREDITS\.md|[a-z0-9-]+\.(svg|png))')
+LAYOUT = re.compile(r'([CXN]{3}):T:|:T:([CXN]{3})')
+VIEWBOX = re.compile(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"')
+decos = sorted(p for p in (root / 'decorations').iterdir() if p.is_dir())
+for d in decos:
+    where = f'decorations/{d.name}: '
+    j = json.loads((d / 'decoration.json').read_text(encoding='utf-8'))
+    assert j['format'] == 1 and j['id'] == d.name and re.fullmatch('[a-z0-9][a-z0-9-]{0,47}', j['id']), where + 'format/id'
+    assert j['name'] and j['author'] and j['version'] == (root / 'VERSION').read_text().strip(), where + 'name/author/version'
+    assert j['license'] in GPL3 and (d / 'LICENSE').read_text(encoding='utf-8') == gpl_text, where + 'GPL-3 and its LICENSE'
+    assert 'es' in j.get('translations', {}), where + 'Spanish description missing'
+    m = LAYOUT.fullmatch(j['layout'])
+    assert m and sorted(m.group(1) or m.group(2)) == ['C', 'N', 'X'], where + 'layout'
+    for f in d.iterdir():
+        assert f.is_file() and not f.is_symlink() and DECO_FILES.fullmatch(f.name), where + f'file not allowed: {f.name}'
+    b = j['buttons']
+    assert 16 <= b.get('width', 32) <= 48 and 0 <= b.get('margin', 0) <= 16, where + 'button width/margin'
+    for name in ('close', 'maximize', 'minimize', 'restore'):
+        svg = (d / b[name]).read_text(encoding='utf-8')
+        w, h = map(float, VIEWBOX.search(svg).groups())
+        assert abs(w / h - 6) < 0.02 or abs(w / h - 3) < 0.02, where + f'{name}: strip of 3 or 6 frames'
+        assert 'id="current-color-scheme"' in svg, where + f'{name}: follows the colour scheme'
+        assert 'linearGradient' not in svg or 'currentColor' not in svg, where + f'{name}: currentColor in a gradient (QtSvg ignores it)'
+    if 'background' in j.get('title', {}):
+        svg = (d / j['title']['background']).read_text(encoding='utf-8')
+        w, _ = map(float, VIEWBOX.search(svg).groups())
+        left, right = j['title']['slice']
+        assert 0 <= left and 0 <= right and left + right < w, where + 'title.slice'
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, str(root / 'tools' / 'decorations.py'), '--output', tmp + '/d'], check=True)
+    cmp = filecmp.dircmp(tmp + '/d', root / 'decorations')
+    stale = cmp.left_only + cmp.right_only + cmp.diff_files
+    for sub in cmp.subdirs.values():
+        stale += [f'{sub.left}/{f}' for f in sub.left_only + sub.right_only + sub.diff_files]
+        stale += [f for f in filecmp.cmpfiles(sub.left, sub.right, sub.common_files, shallow=False)[1]]
+    assert not stale, f'decorations/ is not what tools/decorations.py writes (run it): {stale}'
+print(f'PASS: {len(decos)} window decorations (GPL-3, layout, strips, colour scheme, up to date)')
 tool = os.environ.get('LUVAREK_THEME')
 if tool:
-    env = dict(os.environ, QT_QPA_PLATFORM='offscreen')
+    # A private runtime dir: without XDG_RUNTIME_DIR (chroot, root builds) Qt prints an extra
+    # stderr warning that would break the exact one-line check below.
+    import tempfile
+    runtime = tempfile.mkdtemp(prefix='luvarek-theme-')
+    os.chmod(runtime, 0o700)
+    env = dict(os.environ, QT_QPA_PLATFORM='offscreen', XDG_RUNTIME_DIR=runtime)
     for d in sorted((root / 'global-themes').iterdir()):
         r = subprocess.run([tool, 'validate', str(d), '--catalog'], env=env, capture_output=True, text=True)
-        if d.name == 'luverak':
-            assert r.returncode == 1 and len(r.stderr.strip().splitlines()) == 1 and 'contrast Highlight/HighlightedText is below 4.5:1' in r.stderr, r.stdout + r.stderr
-            r = subprocess.run([tool, 'validate', str(d)], env=env, capture_output=True, text=True)
         assert r.returncode == 0, r.stdout + r.stderr
-    print(f'PASS: luvarek-theme accepts the {len(ids)} themes (official selection contrast warning documented)')
+    print(f'PASS: luvarek-theme accepts the {len(ids)} themes for the catalog')
 print(f'PASS: {len(ids)} global themes (GPL-3, LICENSE, preview, contrast, icons)')

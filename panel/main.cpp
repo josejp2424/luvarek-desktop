@@ -1,10 +1,25 @@
+#include "iconshape.hpp"
+#include "../core/effectsettings.hpp"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "appearance.hpp"
 #include "../core/i18n.hpp"
 #include "catalog.hpp"
 #include "clockpopup.hpp"
+#include "categorydock.hpp"
+#include "dockvisual.hpp"
+#include "magnifier.hpp"
+#include "genesis.hpp"
+#include "dockmodule.hpp"
+#include "dockfactorylayout.hpp"
+#include "dockindicators.hpp"
+#include "xembedvisual.hpp"
+#include <QRegion>
+#include <QPropertyAnimation>
+#include <QEasingCurve>
+#include <cstdlib>
 #include "core.hpp"
 #include "panelsettings.hpp"
+#include "paneltheme.hpp"
 #include "panellaunchers.hpp"
 #include <QDrag>
 #include <QDragEnterEvent>
@@ -32,6 +47,10 @@
 #include <QFileSystemWatcher>
 #include "palettewatcher.hpp"
 #include "clipboardapplet.hpp"
+#include "../systemmonitor/metrics.hpp"
+#include "../systemmonitor/monitormodel.hpp"
+#include <QStorageInfo>
+#include <QCoreApplication>
 #include "mpris.hpp"
 #include "overview.hpp"
 #include "paneledit.hpp"
@@ -61,12 +80,15 @@
 #include <QScreen>
 #include <QSet>
 #include <QSettings>
+#include <utility>
 #include <QSizePolicy>
 #include <QSocketNotifier>
 #include <QStandardPaths>
 #include <QStyle>
+#include <QStyleOption>
 #include <QTimer>
 #include <QToolButton>
+#include <QToolTip>
 #include <QVBoxLayout>
 #include <QWheelEvent>
 #include <QWidget>
@@ -213,12 +235,17 @@ class Tray : public QWidget
     };
     X11 &x;
     xcb_window_t host = 0;
+    Slot hostSlot;
+    xcb_visualid_t argb = XCB_NONE;
+    bool moduleHost = false;
     xcb_atom_t selection = 0;
     QList<xcb_window_t> icons;
     QHash<xcb_window_t, Slot> iconSlots;
     QSet<xcb_window_t> hidden;
     int extent = 24;
-    static constexpr int spacing = 6, padding = 2;
+    int spacing = 6;
+    bool verticalTray = false;
+    static constexpr int padding = 2;
     bool owner = false;
 
     int native(int value) const
@@ -245,10 +272,8 @@ class Tray : public QWidget
                     const auto r = v.data->red_mask, g = v.data->green_mask, b = v.data->blue_mask;
                     if (!(r | g | b))
                         return x.s->black_pixel;
-                    // A 32-bit visual needs an opaque panel-colored slot, not a
-                    // black/transparent pixel that leaves stale icon edges.
-                    return channel(color.red(), r) | channel(color.green(), g) |
-                           channel(color.blue(), b) | (depth == 32 ? ~(r | g | b) : 0u);
+                    if(depth==32)return 0; // transparent ARGB; legacy 24-bit clients keep a theme-colored slot
+                    return channel(color.red(), r) | channel(color.green(), g) | channel(color.blue(), b);
                 }
         return x.s->black_pixel;
     }
@@ -311,11 +336,14 @@ class Tray : public QWidget
         const int count = int(icons.size() - hidden.size());
         const int logicalWidth =
             count > 0 ? 2 * padding + count * extent + (count - 1) * spacing : 1;
-        setFixedSize(logicalWidth, extent + 2 * padding);
+        const QSize logical=verticalTray?QSize(extent+2*padding,logicalWidth):QSize(logicalWidth,extent+2*padding);
+        setFixedSize(logical);
+        // 0.1.6-dev16: without XEmbed icons the host stayed as a 1 px opaque column, the
+        // "separator" left of the tray. Hidden, it takes no room and draws nothing.
+        setVisible(count > 0);
         if (!host)
             return;
-        uint32_t hostSize[] = {uint32_t(native(logicalWidth)),
-                               uint32_t(native(extent + 2 * padding))};
+        uint32_t hostSize[] = {uint32_t(native(logical.width())),uint32_t(native(logical.height()))};
         xcb_configure_window(x.c, host, XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT,
                              hostSize);
         int n = 0;
@@ -325,8 +353,8 @@ class Tray : public QWidget
                 continue;
             const auto slot = iconSlots.value(w);
             const uint32_t size = uint32_t(native(extent));
-            const uint32_t pos[] = {uint32_t(native(padding + n * (extent + spacing))),
-                                    uint32_t(native(padding)), size, size};
+            const int along=padding+n*(extent+spacing);
+            const uint32_t pos[] = {uint32_t(native(verticalTray?padding:along)),uint32_t(native(verticalTray?along:padding)),size,size};
             ++n;
             xcb_configure_window(x.c, slot.window,
                                  XCB_CONFIG_WINDOW_X | XCB_CONFIG_WINDOW_Y |
@@ -456,31 +484,52 @@ class Tray : public QWidget
         }
     }
 
+    void createHost()
+    {
+        const auto container=xcb_window_t(winId());QGuiApplication::sync();
+        hostSlot=createSlot(container,argb?argb:x.s->root_visual,argb?32:x.s->root_depth,1,native(extent+2*padding));
+        if(!hostSlot.window&&argb)hostSlot=createSlot(container,x.s->root_visual,x.s->root_depth,1,native(extent+2*padding));
+        host=hostSlot.window;
+        if(host)xcb_map_window(x.c,host);
+        xcb_flush(x.c);
+    }
+    void releaseHost()
+    {
+        if(owner){auto a=R(xcb_get_selection_owner_reply_t,xcb_get_selection_owner_reply(x.c,xcb_get_selection_owner(x.c,selection),nullptr));
+            if(a&&a->owner==host)xcb_set_selection_owner(x.c,XCB_NONE,selection,XCB_CURRENT_TIME);}
+        owner=false;
+        const auto previous=icons;
+        for(auto w:previous)removeIcon(w,true);
+        destroySlot(hostSlot);hostSlot={};host=0;
+        xcb_flush(x.c);
+    }
   public:
     Tray(X11 &connection, QWidget *parent = nullptr) : QWidget(parent), x(connection)
     {
-        setAttribute(Qt::WA_NativeWindow);
-        setAutoFillBackground(true);
+        setAttribute(Qt::WA_TranslucentBackground);setAttribute(Qt::WA_NativeWindow);
+        setAttribute(Qt::WA_NoSystemBackground);setAutoFillBackground(false);
         setFixedSize(1, extent + 2 * padding);
-        auto container = xcb_window_t(winId());
-        QGuiApplication::sync();
-        // Advertise the normal root visual. Non-default/ARGB legacy clients
-        // still work through their own matching-visual slots.
-        auto h = createSlot(container, x.s->root_visual, x.s->root_depth, 1,
-                            native(extent + 2 * padding));
-        host = h.window;
-        if (!host)
-            return;
-        xcb_map_window(x.c, host);
-        xcb_flush(x.c);
+        argb=luvarek::dock::argbVisual(x.c,x.screen);
+        createHost();hide();
     }
+    bool prepareTransfer(bool module)
+    {
+        if(moduleHost==module)return false;
+        moduleHost=module;releaseHost();return true;
+    }
+    void finishTransfer()
+    {
+        createHost();layoutIcons();
+        if(!start())std::cerr<<"Luvarek: XEmbed tray handover unavailable\n";
+    }
+    void setVertical(bool on){if(verticalTray==on)return;verticalTray=on;if(host)x.set(host,"_NET_SYSTEM_TRAY_ORIENTATION",XCB_ATOM_CARDINAL,{on?1u:0u});layoutIcons();}
+    void setSpacing(int n){spacing=n;layoutIcons();}
     void setExtent(int size)
     {
         extent = size;
         layoutIcons();
-        paintBackground({host, x.s->root_visual, x.s->default_colormap, x.s->root_depth});
-        for (const auto &slot : iconSlots)
-            paintBackground(slot);
+        paintBackground(hostSlot);
+        for (const auto &slot : iconSlots)paintBackground(slot);
         xcb_flush(x.c);
     }
     bool start()
@@ -496,8 +545,8 @@ class Tray : public QWidget
               xcb_get_selection_owner_reply(x.c, xcb_get_selection_owner(x.c, selection), nullptr));
         if (!existing || existing->owner != XCB_NONE)
             return false;
-        x.set(host, "_NET_SYSTEM_TRAY_ORIENTATION", XCB_ATOM_CARDINAL, {0});
-        x.set(host, "_NET_SYSTEM_TRAY_VISUAL", XCB_ATOM_VISUALID, {x.s->root_visual});
+        x.set(host, "_NET_SYSTEM_TRAY_ORIENTATION", XCB_ATOM_CARDINAL, {verticalTray?1u:0u});
+        x.set(host, "_NET_SYSTEM_TRAY_VISUAL", XCB_ATOM_VISUALID, {hostSlot.visual});
         xcb_set_selection_owner(x.c, host, selection, XCB_CURRENT_TIME);
         auto check =
             R(xcb_get_selection_owner_reply_t,
@@ -542,7 +591,8 @@ class Tray : public QWidget
             }
             else if (kind == XCB_SELECTION_CLEAR)
             {
-                if (reinterpret_cast<xcb_selection_clear_event_t *>(ev)->selection == selection)
+                if (reinterpret_cast<xcb_selection_clear_event_t *>(ev)->selection == selection &&
+                    reinterpret_cast<xcb_selection_clear_event_t *>(ev)->owner == host)
                 {
                     owner = false;
                     const auto previous = icons;
@@ -568,26 +618,7 @@ class Tray : public QWidget
             }
         }
     }
-    ~Tray() override
-    {
-        for (auto w : icons)
-        {
-            const auto slot = iconSlots.value(w);
-            detach(w, slot);
-            destroySlot(slot);
-        }
-        if (owner)
-        {
-            auto a = R(xcb_get_selection_owner_reply_t,
-                       xcb_get_selection_owner_reply(x.c, xcb_get_selection_owner(x.c, selection),
-                                                     nullptr));
-            if (a && a->owner == host)
-                xcb_set_selection_owner(x.c, XCB_NONE, selection, XCB_CURRENT_TIME);
-        }
-        if (host)
-            xcb_destroy_window(x.c, host);
-        xcb_flush(x.c);
-    }
+    ~Tray() override { releaseHost(); }
 };
 QString blendName(QColor a, QColor b, int percent)
 {
@@ -833,6 +864,11 @@ class WindowModel
             if (it == windows.end())
                 return;
             auto &w = it.value();
+            if (e->atom == x.atom("_NET_WM_WINDOW_TYPE") || e->atom == x.atom("_LUVAREK_DESKLET") || e->atom == x.atom("_LUVAREK_DOCK_MODULE")) {
+                readClientList(true);
+                schedule();
+                return;
+            }
             if (e->atom == x.atom("_NET_WM_NAME") || e->atom == XCB_ATOM_WM_NAME)
                 readTitle(w);
             else if (e->atom == x.atom("_NET_WM_STATE"))
@@ -851,6 +887,15 @@ class WindowModel
             else
                 return;
             schedule();
+        }
+        else if (kind == XCB_DESTROY_NOTIFY)
+        {
+            auto *e = reinterpret_cast<xcb_destroy_notify_event_t *>(ev);
+            if (windows.remove(e->window)) {
+                order.removeAll(e->window);
+                if (active == e->window) active = XCB_WINDOW_NONE;
+                schedule();
+            }
         }
         else if (kind == XCB_CONFIGURE_NOTIFY)
         {
@@ -913,6 +958,10 @@ class WindowModel
             }
             if (!known || refreshAll)
             {
+                // A stale root list may still contain a destroyed XID.
+                auto attrs = R(xcb_get_window_attributes_reply_t,
+                               xcb_get_window_attributes_reply(x.c, xcb_get_window_attributes(x.c,id), nullptr));
+                if (!attrs) { windows.remove(id); continue; }
                 WinInfo w = known ? windows.value(id) : WinInfo{};
                 w.id = id;
                 if (!readType(w))
@@ -946,6 +995,9 @@ class WindowModel
     }
     bool readType(WinInfo &w)
     {
+        // 0.1.6-dev16: never list the panel's own dock modules or desktop widgets.
+        if (!x.prop(w.id, "_LUVAREK_DOCK_MODULE").empty() || !x.prop(w.id, "_LUVAREK_DESKLET").empty())
+            return false;
         const auto types = x.prop(w.id, "_NET_WM_WINDOW_TYPE");
         for (auto t : types)
             if (t == x.atom("_NET_WM_WINDOW_TYPE_DOCK") ||
@@ -993,6 +1045,67 @@ class WindowModel
 // ---------------------------------------------------------------------------
 // Buttons
 // ---------------------------------------------------------------------------
+// 0.1.4-19: Qt only shows tooltips over the active window (or with WA_AlwaysShowToolTips),
+// and the panel never becomes active (Qt::WindowDoesNotAcceptFocus), so setToolTip()
+// alone never appears. This button shows its own tooltip after a short rest and keeps it
+// updated while the pointer stays on it. Used by the system monitor tray applet.
+class HoverTipButton final : public QToolButton
+{
+  public:
+    explicit HoverTipButton(QWidget *parent = nullptr) : QToolButton(parent)
+    {
+        rest.setSingleShot(true);
+        rest.setInterval(500);
+        connect(&rest, &QTimer::timeout, this, [this] { showTip(); });
+    }
+    // Refreshes an open tooltip with the current text (called when the text changes).
+    void refreshTip()
+    {
+        if (shown && underMouse())
+            showTip();
+    }
+
+  protected:
+    void enterEvent(QEnterEvent *e) override
+    {
+        QToolButton::enterEvent(e);
+        rest.start();
+    }
+    void leaveEvent(QEvent *e) override
+    {
+        QToolButton::leaveEvent(e);
+        rest.stop();
+        if (shown)
+            QToolTip::hideText();
+        shown = false;
+    }
+    void mousePressEvent(QMouseEvent *e) override
+    {
+        rest.stop();
+        if (shown)
+            QToolTip::hideText();
+        shown = false;
+        QToolButton::mousePressEvent(e);
+    }
+    bool event(QEvent *e) override
+    {
+        if (e->type() == QEvent::ToolTip) // ours replaces Qt's, never both
+            return true;
+        return QToolButton::event(e);
+    }
+
+  private:
+    QTimer rest;
+    bool shown = false;
+    void showTip()
+    {
+        if (toolTip().isEmpty() || !underMouse())
+            return;
+        QToolTip::showText(QCursor::pos(), toolTip(), this, rect());
+        shown = true;
+    }
+};
+
 // Task group or launcher: draws a window-count badge and a running indicator.
 class TaskButton final : public QToolButton
 {
@@ -1066,25 +1179,38 @@ class TaskButton final : public QToolButton
     }
     void paintEvent(QPaintEvent *e) override
     {
+        // 0.1.6-dev3: while magnified, the magnifier layer draws the icon and marks.
+        if (luvarek::dockvisual::Magnifier::magnified(this))
+            return;
         QToolButton::paintEvent(e);
         if (windowCount < 2 && !running)
             return;
         QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
-        const auto accent = palette().color(QPalette::Highlight);
         const int icon = iconSize().width();
         const int left = toolButtonStyle() == Qt::ToolButtonIconOnly ? (width() - icon) / 2 : 6;
         const int top = (height() - icon) / 2;
+        paintMarks(p, QRectF(left, top, icon, icon), height() - 4.0);
+    }
+
+  public:
+    // Window-count badge on the icon corner and running dot under it.
+    void paintMarks(QPainter &p, const QRectF &icon, double dotY) const
+    {
+        if (windowCount < 2 && !running)
+            return;
+        p.save();
+        p.setRenderHint(QPainter::Antialiasing);
+        const auto accent = palette().color(QPalette::Highlight);
         if (windowCount >= 2)
         {
             QFont f = font();
-            f.setPixelSize(std::max(8, icon / 3));
+            f.setPixelSize(std::max(8, int(icon.width()) / 3));
             f.setBold(true);
             p.setFont(f);
             const QString label = windowCount > 9 ? "9+" : QString::number(windowCount);
             const int h = f.pixelSize() + 4,
                       w = std::max(h, QFontMetrics(f).horizontalAdvance(label) + 6);
-            const QRectF badge(left + icon - w + 3, top - 2, w, h);
+            const QRectF badge(icon.right() - w + 3, icon.top() - 2, w, h);
             p.setPen(Qt::NoPen);
             p.setBrush(accent);
             p.drawRoundedRect(badge, h / 2.0, h / 2.0);
@@ -1095,9 +1221,9 @@ class TaskButton final : public QToolButton
         {
             p.setPen(Qt::NoPen);
             p.setBrush(accent);
-            const double r = 2.5;
-            p.drawEllipse(QPointF(left + icon / 2.0, height() - 4.0), r, r);
+            p.drawEllipse(QPointF(icon.center().x(), dotY), 2.5, 2.5);
         }
+        p.restore();
     }
 };
 // Time with the date below when the panel is tall enough, as in Plasma.
@@ -1128,7 +1254,7 @@ class ClockButton final : public QPushButton
     {
         QPushButton::paintEvent(e);
         QPainter p(this);
-        p.setPen(palette().color(QPalette::WindowText));
+        p.setPen(property("essoraPanel").toBool() ? luvarek::paneltheme::foreground() : palette().color(QPalette::WindowText));
         if (!twoLines())
         {
             p.drawText(rect(), Qt::AlignCenter, oneLine());
@@ -1178,6 +1304,14 @@ class WorkspaceArea final : public QWidget
     }
 };
 
+// 0.1.6-dev14: logout button icon. The one chosen in Config (Dock/LogoutIcon) when the file
+// exists, otherwise Luvarek's own luvarek-logout.svg (installed next to the binaries).
+static QIcon logoutIcon(const luvarek::DockSettings &dock)
+{
+    if (!dock.logoutIcon.isEmpty() && QFileInfo::exists(dock.logoutIcon)) return QIcon(dock.logoutIcon);
+    return QIcon(QCoreApplication::applicationDirPath() + "/../share/icons/hicolor/scalable/apps/luvarek-logout.svg");
+}
+
 class PanelManager;
 // ---------------------------------------------------------------------------
 // One panel per screen. Only the primary one hosts the system trays.
@@ -1189,6 +1323,7 @@ class Panel : public QWidget
     Panel(PanelManager &manager, QScreen *screen, bool primary, int index);
     ~Panel() override;
     void applyConfig();
+    bool playGenesis(bool preview=false);
     void refresh();
         void startTrays();
     void openClipboard() // dev29: Super+V
@@ -1202,12 +1337,17 @@ class Panel : public QWidget
             clipboard->forget();
     }
         void restyle(); // dev27-fix2: the theme changed while running
+    // 0.1.6-dev16: X events of the module windows being edited.
+    bool handleX(xcb_generic_event_t *ev);
     void mediaChanged(); // dev30: a player started, stopped or changed track
     void closePreview()
     {
         hoverTimer.stop();
         if (preview)
             preview->hide();
+        previewRefresh.stop();
+        previewButton.clear();
+        previewSource = {};
     }
     Tray *tray = nullptr;
     QScreen *screenRef;
@@ -1215,6 +1355,7 @@ class Panel : public QWidget
     const int index;
 
   protected:
+    void paintEvent(QPaintEvent *) override;
     void contextMenuEvent(QContextMenuEvent *e) override;
     void dragEnterEvent(QDragEnterEvent *e) override;
     void dragMoveEvent(QDragMoveEvent *e) override;
@@ -1224,9 +1365,70 @@ class Panel : public QWidget
     PanelManager &mgr;
     X11 &x;
     QHBoxLayout *bar, *tasks, *launcherLayout;
+    QPointer<luvarek::Genesis> genesis;
+    bool freeDock() const;
+    // 0.1.6-dev16: Modular Dock and free layout. Each module has its own ARGB dock window
+    // (system, categories, open applications, tray), created once and never reparented.
+    bool separateModules() const;
+    QString disposition() const { return freeDock() ? QStringLiteral("free") : QStringLiteral("modular"); }
+    luvarek::dock::ModuleWindow *moduleWin[4] = {nullptr, nullptr, nullptr, nullptr};
+    int moduleThick[4] = {0, 0, 0, 0};      // thickness of each module (0: the panel height)
+    luvarek::dock::Edge moduleEdge[4]{};
+    bool moduleLocked[4] = {false, false, false, false};
+    QRect freeRect[4];                       // free layout, relative to the screen
+    QSize freeScreen[4];
+    bool tasksEmpty = true, started = false;
+    QWidget *moduleContent(int i) const;
+    int moduleIndex(const luvarek::dock::ModuleWindow *m) const;
+    int extentOf(int module) const;
+    luvarek::dock::Edge modularEdge() const;
+    bool moduleVertical(int i) const;
+    void moduleDirections();
+    int taskIcon() const;
+    void ensureModuleWindows();
+    void loadModuleStates();
+    void layoutModules();
+    void syncEditing();
+    QRect constrainModule(luvarek::dock::ModuleWindow *m, QRect r, Qt::Edges edges);
+    void moduleChanged(luvarek::dock::ModuleWindow *m, bool final);
+    void moduleMenu(luvarek::dock::ModuleWindow *m, const QPoint &global);
+    void rescaleModule(int module);
+    void sizeMenuButton();
+    void sizeTray();
+    void setDockLocked(bool locked);
+    QWidget *dockLeft=nullptr,*dockCenter=nullptr,*dockRight=nullptr,*dockTasks=nullptr;
+    QHBoxLayout *dockLeftRow=nullptr,*dockCenterRow=nullptr,*dockRightRow=nullptr,*dockTasksRow=nullptr;
+    QToolButton *dockMetrics=nullptr;
+    QTimer dockMetricsTimer;
+    monitor::Cpu dockPrevious;
+    void refreshDockMetrics();
+    luvarek::CategoryDock *categoryDock = nullptr;
+    std::unique_ptr<QWidget> extraDock;
+    luvarek::CategoryDock *extraCategories = nullptr;
+    void configureDock();
+    void positionExtraDock();
+    // 0.1.6-dev3: macOS-style magnification of the icon row (launchers, icon-only
+    // tasks and, in dock mode, the categories); works in panel and dock modes.
+    luvarek::dockvisual::Magnifier *magnifier = nullptr;
+    bool compositorSeen = false;
+    bool magnifyWanted() const;
+    void updateMagnifier();
+    void applyMagnifyRoom();
+    void reserveWindow(QWidget *window, bool atTop);
     QToolButton *menuButton;
+    QWidget *taskHolder = nullptr, *workspaceStrip = nullptr, *workspaceBalance = nullptr;
+    QHBoxLayout *workspaceLayout = nullptr;
+    QList<QToolButton *> workspaceButtons;
+    QString appliedPanelStyle;
+    bool dockGlass=false;
+    QTimer dockCompositorWatch;
+    void refreshWorkspaceStrip(int count, int current, bool empty);
     luvarek::BatteryApplet *battery = nullptr;
         luvarek::VolumeApplet *volume = nullptr;
+    HoverTipButton *systemMonitor = nullptr;
+    QTimer *monitorTimer = nullptr;
+    monitor::Cpu monitorPrevious;
+    luvarek::monitor::TraySummary monitorSummary;
     luvarek::ClipboardApplet *clipboard = nullptr; // dev29
     ClockButton *clock;
     luvarek::ClockPopup *clockPopup = nullptr;
@@ -1248,6 +1450,20 @@ class Panel : public QWidget
     int shownDesktop = -1;
     QTimer clockTimer;
     void flat(QAbstractButton *b, const char *role);
+    // 0.1.4-18: tooltip and status icon of Essora Storage Monitor (CPU, RAM and CPU
+    // temperature with colours, free space of every mounted drive, disk health from the
+    // last root reading of the system monitor). The panel never asks for privileges.
+    void updateSystemMonitor()
+    {
+        auto now = monitor::cpu();
+        auto v = monitor::percent(monitorPrevious, now);
+        monitorPrevious = now;
+        monitorSummary.refresh(v);
+        systemMonitor->setIcon(QIcon(QCoreApplication::applicationDirPath() + "/../share/luvarek/storage-status/essora-storage-" +
+                                     monitorSummary.iconState() + ".svg"));
+        systemMonitor->setToolTip(monitorSummary.tooltip());
+        systemMonitor->refreshTip(); // 0.1.4-19: live values while the tooltip is open
+    }
     void taskPresentation(QToolButton *b);
     void position();
     void reserve();
@@ -1270,7 +1486,7 @@ class Panel : public QWidget
         QList<xcb_window_t> windowsFor(const QString &group, int desktop, bool anyDesktop);
     // dev30: the window preview of a task button.
     luvarek::TaskPreview *preview = nullptr;
-    TaskButton *previewButton = nullptr;
+    QPointer<TaskButton> previewButton;
     std::function<QList<xcb_window_t>()> previewSource;
     QTimer hoverTimer, previewRefresh;
     int previewRounds = 0;
@@ -1348,55 +1564,77 @@ class PanelManager
                          [this](QScreen *) { syncScreens(); });
         QDir().mkpath(luvarek::configDir());
         configWatch.addPath(luvarek::configDir());
-        auto reload = [this]
-        {
-            QTimer::singleShot(100,
-                               [this]
-                               {
-                                   const auto path = luvarek::configDir() + "/panel.conf";
-                                   if (QFileInfo::exists(path) &&
-                                       !configWatch.files().contains(path))
-                                       configWatch.addPath(path);
-                                   const auto desktop = luvarek::configDir() + "/desktop.conf";
-                                   if (QFileInfo::exists(desktop) && !configWatch.files().contains(desktop))
-                                       configWatch.addPath(desktop);
-                                   luvarek::applyUserAppearance();
-                                   const bool iconsChanged = lastIconTheme != QIcon::themeName();
-                                   if (iconsChanged) {
-                                       lastIconTheme = QIcon::themeName();
-                                       for (auto it = model.windows.begin(); it != model.windows.end(); ++it)
-                                           it->iconDirty = true;
-                                   }
-                                   const auto next = luvarek::PanelSettings::read();
-                                   if (next == cfg) {
-                                       if (iconsChanged) {
-                                           for (auto &p : panels) p->restyle();
-                                           refreshAll();
-                                       }
-                                       return;
-                                   }
-                                   const bool screensChanged = next.allScreens != cfg.allScreens;
-                                                                      const bool keysChanged = next.mediaKeys != cfg.mediaKeys;
-                                   cfg = next;
-                                   applyCorner();
-                                   if (keysChanged)
-                                       cfg.mediaKeys ? grabMediaKeys() : ungrabMediaKeys();
-                                   if (screensChanged)
-                                       syncScreens();
-                                   for (auto &p : panels)
-                                       p->applyConfig();
-                                   refreshAll();
-                               });
-        };
+        // Atomic QSettings writes can replace the watched inode. Re-arm both paths
+        // on every reload; coalesce directory/file events and explicit IPC requests.
+        configReload.setSingleShot(true);
+        configReload.setInterval(100);
+        QObject::connect(&configReload, &QTimer::timeout, qApp, [this] { reloadConfig(); });
+        auto reload = [this] { scheduleConfigReload(); };
         QObject::connect(&configWatch, &QFileSystemWatcher::directoryChanged, reload);
         QObject::connect(&configWatch, &QFileSystemWatcher::fileChanged, reload);
+        watchConfigFiles();
+    }
+    void scheduleConfigReload(bool force = false)
+    {
+        forceConfigReload = forceConfigReload || force;
+        if (reloadingConfig) { configReloadQueued = true; return; }
+        // Keep a bounded debounce even if another process writes frequently.
+        if (!configReload.isActive() && !reloadingConfig)
+            configReload.start();
+    }
+    void watchConfigFiles()
+    {
         for (const auto &file : {QStringLiteral("/panel.conf"), QStringLiteral("/desktop.conf")})
-            if (QFileInfo::exists(luvarek::configDir() + file))
-                configWatch.addPath(luvarek::configDir() + file);
+        {
+            const auto path = luvarek::configDir() + file;
+            if (QFileInfo::exists(path) && !configWatch.files().contains(path))
+                configWatch.addPath(path);
+        }
+    }
+    void reloadConfig()
+    {
+        if (reloadingConfig) { scheduleConfigReload(); return; }
+        reloadingConfig = true;
+        const bool force = std::exchange(forceConfigReload, false);
+        watchConfigFiles();
+        luvarek::applyUserAppearance();
+        const bool iconsChanged = lastIconTheme != QIcon::themeName();
+        if (iconsChanged)
+        {
+            lastIconTheme = QIcon::themeName();
+            for (auto it = model.windows.begin(); it != model.windows.end(); ++it)
+                it->iconDirty = true;
+        }
+        const auto next = luvarek::PanelSettings::read();
+        if (next != cfg || force)
+        {
+            const bool screensChanged = next.allScreens != cfg.allScreens;
+            const bool keysChanged = next.mediaKeys != cfg.mediaKeys;
+            cfg = next;
+            applyCorner();
+            if (keysChanged)
+                cfg.mediaKeys ? grabMediaKeys() : ungrabMediaKeys();
+            if (screensChanged)
+                syncScreens();
+            for (auto &p : panels)
+                p->applyConfig();
+            refreshAll();
+        }
+        else if (iconsChanged)
+        {
+            for (auto &p : panels) p->restyle();
+            refreshAll();
+        }
+        reloadingConfig = false;
+        // Catch writes arriving while Qt synchronizes the windows, without nesting
+        // a second applyConfig() in the first one.
+        if (std::exchange(configReloadQueued, false) || forceConfigReload)
+            scheduleConfigReload();
     }
         ~PanelManager()
     {
         notifier->setEnabled(false);
+        genesisStartup.stop();
         panels.clear();
         thumbs.reset(); // undoes its redirections while the connection is still open
         delete notifier;
@@ -1413,6 +1651,12 @@ class PanelManager
     {
         for (auto &p : panels)
             p->closePreview();
+        if (!overview->isOpen())
+        {
+            QSettings effects(luvarek::configDir() + "/desktop.conf", QSettings::IniFormat);
+            overview->panoramaEnabled = bool(luvarek::effects::normalize(luvarek::effects::read(effects))&luvarek::effects::Panorama);
+            overview->panoramaDuration = effects.value("Compositor/PanoramaDuration", 220).toInt();
+        }
         overview->toggle();
         if (trace && overview->isOpen())
         {
@@ -1476,6 +1720,13 @@ class PanelManager
         };
         overview->picture = [this](xcb_window_t id, QSize size)
         {
+            if (overview->panoramaEnabled)
+            {
+                const auto it = model.windows.constFind(id);
+                if (it == model.windows.cend() || it->hidden ||
+                    (!it->sticky && it->desktop != model.current))
+                    return thumbs->cached(id);
+            }
             QImage img = thumbs->grab(id, size);
             return img.isNull() ? thumbs->cached(id) : img;
         };
@@ -1607,6 +1858,28 @@ class PanelManager
         if (cfg.mediaKeys)
             grabMediaKeys();
         startKeyboard();
+        const QString socket = qEnvironmentVariable("LUVAREK_PANEL_SOCKET");
+        const QString marker = socket + ".genesis";
+        if (!socket.isEmpty() && !QFile::exists(marker) && cfg.dock.genesis && cfg.dock.animate && cfg.dock.mode != "panel") {
+            genesisWait.start();
+            QObject::connect(&genesisStartup, &QTimer::timeout, [this, marker] {
+                if (QFile::exists(marker) || !cfg.dock.genesis || !cfg.dock.animate || cfg.dock.mode == "panel" || genesisWait.elapsed() > 12000) {
+                    genesisStartup.stop(); return;
+                }
+                // Do not consume the session marker until a real animation starts.
+                // The compositor and its theme-aware dock surfaces may not be ready at 850 ms.
+                if (playGenesis(false)) {
+                    QFile once(marker); once.open(QIODevice::WriteOnly | QIODevice::NewOnly);
+                    genesisStartup.stop();
+                } else genesisStartup.setInterval(250);
+            });
+            genesisStartup.start(850);
+        }
+    }
+    bool playGenesis(bool preview) {
+        bool played = false;
+        for (auto &p : panels) if (p->playGenesis(preview)) played = true;
+        return played;
     }
     // dev26: the keyboard layout indicator follows XKB (group changes and setxkbmap).
     void startKeyboard()
@@ -1719,6 +1992,12 @@ class PanelManager
     {
         while (auto *ev = xcb_poll_for_event(x.c))
         {
+            // 0.1.6-dev16: input of the dock modules being moved or resized.
+            if (std::any_of(panels.begin(), panels.end(), [ev](const auto &p) { return p->handleX(ev); }))
+            {
+                std::free(ev);
+                continue;
+            }
             const uint8_t type = ev->response_type & ~0x80;
             if (type == XCB_KEY_PRESS)
             {
@@ -1865,7 +2144,9 @@ class PanelManager
 
   private:
     QSocketNotifier *notifier = nullptr;
-    QTimer drain, safety;
+    QTimer drain, safety, configReload, genesisStartup;
+    QElapsedTimer genesisWait;
+    bool reloadingConfig = false, forceConfigReload = false, configReloadQueued = false;
     QFileSystemWatcher configWatch;
     QString lastIconTheme;
     std::vector<std::unique_ptr<Panel>> panels;
@@ -1926,8 +2207,21 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
 {
         setAttribute(Qt::WA_X11NetWmWindowTypeDock);
     setAttribute(Qt::WA_ShowWithoutActivating);
-    setAutoFillBackground(true);
+    setAttribute(Qt::WA_TranslucentBackground);
+    setAutoFillBackground(false);
     setAcceptDrops(true);
+    magnifier = new luvarek::dockvisual::Magnifier(this);
+    magnifier->decorate = [](QToolButton *b, QPainter &p, const QRectF &icon, const QRectF &slot)
+    {
+        if (auto *task = dynamic_cast<TaskButton *>(b))
+            task->paintMarks(p, icon, slot.bottom() - 4.0);
+    };
+    dockCompositorWatch.setInterval(1200);
+    // The compositor can start, stop or crash at any time: glass and magnification follow it.
+    connect(&dockCompositorWatch,&QTimer::timeout,this,[this]{
+        const bool present=luvarek::dockvisual::composited();
+        if(present!=compositorSeen){applyConfig();refresh();}
+    });
     hoverTimer.setSingleShot(true); // dev30: the rest before a task preview opens
     QObject::connect(&hoverTimer, &QTimer::timeout, this, [this] { openPreview(); });
     setWindowTitle(primary ? "Luvarek Panel" : "Luvarek Panel " + QString::number(index + 1));
@@ -1939,14 +2233,15 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
     bar->setContentsMargins(6, 2, 6, 2);
     bar->setSizeConstraint(QLayout::SetNoConstraint);
     bar->setSpacing(5);
-    setStyleSheet(panelStyle(palette()));
+    setObjectName("luvarekPanel");
+    setAttribute(Qt::WA_StyledBackground, false);
     menuButton = new QToolButton;
     flat(menuButton, "menu");
     menuButton->setText("LUVAREK");
     menuButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     menuButton->setToolTip(m::tr("menu"));
     bar->addWidget(menuButton);
-    QObject::connect(menuButton, &QToolButton::clicked, this, [this] { openMenu(); });
+    QObject::connect(menuButton, &QToolButton::clicked, this, [this] { if(mgr.cfg.dock.mode=="dock" && !mgr.cfg.dock.menu) QProcess::startDetached(luvarek::sibling("luvarek-logout"), {}); else openMenu(); });
     launcherBox = new QWidget;
     launcherLayout = new QHBoxLayout(launcherBox);
     launcherLayout->setContentsMargins(0, 0, 0, 0);
@@ -1954,13 +2249,30 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
     bar->addWidget(launcherBox);
     taskBox = new QWidget;
     taskBox->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
-    tasks = new QHBoxLayout(taskBox);
+    auto *taskRow = new QHBoxLayout(taskBox);
+    taskRow->setContentsMargins(0, 0, 0, 0);
+    taskRow->setSpacing(3);
+    taskHolder = new QWidget(taskBox);
+    taskHolder->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    tasks = new QHBoxLayout(taskHolder);
     tasks->setContentsMargins(0, 0, 0, 0);
     tasks->setSpacing(0);
+    taskRow->addWidget(taskHolder, 1);
+    workspaceStrip = new QWidget(taskBox);
+    workspaceLayout = new QHBoxLayout(workspaceStrip);
+    workspaceLayout->setContentsMargins(0, 0, 0, 0);
+    workspaceLayout->setSpacing(4);
+    taskRow->addWidget(workspaceStrip);
+    workspaceBalance = new QWidget(taskBox);
+    workspaceBalance->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    taskRow->addWidget(workspaceBalance, 1);
+    workspaceStrip->hide();
+    workspaceBalance->hide();
     bar->addWidget(taskBox, 1);
     if (primary)
     {
         trayBox = new QWidget;
+        trayBox->setAttribute(Qt::WA_TranslucentBackground);
         auto *trayLayout = new QHBoxLayout(trayBox);
         trayLayout->setContentsMargins(0, 0, 0, 0);
         trayLayout->setSpacing(6);
@@ -1983,6 +2295,17 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
         clipboard = new luvarek::ClipboardApplet(trayBox);
         clipboard->panelOnTop = onTop;
         trayLayout->insertWidget(trayLayout->indexOf(keyboard), clipboard, 0, Qt::AlignVCenter);
+        systemMonitor = new HoverTipButton(trayBox);
+        systemMonitor->setIcon(QIcon(QCoreApplication::applicationDirPath()+"/../share/luvarek/storage-status/essora-storage-unknown.svg"));
+        systemMonitor->setText(QString());
+        systemMonitor->setToolButtonStyle(Qt::ToolButtonIconOnly);
+        systemMonitor->setToolTip(luvarek::ltr("Luvarek System Monitor"));
+        systemMonitor->hide();
+        trayLayout->addWidget(systemMonitor, 0, Qt::AlignVCenter);
+        monitorTimer = new QTimer(systemMonitor);
+        monitorTimer->setInterval(2000);
+        connect(monitorTimer, &QTimer::timeout, systemMonitor, [this]{ updateSystemMonitor(); });
+        connect(systemMonitor,&QToolButton::clicked,systemMonitor,[]{QProcess::startDetached(luvarek::sibling("luvarek-system-monitor"),{});});
         bar->addWidget(trayBox);
     }
     clock = new ClockButton;
@@ -2011,17 +2334,29 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
                          clock->refresh();
                          scheduleClock();
                      });
+    auto module=[this](const char *name,QHBoxLayout *&row){auto *w=new QWidget(this);w->setObjectName(name);row=new QHBoxLayout(w);row->setContentsMargins(7,2,7,2);row->setSpacing(5);w->hide();return w;};
+    dockLeft=module("dockLeft",dockLeftRow);dockCenter=module("dockCenter",dockCenterRow);dockRight=module("dockRight",dockRightRow);dockTasks=module("dockTasks",dockTasksRow);
+    dockMetrics=new QToolButton(dockLeft);flat(dockMetrics,"metrics");dockMetrics->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    connect(dockMetrics,&QToolButton::clicked,this,[]{QProcess::startDetached(luvarek::sibling("luvarek-system-monitor"),{});});
+    dockMetricsTimer.setInterval(2000);connect(&dockMetricsTimer,&QTimer::timeout,this,[this]{refreshDockMetrics();});
     applyConfig();
     auto w = xcb_window_t(winId());
     QGuiApplication::sync();
     x.set(w, "_NET_WM_WINDOW_TYPE", XCB_ATOM_ATOM, {x.atom("_NET_WM_WINDOW_TYPE_DOCK")});
     x.set(w, "_NET_WM_DESKTOP", XCB_ATOM_CARDINAL, {0xffffffffu});
     reserve();
-    show();
+    started = true;
+    // 0.1.6-dev16: in the Modular Dock and the free layout the modules are the dock.
+    if (separateModules())
+        layoutModules();
+    else
+        show();
     QTimer::singleShot(0, this, [this] { reserve(); });
     QObject::connect(screen, &QScreen::geometryChanged, this,
                      [this]
                      {
+                         delete genesis.data();
+                         if(mgr.cfg.dock.mode!="panel")configureDock();
                          position();
                          QTimer::singleShot(0, this, [this] { reserve(); });
                      });
@@ -2030,6 +2365,7 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
 }
 Panel::~Panel()
 {
+    delete genesis.data();
     delete preview;
     delete statusTray;
     delete tray;
@@ -2052,39 +2388,601 @@ void Panel::flat(QAbstractButton *b, const char *role)
     b->setProperty("panelControl", true);
     b->setProperty("panelRole", QString::fromLatin1(role));
     b->setFocusPolicy(Qt::NoFocus);
-    b->setFixedHeight(height - 4);
+    b->setFixedHeight(height - (mgr.cfg.dock.mode=="dock" ? 6 : mgr.cfg.style == "essora" ? 8 : 4));
+    const bool framedTray = mgr.cfg.dock.mode!="dock" && mgr.cfg.style == "essora" &&
+                            b->property("panelRole").toString() == QStringLiteral("tray");
     if (auto *tool = qobject_cast<QToolButton *>(b))
-        tool->setAutoRaise(true);
+        tool->setAutoRaise(!framedTray);
     if (auto *push = qobject_cast<QPushButton *>(b))
         push->setFlat(true);
+    // Dynamic stylesheet selectors must be refreshed after assigning tray roles.
+    if (b->property("panelRole").toString() == QStringLiteral("tray")) {
+        b->style()->unpolish(b);
+        b->style()->polish(b);
+        b->update();
+    }
 }
 void Panel::taskPresentation(QToolButton *b)
 {
     const auto &cfg = mgr.cfg;
     flat(b, "task");
-    b->setIconSize(QSize(cfg.icons, cfg.icons));
-    const bool only = cfg.taskMode == "icon";
+    const int icon = taskIcon(); // 0.1.6-dev16: follows the module thickness
+    b->setIconSize(QSize(icon, icon));
+    const bool only = cfg.dock.mode=="dock" || cfg.taskMode == "icon";
     b->setToolButtonStyle(only ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
     b->setMinimumWidth(0);
-    b->setMaximumWidth(only ? cfg.icons + 16 : 210);
+    b->setMaximumWidth(only ? icon + 16 : 210);
     if (only)
-        b->setFixedWidth(cfg.icons + 16);
+        b->setFixedWidth(icon + 16);
+    if(moduleVertical(2))b->setFixedHeight(icon+12);
     b->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+}
+void Panel::configureDock()
+{
+    const auto &cfg=mgr.cfg;
+    const int extent=std::max(24,extentOf(1)-8);
+    if(cfg.dock.mode=="dock"){
+        if(!categoryDock){
+            categoryDock=new luvarek::CategoryDock(this);
+            categoryDock->shareMagnifier(separateModules()?nullptr:magnifier); // one row with the launchers and tasks
+            categoryDock->buttonsChanged=[this]{updateMagnifier();};
+        }
+        // 0.1.6-dev16: in its own window the category strip magnifies itself.
+        categoryDock->shareMagnifier(separateModules()?nullptr:magnifier);
+        auto options=cfg.dock;if(separateModules()&&!options.appearance[1].magnify)options.zoom=100;if(separateModules()&&!options.locked){options.animate=false;options.typeToSearch=false;}
+        const auto e=freeDock()?moduleEdge[1]:modularEdge();
+        const int side=moduleVertical(1)?(e==luvarek::dock::Edge::Left?-1:1):0;
+        const int cross=separateModules()?std::max(24,extentOf(1)-4):0;
+        const int cell=freeDock()&&cross>=2*std::max(24,height-8)+8?std::max(24,height-8):extent;
+        const auto area=screenRef->geometry();
+        categoryDock->configure(options,cell,std::max(80,(side?area.height():area.width())*cfg.width/100/3),(separateModules()&&e!=luvarek::dock::Edge::None)?e==luvarek::dock::Edge::Top:top,side,cross);
+    }else if(categoryDock){
+        auto *old=std::exchange(categoryDock,nullptr);
+        magnifier->reset();
+        bar->removeWidget(old);
+        old->hide();
+        delete old;
+    }
+    if(cfg.dock.mode!="both" || !primary){extraCategories=nullptr;extraDock.reset();return;}
+    if(!extraDock){
+        extraDock=std::make_unique<QWidget>(nullptr,Qt::Window|Qt::FramelessWindowHint|Qt::WindowDoesNotAcceptFocus);
+        extraDock->setAttribute(Qt::WA_X11NetWmWindowTypeDock);extraDock->setAttribute(Qt::WA_ShowWithoutActivating);
+        extraDock->setScreen(screenRef);extraDock->setWindowTitle("Luvarek Dock");extraDock->setObjectName("luvarekCategoryDock");
+        extraDock->setAttribute(Qt::WA_TranslucentBackground);
+        extraDock->setAttribute(Qt::WA_StyledBackground);extraDock->setAutoFillBackground(false);
+        extraDock->setContextMenuPolicy(Qt::CustomContextMenu);
+        connect(extraDock.get(),&QWidget::customContextMenuRequested,this,[this](const QPoint &p){QMenu menu;menu.addAction(luvarek::ltr("Configure panel"),[]{QProcess::startDetached(luvarek::sibling("luvarek-config"),{"--page","panel"});});menu.exec(extraDock->mapToGlobal(p));});
+        auto *layout=new QHBoxLayout(extraDock.get());layout->setContentsMargins(8,5,8,5);
+        auto *logout=new QToolButton(extraDock.get());logout->setObjectName("extraDockLogout");logout->setAutoRaise(true);logout->setIcon(logoutIcon(cfg.dock)); /* 0.1.6-dev14: the same icon as the dock's logout button */ logout->setToolTip(luvarek::ltr("Log out"));connect(logout,&QToolButton::clicked,this,[]{QProcess::startDetached(luvarek::sibling("luvarek-logout"),{});});layout->addWidget(logout);
+        extraCategories=new luvarek::CategoryDock(extraDock.get());layout->addWidget(extraCategories);
+        extraCategories->extentChanged=[this]{QTimer::singleShot(0,this,[this]{if(extraDock){positionExtraDock();reserve();}});};
+    }
+    if(auto *logout=extraDock->findChild<QToolButton *>("extraDockLogout")) logout->setVisible(!cfg.dock.menu);
+    extraDock->setStyleSheet(luvarek::dockvisual::glassStyle("luvarekCategoryDock",QApplication::palette(),dockGlass));
+    extraCategories->configure(cfg.dock,extent,std::max(80,screenRef->geometry().width()-48),!top);
+    // 0.1.6-dev14: the logout button as large as the category icons next to it (it was 16 px).
+    if(auto *logout=extraDock->findChild<QToolButton *>("extraDockLogout")){const int base=std::max(12,extent-8);logout->setIconSize(QSize(base,base));logout->setFixedSize(extent+4,extent);logout->setIcon(logoutIcon(cfg.dock));}
+    {   // the zoomed ends stay on the dock glass
+        const int room=extraCategories->magnifies()?luvarek::dockvisual::Magnifier::edgeRoom(std::max(12,std::max(16,extent)-8),cfg.dock.zoom):0;
+        extraCategories->setEdgeRoom(room,room);
+    }
+    positionExtraDock();
+    auto w=xcb_window_t(extraDock->winId());
+    QGuiApplication::sync();x.set(w,"_NET_WM_WINDOW_TYPE",XCB_ATOM_ATOM,{x.atom("_NET_WM_WINDOW_TYPE_DOCK")});x.set(w,"_NET_WM_DESKTOP",XCB_ATOM_CARDINAL,{0xffffffffu});extraDock->show();
+}
+void Panel::positionExtraDock()
+{
+    if(!extraDock||!extraCategories)return;
+    const auto r=screenRef->geometry();
+    extraDock->setFixedSize(extraCategories->width()+16+(mgr.cfg.dock.menu?0:40),extraCategories->height()+10);
+    extraDock->move(r.center().x()-extraDock->width()/2,top?r.bottom()-extraDock->height()-7:r.top()+8);
+    if(dockGlass)extraDock->clearMask();else {QPainterPath path;path.addRoundedRect(QRectF(extraDock->rect()),14,14);extraDock->setMask(QRegion(path.toFillPolygon().toPolygon()));}
+}
+bool Panel::freeDock() const
+{
+    return mgr.cfg.dock.mode=="dock" && mgr.cfg.dock.presentation=="free";
+}
+// ---------------------------------------------------------------------------------------
+// 0.1.6-dev16: Modular Dock and free layout, one ARGB dock window per module.
+// ---------------------------------------------------------------------------------------
+namespace {
+constexpr const char *kModuleIds[4] = {"system", "categories", "tasks", "tray"};
+constexpr int kMinThickness = 28, kMaxThickness = 160;
+} // namespace
+bool Panel::separateModules() const
+{
+    return mgr.cfg.dock.mode == "dock" && mgr.cfg.dock.presentation != "complete";
+}
+QWidget *Panel::moduleContent(int i) const
+{
+    switch (i)
+    {
+    case 0: return dockLeft;
+    case 1: return dockCenter;
+    case 2: return dockTasks;
+    default: return dockRight;
+    }
+}
+int Panel::moduleIndex(const luvarek::dock::ModuleWindow *m) const
+{
+    for (int i = 0; i < 4; ++i)
+        if (moduleWin[i] == m)
+            return i;
+    return -1;
+}
+luvarek::dock::Edge Panel::modularEdge() const
+{
+    using luvarek::dock::Edge;
+    const auto e=mgr.cfg.dock.modularEdge;
+    if(e=="left")return Edge::Left;if(e=="right")return Edge::Right;
+    if(e=="top")return Edge::Top;if(e=="bottom")return Edge::Bottom;
+    return top?Edge::Top:Edge::Bottom;
+}
+bool Panel::moduleVertical(int i) const
+{
+    return separateModules() && luvarek::dock::vertical(freeDock()?moduleEdge[i]:modularEdge());
+}
+void Panel::moduleDirections()
+{
+    auto direction=[](bool v){return v?QBoxLayout::TopToBottom:QBoxLayout::LeftToRight;};
+    for(int i=0;i<4;++i){auto *l=qobject_cast<QBoxLayout*>(moduleContent(i)->layout());const bool v=moduleVertical(i);l->setDirection(direction(v));l->setContentsMargins(v?2:7,v?7:2,v?2:7,v?7:2);}
+    workspaceLayout->setDirection(direction(moduleVertical(0)));
+    const bool vt=moduleVertical(2);
+    auto *taskRow=qobject_cast<QBoxLayout*>(taskBox->layout());
+    if(taskRow->direction()!=direction(vt)){taskBox->setMinimumSize(0,0);taskBox->setMaximumSize(QWIDGETSIZE_MAX,QWIDGETSIZE_MAX);}
+    taskRow->setDirection(direction(vt));tasks->setDirection(direction(vt));
+    for(auto *l:desktopLayouts)l->setDirection(direction(vt));
+    if(trayBox){const bool v=moduleVertical(3);qobject_cast<QBoxLayout*>(trayBox->layout())->setDirection(direction(v));
+        auto *tr=qobject_cast<QBoxLayout*>(trayBox->layout());
+        statusTray->setVertical(v);for(int j=0;j<tr->count();++j)tr->itemAt(j)->setAlignment(v?Qt::AlignHCenter:Qt::AlignVCenter);
+        tray->setVertical(v);}
+}
+int Panel::extentOf(int module) const
+{
+    return separateModules() && module >= 0 && module < 4 && moduleThick[module] > 0 ? moduleThick[module] : height;
+}
+int Panel::taskIcon() const
+{
+    const auto &cfg = mgr.cfg;
+    if (!separateModules())
+        return cfg.icons;
+    return std::clamp(int(std::lround(cfg.icons * double(extentOf(2)) / std::max(1, height))), 12, 128);
+}
+void Panel::ensureModuleWindows()
+{
+    for (int i = 0; i < 4; ++i)
+    {
+        if (moduleWin[i])
+            continue;
+        auto *m = new luvarek::dock::ModuleWindow(QString::fromLatin1(kModuleIds[i]), this, x.c,
+                                                  [this](const char *n) { return x.atom(n); });
+        m->setScreen(screenRef);
+        m->constrain = [this](luvarek::dock::ModuleWindow *w, const QRect &r, Qt::Edges e) { return constrainModule(w, r, e); };
+        m->changed = [this](luvarek::dock::ModuleWindow *w, bool final) { moduleChanged(w, final); };
+        m->menuRequested = [this](luvarek::dock::ModuleWindow *w, const QPoint &at) { moduleMenu(w, at); };
+        moduleWin[i] = m;
+    }
+}
+void Panel::loadModuleStates()
+{
+    for (int i = 0; i < 4; ++i)
+    {
+        moduleThick[i] = 50;
+        moduleEdge[i] = luvarek::dock::Edge::None;
+        moduleLocked[i] = false;
+        freeRect[i] = QRect();
+        freeScreen[i] = QSize();
+    }
+    if (!separateModules())
+        return;
+    for (int i = 0; i < 4; ++i)
+    {
+        const auto st = luvarek::dock::loadState(disposition(), screenRef->name(), QString::fromLatin1(kModuleIds[i]));
+        moduleLocked[i] = st.locked;
+        if (!st.valid) {
+            if(freeDock()) moduleEdge[i]=top?luvarek::dock::Edge::Top:luvarek::dock::Edge::Bottom;
+            continue;
+        }
+        if(freeDock())moduleEdge[i]=st.edgeSaved?st.edge:luvarek::dock::anchoredEdge(st.rect,QRect(QPoint(),st.screen));
+        moduleThick[i] = std::clamp(freeDock()&&moduleVertical(i)?st.rect.width():st.rect.height(), kMinThickness, kMaxThickness);
+        if (freeDock())
+        {
+            freeRect[i] = st.rect;
+            freeScreen[i] = st.screen;
+        }
+    }
+}
+// Places the module windows: Modular, in the canonical order (system, categories, open
+// applications, tray) centred on the panel's edge; free, where the user left them, or in
+// that same row the first time. Only what changed is written to the X server.
+void Panel::layoutModules()
+{
+    if (!separateModules() || !moduleWin[0])
+        return;
+    using namespace luvarek::dock;
+    const auto &cfg = mgr.cfg;
+    const auto &d = cfg.dock;
+    const bool free = freeDock();
+    const QRect area = screenRef->geometry();
+    const int inset = 8;
+    const bool want[4] = {d.left != "hidden", true, cfg.tasks, d.tray != "hidden" && (trayBox || cfg.clock)};
+    const bool hideEmpty = cfg.tasks && tasksEmpty && d.tasksWhenEmpty == "hide";
+    // Reserve the position even when the task module is empty. Both layouts remain stable.
+    auto inRow = [&](int i) { return want[i]; };
+    // Make newly populated contents visible before measuring their layout hints.
+    if (want[2] && !hideEmpty) moduleWin[2]->setPlaceholder(false);
+    // Fonts and icon sizes changed by a resize reach the layouts first.
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
+    QSize natural[4];
+    for (int i = 0; i < 4; ++i)
+    {
+        auto *c = moduleContent(i);
+        if (c->layout())
+            c->layout()->activate();
+        const auto hint=c->sizeHint().expandedTo(c->minimumSizeHint());
+        natural[i] = moduleVertical(i)?QSize(std::max(extentOf(i),hint.width()),std::max(24,hint.height())):
+            QSize(std::max(24,hint.width()),std::max(extentOf(i),hint.height()));
+    }
+    const Edge dockEdge=free?(top?Edge::Top:Edge::Bottom):modularEdge();
+    const bool column=vertical(dockEdge);
+    std::array<int,4> minimum{};
+    for(int i=0;i<4;++i) minimum[i]=want[i] && (i!=2 || !hideEmpty)?(column?natural[i].height():natural[i].width()):0;
+    const auto positions=factorySlots(column?area.height():area.width(),minimum);
+    QRect row[4];
+    for(int i=0;i<4;++i){
+        const auto slot=positions[i];
+        row[i]=column?QRect(dockEdge==Edge::Left?area.left()+inset:area.right()-inset-natural[i].width()+1,area.top()+slot.start,natural[i].width(),std::max(1,slot.length)):
+            QRect(area.left()+slot.start,dockEdge==Edge::Top?area.top()+inset:area.bottom()-inset-natural[i].height()+1,std::max(1,slot.length),natural[i].height());
+    }
+    for (int i = 0; i < 4; ++i)
+    {
+        auto *m = moduleWin[i];
+        if (!inRow(i))
+        {
+            if (m->isVisible())m->hide();
+            m->updateStrut();
+            continue;
+        }
+        if (m->dragging())
+            continue; // never fight the pointer
+        QRect r = row[i];
+        if (free && freeRect[i].isValid())
+        {
+            r = relocate(freeRect[i], freeScreen[i], area, inset,moduleEdge[i]);
+            const Edge edge=moduleEdge[i];
+            const int bottom=r.bottom(),right=r.right();
+            if(moduleVertical(i)) {r.setWidth(natural[i].width());r.setHeight(natural[i].height());}
+            else {r.setWidth(std::max(r.width(),natural[i].width()));r.setHeight(natural[i].height());}
+            if(edge==Edge::Bottom)r.moveBottom(bottom);
+            if(edge==Edge::Right)r.moveRight(right);
+            r.moveLeft(std::clamp(r.left(), area.left(), std::max(area.left(), area.right() - r.width() + 1)));
+            r.moveTop(std::clamp(r.top(), area.top(), std::max(area.top(), area.bottom() - r.height() + 1)));
+        }
+        const bool placeholder=i == 2 && hideEmpty;
+        m->setPlaceholder(placeholder);
+        const bool moved = m->geometry() != r || !m->isVisible();
+        if (m->geometry() != r)
+            m->setGeometry(r);
+        const Edge e = free ? moduleEdge[i] : dockEdge;
+        m->setRole(free && e == Edge::None, e);
+        // Do not leave a composited snapshot of an empty task window on screen.
+        // Its geometry is retained and it can still be edited when unlocked.
+        if (placeholder && d.locked) {
+            m->setEditing(false,{},false,false);
+            if(m->isVisible())m->hide();
+        } else if (!m->isVisible())m->show();
+        m->updateStrut();
+        if (moved && mgr.trace)
+            mgr.traceLine(QString("LUVAREK_DOCK_MODULE panel=%1 id=%2 x=%3 y=%4 w=%5 h=%6 role=%7 placeholder=%8")
+                              .arg(index).arg(m->id()).arg(r.x()).arg(r.y()).arg(r.width()).arg(r.height())
+                              .arg(m->isWidgetRole() ? "widget" : e == Edge::Top ? "dock-top" : e==Edge::Left?"dock-left":e==Edge::Right?"dock-right":"dock-bottom")
+                              .arg(m->placeholder() ? 1 : 0));
+    }
+    for(int i=0;i<4;++i) {
+        Qt::Edges seams;
+        auto *m=moduleWin[i];
+        if(!free && m->isVisible() && !m->placeholder()) for(int j=0;j<4;++j) {
+            auto *other=moduleWin[j];
+            if(j==i || !other->isVisible() || other->placeholder())continue;
+            const auto a=m->geometry(), b=other->geometry();
+            if(!column && a.top()<=b.bottom() && b.top()<=a.bottom()) {
+                if(b.left()>=a.right() && b.left()-a.right()<=3)seams|=Qt::RightEdge;
+                if(a.left()>=b.right() && a.left()-b.right()<=3)seams|=Qt::LeftEdge;
+            } else if(column && a.left()<=b.right() && b.left()<=a.right()) {
+                if(b.top()>=a.bottom() && b.top()-a.bottom()<=3)seams|=Qt::BottomEdge;
+                if(a.top()>=b.bottom() && a.top()-b.bottom()<=3)seams|=Qt::TopEdge;
+            }
+        }
+        m->setSeamEdges(seams);
+    }
+    syncEditing();
+    if(mgr.trace && categoryDock && !categoryDock->buttons().isEmpty()) {
+        const auto *b=categoryDock->buttons().last();
+        const auto pt=b->mapToGlobal(b->rect().center());
+        mgr.traceLine(QString("LUVAREK_DOCK_CATEGORY_LAST panel=%1 x=%2 y=%3").arg(index).arg(pt.x()).arg(pt.y()));
+    }
+}
+void Panel::syncEditing()
+{
+    const bool on = separateModules() && !mgr.cfg.dock.locked;
+    const Qt::Edges all = Qt::LeftEdge | Qt::RightEdge | Qt::TopEdge | Qt::BottomEdge;
+    for (int i = 0; i < 4; ++i)
+        if (auto *m = moduleWin[i])
+            // Modular: aligned automatically, only the thickness changes (inner side).
+            m->setEditing(on && m->isVisible(), freeDock()?all:modularEdge()==luvarek::dock::Edge::Left?Qt::RightEdge:modularEdge()==luvarek::dock::Edge::Right?Qt::LeftEdge:modularEdge()==luvarek::dock::Edge::Top?Qt::BottomEdge:Qt::TopEdge,freeDock(),moduleLocked[i]);
+}
+QRect Panel::constrainModule(luvarek::dock::ModuleWindow *m, QRect r, Qt::Edges edges)
+{
+    const QRect area = screenRef->geometry();
+    const int i = moduleIndex(m);
+    if (!edges)
+    {
+        QList<QRect> others;
+        for (auto *o : moduleWin)
+            if (o && o != m && o->isVisible())
+                others << o->geometry();
+        const auto s = luvarek::dock::snapMove(r, area, others);
+        m->setSnapped(s.snappedX || s.snappedY);
+        return s.rect;
+    }
+    const QRect g = m->geometry();
+    if(moduleVertical(i)){
+        const int w=std::clamp(r.width(),kMinThickness,kMaxThickness);
+        if(edges&Qt::LeftEdge)r.setLeft(r.right()-w+1);else if(edges&Qt::RightEdge)r.setRight(r.left()+w-1);else {r.setLeft(g.left());r.setWidth(g.width());}
+        const int minimum=std::max(24,moduleContent(i)->minimumSizeHint().height());
+        if(r.height()<minimum){if(edges&Qt::TopEdge)r.setTop(r.bottom()-minimum+1);else r.setBottom(r.top()+minimum-1);}
+        if(freeDock()){auto s=luvarek::dock::snapResize(r,edges,area);m->setSnapped(s.snappedX||s.snappedY);r=s.rect;}
+        return r.intersected(area);
+    }
+    const int h = std::clamp(r.height(), kMinThickness, kMaxThickness);
+    if (edges & Qt::TopEdge)
+        r.setTop(r.bottom() - h + 1);
+    else if (edges & Qt::BottomEdge)
+        r.setBottom(r.top() + h - 1);
+    else
+    {
+        r.setTop(g.top());
+        r.setHeight(g.height());
+    }
+    // Never narrower than the contents at the new size.
+    const int minimum = std::max(24, int(std::lround(moduleContent(std::max(0, i))->minimumSizeHint().width() *
+                                                     double(r.height()) / std::max(1, g.height()))));
+    if (r.width() < minimum)
+    {
+        if (edges & Qt::LeftEdge)
+            r.setLeft(r.right() - minimum + 1);
+        else
+            r.setRight(r.left() + minimum - 1);
+    }
+    if (freeDock())
+    {
+        const auto s = luvarek::dock::snapResize(r, edges, area);
+        m->setSnapped(s.snappedX || s.snappedY);
+        r = s.rect;
+    }
+    return r.intersected(area);
+}
+void Panel::moduleChanged(luvarek::dock::ModuleWindow *m, bool final)
+{
+    const int i = moduleIndex(m);
+    if (i < 0)
+        return;
+    const QRect area = screenRef->geometry();
+    QRect g = m->geometry();
+    const bool oldVertical=moduleVertical(i);
+    const auto oldEdge=moduleEdge[i];
+    const int thick=std::clamp(oldVertical?g.width():g.height(),kMinThickness,kMaxThickness);
+    if(final&&freeDock()){
+        using namespace luvarek::dock;
+        const Edge e=anchoredEdge(g,area);moduleEdge[i]=e;
+        if(oldVertical!=moduleVertical(i)){
+            const int right=g.right(),bottom=g.bottom();g.setSize(g.size().transposed());
+            if(e==Edge::Right)g.moveRight(right);if(e==Edge::Bottom)g.moveBottom(bottom);
+            g.moveLeft(std::clamp(g.left(),area.left(),std::max(area.left(),area.right()-g.width()+1)));
+            g.moveTop(std::clamp(g.top(),area.top(),std::max(area.top(),area.bottom()-g.height()+1)));
+        }
+        freeRect[i]=g.translated(-area.topLeft());freeScreen[i]=area.size();
+        if(oldVertical!=moduleVertical(i)){moduleDirections();moduleThick[i]=thick;rescaleModule(i);}
+        else if(i==1&&oldEdge!=e)configureDock();
+    }
+    if (thick != extentOf(i))
+    {
+        moduleThick[i] = thick;
+        rescaleModule(i);
+    }
+    if (!final)
+        return;
+    if (freeDock())
+    {
+        freeRect[i] = g.translated(-area.topLeft());
+        freeScreen[i] = area.size();
+    }
+    if (freeDock()) for (int k=0;k<4;++k) {
+        if (!freeRect[k].isValid() && moduleWin[k] && (moduleWin[k]->isVisible() || moduleWin[k]->placeholder())) {
+            freeRect[k]=moduleWin[k]->geometry().translated(-area.topLeft());
+            freeScreen[k]=area.size();
+        }
+    }
+    // The free layout is saved whole the first time, so the modules never edited keep
+    // their place too.
+    for (int k = 0; k < 4; ++k)
+    {
+        if (k != i && (!freeDock() || !freeRect[k].isValid()))
+            continue;
+        luvarek::dock::State st;
+        st.rect = freeDock() ? freeRect[k] : QRect(0, 0, moduleVertical(i)?g.height():g.width(), thick);
+        st.screen = freeDock() ? freeScreen[k] : area.size();
+        st.locked = moduleLocked[k];st.edgeSaved=freeDock();st.edge=moduleEdge[k];
+        st.valid = true;
+        luvarek::dock::saveState(disposition(), screenRef->name(), QString::fromLatin1(kModuleIds[k]), st);
+    }
+    layoutModules();
+    updateMagnifier();
+    if (mgr.trace)
+        mgr.traceLine(QString("LUVAREK_DOCK_SAVED panel=%1 id=%2 x=%3 y=%4 w=%5 h=%6")
+                          .arg(index).arg(m->id()).arg(g.x()).arg(g.y()).arg(g.width()).arg(g.height()));
+}
+void Panel::rescaleModule(int module)
+{
+    switch (module)
+    {
+    case 0:
+        sizeMenuButton();
+        refreshWorkspaceStrip(int(mgr.model.count), int(mgr.model.current), groupButtons.isEmpty());
+        if (dockMetrics->isVisibleTo(dockLeft))
+            refreshDockMetrics();
+        break;
+    case 1:
+        configureDock();
+        break;
+    case 2:
+        for (auto *b : groupButtons)
+            taskPresentation(b);
+        refresh();
+        break;
+    default:
+        sizeTray();
+        break;
+    }
+    if (auto *l = moduleContent(module)->layout())
+        l->activate();
+    updateMagnifier();
+}
+void Panel::sizeMenuButton()
+{
+    const auto &cfg = mgr.cfg;
+    int size = cfg.menuSize;
+    if (cfg.dock.mode == "dock")
+    {
+        const int t = extentOf(0);
+        size = std::clamp(int(std::lround(cfg.menuSize * double(t) / std::max(1, height))), 12, std::max(12, t - 8));
+    }
+    menuButton->setIconSize(QSize(size, size));
+}
+// Tray icons, applets and clock; in the Modular Dock and the free layout they follow the
+// thickness of the tray module.
+void Panel::sizeTray()
+{
+    const auto &cfg = mgr.cfg;
+    const double scale = separateModules() ? double(extentOf(3)) / std::max(1, height) : 1.0;
+    const int base = std::min(cfg.icons, std::max(1, height - 14));
+    const int applet = separateModules() ? std::clamp(int(std::lround(base * scale)), 12, 128) : base;
+    if (trayBox)
+    {
+        tray->setExtent(applet);
+        statusTray->setExtent(applet);
+        systemMonitor->setIconSize(QSize(applet, applet));
+        systemMonitor->setFixedSize(applet + 4, applet + 4);
+        for (QToolButton *b : {static_cast<QToolButton *>(keyboard), static_cast<QToolButton *>(volume),
+                               static_cast<QToolButton *>(battery), static_cast<QToolButton *>(clipboard)})
+        {
+            const bool shown = b->isVisibleTo(trayBox);
+            b->setIconSize(QSize(applet, applet));
+            b->setFixedSize(applet + 4, applet + 4);
+            b->setVisible(shown);
+        }
+    }
+    if (separateModules() && std::abs(scale - 1.0) > 0.01)
+    {
+        QFont f = QApplication::font();
+        if (f.pointSizeF() > 0)
+            f.setPointSizeF(std::clamp(f.pointSizeF() * scale, 6.0, 40.0));
+        else
+            f.setPixelSize(std::clamp(int(std::lround(f.pixelSize() * scale)), 8, 54));
+        clock->setFont(f);
+    }
+    else
+        clock->setFont(QFont());
+    clock->refresh(); // its width comes from the font
+}
+void Panel::setDockLocked(bool locked)
+{
+    QSettings s(m::config() + "/panel.conf", QSettings::IniFormat);
+    s.setValue("Dock/Locked", locked);
+    s.sync();
+    mgr.scheduleConfigReload(true);
+}
+void Panel::moduleMenu(luvarek::dock::ModuleWindow *w, const QPoint &global)
+{
+    const int i = moduleIndex(w);
+    if (i < 0)
+        return;
+    const bool locked = mgr.cfg.dock.locked;
+    QMenu menu;
+    menu.addAction(locked ? luvarek::ltr("Unlock dock") : luvarek::ltr("Lock dock"), this, [this, locked] { setDockLocked(!locked); });
+    if (!locked && freeDock())
+    {
+        auto *one = menu.addAction(luvarek::ltr("Lock this module"));
+        one->setCheckable(true);
+        one->setChecked(moduleLocked[i]);
+        connect(one, &QAction::toggled, this, [this, i](bool on)
+                {
+                    moduleLocked[i] = on;
+                    const QRect area = screenRef->geometry();
+                    luvarek::dock::State st;
+                    st.rect = freeRect[i].isValid() ? freeRect[i] : moduleWin[i]->geometry().translated(-area.topLeft());
+                    st.screen = freeRect[i].isValid() ? freeScreen[i] : area.size();
+                    st.locked = on;st.edgeSaved=true;st.edge=moduleEdge[i];
+                    st.valid = true;
+                    luvarek::dock::saveState(disposition(), screenRef->name(), QString::fromLatin1(kModuleIds[i]), st);
+                    if (!freeRect[i].isValid())
+                    {
+                        freeRect[i] = st.rect;
+                        freeScreen[i] = st.screen;
+                    }
+                    syncEditing();
+                });
+    }
+    menu.addAction(luvarek::ltr("Restore default layout"), this, [this]
+                   {
+                       luvarek::dock::clearLayout(disposition(), screenRef->name());
+                       loadModuleStates();
+                       moduleDirections();
+                       for (int k = 0; k < 4; ++k)
+                           rescaleModule(k);
+                       layoutModules();
+                   });
+    menu.addSeparator();
+    menu.addAction(luvarek::ltr("Configure panel"),
+                   [] { QProcess::startDetached(luvarek::sibling("luvarek-config"), {"--page", "panel"}); });
+    menu.exec(global);
+}
+bool Panel::handleX(xcb_generic_event_t *ev)
+{
+    for (auto *m : moduleWin)
+        if (m && m->handleX(ev))
+            return true;
+    return false;
 }
 void Panel::position()
 {
     const auto &cfg = mgr.cfg;
     auto r = screenRef->geometry();
-    int w = r.width() * cfg.width / 100;
+    const bool dock = cfg.dock.mode == "dock";
+    const int inset = dock ? 8 : 0;
+    int w = std::max(1, std::min(r.width()-2*inset, r.width() * cfg.width / 100));
     int offset = cfg.alignment == "left"    ? 0
                  : cfg.alignment == "right" ? r.width() - w
                                             : (r.width() - w) / 2;
     setFixedSize(w, height);
-    move(r.x() + offset, top ? r.y() : r.bottom() - height + 1);
+    move(r.x() + std::clamp(offset,inset,std::max(inset,r.width()-w-inset)), top ? r.y()+inset : r.bottom() - height + 1-inset);
+    clearMask();
+    if(separateModules()){if(isVisible())hide();layoutModules();}
+    else if(started&&isHidden())show();
+    positionExtraDock();
 }
 void Panel::reserve()
 {
-    auto w = xcb_window_t(winId());
+    if(separateModules()){
+        // The modules reserve their own edge (only when they change); the hidden panel nothing.
+        const auto id=xcb_window_t(winId());x.set(id,"_NET_WM_STRUT_PARTIAL",XCB_ATOM_CARDINAL,std::vector<uint32_t>(12,0));x.set(id,"_NET_WM_STRUT",XCB_ATOM_CARDINAL,std::vector<uint32_t>(4,0));
+        for(auto *m:moduleWin)if(m)m->updateStrut();
+    }else reserveWindow(this,top);
+    if(extraDock) reserveWindow(extraDock.get(),!top);
+}
+void Panel::reserveWindow(QWidget *window,bool atTop)
+{
+    auto w = xcb_window_t(window->winId());
     auto g =
         R(xcb_get_geometry_reply_t, xcb_get_geometry_reply(x.c, xcb_get_geometry(x.c, w), nullptr));
     auto pos = R(xcb_translate_coordinates_reply_t,
@@ -2097,7 +2995,7 @@ void Panel::reserve()
     std::vector<uint32_t> strut(12, 0);
     int left = std::clamp(int(pos->dst_x), 0, int(root->width) - 1),
         right = std::clamp(int(pos->dst_x) + g->width - 1, 0, int(root->width) - 1);
-    if (top)
+    if (atTop)
     {
         strut[2] = std::clamp(int(pos->dst_y) + g->height, 0, int(root->height));
         strut[8] = left;
@@ -2128,21 +3026,153 @@ void Panel::scheduleClock()
     const auto now = QTime::currentTime();
     clockTimer.start(std::max(200, (60 - now.second()) * 1000 - now.msec() + 30));
 }
+bool Panel::magnifyWanted() const
+{
+    const auto &d = mgr.cfg.dock;
+    // 0.1.6-dev16: every module magnifies; never while the dock is being edited.
+    return d.animate && d.zoom > 100 && compositorSeen && !(separateModules() && !d.locked);
+}
+bool Panel::playGenesis(bool preview)
+{
+    const auto d = mgr.cfg.dock;
+    if ((separateModules() && !d.locked) || genesis || d.mode == "panel" ||
+        (!preview && !d.genesis) || !d.animate || !dockGlass || !luvarek::dockvisual::composited()) return false;
+    QWidget *host = d.mode == "both" ? extraDock.get() : this;
+    QList<QWidget*> groups, more;
+    if (separateModules()) {
+        host = nullptr;
+        for (auto *m : moduleWin) if (m && m->isVisible() && !m->placeholder()) {
+            groups << m;
+            if (!host) host = m; else more << m;
+        }
+    } else if (d.mode == "both") {
+        if (host) groups << host;
+    } else {
+        for (auto *g : {dockLeft, dockCenter, dockTasks, dockRight}) if (g->isVisible()) groups << g;
+    }
+    if (!host || !host->isVisible() || groups.isEmpty()) return false;
+    magnifier->reset();
+    QList<QToolButton*> buttons;
+    // Every visible category, desktop selector, launcher, task and menu/logout
+    // button falls independently. Tray/metrics stay on their own surface.
+    auto add = [&](QToolButton *b) { if (b && !buttons.contains(b)) buttons << b; };
+    if (d.mode == "both") {
+        if (extraCategories) for (auto *b : extraCategories->buttons()) add(b);
+        add(host->findChild<QToolButton *>("extraDockLogout"));
+    } else {
+        add(menuButton);
+        for (auto *b : workspaceButtons) add(b);
+        for (auto *b : launchers) add(b);
+        if (categoryDock) for (auto *b : categoryDock->buttons()) add(b);
+        for (auto *layout : desktopLayouts)
+            for (int i=0; i<layout->count(); ++i) add(qobject_cast<QToolButton *>(layout->itemAt(i)->widget()));
+    }
+    auto *animation = new luvarek::Genesis(host, screenRef, d, groups, buttons, more);
+    if (!animation->active()) { delete animation; return false; }
+    genesis = animation;
+    mgr.traceLine(QString("LUVAREK_GENESIS panel=%1 preview=%2 surfaces=%3 icons=%4")
+        .arg(index).arg(preview ? 1 : 0).arg(animation->surfaceCount()).arg(animation->iconCount()));
+    return true;
+}
+void Panel::updateMagnifier()
+{
+    if (!magnifier)
+        return;
+    QList<QToolButton *> row;
+    for (auto *b : launchers)
+        row << b;
+    // Task groups take part when they are icons (dock mode or icon task mode).
+    for (auto *layout : desktopLayouts)
+        for (int i = 0; i < layout->count(); ++i)
+            if (auto *b = qobject_cast<QToolButton *>(layout->itemAt(i)->widget()))
+                if (b->toolButtonStyle() == Qt::ToolButtonIconOnly)
+                    row << b;
+    if (categoryDock && mgr.cfg.dock.mode == "dock" && !separateModules())
+        row += categoryDock->buttons();
+    applyMagnifyRoom();
+    magnifier->setButtons(row);
+    magnifier->setOptions(magnifyWanted() && (!separateModules() || mgr.cfg.dock.appearance[2].magnify) && !moduleVertical(2), mgr.cfg.dock.zoom, separateModules()?(freeDock()?moduleEdge[2]==luvarek::dock::Edge::Top:modularEdge()==luvarek::dock::Edge::Top):top);
+}
+// While zoomed, the ends of a row move outwards: keep that much free room next to each
+// row so the icons never cover the menu, the workspaces or the tray. Only one row is
+// zoomed at a time, so two neighbouring rows share one gap.
+void Panel::applyMagnifyRoom()
+{
+    const auto &cfg = mgr.cfg;
+    const bool on = magnifyWanted();
+    if (separateModules())
+    {
+        // 0.1.6-dev16: each module window keeps its own zoom room on both sides.
+        if (categoryDock)
+        {
+            const int base = std::max(12, std::max(24, extentOf(1) - 8) - 8);
+            const int r = on && categoryDock->magnifies() ? luvarek::dockvisual::Magnifier::edgeRoom(base, cfg.dock.zoom) : 0;
+            categoryDock->setEdgeRoom(r, r);
+        }
+        const int room = on && !moduleVertical(2) && cfg.dock.appearance[2].magnify ? luvarek::dockvisual::Magnifier::edgeRoom(taskIcon(), cfg.dock.zoom) : 0;
+        for (auto *layout : desktopLayouts)
+            if (layout->contentsMargins() != (moduleVertical(2)?QMargins(0,3,0,3):QMargins(3+room,0,3+room,0)))
+                layout->setContentsMargins(moduleVertical(2)?QMargins(0,3,0,3):QMargins(3+room,0,3+room,0));
+        return;
+    }
+    const int categoryBase = std::max(12, std::max(24, height - 8) - 8);
+    const bool groups = categoryDock && cfg.dock.mode == "dock";
+    const int room = on ? luvarek::dockvisual::Magnifier::edgeRoom(
+                              std::max(cfg.icons, groups ? categoryBase : 0), cfg.dock.zoom)
+                        : 0;
+    const bool iconTasks = cfg.dock.mode == "dock" || cfg.taskMode == "icon";
+    const bool stripShown = cfg.dock.mode!="dock" && workspaceStrip && taskBox && workspaceStrip->isVisibleTo(taskBox);
+    const auto next = [this](QWidget *w) -> QWidget *
+    {
+        auto *row=mgr.cfg.dock.mode=="dock"?dockCenterRow:bar;
+        for (int i = 0; i < row->count(); ++i)
+            if (row->itemAt(i)->widget() == w)
+            {
+                for (int j = i + 1; j < row->count(); ++j)
+                    if (auto *n = row->itemAt(j)->widget(); n && n->isVisibleTo(this))
+                        return n;
+                return nullptr;
+            }
+        return nullptr;
+    };
+    const bool launcherRow = launcherBox && launcherBox->isVisibleTo(this) && !launchers.isEmpty();
+    const bool taskRowNext = iconTasks && !stripShown; // tasks start right at the box edge
+    if (groups)
+    {
+        const bool shared = (launcherRow && next(categoryDock) == launcherBox) ||
+                            (next(categoryDock) == taskBox && taskRowNext);
+        categoryDock->setEdgeRoom(room, shared ? 0 : room);
+    }
+    if (launcherBox)
+    {
+        const bool shared = next(launcherBox) == taskBox && taskRowNext;
+        const QMargins want(launcherRow ? room : 0, 0, launcherRow && !shared ? room : 0, 0);
+        if (launcherLayout->contentsMargins() != want)
+            launcherLayout->setContentsMargins(want);
+    }
+    const int pad = iconTasks ? room : 0;
+    for (auto *layout : desktopLayouts)
+        if (layout->contentsMargins() != QMargins(3 + pad, 0, 3 + pad, 0))
+            layout->setContentsMargins(3 + pad, 0, 3 + pad, 0);
+}
 void Panel::rebuildLaunchers()
 {
     const auto &cfg = mgr.cfg;
     closePreview();previewButton=nullptr;previewSource={};previewRefresh.stop();
     if(emptyLauncher){launcherLayout->removeWidget(emptyLauncher);emptyLauncher->hide();emptyLauncher->deleteLater();emptyLauncher=nullptr;}
+    if (magnifier) magnifier->reset();
     for (auto *b : launchers) { launcherLayout->removeWidget(b); b->hide(); b->deleteLater(); }
     launchers.clear();
     launcherBases.clear();
+    if(cfg.dock.mode=="dock") { launcherBox->hide(); return; }
     for (int i = 0; i < cfg.programs.size(); ++i)
     {
         const auto a = cfg.programs.at(i);
         auto *b = new TaskButton;
         flat(b, "launcher");
         b->setFixedWidth(cfg.icons + 10);
-        b->setIconSize(QSize(cfg.icons, cfg.icons));
+        const int baseIconSize=cfg.icons;
+        b->setIconSize(QSize(baseIconSize,baseIconSize));
         auto im = m::findIcon(luvarek::launcherIconName(a.icon));
         const auto base = commandBase(a.command);
         if (im.isNull())
@@ -2266,14 +3296,17 @@ static bool launcherDrop(const QMimeData *data,QObject *source)
 }
 void Panel::dragEnterEvent(QDragEnterEvent *e)
 {
+    if(mgr.cfg.dock.mode=="dock") { e->ignore(); return; }
     if(launcherDrop(e->mimeData(),e->source())){closePreview();e->setDropAction(dynamic_cast<Panel*>(e->source())?Qt::MoveAction:Qt::CopyAction);e->accept();}
 }
 void Panel::dragMoveEvent(QDragMoveEvent *e)
 {
+    if(mgr.cfg.dock.mode=="dock") { e->ignore(); return; }
     if(launcherDrop(e->mimeData(),e->source())){e->setDropAction(dynamic_cast<Panel*>(e->source())?Qt::MoveAction:Qt::CopyAction);e->accept();}
 }
 void Panel::dropEvent(QDropEvent *e)
 {
+    if(mgr.cfg.dock.mode=="dock") { e->ignore(); return; }
     if(!launcherDrop(e->mimeData(),e->source()))return;
     int at=launcherInsertion(e->position().toPoint());
     if(dynamic_cast<Panel*>(e->source())&&e->mimeData()->hasFormat("application/x-luvarek-launcher")){
@@ -2298,6 +3331,8 @@ void Panel::dropEvent(QDropEvent *e)
 }
 void Panel::rebuildWorkspaces(int count)
 {
+    closePreview();
+    magnifier->reset();
     for (auto *b : groupButtons)
         delete b;
     groupButtons.clear();
@@ -2308,15 +3343,16 @@ void Panel::rebuildWorkspaces(int count)
     shownDesktop = -1;
     for (int i = 0; i < count; ++i)
     {
-        auto *area = new WorkspaceArea(taskBox);
+        auto *area = new WorkspaceArea(taskHolder);
         area->setObjectName("workspaceArea" + QString::number(i));
         area->setToolTip(m::tr("desktop") + " " + QString::number(i + 1));
         area->activate = [this, i]
         {
-            if (mgr.cfg.workspaces)
+            if (mgr.cfg.workspaces && mgr.cfg.dock.mode!="dock")
                 x.wm(x.s->root, "_NET_CURRENT_DESKTOP", {uint32_t(i), XCB_CURRENT_TIME});
         };
         auto *layout = new QHBoxLayout(area);
+        layout->setDirection(moduleVertical(2)?QBoxLayout::TopToBottom:QBoxLayout::LeftToRight);
         layout->setContentsMargins(3, 0, 3, 0);
         layout->setSpacing(1);
         layout->setAlignment(Qt::AlignLeft);
@@ -2338,6 +3374,10 @@ void Panel::styleWorkspaces()
         auto *area = desktopAreas[i];
         const bool selected = marked && i == int(mgr.model.current);
         const bool last = i == desktopAreas.size() - 1;
+        if (mgr.cfg.dock.mode=="dock" || mgr.cfg.style == "essora") {
+            area->setStyleSheet(QString());
+            continue;
+        }
         area->setStyleSheet(
             QString("QWidget#%1 { background: %2; %3: 2px solid %4; border-right: %5; }")
                 .arg(area->objectName(), selected ? blendName(bg, accent, 8) : "transparent", edge,
@@ -2345,9 +3385,44 @@ void Panel::styleWorkspaces()
                      marked && !last ? "1px solid " + blendName(bg, fg, 14) : "0"));
     }
 }
+// The compact pager is a separate visual control. The existing task groups,
+// window buttons and desktop activation logic remain intact in either style.
+void Panel::refreshWorkspaceStrip(int count, int current, bool empty)
+{
+    const bool dock=mgr.cfg.dock.mode=="dock";
+    const bool show = dock ? mgr.cfg.dock.workspaces && mgr.cfg.dock.left!="hidden" : mgr.cfg.style == "essora" && mgr.cfg.workspaces;
+    workspaceStrip->setVisible(show);
+    workspaceBalance->setVisible(!dock && show && empty);
+    if (!show) return;
+    if (workspaceButtons.size() != count) {
+        for (auto *b : workspaceButtons) delete b;
+        workspaceButtons.clear();
+        for (int i = 0; i < count; ++i) {
+            auto *b = new QToolButton(workspaceStrip);
+            b->setObjectName("essoraWorkspace" + QString::number(i));
+            flat(b, "workspace");
+            b->setCheckable(true);
+            b->setText(QString::number(i + 1));
+            b->setToolTip(m::tr("desktop") + " " + QString::number(i + 1));
+            workspaceLayout->addWidget(b);
+            workspaceButtons << b;
+            QObject::connect(b, &QToolButton::clicked, this, [this, b, i] {
+                b->setChecked(i == int(mgr.model.current));
+                x.wm(x.s->root, "_NET_CURRENT_DESKTOP", {uint32_t(i), XCB_CURRENT_TIME});
+            });
+        }
+    }
+    const int extent = dock ? std::clamp(extentOf(0) - 12, 14, 96) : std::clamp(height - 12, 18, 34);
+    const int available = dock ? extent : std::max(18, (taskBox->width() - 4 * std::max(0, count - 1)) / std::max(1, count));
+    for (int i = 0; i < workspaceButtons.size(); ++i) {
+        auto *b = workspaceButtons[i];
+        b->setFixedSize(std::min(extent, available), extent);
+        b->setChecked(i == current);
+    }
+}
 int Panel::regionDesktop(int region) const
 {
-    return mgr.cfg.workspaces ? region : int(mgr.model.current);
+    return mgr.cfg.workspaces && mgr.cfg.dock.mode!="dock" ? region : int(mgr.model.current);
 }
 bool Panel::onThisScreen(WinInfo &w)
 {
@@ -2534,7 +3609,9 @@ void Panel::refreshPreview()
         closePreview();
         return;
     }
-    preview->updateItems(previewItems(list));
+    const auto items=previewItems(list);
+    if(items.isEmpty()) { closePreview(); return; }
+    preview->updateItems(items);
 }
 void Panel::mediaChanged()
 {
@@ -2646,7 +3723,8 @@ void Panel::refresh()
 {
     const auto &cfg = mgr.cfg;
     auto &model = mgr.model;
-    const int groups = cfg.workspaces ? int(model.count) : 1;
+    const bool regions = cfg.workspaces && cfg.dock.mode!="dock";
+    const int groups = regions ? int(model.count) : 1;
     if (desktopAreas.size() != groups)
     {
         rebuildWorkspaces(groups);
@@ -2670,7 +3748,7 @@ void Panel::refresh()
         for (auto id : list)
         {
             activeHere = activeHere || id == model.active;
-            if (cfg.mergeLaunchers)
+            if (cfg.mergeLaunchers && cfg.dock.mode!="dock")
                 mergedGroups.insert(model.windows.value(id).group());
         }
         if (b->running != running || b->windowCount != list.size())
@@ -2690,15 +3768,17 @@ void Panel::refresh()
     if (cfg.tasks)
         for (auto id : model.order)
         {
-            auto &w = model.windows[id];
+            auto it = model.windows.find(id);
+            if (it == model.windows.end()) continue;
+            auto &w = it.value();
             if (w.skip)
                 continue;
             int d = w.sticky ? int(model.current) : int(w.desktop);
-            if (d >= int(model.count) || (!cfg.workspaces && d != int(model.current)))
+            if (d >= int(model.count) || (!regions && d != int(model.current)))
                 continue;
             if (!onThisScreen(w))
                 continue;
-            const int region = cfg.workspaces ? d : 0;
+            const int region = regions ? d : 0;
             // Pinned apps running on the current desktop are shown by their launcher.
             if (d == int(model.current) && cfg.launchers && mergedGroups.contains(w.group()))
                 continue;
@@ -2708,6 +3788,7 @@ void Panel::refresh()
             wanted[key] << id;
             ++windowCount;
         }
+    bool removedTask=false;
     for (auto it = groupButtons.begin(); it != groupButtons.end();)
     {
         if (wanted.contains(it.key()))
@@ -2715,6 +3796,9 @@ void Panel::refresh()
             ++it;
             continue;
         }
+        if (!removedTask) { magnifier->reset(); removedTask=true; }
+        if (previewButton == it.value()) closePreview();
+        it.value()->hide();
         delete it.value();
         it = groupButtons.erase(it);
     }
@@ -2732,6 +3816,7 @@ void Panel::refresh()
             b->setCheckable(true);
             desktopLayouts[std::min(region, int(desktopLayouts.size()) - 1)]->addWidget(b);
             groupButtons.insert(key, b);
+            b->show();
             QObject::connect(b, &QToolButton::clicked, this,
                              [this, b, group, region]
                              {
@@ -2772,7 +3857,7 @@ void Panel::refresh()
             activeIn = activeIn || id == model.active;
             attention = attention || model.windows.value(id).attention;
         }
-        b->setIcon(mgr.iconFor(first, palette(), style()));
+        b->setIcon(luvarek::shapedIcon(mgr.iconFor(first, palette(), style()),cfg.dock.mode=="dock"?cfg.dock.iconShape:QStringLiteral("native"),palette()));
         const QString title = list.size() == 1
                                   ? (first.title.isEmpty() ? mgr.groupTitle(first) : first.title)
                                   : QString("%1 (%2)").arg(mgr.groupTitle(first)).arg(list.size());
@@ -2794,18 +3879,44 @@ void Panel::refresh()
             b->style()->polish(b);
         }
     }
+    if (removedTask && groupButtons.isEmpty() && cfg.dock.mode=="dock") {
+        closePreview();
+        // A running Genesis snapshot may contain the removed task; cancel it safely.
+        delete genesis.data();
+    }
+    refreshWorkspaceStrip(cfg.dock.mode=="dock"?int(model.count):groups, int(model.current), groupButtons.isEmpty());
+    updateMagnifier();
+    const bool compactTasks=cfg.dock.mode=="dock"&&cfg.dock.presentation!="complete";
+    if(compactTasks){
+        const int pad=desktopLayouts.isEmpty()?0:desktopLayouts.first()->contentsMargins().left()+desktopLayouts.first()->contentsMargins().right();
+        const int count=int(groupButtons.size());
+        // An empty module is genuinely empty; factory layout reserves its position separately.
+        const int slot=taskIcon()+16+(separateModules()?cfg.dock.appearance[2].spacing:1);
+        if(moduleVertical(2)){taskBox->setMinimumWidth(0);taskBox->setMaximumWidth(QWIDGETSIZE_MAX);taskBox->setMinimumHeight(0);taskBox->setMaximumHeight(QWIDGETSIZE_MAX);}
+        else {taskBox->setMinimumHeight(0);taskBox->setMaximumHeight(QWIDGETSIZE_MAX);taskBox->setFixedWidth(std::min(std::max(1,screenRef->geometry().width()/3),std::max(1,pad+count*slot)));}
+        for(auto *layout:desktopLayouts){layout->setSpacing(separateModules()?cfg.dock.appearance[2].spacing:1);layout->setAlignment(Qt::AlignHCenter);} // the zoom room stays on both sides
+        tasksEmpty=count==0;
+        layoutModules();
+        if(removedTask){taskHolder->update();taskBox->update();dockTasks->update();if(moduleWin[2])moduleWin[2]->update();}
+    }else{taskBox->setMinimumWidth(0);taskBox->setMaximumWidth(QWIDGETSIZE_MAX);for(auto *layout:desktopLayouts){layout->setSpacing(1);layout->setAlignment(Qt::AlignLeft);}}
+    if(mgr.trace&&cfg.dock.mode=="dock")
+        QTimer::singleShot(0,this,[this]{mgr.traceLine(QString("LUVAREK_DOCK_MODULES panel=%1 left=%2 categories=%3 tasks=%4 taskbox=%5 right=%6")
+            .arg(index).arg(dockLeft->isVisible()?dockLeft->width():0).arg(dockCenter->isVisible()?dockCenter->width():0)
+            .arg(dockTasks->isVisible()?dockTasks->width():0).arg(taskBox->width()).arg(dockRight->isVisible()?dockRight->width():0));});
     // Equal workspace widths; text elides to the available room.
     for (int i = 0; i < desktopLayouts.size(); ++i)
     {
         auto *layout = desktopLayouts[i];
+        if (moduleVertical(2))continue;
         if (!layout->count())
             continue;
-        const int room =
-            std::max(1, (desktopAreas[i]->width() - 6 - (layout->count() - 1)) / layout->count());
+        const auto margins = layout->contentsMargins();
+        const int room = std::max(1, (desktopAreas[i]->width() - margins.left() - margins.right() -
+                                      (layout->count() - 1)) / layout->count());
         for (int j = 0; j < layout->count(); ++j)
             if (auto *button = qobject_cast<QToolButton *>(layout->itemAt(j)->widget()))
             {
-                const int desired = cfg.taskMode == "icon"
+                const int desired = (cfg.dock.mode=="dock" || cfg.taskMode == "icon")
                                         ? cfg.icons + 16
                                         : std::clamp(button->fontMetrics().horizontalAdvance(
                                                          button->property("label").toString()) +
@@ -2817,7 +3928,7 @@ void Panel::refresh()
                 const int extent = std::max(1, std::min(cfg.icons, w - 8));
                 if (button->iconSize() != QSize(extent, extent))
                     button->setIconSize(QSize(extent, extent));
-                if (cfg.taskMode != "icon")
+                if (cfg.dock.mode!="dock" && cfg.taskMode != "icon")
                 {
                     const auto label = button->fontMetrics().elidedText(
                         button->property("label").toString(), Qt::ElideRight,
@@ -2836,6 +3947,19 @@ void Panel::refresh()
                       .arg(runningLaunchers)
                       .arg(model.current));
 }
+void Panel::paintEvent(QPaintEvent *)
+{
+    // The same native ARGB window hosts both presentations. Erase old opaque
+    // pixels before drawing the new translucent stylesheet; SourceOver alone
+    // can leave the old panel background visible until the window is recreated.
+    QPainter painter(this);
+    painter.setCompositionMode(QPainter::CompositionMode_Source);
+    painter.fillRect(rect(), Qt::transparent);
+    painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
+    QStyleOption option;
+    option.initFrom(this);
+    if(mgr.cfg.dock.mode!="dock") style()->drawPrimitive(QStyle::PE_Widget, &option, &painter, this);
+}
 void Panel::contextMenuEvent(QContextMenuEvent *e)
 {
         QMenu menu;
@@ -2848,8 +3972,7 @@ void Panel::restyle()
 {
     // The style sheet fixes the colours it was built with, and palette() reports those:
     // build the new one from the application palette.
-    setStyleSheet(QString());
-    setStyleSheet(panelStyle(QApplication::palette()));
+    appliedPanelStyle.clear();
     applyConfig();
     styleWorkspaces();
     refresh();
@@ -2857,10 +3980,38 @@ void Panel::restyle()
 }
 void Panel::applyConfig()
 {
+    delete genesis.data(); // restore opacity before changing live surfaces or their ownership
     const auto &cfg = mgr.cfg;
+    const bool dock=cfg.dock.mode=="dock", anyDock=cfg.dock.mode!="panel";
+    compositorSeen=luvarek::dockvisual::composited();
+    dockGlass=anyDock&&compositorSeen;
+    const bool watchCompositor=anyDock||(cfg.dock.animate&&cfg.dock.zoom>100);
+    if(watchCompositor){if(!dockCompositorWatch.isActive())dockCompositorWatch.start();}else dockCompositorWatch.stop();
+    const QString styleKey=dock?QString("dock-%1").arg(dockGlass?1:0):cfg.style;
+    if (appliedPanelStyle != styleKey) {
+        appliedPanelStyle = styleKey;
+        setStyleSheet(QString());
+        if(dock){
+            const auto pal=QApplication::palette();
+            setStyleSheet(
+                QStringLiteral("QToolButton[panelControl=\"true\"], QPushButton[panelControl=\"true\"] {background:transparent;border:0;border-radius:7px;padding:1px;margin:0;color:%1;}"
+                "QToolButton[panelControl=\"true\"]:hover, QPushButton[panelControl=\"true\"]:hover {background:rgba(140,160,180,45);}"
+                "QToolButton[panelControl=\"true\"]:checked {background:rgba(140,160,180,55);border-bottom:2px solid %2;}"
+                "QToolButton[panelControl=\"true\"][panelRole=\"tray\"] {padding:0;border:0;}"
+                "QToolButton[panelControl=\"true\"][attention=\"true\"] {border-bottom:2px solid #E09A2E;}")
+                .arg(pal.color(QPalette::WindowText).name(),pal.color(QPalette::Highlight).name()));
+        }else setStyleSheet(cfg.style == "essora" ? luvarek::paneltheme::essoraStyle() : QStringLiteral("QWidget#luvarekPanel {background:palette(window);}")+panelStyle(QApplication::palette()));
+        setAutoFillBackground(false);
+        setAttribute(Qt::WA_StyledBackground, false);
+    }
+    setWindowTitle(dock?"Luvarek Dock":primary?"Luvarek Panel":"Luvarek Panel "+QString::number(index+1));
+    bar->setSpacing(dock?5:cfg.style == "essora" ? 7 : 5);
+    launcherLayout->setSpacing(dock?4:cfg.style == "essora" ? 4 : 2);
     top = cfg.position == "top";
     height = cfg.effectiveHeight();
-    const auto logo = QIcon(cfg.icon.isEmpty() ? luvarek::defaultMenuIcon() : cfg.icon);
+    loadModuleStates(); // thickness, place and lock of each module window
+    moduleDirections();
+    const auto logo = QIcon(luvarek::panelMenuIcon(cfg.style, cfg.icon));
     menuButton->setIcon(logo.isNull() ? launcherIcon("system-file-manager", palette()) : logo);
     menuButton->setText(cfg.text);
     menuButton->setIconSize(QSize(cfg.menuSize, cfg.menuSize));
@@ -2868,6 +4019,9 @@ void Panel::applyConfig()
                                    : cfg.mode == "text" ? Qt::ToolButtonTextOnly
                                                         : Qt::ToolButtonTextBesideIcon);
     flat(menuButton, "menu");
+    if(dock && !cfg.dock.menu) { menuButton->setIcon(logoutIcon(cfg.dock)); menuButton->setText(luvarek::ltr("Log out")); menuButton->setToolTip(luvarek::ltr("Log out")); menuButton->setToolButtonStyle(Qt::ToolButtonIconOnly); } else menuButton->setToolTip(m::tr("menu"));
+    if(dock && cfg.dock.menu) menuButton->setIcon(luvarek::shapedIcon(menuButton->icon(),cfg.dock.iconShape,palette()));
+    sizeMenuButton();
     menuButton->setVisible(cfg.menu);
     rebuildLaunchers();
     shownDesktop = -1;
@@ -2876,37 +4030,43 @@ void Panel::applyConfig()
     taskBox->setVisible(cfg.tasks || cfg.workspaces);
     if (trayBox)
     {
-        trayBox->setVisible(cfg.tray);
-        tray->setExtent(cfg.icons);
-        statusTray->setExtent(cfg.icons);
-        // Same size as the status icons beside them.
-        const int applet = std::min(cfg.icons, std::max(16, height - 14));
+        trayBox->setVisible(dock?cfg.dock.tray!="hidden":cfg.tray);
                 volume->setMixer(cfg.mixer);
         clipboard->setOptions(cfg.clipboard, cfg.clipboardSize, cfg.clipboardRemember);
+        flat(systemMonitor,"tray");
+        systemMonitor->setVisible(cfg.systemMonitor);
+        if(cfg.systemMonitor && (dock?cfg.dock.tray!="hidden":cfg.tray)){if(!monitorTimer->isActive()){monitorPrevious=monitor::cpu();monitorTimer->start();updateSystemMonitor();}}else monitorTimer->stop(); // 0.1.4-18: full tooltip at once, not after 2 s
         for (QToolButton *b :
              {static_cast<QToolButton *>(keyboard), static_cast<QToolButton *>(volume),
               static_cast<QToolButton *>(battery), static_cast<QToolButton *>(clipboard)})
-        {
-            const bool shown = b->isVisibleTo(trayBox);
             flat(b, "tray");
-            b->setIconSize(QSize(applet, applet));
-            b->setVisible(shown);
-        }
     }
     flat(clock, "clock");
+    clock->setProperty("essoraPanel", !dock&&cfg.style == "essora");
     clock->showDate = cfg.clockDate;
     clock->format = QSettings(m::config() + "/panel.conf", QSettings::IniFormat)
                         .value("Panel/ClockFormat", "HH:mm")
                         .toString();
     clock->setVisible(cfg.clock);
+    sizeTray(); // 0.1.6-dev16: tray icons, applets and clock follow the tray module's thickness
     clock->refresh();
-        clockPopup->setNews(cfg.news, cfg.newsRegion);
+    clockPopup->setNewsSources(cfg.news, cfg.newsRegion, cfg.rssEnabled, cfg.rssFeeds);
     clockPopup->setNewsName(cfg.newsName);
+    configureDock();
     arrangePieces();
     bar->activate();
         position();
     QGuiApplication::sync();
     reserve();
+    updateMagnifier();
+    // Repaint the ARGB background and all children after changing presentation.
+    // A module/panel transition has already replaced the XEmbed selection host.
+    update();
+    if (categoryDock)
+        mgr.traceLine(QString("LUVAREK_DOCK_WIDTH panel=%1 width=%2").arg(index).arg(categoryDock->width()));
+    mgr.traceLine(QString("LUVAREK_DOCK_CONFIG panel=%1 mode=%2 layout=%3 overflow=%4 categories=%5 extra=%6")
+        .arg(index).arg(cfg.dock.mode, cfg.dock.layout, cfg.dock.overflow)
+        .arg(categoryDock ? 1 : 0).arg(extraDock ? 1 : 0));
 }
 QWidget *Panel::pieceWidget(const QString &id, int occurrence)
 {
@@ -2941,12 +4101,100 @@ QWidget *Panel::pieceWidget(const QString &id, int occurrence)
     return nullptr;
 }
 // dev31: the bar holds the pieces in the order of the layout; what is not there is hidden.
+void Panel::refreshDockMetrics()
+{
+    const auto &d=mgr.cfg.dock;
+    QStringList values;
+    auto now=monitor::cpu();const auto usage=monitor::percent(dockPrevious,now);dockPrevious=now;
+    if(d.cpu)values << QStringLiteral("CPU %1").arg(usage<0?QStringLiteral("—"):QString::number(usage,'f',0)+"%");
+    if(d.ram)values << QStringLiteral("RAM %1").arg(monitor::ram());
+    if(d.temperature){const auto t=luvarek::monitor::cpuTemperature();values << (t.valid?QString::number(t.celsius,'f',0)+"°C":QStringLiteral("— °C"));}
+    dockMetrics->setToolTip(values.join("\n"));
+    if(d.metricsStyle=="text") {dockMetrics->setToolButtonStyle(Qt::ToolButtonTextOnly);dockMetrics->setText(values.join(moduleVertical(0)?"\n":"  "));if(moduleVertical(0))dockMetrics->setFixedHeight(dockMetrics->sizeHint().height());else dockMetrics->setFixedHeight(height-6);return;}
+    const int extent=std::max(20,extentOf(0)-8);
+    QList<luvarek::dock::Indicator> indicators;
+    if(d.cpu)indicators.append({"CPU",usage<0?QStringLiteral("—"):QString::number(usage,'f',0)+"%",usage/100.0});
+    if(d.ram){auto text=monitor::ram();bool ok=false;double n=text.chopped(1).toDouble(&ok);indicators.append({"RAM",ok?QString::number(n,'f',0)+"%":QStringLiteral("—"),ok?n/100.0:-1});}
+    if(d.temperature){auto t=luvarek::monitor::cpuTemperature();indicators.append({"°C",t.valid?QString::number(t.celsius,'f',0)+"°":QStringLiteral("—"),t.valid?t.celsius/100.0:-1});}
+    if(indicators.isEmpty())return;
+    const auto pix=luvarek::dock::indicatorPixmap(indicators,extent,devicePixelRatioF(),palette(),d.metricsStyle=="marbles",moduleVertical(0));
+    dockMetrics->setToolButtonStyle(Qt::ToolButtonIconOnly);dockMetrics->setIcon(QIcon(pix));dockMetrics->setIconSize(moduleVertical(0)?QSize(extent,extent*int(indicators.size())):QSize(extent*int(indicators.size()),extent));dockMetrics->setFixedHeight(moduleVertical(0)?extent*int(indicators.size())+4:extent+4);dockMetrics->setText(QString());
+}
 void Panel::arrangePieces()
 {
+    const bool transfer=tray&&tray->prepareTransfer(separateModules());
+    if(tray){const int gap=separateModules()?mgr.cfg.dock.appearance[3].spacing:6;tray->setSpacing(gap);trayBox->layout()->setSpacing(gap);if(statusTray->layout())statusTray->layout()->setSpacing(gap);}
     while (auto *item = bar->takeAt(0))
         delete item; // the widgets stay
+    // Move existing widgets, including the single native tray, rather than creating a second owner.
+    for(auto *row:{dockLeftRow,dockCenterRow,dockTasksRow,dockRightRow})while(auto *item=row->takeAt(0))delete item;
+    for(auto *w:{dockLeft,dockCenter,dockTasks,dockRight})w->hide();
+    // 0.1.6-dev16: outside the Modular Dock and the free layout the module contents go back
+    // into the panel and their windows are hidden (never destroyed nor reparented).
+    if(!separateModules())
+        for(int i=0;i<4;++i){
+            if(moduleContent(i)->parentWidget()!=this)moduleContent(i)->setParent(this);
+            if(moduleWin[i]){moduleWin[i]->setEditing(false,{},false,false);moduleWin[i]->hide();moduleWin[i]->updateStrut();}
+        }
+    dockMetricsTimer.stop();dockMetrics->hide();
+    if(mgr.cfg.dock.mode=="dock"){
+        const auto &d=mgr.cfg.dock;
+        magnifier->reset();
+        const bool modular=d.presentation!="complete";
+        auto *leftRow=modular?dockLeftRow:dockCenterRow;
+        auto *rightRow=modular?dockRightRow:dockCenterRow;
+        auto add=[](QHBoxLayout *row,QWidget *w,bool visible,int stretch=0){if(!w)return;row->addWidget(w,stretch);w->setVisible(visible);};
+        add(d.left=="hidden"?dockCenterRow:leftRow,menuButton,d.left!="hidden"||!d.menu);
+        add(leftRow,workspaceStrip,d.left!="hidden"&&d.workspaces);
+        const bool metrics=d.left!="hidden"&&(d.cpu||d.ram||d.temperature);
+        add(leftRow,dockMetrics,metrics);if(metrics){dockPrevious=monitor::cpu();refreshDockMetrics();dockMetricsTimer.start();}
+        // Complete Dock is a continuous surface: the layout spacing replaces visual dividers.
+        if(categoryDock){add(dockCenterRow,categoryDock,true);if(modular)dockCenterRow->setAlignment(categoryDock,Qt::AlignCenter);}
+        add(dockCenterRow,launcherBox,false);
+        taskBox->setSizePolicy(modular?QSizePolicy::Preferred:QSizePolicy::Ignored,QSizePolicy::Preferred);
+        taskHolder->setSizePolicy(modular?QSizePolicy::Preferred:QSizePolicy::Ignored,QSizePolicy::Preferred);
+        add(modular?dockTasksRow:dockCenterRow,taskBox,mgr.cfg.tasks,modular?0:1);
+        add(rightRow,trayBox,d.tray!="hidden");add(rightRow,clock,d.tray!="hidden"&&mgr.cfg.clock);
+        cpu->hide();for(auto *w:spacers+separators)w->hide();
+        for(int i=0;i<4;++i){
+            auto *w=moduleContent(i);const bool independent=separateModules();
+            if(w->layout()){const bool v=moduleVertical(i);w->layout()->setContentsMargins(v?2:7,v?7:2,v?2:7,v?7:2);w->layout()->setSpacing(independent?d.appearance[i].spacing:5);}
+            w->setStyleSheet(independent?QString():luvarek::dockvisual::glassStyle(w->objectName(),QApplication::palette(),dockGlass));
+            w->setAutoFillBackground(false);w->setAttribute(Qt::WA_StyledBackground,!independent);
+        }
+        workspaceLayout->setSpacing(separateModules()?d.appearance[0].spacing:4);
+        bar->setAlignment(modular?Qt::AlignHCenter:Qt::Alignment{});
+        // 0.1.6-dev13: modular pieces are as wide as their contents. With a growing policy the
+        // centred bar handed all spare room to the tasks module (about 700 px for one window).
+        for(auto *w:{dockLeft,dockCenter,dockTasks,dockRight})
+            w->setSizePolicy(modular?QSizePolicy::Fixed:QSizePolicy::Preferred,QSizePolicy::Preferred);
+        if(separateModules()){
+            // 0.1.6-dev16: each content in its own module window; layoutModules() places them.
+            ensureModuleWindows();
+            for(int i=0;i<4;++i){moduleWin[i]->setAppearance(d.appearance[i],dockGlass);moduleWin[i]->setContent(moduleContent(i));}
+            for(int i=0;i<4;++i)moduleContent(i)->setVisible(!moduleWin[i]->placeholder());
+            if(transfer)tray->finishTransfer();
+            return;
+        }
+        bar->addWidget(dockLeft);bar->addWidget(dockCenter,1);bar->addWidget(dockTasks);bar->addWidget(dockRight);
+        dockLeft->hide();dockCenter->show();dockTasks->hide();dockRight->hide();
+        if(transfer)tray->finishTransfer();
+        return;
+    }
+    workspaceLayout->setSpacing(4);
+    bar->setAlignment(Qt::Alignment{});
+    taskBox->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
+    taskHolder->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
+    taskBox->setMinimumWidth(0);taskBox->setMaximumWidth(QWIDGETSIZE_MAX);
+    // Restore the pager to its original task row when returning to panel mode.
+    auto *taskRow=qobject_cast<QHBoxLayout *>(taskBox->layout());
+    taskRow->insertWidget(1,workspaceStrip);
+    for(auto *w:{static_cast<QWidget *>(menuButton),launcherBox,taskBox,static_cast<QWidget *>(clock),trayBox})if(w&&w->parentWidget()!=this)w->setParent(this);
+    menuButton->setVisible(mgr.cfg.menu);taskBox->setVisible(mgr.cfg.tasks||mgr.cfg.workspaces);clock->setVisible(mgr.cfg.clock);if(trayBox)trayBox->setVisible(mgr.cfg.tray);
     QSet<QWidget *> used;
     QHash<QString, int> seen;
+    const bool groups=categoryDock&&mgr.cfg.dock.mode=="dock";
+    bool groupsAdded=false;
     for (const auto &id : mgr.cfg.layout)
     {
         QWidget *w = pieceWidget(id, seen[id]++);
@@ -2954,12 +4202,14 @@ void Panel::arrangePieces()
             continue;
         used.insert(w);
         const bool grows = id == "tasks" || id == "spacer";
+        if(groups&&!groupsAdded&&id!="menu"){bar->addWidget(categoryDock);categoryDock->show();groupsAdded=true;}
         bar->addWidget(w, grows ? 1 : 0);
         if (id == "spacer")
             w->setMinimumWidth(0);
         if (id == "cpu" || id == "spacer" || id == "separator")
             w->show();
     }
+    if(groups&&!groupsAdded){bar->addWidget(categoryDock);categoryDock->show();}
     for (QWidget *w : {static_cast<QWidget *>(menuButton), launcherBox, taskBox, trayBox,
                        static_cast<QWidget *>(clock), static_cast<QWidget *>(cpu)})
         if (w && !used.contains(w))
@@ -2967,6 +4217,7 @@ void Panel::arrangePieces()
     for (QWidget *w : spacers + separators)
         if (!used.contains(w))
             w->hide();
+    if(transfer)tray->finishTransfer();
     // Visible pieces whose own switch said so above (menu, launchers…) stay as they are.
     if (launcherBox && used.contains(launcherBox))
     {
@@ -2977,11 +4228,21 @@ void Panel::arrangePieces()
 } // namespace
 int main(int argc, char **argv)
 {
+    // 0.1.6-dev13: only the XEmbed tray host and its ancestors are native X windows.
+    // Without this Qt also made every sibling native (dock modules, the category strip,
+    // separators): separate windows inside the ARGB panel that must each be flushed and
+    // could stay empty after a hide/show or a layout shift.
+    QCoreApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);
     QApplication app(argc, argv);
     luvarek::setupApplication();
     // dev29: `luvarek-panel --clipboard` (Super+V) asks the running panel to open the
     // clipboard history.
-    const QString control = QStringLiteral("luvarek-panel-%1").arg(getuid());
+    // 0.1.4-41: the session's private socket directory (0700, one per session), like the menu
+    // and logout sockets. Outside a session the name also carries the display, so two sessions
+    // of one user (two displays, a nested Xephyr) never steer each other's panel.
+    const QString control = qEnvironmentVariableIsEmpty("LUVAREK_PANEL_SOCKET")
+        ? QStringLiteral("luvarek-panel-%1-%2").arg(getuid()).arg(QString::fromLocal8Bit(qgetenv("DISPLAY")).replace(QLatin1Char(':'), QLatin1Char('_')).replace(QLatin1Char('/'), QLatin1Char('_')))
+        : qEnvironmentVariable("LUVAREK_PANEL_SOCKET");
         // dev30: `luvarek-panel --overview` (Super, Super+W) opens or closes the overview.
     // An old --edit invocation now opens the configuration GUI.
     if (app.arguments().contains("--edit"))
@@ -2989,13 +4250,14 @@ int main(int argc, char **argv)
     // dev36: `luvarek-panel --clipboard-clear` (Config) makes the running panel forget the
     // clipboard history, pinned entries too; exit status 1 when no panel is running.
     const auto args = app.arguments();
-    if (args.contains("--clipboard") || args.contains("--overview") || args.contains("--clipboard-clear"))
+    if (args.contains("--clipboard") || args.contains("--overview") || args.contains("--clipboard-clear") || args.contains("--reload") || args.contains("--genesis-preview"))
     {
         QLocalSocket s;
         s.connectToServer(control);
         if (!s.waitForConnected(500))
             return 1;
-        s.write(args.contains("--overview")          ? "overview\n"
+        s.write(args.contains("--genesis-preview") ? "genesis-preview\n" : args.contains("--reload")            ? "reload\n"
+                : args.contains("--overview")          ? "overview\n"
                 : args.contains("--clipboard-clear") ? "clipboard-clear\n"
                                                      : "clipboard\n");
         s.waitForBytesWritten(500);
@@ -3009,32 +4271,31 @@ int main(int argc, char **argv)
     manager.start();
     QLocalServer::removeServer(control);
     QLocalServer server;
+    server.setSocketOptions(QLocalServer::UserAccessOption); // other users cannot drive the panel
     server.listen(control);
     QObject::connect(&server, &QLocalServer::newConnection, &app,
                      [&]
                      {
                          while (auto *c = server.nextPendingConnection())
                          {
-                             QObject::connect(c, &QLocalSocket::readyRead, c,
-                                              [&manager, c]
-                                              {
-                                                  const QByteArray m = c->readAll();
-                                                  c->disconnectFromServer();
-                                                  // Dispatch after this handler, outside socket processing.
-                                                  QTimer::singleShot(
-                                                      0, qApp,
-                                                      [&manager, m]
-                                                      {
-                                                          // dev36: before "clipboard", which it starts with.
-                                                          if (m.startsWith("clipboard-clear"))
-                                                              manager.forgetClipboard();
-                                                          else if (m.startsWith("clipboard"))
-                                                              manager.openClipboard();
-                                                          else if (m.startsWith("overview"))
-                                                              manager.toggleOverview();
-                                                      });
-                                              });
+                             const auto receive = [&manager, c]
+                             {
+                                 if (!c->canReadLine()) return;
+                                 const QByteArray m = c->readLine().trimmed();
+                                 c->disconnectFromServer();
+                                 // Dispatch after this handler, outside socket processing.
+                                 QTimer::singleShot(0, qApp, [&manager, m]
+                                 {
+                                     if (m == "clipboard-clear") manager.forgetClipboard();
+                                     else if (m == "clipboard") manager.openClipboard();
+                                     else if (m == "overview") manager.toggleOverview();
+                                     else if (m == "genesis-preview") manager.playGenesis(true);
+                                     else if (m == "reload") manager.scheduleConfigReload(true);
+                                 });
+                             };
+                             QObject::connect(c, &QLocalSocket::readyRead, c, receive);
                              QObject::connect(c, &QLocalSocket::disconnected, c, &QObject::deleteLater);
+                             if (c->canReadLine()) receive();
                          }
                      });
     return app.exec();

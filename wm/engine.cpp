@@ -8,6 +8,11 @@
 #include <memory>
 #include <xcb/randr.h>
 #include <xcb/xinput.h>
+// The generated XCB XKB C header uses the C++ keyword explicit as a field.
+// Match the existing panel workaround and keep the macro local to the header.
+#define explicit explicit_
+#include <xcb/xkb.h>
+#undef explicit
 #include <xcb/xcb_cursor.h>
 namespace luvarek
 {
@@ -266,6 +271,22 @@ bool Engine::start()
                 xiOpcode = ext->major_opcode;
         }
     }
+    // Detectable autorepeat sends repeated KeyPress events, not synthetic KeyRelease
+    // events. Enable it on this WM connection only; other X clients are unaffected.
+    if (auto ext = xcb_get_extension_data(c, &xcb_xkb_id); ext && ext->present)
+    {
+        auto use = REPLY(xcb_xkb_use_extension_reply_t,
+                         xcb_xkb_use_extension_reply(c, xcb_xkb_use_extension(
+                             c, XCB_XKB_MAJOR_VERSION, XCB_XKB_MINOR_VERSION), nullptr));
+        if (use && use->supported)
+        {
+            constexpr uint32_t flag = XCB_XKB_PER_CLIENT_FLAG_DETECTABLE_AUTO_REPEAT;
+            auto flags = REPLY(xcb_xkb_per_client_flags_reply_t,
+                              xcb_xkb_per_client_flags_reply(c, xcb_xkb_per_client_flags(
+                                  c, XCB_XKB_ID_USE_CORE_KBD, flag, flag, 0, 0, 0), nullptr));
+            detectableRepeat = flags && (flags->supported & flag) && (flags->value & flag);
+        }
+    }
     check = xcb_generate_id(c);
     xcb_create_window(c, XCB_COPY_FROM_PARENT, check, root, -1, -1, 1, 1, 0,
                       XCB_WINDOW_CLASS_INPUT_OUTPUT, s->root_visual, 0, nullptr);
@@ -516,6 +537,8 @@ void Engine::workarea()
         }
         else if (b.tile)
             tile(b, b.tile, monitorFor(b));
+        else if (b.kind == Kind::Normal || b.kind == Kind::Dialog || b.kind == Kind::Utility)
+            geometry(b,b.x,b.y,b.w,b.h);
     }
 }
 
@@ -688,7 +711,7 @@ void Engine::unmap(Client &b)
 void Engine::place(Client &b, int clientX, int clientY)
 {
     const int ox = b.gtkL, oy = b.gtkT;
-    const int vw = frameW(b) - b.gtkL - b.gtkR, vh = frameH(b) - b.gtkT - b.gtkB;
+    int vw = frameW(b) - b.gtkL - b.gtkR, vh = frameH(b) - b.gtkT - b.gtkB;
     int x = clientX - left(b), y = clientY - top(b);
     const Client *parent = nullptr;
     if (b.transientFor && clients.count(b.transientFor))
@@ -702,6 +725,10 @@ void Engine::place(Client &b, int clientX, int clientY)
     else
         mi = monitorAtPointer();
     const Rect a = works.empty() ? Rect{0, 0, screenW, screenH} : works[mi];
+    if (b.kind == Kind::Normal || b.kind == Kind::Dialog || b.kind == Kind::Utility) {
+        b.w=std::min(b.w,std::max(1,a.w-2*left(b))); b.h=std::min(b.h,std::max(1,a.h-top(b)-left(b)));
+        vw=frameW(b)-b.gtkL-b.gtkR; vh=frameH(b)-b.gtkT-b.gtkB;
+    }
     if (parent && !b.userPos)
     {
         x = parent->x + (frameW(*parent) - vw) / 2 - ox;
@@ -907,6 +934,15 @@ void Engine::release(xcb_window_t w, bool destroyed, bool remap)
     if (it == clients.end())
         return;
     auto b = it->second;
+    if (!remap && !b.bare && visible(b) && (b.kind == Kind::Normal || b.kind == Kind::Dialog || b.kind == Kind::Utility))
+    {
+        xcb_client_message_event_t e{};
+        e.response_type = XCB_CLIENT_MESSAGE;
+        e.format = 32;
+        e.window = b.frame;
+        e.type = atom("_LUVAREK_CLOSE_EFFECT");
+        xcb_send_event(c, 0, root, XCB_EVENT_MASK_SUBSTRUCTURE_NOTIFY, reinterpret_cast<const char *>(&e));
+    }
     clients.erase(it);
     auto drop = [w](auto &v) { v.erase(std::remove(v.begin(), v.end(), w), v.end()); };
     drop(stack);
@@ -1220,11 +1256,13 @@ int Engine::buttonAt(const Client &b, int x, int y) const
 {
     if (b.bare || b.full || y < 0 || y >= titleHeight || x < 0 || x >= b.w + 2 * frameBorder)
         return -1;
-    int width = b.w + 2 * frameBorder, bw = std::min(32, width / 3);
-    if (!bw)
-        return -1;
-    int i = buttonsLeft ? x / bw : (width - 1 - x) / bw;
-    return i < 3 ? i : -1;
+    Decoration g{};
+    g.width = b.w + 2 * frameBorder;
+    g.buttonsLeft = buttonsLeft;
+    g.slot = buttonSlot;
+    g.margin = buttonMargin;
+    g.rank = buttonRank;
+    return g.buttonAt(x);
 }
 // Resize zones: the side and bottom borders, a thin band along the top of the
 // title bar, and 16 px corners so thin borders remain usable.
@@ -1323,6 +1361,10 @@ void Engine::draw(Client &b)
                  b.max || b.tile ? 0 : cornerRadius,
                  frameBorder,
                  buttonsLeft};
+    d.slot = buttonSlot;
+    d.margin = buttonMargin;
+    d.rank = buttonRank;
+    d.accent = accentColor;
     if (paintTitle && uploadTitle(b.frame, width, paintTitle(d)))
         return;
     // The independent protocol-test build has a native fallback, with identical hit regions.
@@ -1340,7 +1382,7 @@ void Engine::draw(Client &b)
             ch = '?';
     }
     n.resize(std::min<size_t>(n.size(),
-                              std::min(255, std::max(0, (width - 3 * d.buttonWidth() - 20) / 6))));
+                              std::min(255, std::max(0, (width - d.buttonArea() - 20) / 6))));
     if (!n.empty())
         xcb_image_text_8(c, n.size(), b.frame, gc, 10, 22, n.data());
     for (int i = 0; i < 3; ++i)
@@ -1398,6 +1440,13 @@ void Engine::configure(Client &b)
 }
 void Engine::geometry(Client &b, int x, int y, int w, int h)
 {
+    if (!b.full && !works.empty() && (b.kind == Kind::Normal || b.kind == Kind::Dialog || b.kind == Kind::Utility)) {
+        const auto &a = works[monitorAt(x+w/2,y+h/2)];
+        w = std::min(w,std::max(1,a.w-2*left(b)));
+        h = std::min(h,std::max(1,a.h-top(b)-left(b)));
+        x = std::clamp(x,a.x,std::max(a.x,a.x+a.w-w-2*left(b)));
+        y = std::clamp(y,a.y,std::max(a.y,a.y+a.h-h-top(b)-left(b)));
+    }
     const int oldWidth = b.w, oldHeight = b.h;
     b.x = std::clamp(x, -30000, 30000);
     b.y = std::clamp(y, -30000, 30000);
@@ -1585,10 +1634,25 @@ void Engine::show(Client &b)
         showOne(clients.at(t));
     focus(b.win);
 }
+void Engine::ensureDesktopCount(int minimum)
+{
+    minimum = std::clamp(minimum, 1, 12);
+    if (minimum <= desktops) return;
+    xcb_grab_server(c);
+    desktops = minimum;
+    set(root, "_NET_NUMBER_OF_DESKTOPS", XCB_ATOM_CARDINAL, {uint32_t(desktops)});
+    std::string names;
+    for (int i=1;i<=desktops;++i) { names += std::to_string(i); names += '\0'; }
+    name(root, "_NET_DESKTOP_NAMES", names);
+    workarea();
+    xcb_ungrab_server(c);
+    xcb_flush(c);
+}
 void Engine::desktop(int d)
 {
     if (d < 0 || d >= desktops || d == current)
         return;
+    xcb_grab_server(c); // Keep workspace visibility and EWMH identity coherent for the compositor.
     current = d;
     if (showingDesktop)
     {
@@ -1604,6 +1668,8 @@ void Engine::desktop(int d)
             unmap(b);
     }
     set(root, "_NET_CURRENT_DESKTOP", XCB_ATOM_CARDINAL, {uint32_t(current)});
+    xcb_ungrab_server(c);
+    xcb_flush(c);
     if (active && clients.count(active) && visible(clients.at(active)))
         focus(active);
     else
@@ -2351,6 +2417,7 @@ std::vector<Engine::WindowInfo> Engine::switchInfos()
             continue;
         WindowInfo info;
         info.win = w;
+        info.frame = it->second.frame;
         info.title = windowTitle(w);
         info.wmClass = windowClass(w);
         info.minimized = it->second.hidden;
@@ -2364,6 +2431,7 @@ std::vector<Engine::WindowInfo> Engine::switchInfos()
 // ---------------------------------------------------------------------------
 void Engine::keys()
 {
+    overviewKeyPending = 0;
     auto setup = xcb_get_setup(c);
     auto count = setup->max_keycode - setup->min_keycode + 1;
     auto r = REPLY(xcb_get_keyboard_mapping_reply_t,
@@ -2480,6 +2548,9 @@ void Engine::key(xcb_key_press_event_t *e)
 {
     const uint32_t sym = keysym(e->detail, 0);
     const uint16_t mods = e->state & ModMask;
+    // A passive core grab may consume the XI2 raw press. Do not also treat Super as a tap.
+    if (sym != XK_Super_L && sym != XK_Super_R)
+        tapClean = false;
     if (switching)
     {
         if (sym == XK_Tab)
@@ -2497,7 +2568,15 @@ void Engine::key(xcb_key_press_event_t *e)
         for (const auto &binding : bindings)
         if (binding.sym == sym && binding.mods == mods)
         {
-            if (binding.action == Bind::Custom)
+            if (binding.action == Bind::Overview)
+            {
+                // The panel refuses to open while any client has grabbed the keyboard.
+                // A passive XGrabKey is active until its trigger key is released.
+                overviewKeyPending = e->detail;
+                tapClean = false;
+                tapSym = 0;
+            }
+            else if (binding.action == Bind::Custom)
             {
                 if (launchCustom)
                     launchCustom(binding.custom);
@@ -2507,8 +2586,27 @@ void Engine::key(xcb_key_press_event_t *e)
             return;
         }
 }
+void Engine::finishOverviewKey()
+{
+    if (!overviewKeyPending)
+        return;
+    overviewKeyPending = 0;
+    if (switching || drag.mode != 0)
+        return;
+    // Release only our own grab, never a different client's. Synchronize before
+    // asking the separate panel process to open its keyboard-driven overview.
+    xcb_ungrab_keyboard(c, XCB_CURRENT_TIME);
+    auto sync = REPLY(xcb_get_input_focus_reply_t,
+                      xcb_get_input_focus_reply(c, xcb_get_input_focus(c), nullptr));
+    if (sync)
+        run(Bind::Overview);
+}
 void Engine::keyRelease(xcb_key_release_event_t *e)
 {
+    if (detectableRepeat && overviewKeyPending == e->detail)
+        finishOverviewKey();
+    // Without detectable autorepeat, dispatch() checks the physical key state
+    // after processing the entire batch, not between synthetic release/press pairs.
     const uint32_t sym = keysym(e->detail, 0), alt = keysym(e->detail, 1);
     auto isAlt = [](uint32_t k)
     { return k == XK_Alt_L || k == XK_Alt_R || k == XK_Meta_L || k == XK_Meta_R; };
@@ -3166,6 +3264,16 @@ bool Engine::dispatch()
             event(batch[i]);
         std::free(batch[i]);
     }
+    if (overviewKeyPending)
+    {
+        auto map = REPLY(xcb_query_keymap_reply_t,
+                         xcb_query_keymap_reply(c, xcb_query_keymap(c), nullptr));
+        const auto code = overviewKeyPending;
+        if (map && !(map->keys[code / 8] & (1u << (code % 8))))
+            finishOverviewKey();
+        else if (!map)
+            overviewKeyPending = 0;
+    }
     if (drag.win && !drag.grabbed)
     {
         // A client that started _NET_WM_MOVERESIZE may still hold its own grab briefly.
@@ -3175,6 +3283,12 @@ bool Engine::dispatch()
     }
     xcb_flush(c);
     return !xcb_connection_has_error(c);
+}
+void Engine::publishAuraColor(uint32_t rgb)
+{
+    if (!owns || !c) return;
+    set(root, "_LUVAREK_AURA_COLOR", XCB_ATOM_CARDINAL, {rgb & 0xffffffu});
+    xcb_flush(c);
 }
 void Engine::shutdown()
 {
@@ -3197,7 +3311,7 @@ void Engine::shutdown()
         for (auto n : {"_NET_SUPPORTING_WM_CHECK", "_NET_SUPPORTED", "_NET_CLIENT_LIST",
                        "_NET_CLIENT_LIST_STACKING", "_NET_ACTIVE_WINDOW", "_NET_NUMBER_OF_DESKTOPS",
                        "_NET_CURRENT_DESKTOP", "_NET_DESKTOP_NAMES", "_NET_DESKTOP_GEOMETRY",
-                       "_NET_DESKTOP_VIEWPORT", "_NET_WORKAREA", "_NET_SHOWING_DESKTOP"})
+                       "_NET_DESKTOP_VIEWPORT", "_NET_WORKAREA", "_NET_SHOWING_DESKTOP", "_LUVAREK_AURA_COLOR"})
             xcb_delete_property(c, root, atom(n));
         if (check)
             xcb_destroy_window(c, check);

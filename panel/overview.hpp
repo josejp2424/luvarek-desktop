@@ -63,6 +63,10 @@ class Overview : public QObject
     std::function<bool()> composited;              // a compositor draws translucency
     std::function<void()> closed;                  // for the trace
 
+    // Read on opening; the classic overview is preserved when disabled.
+    bool panoramaEnabled = false;
+    int panoramaDuration = 220;
+
     bool isOpen() const
     {
         return !screens.isEmpty();
@@ -87,6 +91,8 @@ class Overview : public QObject
     int selected = -1; // index in shown()
     QTimer *pictures = nullptr, *onTop = nullptr;
     int rounds = 0;
+    bool dragging = false, refreshPending = false;
+    void finishDrag();
     void setFilter(const QString &text);
     void select(int step);
     void activateSelected();

@@ -4,12 +4,40 @@
 <context>
     <name>Luvarek</name>
     <message>
+        <source>
+
+It belongs to another user: administrator authorization will be requested.</source>
+        <translation>
+
+Pertenece a otro usuario: se pedirá autorización de administrador.</translation>
+    </message>
+    <message>
+        <source>
+
+SIGKILL gives the process no chance to save data or clean up. Use it only if SIGTERM did not work.</source>
+        <translation>
+
+SIGKILL no permite al proceso guardar datos ni limpiar. Úsala solo si SIGTERM no funcionó.</translation>
+    </message>
+    <message>
+        <source>
+
+This is a system process: ending it may leave the session unstable.</source>
+        <translation>
+
+Es un proceso del sistema: terminarlo puede dejar la sesión inestable.</translation>
+    </message>
+    <message>
         <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
         <translation>  (no es GPL-3: no puede ir al catálogo de Luvarek)</translation>
     </message>
     <message>
         <source>  (recommended)</source>
         <translation>  (recomendada)</translation>
+    </message>
+    <message>
+        <source> (limits unavailable)</source>
+        <translation> (límites no disponibles)</translation>
     </message>
     <message>
         <source> (not installed)</source>
@@ -44,6 +72,14 @@
         <translation>%1 aplicado. Luvarek y los programas Qt cambian ya; los GTK al reiniciarlos (instalá xsettingsd para que también cambien al instante).</translation>
     </message>
     <message>
+        <source>%1 bytes</source>
+        <translation>%1 bytes</translation>
+    </message>
+    <message>
+        <source>%1 h (≈ %2 days)</source>
+        <translation>%1 h (≈ %2 días)</translation>
+    </message>
+    <message>
         <source>%1 is not installed</source>
         <translation>%1 no está instalado</translation>
     </message>
@@ -56,16 +92,60 @@
         <translation>quedan %1</translation>
     </message>
     <message>
+        <source>%1 link CRC errors (usually a cable or connector)</source>
+        <translation>%1 errores de CRC en el enlace (suele ser cable o conector)</translation>
+    </message>
+    <message>
+        <source>%1 media or data integrity errors</source>
+        <translation>%1 errores de medio o integridad de datos</translation>
+    </message>
+    <message>
         <source>%1 min</source>
         <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1 reallocated sectors: the drive is remapping damaged areas</source>
+        <translation>%1 sectores reasignados: el disco está remapeando zonas dañadas</translation>
+    </message>
+    <message>
+        <source>%1 reported uncorrectable errors</source>
+        <translation>%1 errores incorregibles reportados</translation>
+    </message>
+    <message>
+        <source>%1 sectors pending reallocation</source>
+        <translation>%1 sectores pendientes de reasignar</translation>
+    </message>
+    <message>
+        <source>%1 sent to process %2</source>
+        <translation>%1 enviada al proceso %2</translation>
+    </message>
+    <message>
+        <source>%1 uncorrectable offline sectors</source>
+        <translation>%1 sectores incorregibles (offline)</translation>
     </message>
     <message>
         <source>%1 until full</source>
         <translation>%1 para completar</translation>
     </message>
     <message>
+        <source>%1 was not found</source>
+        <translation>No se encontró %1</translation>
+    </message>
+    <message>
+        <source>%1 · %2 compressed to %3 (%4:1) · actual RAM used: %5</source>
+        <translation>%1 · %2 comprimidos a %3 (%4:1) · RAM real ocupada: %5</translation>
+    </message>
+    <message>
+        <source>%1 · empty for now</source>
+        <translation>%1 · vacío por ahora</translation>
+    </message>
+    <message>
         <source>%1% left. Connect the charger.</source>
         <translation>Queda %1%. Conectá el cargador.</translation>
+    </message>
+    <message>
+        <source>%1% life</source>
+        <translation>%1% de vida</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -88,6 +168,18 @@
         <translation>(los colores actuales vienen de un tema GPL-3.0-only, así que este también)</translation>
     </message>
     <message>
+        <source>100 − percentage used (ATA Device Statistics)</source>
+        <translation>100 − porcentaje usado (estadísticas de dispositivo ATA)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (NVMe)</source>
+        <translation>100 − porcentaje usado (NVMe)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (SCSI)</source>
+        <translation>100 − porcentaje usado (SCSI)</translation>
+    </message>
+    <message>
         <source>3 updates available</source>
         <translation>Hay 3 actualizaciones</translation>
     </message>
@@ -100,8 +192,16 @@
         <translation>90° a la derecha</translation>
     </message>
     <message>
+        <source>A decoration draws the title bar and its buttons, the same with or without the compositor. Choosing one also puts its buttons on the side it was designed for; the switch above can still move them.</source>
+        <translation>Una decoración dibuja la barra de título y sus botones, igual con o sin compositor. Al elegirla, sus botones se ponen del lado para el que fue diseñada; el interruptor de arriba igual puede moverlos.</translation>
+    </message>
+    <message>
         <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
         <translation>Un tema global cambia todo de una vez: colores (Qt y un tema GTK3 que combina), marcos de ventana, menú, íconos, cursor y notificaciones. Los temas hechos con Luvarek son GPL-3 y se comparten como archivos .luvarek-theme.</translation>
+    </message>
+    <message>
+        <source>A healthy SMART status does not guarantee the disk will not fail.</source>
+        <translation>Un estado SMART sano no garantiza que el disco no vaya a fallar.</translation>
     </message>
     <message>
         <source>A launcher needs a command.</source>
@@ -118,6 +218,10 @@
     <message>
         <source>About LUVAREK</source>
         <translation>Acerca de LUVAREK</translation>
+    </message>
+    <message>
+        <source>Acting on process 1 (init) is not allowed</source>
+        <translation>No se permite actuar sobre el proceso 1 (init)</translation>
     </message>
     <message>
         <source>Action</source>
@@ -142,6 +246,10 @@
     <message>
         <source>Add to panel</source>
         <translation>Agregar al panel</translation>
+    </message>
+    <message>
+        <source>Administrator permissions are needed to read SMART</source>
+        <translation>Se necesitan permisos de administrador para leer SMART</translation>
     </message>
     <message>
         <source>After</source>
@@ -184,8 +292,24 @@
         <translation>Siempre</translation>
     </message>
     <message>
+        <source>Always visible</source>
+        <translation>Siempre visible</translation>
+    </message>
+    <message>
         <source>An independent desktop environment</source>
         <translation>Un entorno de escritorio independiente</translation>
+    </message>
+    <message>
+        <source>Animate icons (needs the compositor, XRender or OpenGL)</source>
+        <translation>Animar iconos (requiere el compositor, XRender u OpenGL)</translation>
+    </message>
+    <message>
+        <source>Animation duration</source>
+        <translation>Duración de la animación</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>Animaciones</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -224,16 +348,52 @@
         <translation>Aplicar y enviar una notificación de prueba</translation>
     </message>
     <message>
+        <source>Apply theme wallpaper</source>
+        <translation>Aplicar fondo del tema</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>Arco</translation>
+    </message>
+    <message>
+        <source>Architecture</source>
+        <translation>Arquitectura</translation>
+    </message>
+    <message>
         <source>As the scale (sharp)</source>
         <translation>Como la escala (nítido)</translation>
+    </message>
+    <message>
+        <source>Asks the process to end cleanly (Delete key)</source>
+        <translation>Pide al proceso que termine limpiamente (tecla Supr)</translation>
     </message>
     <message>
         <source>At least one screen has to stay on.</source>
         <translation>Al menos una pantalla tiene que quedar encendida.</translation>
     </message>
     <message>
+        <source>Attribute</source>
+        <translation>Atributo</translation>
+    </message>
+    <message>
+        <source>attribute %1 %2 (normalized value)</source>
+        <translation>atributo %1 %2 (valor normalizado)</translation>
+    </message>
+    <message>
+        <source>Attribute %1 fell below its threshold in the past</source>
+        <translation>El atributo %1 cayó por debajo del umbral en el pasado</translation>
+    </message>
+    <message>
+        <source>Attribute %1 is failing now</source>
+        <translation>Atributo %1 en FALLA actual</translation>
+    </message>
+    <message>
         <source>Audio mixer</source>
         <translation>Mezclador de audio</translation>
+    </message>
+    <message>
+        <source>Aura intensity</source>
+        <translation>Intensidad de Aura</translation>
     </message>
     <message>
         <source>Authenticate</source>
@@ -269,8 +429,20 @@
         <translation>Automático: xsecurelock, i3lock o slock</translation>
     </message>
     <message>
+        <source>Automatically when the pointer leaves</source>
+        <translation>Automáticamente al salir el puntero</translation>
+    </message>
+    <message>
         <source>Autostart</source>
         <translation>Autostart</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>Disponible</translation>
+    </message>
+    <message>
+        <source>Available spare</source>
+        <translation>Reserva disponible</translation>
     </message>
     <message>
         <source>Back</source>
@@ -283,6 +455,18 @@
     <message>
         <source>Background</source>
         <translation>Fondo</translation>
+    </message>
+    <message>
+        <source>Background and frame</source>
+        <translation>Fondo y marco</translation>
+    </message>
+    <message>
+        <source>Background only</source>
+        <translation>Solo fondo</translation>
+    </message>
+    <message>
+        <source>Background opacity</source>
+        <translation>Opacidad del fondo</translation>
     </message>
     <message>
         <source>Based on: </source>
@@ -321,12 +505,20 @@
         <translation>Abajo a la derecha</translation>
     </message>
     <message>
+        <source>Bounce</source>
+        <translation>Rebote</translation>
+    </message>
+    <message>
         <source>Bright</source>
         <translation>Claro</translation>
     </message>
     <message>
         <source>Browse</source>
         <translation>Examinar</translation>
+    </message>
+    <message>
+        <source>Browse categories with arrows or the mouse wheel.</source>
+        <translation>Recorrer categorías con las flechas o la rueda del ratón.</translation>
     </message>
     <message>
         <source>buttons on the left</source>
@@ -339,6 +531,10 @@
     <message>
         <source>By schedule</source>
         <translation>Por horario</translation>
+    </message>
+    <message>
+        <source>Cache + buffers</source>
+        <translation>Caché + buffers</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -361,6 +557,14 @@
         <translation>Modo de captura</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>Categorías</translation>
+    </message>
+    <message>
+        <source>Category layout</source>
+        <translation>Distribución de categorías</translation>
+    </message>
+    <message>
         <source>Center</source>
         <translation>Centro</translation>
     </message>
@@ -371,6 +575,14 @@
     <message>
         <source>charging</source>
         <translation>cargando</translation>
+    </message>
+    <message>
+        <source>Choose a feed in the calendar. RSS is disabled by default; selected feeds are cached for offline reading.</source>
+        <translation>Elegí un canal en el calendario. RSS está desactivado por defecto; los canales seleccionados se guardan para leer sin conexión.</translation>
+    </message>
+    <message>
+        <source>Choose file</source>
+        <translation>Elegir archivo</translation>
     </message>
     <message>
         <source>Choose file…</source>
@@ -401,8 +613,16 @@
         <translation>Elegir…</translation>
     </message>
     <message>
+        <source>Circular indicators</source>
+        <translation>Indicadores circulares</translation>
+    </message>
+    <message>
         <source>City</source>
         <translation>Ciudad</translation>
+    </message>
+    <message>
+        <source>Classic panel</source>
+        <translation>Panel clásico</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -461,8 +681,20 @@
         <translation>Cerrar todas</translation>
     </message>
     <message>
+        <source>Close category popups</source>
+        <translation>Cerrar los desplegables de categorías</translation>
+    </message>
+    <message>
+        <source>Close delay</source>
+        <translation>Demora de cierre</translation>
+    </message>
+    <message>
         <source>Close window</source>
         <translation>Cerrar ventana</translation>
+    </message>
+    <message>
+        <source>Closing animation</source>
+        <translation>Animación de cierre</translation>
     </message>
     <message>
         <source>Colours and GTK</source>
@@ -475,6 +707,14 @@
     <message>
         <source>Command shortcut</source>
         <translation>Atajo para un comando</translation>
+    </message>
+    <message>
+        <source>Complete Dock</source>
+        <translation>Dock completo</translation>
+    </message>
+    <message>
+        <source>Compositor</source>
+        <translation>Compositor</translation>
     </message>
     <message>
         <source>Configure panel</source>
@@ -493,8 +733,16 @@
         <translation>Menos</translation>
     </message>
     <message>
+        <source>Copied to clipboard</source>
+        <translation>Copiado al portapapeles</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Cores: %1 · Threads: %2</source>
+        <translation>Núcleos: %1 · Hilos: %2</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -521,6 +769,10 @@
         <translation>No se pudo borrar el historial del portapapeles</translation>
     </message>
     <message>
+        <source>Could not determine the physical disk</source>
+        <translation>No se pudo determinar el disco físico</translation>
+    </message>
+    <message>
         <source>Could not find the system audio source</source>
         <translation>No se encontró la fuente de audio del sistema</translation>
     </message>
@@ -531,6 +783,10 @@
     <message>
         <source>Could not open screenshot folder</source>
         <translation>No se pudo abrir la carpeta de capturas</translation>
+    </message>
+    <message>
+        <source>Could not read SMART (authorization cancelled?) %1</source>
+        <translation>No se pudo leer SMART (¿se canceló la autorización?) %1</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -565,12 +821,36 @@
         <translation>No se pudo guardar la grabación</translation>
     </message>
     <message>
+        <source>Could not send %1 to process %2 (authorization cancelled?) %3</source>
+        <translation>No se pudo enviar %1 al proceso %2 (¿autorización cancelada?) %3</translation>
+    </message>
+    <message>
+        <source>Could not send %1 to process %2: %3</source>
+        <translation>No se pudo enviar %1 al proceso %2: %3</translation>
+    </message>
+    <message>
         <source>CPU and memory</source>
         <translation>CPU y memoria</translation>
     </message>
     <message>
+        <source>CPU frequency unavailable</source>
+        <translation>Frecuencia de CPU no disponible</translation>
+    </message>
+    <message>
+        <source>CPU frequency: %1 MHz</source>
+        <translation>Frecuencia de la CPU: %1 MHz</translation>
+    </message>
+    <message>
         <source>CPU monitor</source>
         <translation>Monitor de CPU</translation>
+    </message>
+    <message>
+        <source>CPU temperature</source>
+        <translation>Temperatura de CPU</translation>
+    </message>
+    <message>
+        <source>CPU usage history</source>
+        <translation>Historial de uso de CPU</translation>
     </message>
     <message>
         <source>CPU: %1 %</source>
@@ -583,6 +863,18 @@
     <message>
         <source>Create from my desktop…</source>
         <translation>Crear desde mi escritorio…</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>CRÍTICO</translation>
+    </message>
+    <message>
+        <source>Critical space</source>
+        <translation>Espacio crítico</translation>
+    </message>
+    <message>
+        <source>Critical warning</source>
+        <translation>Advertencia crítica</translation>
     </message>
     <message>
         <source>Current desktop wallpaper</source>
@@ -625,6 +917,10 @@
         <translation>Fecha bajo el reloj</translation>
     </message>
     <message>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
+    </message>
+    <message>
         <source>Default cursor (default)</source>
         <translation>Cursor predeterminado (default)</translation>
     </message>
@@ -657,16 +953,68 @@
         <translation>Escritorio %1</translation>
     </message>
     <message>
+        <source>Desktop mode</source>
+        <translation>Modo de escritorio</translation>
+    </message>
+    <message>
         <source>Desktop Settings</source>
         <translation>Configurar escritorio</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Detalle</translation>
     </message>
     <message>
         <source>Detect screens</source>
         <translation>Detectar pantallas</translation>
     </message>
     <message>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
         <source>Dimensions and position</source>
         <translation>Dimensiones y posición</translation>
+    </message>
+    <message>
+        <source>Direct full-screen display</source>
+        <translation>Pantalla completa sin composición</translation>
+    </message>
+    <message>
+        <source>Disk</source>
+        <translation>Disco</translation>
+    </message>
+    <message>
+        <source>disk %1 (%2)</source>
+        <translation>disco %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Disk activity</source>
+        <translation>Actividad del disco</translation>
+    </message>
+    <message>
+        <source>Disk details</source>
+        <translation>Datos del disco</translation>
+    </message>
+    <message>
+        <source>Disk health is read with luvarek-smart, Luvarek&apos;s own library: no smartctl or hdsentinel.</source>
+        <translation>La salud de los discos se lee con luvarek-smart, la biblioteca propia de Luvarek: sin smartctl ni hdsentinel.</translation>
+    </message>
+    <message>
+        <source>Disk health, memory, swap/zram and process monitor for Luvarek.</source>
+        <translation>Monitor de salud de discos, memoria, swap/zram y procesos para Luvarek.</translation>
+    </message>
+    <message>
+        <source>Disk status</source>
+        <translation>Estado del disco</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation>Discos</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>Distribución</translation>
     </message>
     <message>
         <source>Do not disturb</source>
@@ -689,6 +1037,18 @@
         <translation>No hacer nada</translation>
     </message>
     <message>
+        <source>Dock only</source>
+        <translation>Solo dock</translation>
+    </message>
+    <message>
+        <source>Dock overflow</source>
+        <translation>Desbordamiento del dock</translation>
+    </message>
+    <message>
+        <source>Dock presentation</source>
+        <translation>Disposición del Dock</translation>
+    </message>
+    <message>
         <source>Documents</source>
         <translation>Documentos</translation>
     </message>
@@ -697,8 +1057,20 @@
         <translation>Documentos — ROX</translation>
     </message>
     <message>
+        <source>does not wear an SSD</source>
+        <translation>no desgasta un SSD</translation>
+    </message>
+    <message>
+        <source>Donate</source>
+        <translation>Donar</translation>
+    </message>
+    <message>
         <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
         <translation>Doble clic en un atajo para cambiarlo. Los cambios funcionan apenas tocás Aplicar, sin cerrar sesión.</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Descarga</translation>
     </message>
     <message>
         <source>Downloads</source>
@@ -709,8 +1081,24 @@
         <translation>Arrastrá las pantallas para ordenarlas. Luvarek recuerda la configuración de cada conjunto de monitores y la aplica cuando los volvés a conectar.</translation>
     </message>
     <message>
+        <source>Drag to rotate, release to select, Escape to cancel. Unvisited workspaces show the wallpaper.</source>
+        <translation>Arrastrá para girar, soltá para seleccionar y pulsá Escape para cancelar. Los escritorios no visitados muestran el fondo de pantalla.</translation>
+    </message>
+    <message>
         <source>Drag to select an area · Esc cancels</source>
         <translation>Arrastrá para elegir un área · Esc cancela</translation>
+    </message>
+    <message>
+        <source>Drives</source>
+        <translation>Unidades</translation>
+    </message>
+    <message>
+        <source>Drop floating icons with gravity and bounce. Without animation, show two rows.</source>
+        <translation>Dejar caer iconos flotantes con gravedad y rebote. Sin animación, mostrar dos filas.</translation>
+    </message>
+    <message>
+        <source>Dust</source>
+        <translation>Polvo</translation>
     </message>
     <message>
         <source>e.g. es,us — empty: keep the system&apos;s layout</source>
@@ -741,6 +1129,18 @@
         <translation>Editor</translation>
     </message>
     <message>
+        <source>Effect compatibility</source>
+        <translation>Compatibilidad de efectos</translation>
+    </message>
+    <message>
+        <source>Elastic strength</source>
+        <translation>Intensidad de elasticidad</translation>
+    </message>
+    <message>
+        <source>eMMC life time estimate</source>
+        <translation>Estimación de vida útil eMMC</translation>
+    </message>
+    <message>
         <source>Empty: just NEWS</source>
         <translation>Vacío: solo NEWS</translation>
     </message>
@@ -753,8 +1153,30 @@
         <translation>Activá o desactivá entradas XDG para el próximo inicio. No se modifican archivos del sistema.</translation>
     </message>
     <message>
+        <source>Enable RSS news</source>
+        <translation>Activar noticias RSS</translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>Activado</translation>
+    </message>
+    <message>
+        <source>Enabling %1 requires disabling or resetting these options:
+%2
+
+Continue?</source>
+        <translation>Activar %1 requiere desactivar o restablecer estas opciones:
+%2
+
+¿Continuar?</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Terminar</translation>
+    </message>
+    <message>
+        <source>End (SIGTERM)</source>
+        <translation>Terminar (SIGTERM)</translation>
     </message>
     <message>
         <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
@@ -769,6 +1191,10 @@
         <translation>Introduce un programa y sus argumentos:</translation>
     </message>
     <message>
+        <source>Enter a valid HTTP or HTTPS RSS URL.</source>
+        <translation>Ingresá una URL RSS HTTP o HTTPS válida.</translation>
+    </message>
+    <message>
         <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
         <translation>Enter o clic: copiar · Ctrl+P: fijar · Supr: quitar</translation>
     </message>
@@ -777,8 +1203,20 @@
         <translation>Entradas del historial</translation>
     </message>
     <message>
+        <source>Error log entries</source>
+        <translation>Entradas en el registro de errores</translation>
+    </message>
+    <message>
         <source>Essora</source>
         <translation>Essora</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>estimada</translation>
+    </message>
+    <message>
+        <source>Estimated remaining lifetime</source>
+        <translation>Vida útil restante estimada</translation>
     </message>
     <message>
         <source>Export the theme</source>
@@ -801,8 +1239,20 @@
         <translation>Extender el escritorio</translation>
     </message>
     <message>
+        <source>Fade</source>
+        <translation>Fundido</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Abanico</translation>
+    </message>
+    <message>
         <source>Favorites</source>
         <translation>Favoritos</translation>
+    </message>
+    <message>
+        <source>file</source>
+        <translation>archivo</translation>
     </message>
     <message>
         <source>File name</source>
@@ -811,6 +1261,18 @@
     <message>
         <source>Files</source>
         <translation>Archivos</translation>
+    </message>
+    <message>
+        <source>Filesystem</source>
+        <translation>Sistema de archivos</translation>
+    </message>
+    <message>
+        <source>Filter by name, user or PID…</source>
+        <translation>Filtrar por nombre, usuario o PID…</translation>
+    </message>
+    <message>
+        <source>Firmware</source>
+        <translation>Firmware</translation>
     </message>
     <message>
         <source>Fixed: the window switcher ends when Alt is released.</source>
@@ -823,6 +1285,14 @@
     <message>
         <source>Flexible space</source>
         <translation>Espacio flexible</translation>
+    </message>
+    <message>
+        <source>Flow duration</source>
+        <translation>Duración de Flow</translation>
+    </message>
+    <message>
+        <source>Fold</source>
+        <translation>Plegado</translation>
     </message>
     <message>
         <source>Folder</source>
@@ -849,8 +1319,24 @@
         <translation>Para ajustar una ventana, arrastrala por su barra de título. Los bordes izquierdo y derecho ocupan media pantalla; las cuatro esquinas, un cuarto; el borde superior maximiza. Un contorno anticipa el resultado. Separá una ventana ajustada para restaurarla o redimensioná un borde compartido para modificar ventanas contiguas juntas. Alt+Tab cambia de ventana, Super+D muestra el escritorio y Super+Mayús+Izquierda/Derecha mueve ventanas entre monitores.</translation>
     </message>
     <message>
-        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
-        <translation>Los marcos se aplican al volver a iniciar sesión. Las esquinas y sombras están en Picom.</translation>
+        <source>Forces the process to die immediately</source>
+        <translation>Fuerza la muerte inmediata del proceso</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Compositor.</source>
+        <translation>Los marcos se aplican al volver a iniciar sesión. Las esquinas y sombras están en Compositor.</translation>
+    </message>
+    <message>
+        <source>Frame color</source>
+        <translation>Color del marco</translation>
+    </message>
+    <message>
+        <source>Frame only</source>
+        <translation>Solo marco</translation>
+    </message>
+    <message>
+        <source>Frame opacity</source>
+        <translation>Opacidad del marco</translation>
     </message>
     <message>
         <source>Frame rate</source>
@@ -861,12 +1347,48 @@
         <translation>Grosor del marco</translation>
     </message>
     <message>
+        <source>Free layout</source>
+        <translation>Disposición libre</translation>
+    </message>
+    <message>
+        <source>Free space</source>
+        <translation>Espacio libre</translation>
+    </message>
+    <message>
+        <source>Free: %1 of %2 (%3%)</source>
+        <translation>Libre: %1 de %2 (%3%)</translation>
+    </message>
+    <message>
+        <source>Frequency: %1 / %2 MHz (current / maximum)</source>
+        <translation>Frecuencia: %1 / %2 MHz (actual / máxima)</translation>
+    </message>
+    <message>
         <source>From</source>
         <translation>De</translation>
     </message>
     <message>
+        <source>Frost blur radius</source>
+        <translation>Radio de desenfoque Frost</translation>
+    </message>
+    <message>
+        <source>Frost intensity</source>
+        <translation>Intensidad de Frost</translation>
+    </message>
+    <message>
+        <source>Frost normal window opacity</source>
+        <translation>Opacidad de ventanas normales (Frost)</translation>
+    </message>
+    <message>
+        <source>Frost panel and menu opacity</source>
+        <translation>Opacidad de paneles y menús (Frost)</translation>
+    </message>
+    <message>
         <source>fully charged</source>
         <translation>carga completa</translation>
+    </message>
+    <message>
+        <source>Fully transparent</source>
+        <translation>Totalmente transparente</translation>
     </message>
     <message>
         <source>Global themes</source>
@@ -881,8 +1403,24 @@
         <translation>Volver atrás</translation>
     </message>
     <message>
+        <source>Good space</source>
+        <translation>Espacio suficiente</translation>
+    </message>
+    <message>
+        <source>Google News</source>
+        <translation>Google News</translation>
+    </message>
+    <message>
         <source>Google News headlines under the calendar</source>
         <translation>Titulares de Google News bajo el calendario</translation>
+    </message>
+    <message>
+        <source>Gravity</source>
+        <translation>Gravedad</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>Cuadrícula</translation>
     </message>
     <message>
         <source>GTK animations</source>
@@ -901,8 +1439,52 @@
         <translation>El modo GTK3 toma los colores del tema si GTK3 está disponible. Qt conserva sus propios controles; el CSS GTK no es un estilo Qt. El plugin de plataforma compatible es opcional.</translation>
     </message>
     <message>
-        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
-        <translation>Los titulares se descargan de news.google.com solo al abrir el calendario, como mucho cada 30 minutos, y se guardan para verlos sin conexión. Si lo apagás, el reloj no usa la red.</translation>
+        <source>Hardware critical limit: %1°C</source>
+        <translation>Límite crítico del hardware: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware high limit: %1°C</source>
+        <translation>Límite alto del hardware: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware limits: high %1°C · critical %2°C</source>
+        <translation>Límites del hardware: alto %1°C · crítico %2°C</translation>
+    </message>
+    <message>
+        <source>Hardware sensors</source>
+        <translation>Sensores de hardware</translation>
+    </message>
+    <message>
+        <source>Hardware temperature limits unavailable</source>
+        <translation>Límites de temperatura del hardware no disponibles</translation>
+    </message>
+    <message>
+        <source>HDD: no wear data</source>
+        <translation>HDD: sin datos de desgaste</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off to disable Google News.</source>
+        <translation>Los titulares se descargan de news.google.com al abrir el calendario, como máximo cada 30 minutos, y se guardan para leer sin conexión. Desactivá esta opción para deshabilitar Google News.</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>Salud</translation>
+    </message>
+    <message>
+        <source>health %1%</source>
+        <translation>salud %1%</translation>
+    </message>
+    <message>
+        <source>HEALTHY</source>
+        <translation>SANO</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ayuda</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Oculto</translation>
     </message>
     <message>
         <source>Hidden files</source>
@@ -913,8 +1495,20 @@
         <translation>Ocultar a los</translation>
     </message>
     <message>
+        <source>Hide when empty</source>
+        <translation>Ocultar cuando esté vacío</translation>
+    </message>
+    <message>
         <source>High contrast</source>
         <translation>Alto contraste</translation>
+    </message>
+    <message>
+        <source>High temperature: %1 °C</source>
+        <translation>Temperatura alta: %1 °C</translation>
+    </message>
+    <message>
+        <source>Hold Alt and press Tab to use Flow; release Alt to select, or Escape to cancel.</source>
+        <translation>Mantené Alt y pulsá Tab para usar Flow; soltá Alt para seleccionar o Escape para cancelar.</translation>
     </message>
     <message>
         <source>Home</source>
@@ -934,6 +1528,10 @@
         <translation>Iconos y texto</translation>
     </message>
     <message>
+        <source>Icon magnification</source>
+        <translation>Ampliación de iconos</translation>
+    </message>
+    <message>
         <source>Icon name or file</source>
         <translation>Nombre del icono o archivo</translation>
     </message>
@@ -949,6 +1547,14 @@
         <source>Icon only</source>
         <comment>open windows</comment>
         <translation>Solo iconos</translation>
+    </message>
+    <message>
+        <source>Icon shape</source>
+        <translation>Forma de iconos</translation>
+    </message>
+    <message>
+        <source>Icon spacing</source>
+        <translation>Separación entre iconos</translation>
     </message>
     <message>
         <source>Icon theme</source>
@@ -991,6 +1597,14 @@
         <translation>Imágenes (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</translation>
     </message>
     <message>
+        <source>In</source>
+        <translation>Entra</translation>
+    </message>
+    <message>
+        <source>In use (excluding cache)</source>
+        <translation>En uso (sin caché)</translation>
+    </message>
+    <message>
         <source>Inactive opacity</source>
         <translation>Opacidad inactiva</translation>
     </message>
@@ -1001,6 +1615,10 @@
     <message>
         <source>Includes: </source>
         <translation>Incluye: </translation>
+    </message>
+    <message>
+        <source>Independent</source>
+        <translation>Independiente</translation>
     </message>
     <message>
         <source>Install</source>
@@ -1031,8 +1649,24 @@
         <translation>Instalado: </translation>
     </message>
     <message>
+        <source>Integrated</source>
+        <translation>Integrado</translation>
+    </message>
+    <message>
         <source>Integration</source>
         <translation>Integración</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit (Ctrl+Alt+left mouse button)</source>
+        <translation>Orbit interactivo (Ctrl+Alt+botón izquierdo del mouse)</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit requires four workspaces. The number will be increased automatically.</source>
+        <translation>Orbit interactivo requiere cuatro escritorios. La cantidad se aumentará automáticamente.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interfaz</translation>
     </message>
     <message>
         <source>Invalid logout background image</source>
@@ -1071,6 +1705,10 @@
         <translation>¿Mantener esta configuración de pantallas? Vuelve atrás en %1 s.</translation>
     </message>
     <message>
+        <source>Kernel</source>
+        <translation>Kernel</translation>
+    </message>
+    <message>
         <source>Keyboard</source>
         <translation>Teclado</translation>
     </message>
@@ -1081,6 +1719,14 @@
     <message>
         <source>Keyboard: %1 — click for the next layout</source>
         <translation>Teclado: %1 — clic para la siguiente distribución</translation>
+    </message>
+    <message>
+        <source>Kill</source>
+        <translation>Forzar cierre</translation>
+    </message>
+    <message>
+        <source>Kill (SIGKILL)</source>
+        <translation>Matar (SIGKILL)</translation>
     </message>
     <message>
         <source>L — Liberty
@@ -1097,6 +1743,10 @@ A — Autonomy (Autonomía)
 R — Respect (Respeto)
 E — Exploration (Exploración)
 K — Knowledge (Conocimiento)</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Idioma</translation>
     </message>
     <message>
         <source>Languages and future</source>
@@ -1135,6 +1785,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Mitad izquierda</translation>
     </message>
     <message>
+        <source>Left module</source>
+        <translation>Módulo izquierdo</translation>
+    </message>
+    <message>
         <source>Left to right, as on the panel. Drag them to change the order.</source>
         <translation>De izquierda a derecha, como en el panel. Arrastralas para cambiar el orden.</translation>
     </message>
@@ -1149,6 +1803,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Licence: </source>
         <translation>Licencia: </translation>
+    </message>
+    <message>
+        <source>Life remaining</source>
+        <translation>Vida útil</translation>
     </message>
     <message>
         <source>List</source>
@@ -1167,6 +1825,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Bloquear antes de suspender</translation>
     </message>
     <message>
+        <source>Lock dock</source>
+        <translation>Bloquear Dock</translation>
+    </message>
+    <message>
         <source>Lock program</source>
         <translation>Programa de bloqueo</translation>
     </message>
@@ -1177,6 +1839,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Lock the screen when the computer is idle</source>
         <translation>Bloquear la pantalla cuando no se usa</translation>
+    </message>
+    <message>
+        <source>Lock this module</source>
+        <translation>Bloquear este módulo</translation>
     </message>
     <message>
         <source>Lock, power &amp; keyboard</source>
@@ -1203,12 +1869,28 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Diálogo de cierre de sesión</translation>
     </message>
     <message>
+        <source>Logout icon</source>
+        <translation>Icono de cierre de sesión</translation>
+    </message>
+    <message>
+        <source>Low space</source>
+        <translation>Poco espacio</translation>
+    </message>
+    <message>
         <source>Lower values give higher video quality.</source>
         <translation>Los valores menores ofrecen mayor calidad de vídeo.</translation>
     </message>
     <message>
+        <source>Luvarek (built-in)</source>
+        <translation>Luvarek (integrada)</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (colores del tema)</translation>
+    </message>
+    <message>
+        <source>Luvarek Aura - active window glow</source>
+        <translation>Luvarek Aura - iluminación de la ventana activa</translation>
     </message>
     <message>
         <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
@@ -1217,6 +1899,30 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
         <translation>LUVAREK funciona actualmente en X11. Todavía no admite Wayland de forma nativa; se está considerando para el futuro. Nuestra prioridad es mejorar la estabilidad, el rendimiento, la accesibilidad y la personalización sin perder la sencillez del escritorio.</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust</source>
+        <translation>Luvarek Dust</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust - closing particles</source>
+        <translation>Luvarek Dust - partículas al cerrar</translation>
+    </message>
+    <message>
+        <source>Luvarek Elastic - elastic windows</source>
+        <translation>Luvarek Elastic - ventanas elásticas</translation>
+    </message>
+    <message>
+        <source>Luvarek Flow - 3D window switcher</source>
+        <translation>Luvarek Flow - selector 3D de ventanas</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost</source>
+        <translation>Luvarek Frost</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost - background blur</source>
+        <translation>Luvarek Frost - desenfoque de fondo</translation>
     </message>
     <message>
         <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
@@ -1235,8 +1941,32 @@ K — Knowledge (Conocimiento)</translation>
         <translation>LUVAREK se desarrolla en Essora GNU/Linux pero no está limitado a ella. Se compila con Qt 6.4 o posterior, usando /opt/essora/qt6, Qt del sistema o una ruta personalizada. X11 es la arquitectura actual; Wayland nativo requeriría un compositor nuevo y trabajo de integración, por lo que no hay una fecha prometida. Las pruebas, traducciones, accesibilidad, eficiencia y los temas de la comunidad son direcciones importantes del proyecto.</translation>
     </message>
     <message>
+        <source>Luvarek Motion FX - window animations</source>
+        <translation>Luvarek Motion FX - animaciones de ventanas</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit</source>
+        <translation>Luvarek Orbit</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit - 3D workspace transition</source>
+        <translation>Luvarek Orbit - Transición 3D entre escritorios</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama</source>
+        <translation>Luvarek Panorama</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama - all workspaces</source>
+        <translation>Luvarek Panorama - todos los escritorios</translation>
+    </message>
+    <message>
         <source>Luvarek settings</source>
         <translation>Ajustes de Luvarek</translation>
+    </message>
+    <message>
+        <source>Luvarek System Monitor</source>
+        <translation>Monitor del sistema Luvarek</translation>
     </message>
     <message>
         <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
@@ -1251,8 +1981,16 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Ma&amp;ximizar</translation>
     </message>
     <message>
+        <source>Magic lamp</source>
+        <translation>Lámpara mágica</translation>
+    </message>
+    <message>
         <source>Main menu button</source>
         <translation>Botón del menú principal</translation>
+    </message>
+    <message>
+        <source>Marbles</source>
+        <translation>Canicas</translation>
     </message>
     <message>
         <source>Maximize</source>
@@ -1261,6 +1999,22 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Maximize / top quarter</source>
         <translation>Maximizar / cuarto de arriba</translation>
+    </message>
+    <message>
+        <source>Media and data integrity errors</source>
+        <translation>Errores de medio e integridad de datos</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>Memoria</translation>
+    </message>
+    <message>
+        <source>Memory details</source>
+        <translation>Detalle de memoria</translation>
+    </message>
+    <message>
+        <source>Memory usage</source>
+        <translation>Uso de memoria</translation>
     </message>
     <message>
         <source>Menu</source>
@@ -1315,6 +2069,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Minimizar todas</translation>
     </message>
     <message>
+        <source>Minimizing animation</source>
+        <translation>Animación de minimización</translation>
+    </message>
+    <message>
         <source>Mirror all</source>
         <translation>Duplicar todas</translation>
     </message>
@@ -1327,12 +2085,48 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Espejada arriba–abajo</translation>
     </message>
     <message>
+        <source>Model</source>
+        <translation>Modelo</translation>
+    </message>
+    <message>
+        <source>Modular Dock</source>
+        <translation>Dock modular</translation>
+    </message>
+    <message>
+        <source>Module</source>
+        <translation>Módulo</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>Módulos</translation>
+    </message>
+    <message>
         <source>Monitor</source>
         <translation>Monitor</translation>
     </message>
     <message>
         <source>Monitor with the mouse pointer</source>
         <translation>Monitor donde está el puntero</translation>
+    </message>
+    <message>
+        <source>more than %1 days of use</source>
+        <translation>más de %1 días de uso</translation>
+    </message>
+    <message>
+        <source>Motion FX closing style</source>
+        <translation>Estilo de cierre de Motion FX</translation>
+    </message>
+    <message>
+        <source>Motion FX uses fade on XRender or when shaders are unavailable. Dust takes priority over the fade when closing. Other effects remain available.</source>
+        <translation>Motion FX utiliza el fundido en XRender o si no hay shaders disponibles. Dust tiene prioridad sobre el fundido al cerrar. Los demás efectos siguen disponibles.</translation>
+    </message>
+    <message>
+        <source>Motor spin retries: %1</source>
+        <translation>Reintentos de arranque del motor: %1</translation>
+    </message>
+    <message>
+        <source>Mounted on</source>
+        <translation>Montado en</translation>
     </message>
     <message>
         <source>Move down</source>
@@ -1363,6 +2157,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Silenciar</translation>
     </message>
     <message>
+        <source>n/a</source>
+        <translation>n/d</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
@@ -1375,8 +2173,24 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Narrador</translation>
     </message>
     <message>
-        <source>Needs a compositor (Picom).</source>
-        <translation>Necesita un compositor (Picom).</translation>
+        <source>Needs a compositor.</source>
+        <translation>Necesita un compositor.</translation>
+    </message>
+    <message>
+        <source>Needs a dock and animated icons, with the compositor running. Save the settings first.</source>
+        <translation>Necesita un dock e iconos animados, con el compositor activo. Guardá los ajustes primero.</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Red</translation>
+    </message>
+    <message>
+        <source>Network activity</source>
+        <translation>Actividad de red</translation>
+    </message>
+    <message>
+        <source>Network: %1</source>
+        <translation>Red: %1</translation>
     </message>
     <message>
         <source>Never</source>
@@ -1399,6 +2213,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Siguiente</translation>
     </message>
     <message>
+        <source>Next categories</source>
+        <translation>Categorías siguientes</translation>
+    </message>
+    <message>
         <source>Next workspace</source>
         <translation>Escritorio virtual siguiente</translation>
     </message>
@@ -1407,8 +2225,24 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Luz nocturna</translation>
     </message>
     <message>
+        <source>no active swap</source>
+        <translation>sin swap activo</translation>
+    </message>
+    <message>
         <source>No applications found</source>
         <translation>No se encontraron aplicaciones</translation>
+    </message>
+    <message>
+        <source>No disks found.</source>
+        <translation>No se encontraron discos.</translation>
+    </message>
+    <message>
+        <source>no flash wear</source>
+        <translation>sin desgaste de flash</translation>
+    </message>
+    <message>
+        <source>No gksu, pkexec or sudo available to ask for authorization</source>
+        <translation>No hay gksu, pkexec ni sudo para pedir autorización</translation>
     </message>
     <message>
         <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
@@ -1427,12 +2261,28 @@ K — Knowledge (Conocimiento)</translation>
         <translation>No hay notificaciones.</translation>
     </message>
     <message>
+        <source>No problems detected by SMART.</source>
+        <translation>SMART no detectó problemas.</translation>
+    </message>
+    <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>No hay ningún bloqueador instalado: instalá i3lock o xsecurelock.</translation>
     </message>
     <message>
         <source>No screenshot yet</source>
         <translation>Todavía no hay capturas</translation>
+    </message>
+    <message>
+        <source>NO SMART DATA</source>
+        <translation>SIN DATOS SMART</translation>
+    </message>
+    <message>
+        <source>No SMART data for this disk.</source>
+        <translation>Sin datos SMART para este disco.</translation>
+    </message>
+    <message>
+        <source>no wear data</source>
+        <translation>sin datos de desgaste</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1453,6 +2303,14 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Normal</source>
         <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Normal space</source>
+        <translation>Espacio normal</translation>
+    </message>
+    <message>
+        <source>not mounted</source>
+        <translation>no montado</translation>
     </message>
     <message>
         <source>Nothing copied yet.</source>
@@ -1503,12 +2361,28 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Encendida</translation>
     </message>
     <message>
+        <source>on %1 (%2): remaining life %3 %</source>
+        <translation>en %1 (%2): vida útil restante %3 %</translation>
+    </message>
+    <message>
+        <source>on %1 (%2): remaining life unknown (read SMART in Disk)</source>
+        <translation>en %1 (%2): vida útil desconocida (lee SMART en Disco)</translation>
+    </message>
+    <message>
+        <source>on %1 (HDD): no wear from writes</source>
+        <translation>en %1 (HDD): sin desgaste por escrituras</translation>
+    </message>
+    <message>
         <source>On &amp;all desktops</source>
         <translation>En &amp;todos los escritorios</translation>
     </message>
     <message>
         <source>on battery</source>
         <translation>con batería</translation>
+    </message>
+    <message>
+        <source>Only by click or Escape</source>
+        <translation>Solo con clic o Escape</translation>
     </message>
     <message>
         <source>Opacity</source>
@@ -1523,12 +2397,24 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Abrir %1</translation>
     </message>
     <message>
+        <source>Open applications module</source>
+        <translation>Módulo de aplicaciones abiertas</translation>
+    </message>
+    <message>
         <source>Open autostart folder</source>
         <translation>Abrir carpeta de autostart</translation>
     </message>
     <message>
         <source>Open folder</source>
         <translation>Abrir carpeta</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>Abrir enlace</translation>
+    </message>
+    <message>
+        <source>Open Panorama with Super+W; drag windows between workspaces.</source>
+        <translation>Abrí Panorama con Super+W; arrastrá ventanas entre escritorios.</translation>
     </message>
     <message>
         <source>Open ROX-Filer2-Qt</source>
@@ -1551,12 +2437,32 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Se abre desde el icono de volumen (clic derecho o el botón de su ventana). Vacío: essora-audio; si no está instalado, pavucontrol-qt o pavucontrol.</translation>
     </message>
     <message>
-        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
-        <translation>Picom es opcional. Ventanas activas opacas; opacidad inactiva predeterminada 100%. Sin desenfoque ni animaciones.</translation>
+        <source>OpenGL (experimental)</source>
+        <translation>OpenGL (experimental)</translation>
+    </message>
+    <message>
+        <source>Opening animation</source>
+        <translation>Animación de apertura</translation>
     </message>
     <message>
         <source>Optional voice engine</source>
         <translation>Motor de voz opcional</translation>
+    </message>
+    <message>
+        <source>Orbit duration</source>
+        <translation>Duración de Orbit</translation>
+    </message>
+    <message>
+        <source>Orbit mouse sensitivity</source>
+        <translation>Sensibilidad del mouse en Orbit</translation>
+    </message>
+    <message>
+        <source>Orbit requires OpenGL and at least two workspaces. Interactive Orbit automatically expands to four if needed.</source>
+        <translation>Orbit requiere OpenGL y al menos dos escritorios. Orbit interactivo amplía automáticamente a cuatro si es necesario.</translation>
+    </message>
+    <message>
+        <source>Original icons</source>
+        <translation>Iconos originales</translation>
     </message>
     <message>
         <source>Original Luvarek background</source>
@@ -1565,6 +2471,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
         <translation>Nuestro objetivo es un escritorio GNU/Linux moderno, ligero y configurable, desarrollado en C++20, Qt6 y XCB. Está destinado a Essora y otras distribuciones, sin requerir KDE Frameworks ni systemd.</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Sale</translation>
     </message>
     <message>
         <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
@@ -1583,12 +2493,24 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Formato de salida</translation>
     </message>
     <message>
+        <source>Overall SMART: FAILED. The drive predicts a failure; back up your data now</source>
+        <translation>SMART global: FALLA. El disco predice un fallo; haz copia de seguridad ya</translation>
+    </message>
+    <message>
         <source>Overview of windows and desktops</source>
         <translation>Vista general de ventanas y escritorios</translation>
     </message>
     <message>
         <source>Panel</source>
         <translation>Panel</translation>
+    </message>
+    <message>
+        <source>Panel and dock</source>
+        <translation>Panel y dock</translation>
+    </message>
+    <message>
+        <source>Panel dimensions and position are set on the Panel settings page.</source>
+        <translation>Las dimensiones y la posición del panel se ajustan en la página de configuración del panel.</translation>
     </message>
     <message>
         <source>Panel height</source>
@@ -1615,6 +2537,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Panel en cada monitor</translation>
     </message>
     <message>
+        <source>Panel only</source>
+        <translation>Solo panel</translation>
+    </message>
+    <message>
         <source>Panel pieces</source>
         <translation>Piezas del panel</translation>
     </message>
@@ -1623,8 +2549,48 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Configuración del panel</translation>
     </message>
     <message>
+        <source>Panel style, position, height and icon sizes, if provided by the theme.</source>
+        <translation>Estilo, posición, altura y tamaños de iconos del panel, si el tema los incluye.</translation>
+    </message>
+    <message>
+        <source>Panel theme</source>
+        <translation>Tema del panel</translation>
+    </message>
+    <message>
         <source>Panel width</source>
         <translation>Ancho del panel</translation>
+    </message>
+    <message>
+        <source>Panorama duration</source>
+        <translation>Duración de Panorama</translation>
+    </message>
+    <message>
+        <source>Particle count</source>
+        <translation>Cantidad de partículas</translation>
+    </message>
+    <message>
+        <source>Particle duration</source>
+        <translation>Duración de partículas</translation>
+    </message>
+    <message>
+        <source>Particle size</source>
+        <translation>Tamaño de partículas</translation>
+    </message>
+    <message>
+        <source>Particle speed</source>
+        <translation>Velocidad de partículas</translation>
+    </message>
+    <message>
+        <source>Particle style</source>
+        <translation>Estilo de partículas</translation>
+    </message>
+    <message>
+        <source>partition</source>
+        <translation>partición</translation>
+    </message>
+    <message>
+        <source>Partitions and free space</source>
+        <translation>Particiones y espacio libre</translation>
     </message>
     <message>
         <source>Password</source>
@@ -1637,6 +2603,18 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Pausing recording</source>
         <translation>Pausando grabación</translation>
+    </message>
+    <message>
+        <source>PayPal (open in browser)</source>
+        <translation>PayPal (abrir en el navegador)</translation>
+    </message>
+    <message>
+        <source>PayPal QR</source>
+        <translation>QR de PayPal</translation>
+    </message>
+    <message>
+        <source>Percentage used</source>
+        <translation>Porcentaje usado</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -1655,6 +2633,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Unir lanzadores y ventanas</translation>
     </message>
     <message>
+        <source>Pixel</source>
+        <translation>Píxel</translation>
+    </message>
+    <message>
         <source>Places</source>
         <translation>Lugares</translation>
     </message>
@@ -1667,6 +2649,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Reproducir grabación</translation>
     </message>
     <message>
+        <source>Plays Genesis with the saved settings.</source>
+        <translation>Reproduce Genesis con los ajustes guardados.</translation>
+    </message>
+    <message>
         <source>Please wait…</source>
         <translation>Procesando…</translation>
     </message>
@@ -1675,16 +2661,24 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Posición</translation>
     </message>
     <message>
-        <source>Position, height and icon size of the panel, if the theme has them.</source>
-        <translation>Posición, alto y tamaño de íconos del panel, si el tema los trae.</translation>
-    </message>
-    <message>
         <source>Power</source>
         <translation>Energía</translation>
     </message>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>Las acciones de energía están desactivadas en la sesión de prueba.</translation>
+    </message>
+    <message>
+        <source>Power cycles</source>
+        <translation>Ciclos de encendido</translation>
+    </message>
+    <message>
+        <source>Power-on hours</source>
+        <translation>Horas de funcionamiento</translation>
+    </message>
+    <message>
+        <source>Power-on time</source>
+        <translation>Tiempo encendido</translation>
     </message>
     <message>
         <source>Preparing recording</source>
@@ -1699,12 +2693,30 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Tocá la combinación de teclas; Super sola también vale. Esc cancela.</translation>
     </message>
     <message>
+        <source>Press “Read SMART” to check the status (asks for administrator permissions).</source>
+        <translation>Pulsa «Leer SMART» para consultar el estado (pide permisos de administrador).</translation>
+    </message>
+    <message>
         <source>Preview</source>
         <translation>Vista previa</translation>
     </message>
     <message>
+        <source>Preview Genesis</source>
+        <translation>Previsualizar Genesis</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Previous categories</source>
+        <translation>Categorías anteriores</translation>
+    </message>
+    <message>
+        <source>Previous settings contained incompatible effects. Orbit and Dust were kept when possible. These options were disabled or reset:
+%1</source>
+        <translation>La configuración anterior contenía efectos incompatibles. Se conservaron Orbit y Dust cuando fue posible. Se desactivaron o restablecieron estas opciones:
+%1</translation>
     </message>
     <message>
         <source>Previous workspace</source>
@@ -1725,6 +2737,24 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
         <translation>Impr Pant — pantalla completa · Alt+Impr Pant — ventana activa · Shift+Impr Pant — elegir un área. La imagen también queda en el portapapeles.</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>Prioridad</translation>
+    </message>
+    <message>
+        <source>Process: %1
+User: %2</source>
+        <translation>Proceso: %1
+Usuario: %2</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>Procesos</translation>
+    </message>
+    <message>
+        <source>Processor: %1</source>
+        <translation>Procesador: %1</translation>
     </message>
     <message>
         <source>Program</source>
@@ -1751,8 +2781,52 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Tema Qt</translation>
     </message>
     <message>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <source>RAM memory</source>
+        <translation>Memoria RAM</translation>
+    </message>
+    <message>
+        <source>Raw</source>
+        <translation>Raw</translation>
+    </message>
+    <message>
         <source>Re&amp;size</source>
         <translation>Cambiar &amp;tamaño</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>Lectura</translation>
+    </message>
+    <message>
+        <source>Read (total)</source>
+        <translation>Leído (total)</translation>
+    </message>
+    <message>
+        <source>Read SMART</source>
+        <translation>Leer SMART</translation>
+    </message>
+    <message>
+        <source>read SMART in Disk</source>
+        <translation>lee SMART en Disco</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>Solo lectura</translation>
+    </message>
+    <message>
+        <source>Reads the SMART status with administrator privileges</source>
+        <translation>Consulta el estado SMART con permisos de administrador</translation>
+    </message>
+    <message>
+        <source>Received</source>
+        <translation>Recibido</translation>
+    </message>
+    <message>
+        <source>Recent CPU and temperature history</source>
+        <translation>Historial reciente de CPU y temperatura</translation>
     </message>
     <message>
         <source>Recent notifications</source>
@@ -1819,6 +2893,22 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Frecuencia</translation>
     </message>
     <message>
+        <source>remaining</source>
+        <translation>restante</translation>
+    </message>
+    <message>
+        <source>remaining life</source>
+        <translation>vida útil restante</translation>
+    </message>
+    <message>
+        <source>Remaining life is low: %1 %</source>
+        <translation>Vida útil restante baja: %1 %</translation>
+    </message>
+    <message>
+        <source>Remaining life is very low: %1 %</source>
+        <translation>Vida útil restante muy baja: %1 %</translation>
+    </message>
+    <message>
         <source>Remove</source>
         <translation>Quitar</translation>
     </message>
@@ -1836,8 +2926,16 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Quitar del panel</translation>
     </message>
     <message>
+        <source>Rendering backend</source>
+        <translation>Motor de renderizado</translation>
+    </message>
+    <message>
         <source>Resolution</source>
         <translation>Resolución</translation>
+    </message>
+    <message>
+        <source>Resolve incompatible effects before applying.</source>
+        <translation>Resuelve los efectos incompatibles antes de aplicar.</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -1852,6 +2950,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Restaurar</translation>
     </message>
     <message>
+        <source>Restore default layout</source>
+        <translation>Restaurar disposición predeterminada</translation>
+    </message>
+    <message>
         <source>Restore the default shortcuts? Your command shortcuts stay.</source>
         <translation>¿Volver a los atajos de fábrica? Tus atajos de comandos quedan.</translation>
     </message>
@@ -1862,6 +2964,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Restore, minimize / bottom quarter</source>
         <translation>Restaurar, minimizar / cuarto de abajo</translation>
+    </message>
+    <message>
+        <source>Restoring animation</source>
+        <translation>Animación de restauración</translation>
     </message>
     <message>
         <source>Result — Enter copies it</source>
@@ -1884,16 +2990,36 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Mitad derecha</translation>
     </message>
     <message>
+        <source>Rotate icons</source>
+        <translation>Girar iconos</translation>
+    </message>
+    <message>
         <source>Rotation</source>
         <translation>Rotación</translation>
+    </message>
+    <message>
+        <source>Rounded icons</source>
+        <translation>Iconos redondeados</translation>
     </message>
     <message>
         <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
         <translation>ROX-Filer2-Qt controla el fondo y los iconos. Su configuración sigue siendo la referencia.</translation>
     </message>
     <message>
-        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
-        <translation>ROX-Filer2-Qt proporciona el fondo y los iconos de almacenamiento. LUVAREK agrega un widget ligero de reloj o monitor del sistema por encima del fondo y debajo de las ventanas normales. Elegí su posición, ancho, intervalo de actualización, información de CPU y RAM, clima opcional y colores independientes. Picom permite esquinas redondeadas, sombras suaves y transparencia; es opcional y las ventanas son opacas por defecto.</translation>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>ROX-Filer2-Qt proporciona el fondo y los iconos de almacenamiento. LUVAREK agrega un widget ligero de reloj o monitor del sistema por encima del fondo y debajo de las ventanas normales. Elegí su posición, ancho, intervalo de actualización, información de CPU y RAM, clima opcional y colores independientes. Luvarek Compositor permite esquinas redondeadas, sombras suaves y transparencia; es opcional y las ventanas son opacas por defecto.</translation>
+    </message>
+    <message>
+        <source>RSS feed</source>
+        <translation>Canal RSS</translation>
+    </message>
+    <message>
+        <source>RSS feeds</source>
+        <translation>Canales RSS</translation>
+    </message>
+    <message>
+        <source>RSS URL</source>
+        <translation>URL RSS</translation>
     </message>
     <message>
         <source>Run</source>
@@ -1916,8 +3042,8 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Guardá tus documentos antes de continuar.</translation>
     </message>
     <message>
-        <source>Saved, but Picom is not installed.</source>
-        <translation>Guardado, pero Picom no está instalado.</translation>
+        <source>Saved, but the native compositor is missing.</source>
+        <translation>Guardado, pero falta el compositor nativo.</translation>
     </message>
     <message>
         <source>Saved. Appearance and window changes need a new login.</source>
@@ -1930,6 +3056,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Scale</source>
         <translation>Escala</translation>
+    </message>
+    <message>
+        <source>Scan the code with your phone to donate with PayPal.</source>
+        <translation>Escaneá el código con tu teléfono para donar con PayPal.</translation>
     </message>
     <message>
         <source>Screen</source>
@@ -1988,6 +3118,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Capturas de pantalla</translation>
     </message>
     <message>
+        <source>Scroll to see more categories</source>
+        <translation>Desplazá la rueda para ver más categorías</translation>
+    </message>
+    <message>
         <source>Search applications…</source>
         <translation>Buscar aplicaciones…</translation>
     </message>
@@ -2012,6 +3146,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Seleccioná un lanzador y cambiá su icono, o hacé doble clic para editar sus propiedades.</translation>
     </message>
     <message>
+        <source>Select a process first</source>
+        <translation>Selecciona un proceso primero</translation>
+    </message>
+    <message>
         <source>Select font…</source>
         <translation>Elegir fuente…</translation>
     </message>
@@ -2020,12 +3158,36 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Elegir icono</translation>
     </message>
     <message>
+        <source>Send %1 to process %2?</source>
+        <translation>¿Enviar %1 al proceso %2?</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>Enviado</translation>
+    </message>
+    <message>
+        <source>Sent to swap since boot</source>
+        <translation>Enviado a swap desde el arranque</translation>
+    </message>
+    <message>
         <source>Separator</source>
         <translation>Separador</translation>
     </message>
     <message>
+        <source>Serial number</source>
+        <translation>N.º de serie</translation>
+    </message>
+    <message>
+        <source>Session min: %1°C · max: %2°C</source>
+        <translation>Mín. sesión: %1°C · máx.: %2°C</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>Configuración</translation>
+    </message>
+    <message>
+        <source>Shared (shmem)</source>
+        <translation>Compartida (shmem)</translation>
     </message>
     <message>
         <source>Shortcut</source>
@@ -2040,12 +3202,32 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Mostrar una imagen de la ventana (y controles de reproducción) al dejar el puntero sobre una tarea</translation>
     </message>
     <message>
+        <source>Show background</source>
+        <translation>Mostrar fondo</translation>
+    </message>
+    <message>
+        <source>Show category names</source>
+        <translation>Mostrar nombres de categorías</translation>
+    </message>
+    <message>
         <source>Show desktop widget</source>
         <translation>Mostrar widget de escritorio</translation>
     </message>
     <message>
+        <source>Show frame</source>
+        <translation>Mostrar marco</translation>
+    </message>
+    <message>
+        <source>Show full-screen windows without composition (games, video)</source>
+        <translation>Mostrar ventanas a pantalla completa sin composición (juegos, video)</translation>
+    </message>
+    <message>
         <source>Show hidden files</source>
         <translation>Mostrar archivos ocultos</translation>
+    </message>
+    <message>
+        <source>Show more categories in two rows.</source>
+        <translation>Mostrar más categorías en dos filas.</translation>
     </message>
     <message>
         <source>Show on</source>
@@ -2080,12 +3262,36 @@ K — Knowledge (Conocimiento)</translation>
         <translation>¿Apagar el equipo?</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Tamaño</translation>
+    </message>
+    <message>
         <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
         <translation>Tamaño de textos y controles en todas las pantallas. La usan los programas que abras después.</translation>
     </message>
     <message>
         <source>Size on this screen</source>
         <translation>Tamaño en esta pantalla</translation>
+    </message>
+    <message>
+        <source>Slide</source>
+        <translation>Deslizamiento</translation>
+    </message>
+    <message>
+        <source>SMART attributes</source>
+        <translation>Atributos SMART</translation>
+    </message>
+    <message>
+        <source>SMART data from %1</source>
+        <translation>Datos SMART de %1</translation>
+    </message>
+    <message>
+        <source>SMART is disabled on this disk</source>
+        <translation>SMART está desactivado en este disco</translation>
+    </message>
+    <message>
+        <source>SMART not read yet. Open Luvarek System Monitor to check disk health.</source>
+        <translation>SMART aún no se ha leído. Abre el Monitor del sistema Luvarek para revisar la salud de los discos.</translation>
     </message>
     <message>
         <source>Smoke (dark, translucent)</source>
@@ -2100,8 +3306,24 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Sombras suaves</translation>
     </message>
     <message>
+        <source>Spare blocks running out: %1 % (minimum %2 %)</source>
+        <translation>Reserva de bloques agotándose: %1 % (mínimo %2 %)</translation>
+    </message>
+    <message>
+        <source>Square icons</source>
+        <translation>Iconos cuadrados</translation>
+    </message>
+    <message>
         <source>Start recording</source>
         <translation>Iniciar grabación</translation>
+    </message>
+    <message>
+        <source>Startup animation duration (seconds)</source>
+        <translation>Duración de la animación de inicio (segundos)</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
     </message>
     <message>
         <source>Status</source>
@@ -2124,8 +3346,16 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Brillo sutil en ventana activa</translation>
     </message>
     <message>
+        <source>Summary</source>
+        <translation>Resumen</translation>
+    </message>
+    <message>
         <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
         <translation>Super+L bloquea al instante. Luvarek usa un bloqueador probado en vez de dibujar uno propio, y xss-lock para bloquear por inactividad y antes de suspender (con elogind). Un programa propio no debe pasar a segundo plano (i3lock --nofork).</translation>
+    </message>
+    <message>
+        <source>Support Essora</source>
+        <translation>Apoyar a Essora</translation>
     </message>
     <message>
         <source>Supported languages</source>
@@ -2142,6 +3372,26 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Suspend when idle, plugged in</source>
         <translation>Suspender sin uso, enchufado</translation>
+    </message>
+    <message>
+        <source>Swap activity</source>
+        <translation>Actividad de swap</translation>
+    </message>
+    <message>
+        <source>Swap and zram</source>
+        <translation>Swap y zram</translation>
+    </message>
+    <message>
+        <source>Swap file (wears like the disk it lives on)</source>
+        <translation>Swap en archivo (se desgasta como el disco donde está)</translation>
+    </message>
+    <message>
+        <source>Swap used</source>
+        <translation>Swap usado</translation>
+    </message>
+    <message>
+        <source>Swap wear</source>
+        <translation>Desgaste del swap</translation>
     </message>
     <message>
         <source>Switch windows</source>
@@ -2164,8 +3414,20 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Sistema</translation>
     </message>
     <message>
+        <source>System indicators</source>
+        <translation>Indicadores del sistema</translation>
+    </message>
+    <message>
+        <source>System information</source>
+        <translation>Información del sistema</translation>
+    </message>
+    <message>
         <source>System monitor</source>
         <translation>Monitor del sistema</translation>
+    </message>
+    <message>
+        <source>System RAM</source>
+        <translation>RAM del sistema</translation>
     </message>
     <message>
         <source>System refresh (seconds)</source>
@@ -2192,6 +3454,22 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Barra de tareas</translation>
     </message>
     <message>
+        <source>Tasks: %1   ·   Load: %2 %3 %4   ·   Uptime: %5d %6h %7m</source>
+        <translation>Tareas: %1   ·   Carga: %2 %3 %4   ·   Encendido: %5d %6h %7m</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <source>Temperature history</source>
+        <translation>Historial de temperatura</translation>
+    </message>
+    <message>
+        <source>Temperature unavailable</source>
+        <translation>Temperatura no disponible</translation>
+    </message>
+    <message>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
@@ -2200,8 +3478,20 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Notificación de prueba</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>Texto</translation>
+    </message>
+    <message>
         <source>Text only</source>
         <translation>Solo texto</translation>
+    </message>
+    <message>
+        <source>The disk could not be opened</source>
+        <translation>No se pudo abrir el disco</translation>
+    </message>
+    <message>
+        <source>The drive predicts a failure (SCSI sense %1/%2)</source>
+        <translation>El disco predice una falla (sentido SCSI %1/%2)</translation>
     </message>
     <message>
         <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
@@ -2218,6 +3508,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>The notification service is not running.</source>
         <translation>El servicio de notificaciones no está en marcha.</translation>
+    </message>
+    <message>
+        <source>The NVMe drive reports a critical warning (0x%1)</source>
+        <translation>El disco NVMe reporta una advertencia crítica (0x%1)</translation>
     </message>
     <message>
         <source>The operation could not be completed.</source>
@@ -2260,8 +3554,16 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Tema</translation>
     </message>
     <message>
+        <source>Theme accent</source>
+        <translation>Color de acento del tema</translation>
+    </message>
+    <message>
         <source>Theme created. Use Export… to share it.</source>
         <translation>Tema creado. Usá Exportar… para compartirlo.</translation>
+    </message>
+    <message>
+        <source>Theme foreground</source>
+        <translation>Primer plano del tema</translation>
     </message>
     <message>
         <source>Theme installed.</source>
@@ -2276,8 +3578,20 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Créditos y licencias de terceros</translation>
     </message>
     <message>
+        <source>This disk does not expose SMART data</source>
+        <translation>Este disco no expone datos SMART</translation>
+    </message>
+    <message>
+        <source>This disk does not support SMART</source>
+        <translation>Este disco no admite SMART</translation>
+    </message>
+    <message>
         <source>This is how notifications look now.</source>
         <translation>Así se ven ahora las notificaciones.</translation>
+    </message>
+    <message>
+        <source>This RSS feed is already in the list.</source>
+        <translation>Este canal RSS ya está en la lista.</translation>
     </message>
     <message>
         <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
@@ -2286,6 +3600,14 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>This screen does not accept colour changes.</source>
         <translation>Esta pantalla no acepta cambios de color.</translation>
+    </message>
+    <message>
+        <source>Threads: %1</source>
+        <translation>Hilos: %1</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>Umbral</translation>
     </message>
     <message>
         <source>Title bar buttons on the left</source>
@@ -2304,6 +3626,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Superior</translation>
     </message>
     <message>
+        <source>Top CPU: %1 (%2%)   ·   Top RAM: %3 (%4%)</source>
+        <translation>Mayor consumo de CPU: %1 (%2%)   ·   Mayor consumo de RAM: %3 (%4%)</translation>
+    </message>
+    <message>
         <source>Top left</source>
         <translation>Arriba a la izquierda</translation>
     </message>
@@ -2314,6 +3640,22 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Top-left corner of the screen opens the overview of windows and desktops</source>
         <translation>La esquina superior izquierda de la pantalla abre la vista general de ventanas y escritorios</translation>
+    </message>
+    <message>
+        <source>Total capacity</source>
+        <translation>Capacidad total</translation>
+    </message>
+    <message>
+        <source>Total CPU</source>
+        <translation>CPU total</translation>
+    </message>
+    <message>
+        <source>Total RAM</source>
+        <translation>RAM total</translation>
+    </message>
+    <message>
+        <source>Total swap</source>
+        <translation>Swap total</translation>
     </message>
     <message>
         <source>Transparent background (requires compositor)</source>
@@ -2328,6 +3670,14 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Probar 5 s</translation>
     </message>
     <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Type to search applications while the pointer rests on the categories</source>
+        <translation>Escribir para buscar aplicaciones con el puntero sobre las categorías</translation>
+    </message>
+    <message>
         <source>Type to search windows…</source>
         <translation>Escribí para buscar ventanas…</translation>
     </message>
@@ -2340,8 +3690,20 @@ K — Knowledge (Conocimiento)</translation>
         <translation>No se pudo iniciar el programa.</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
         <source>unknown author</source>
         <translation>autor desconocido</translation>
+    </message>
+    <message>
+        <source>Unlock dock</source>
+        <translation>Desbloquear Dock</translation>
+    </message>
+    <message>
+        <source>Unlocked, the modules move from any point and resize from their edges and corners. Right-click a module for more options.</source>
+        <translation>Desbloqueado, los módulos se mueven desde cualquier punto y cambian de tamaño desde sus bordes y esquinas. Clic derecho en un módulo para más opciones.</translation>
     </message>
     <message>
         <source>Unmaximize</source>
@@ -2352,8 +3714,20 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Activar sonido</translation>
     </message>
     <message>
+        <source>Unsafe shutdowns</source>
+        <translation>Apagados inseguros</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Subida</translation>
+    </message>
+    <message>
         <source>Upside down</source>
         <translation>Invertida</translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation>Tiempo de actividad</translation>
     </message>
     <message>
         <source>Use matching external themes</source>
@@ -2364,20 +3738,40 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Usar los temas GTK e iconos de Luvarek que combinan</translation>
     </message>
     <message>
+        <source>Used</source>
+        <translation>Utilizado</translation>
+    </message>
+    <message>
         <source>User</source>
         <translation>Usuario</translation>
+    </message>
+    <message>
+        <source>User manual</source>
+        <translation>Manual de usuario</translation>
     </message>
     <message>
         <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
         <translation>Usa el fondo actual de ROX-Filer2-Qt al abrirse. Si no hay una imagen disponible, utiliza el diseño original.</translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>Versión %1</translation>
     </message>
     <message>
+        <source>Vertical list</source>
+        <translation>Lista vertical</translation>
+    </message>
+    <message>
         <source>Video quality (CRF)</source>
         <translation>Calidad de vídeo (CRF)</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>Escritorios virtuales</translation>
     </message>
     <message>
         <source>Visible elements</source>
@@ -2404,6 +3798,14 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Volumen: silenciado</translation>
     </message>
     <message>
+        <source>Vortex</source>
+        <translation>Remolino</translation>
+    </message>
+    <message>
+        <source>Waiting for administrator authorization…</source>
+        <translation>Esperando autorización de administrador…</translation>
+    </message>
+    <message>
         <source>Warmer</source>
         <translation>Más</translation>
     </message>
@@ -2414,6 +3816,10 @@ K — Knowledge (Conocimiento)</translation>
     <message>
         <source>Warmth</source>
         <translation>Calidez</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>ATENCIÓN</translation>
     </message>
     <message>
         <source>Weather (wttr.in)</source>
@@ -2448,6 +3854,10 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Los controles de ventanas incluyen minimizar, maximizar, pantalla completa, mantener encima, mover a otro escritorio y mostrar en todos los escritorios. Con clic derecho en la barra de título se abre el menú de ventana. Super+flechas permite ajustar a mitades, cuartos y maximizar. Config permite definir ancho del marco, altura del título, acento y botones a izquierda o derecha. La posición y el tamaño respetan el monitor y las restricciones de cada aplicación.</translation>
     </message>
     <message>
+        <source>Window decoration</source>
+        <translation>Decoración de ventanas</translation>
+    </message>
+    <message>
         <source>Window frames</source>
         <translation>Marcos de ventana</translation>
     </message>
@@ -2480,6 +3890,18 @@ K — Knowledge (Conocimiento)</translation>
         <translation>Escritorios</translation>
     </message>
     <message>
+        <source>Worst</source>
+        <translation>Peor</translation>
+    </message>
+    <message>
+        <source>Write</source>
+        <translation>Escritura</translation>
+    </message>
+    <message>
+        <source>Written (total)</source>
+        <translation>Escrito (total)</translation>
+    </message>
+    <message>
         <source>X (-1: right)</source>
         <translation>X (-1: derecha)</translation>
     </message>
@@ -2488,12 +3910,28 @@ K — Knowledge (Conocimiento)</translation>
         <translation>xrandr no está instalado (paquete x11-xserver-utils): se ven las pantallas pero no se pueden cambiar.</translation>
     </message>
     <message>
+        <source>XRender is the default renderer: it redraws only what changes. OpenGL and Orbit are optional. While Orbit is enabled, full-screen windows always go through the compositor.</source>
+        <translation>XRender es el renderizador predeterminado: solo redibuja lo que cambia. OpenGL y Orbit son opcionales. Con Orbit activado, las ventanas a pantalla completa siempre pasan por el compositor.</translation>
+    </message>
+    <message>
         <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
         <translation>xss-lock no está instalado: se bloquea por inactividad, pero no antes de suspender.</translation>
     </message>
     <message>
         <source>Yours: </source>
         <translation>Tuyo: </translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <source>zram (no swap)</source>
+        <translation>zram (sin swap)</translation>
+    </message>
+    <message>
+        <source>≈ %1 days of use at the current wear rate</source>
+        <translation>≈ %1 días de uso al ritmo de desgaste actual</translation>
     </message>
 </context>
 </TS>

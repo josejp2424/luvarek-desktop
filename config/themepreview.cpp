@@ -6,6 +6,7 @@
 #include "globaltheme.hpp"
 #include "panelsettings.hpp"
 #include "decoration.hpp"
+#include "decorations.hpp"
 #include "gtkintegration.hpp"
 #include "logoutbackground.hpp"
 #include <QCheckBox>
@@ -450,6 +451,16 @@ void ThemePreview::rebuild()
         state.glow ? blend(bg, pal.color(QPalette::Highlight), 60) : outline;
     const int titleH = std::clamp(state.title, 26, 56), borderW = std::clamp(state.border, 0, 12);
     const int radius = state.compositor ? std::clamp(state.radius, 0, 30) : 0;
+    // 0.1.4-44: the window decoration the WM would draw (built-in when empty or missing).
+    std::shared_ptr<const DecorationTheme> decoration;
+    if (!state.decoration.isEmpty())
+    {
+        static QHash<QString, std::shared_ptr<const DecorationTheme>> loaded;
+        auto it = loaded.find(state.decoration);
+        if (it == loaded.end())
+            it = loaded.insert(state.decoration, findDecoration(state.decoration));
+        decoration = *it;
+    }
     auto drawWindow = [&](const QRect &r, const QString &caption, bool active,
                           const std::function<void(const QRect &)> &content)
     {
@@ -460,7 +471,7 @@ void ThemePreview::rebuild()
             shape.addRect(QRectF(r));
         if (state.compositor && state.shadow)
         {
-            // Picom profile: shadow radius 9, opacity .28, offset -3.
+            // Illustrative soft shadow preview.
             p.save();
             p.setPen(Qt::NoPen);
             for (int i = 9; i >= 1; --i)
@@ -489,9 +500,11 @@ void ThemePreview::rebuild()
                              radius,
                              borderW,
                              state.buttonsLeft};
+        applyDecorationGeometry(d, decoration.get());
+        d.accent = pal.color(QPalette::Active, QPalette::Highlight).rgb() & 0xffffff;
         // renderDecoration returns 0x00RRGGBB for the X11 upload; QImage::Format_RGB32
         // requires an opaque 0xff alpha byte, otherwise the title blends away.
-        auto pixels = renderDecoration(d);
+        auto pixels = renderDecoration(d, decoration.get());
         if (pixels.size() == size_t(r.width()) * titleH)
         {
             for (auto &px : pixels)

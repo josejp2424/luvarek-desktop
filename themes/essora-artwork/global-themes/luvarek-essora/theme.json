@@ -1,0 +1,106 @@
+{
+  "id": "luvarek-essora",
+  "name": "Luvarek Essora",
+  "version": "1.1.0",
+  "author": "Essora Project",
+  "license": "GPL-3.0-or-later",
+  "description": "Forest green, dark surfaces and lime accents.",
+  "translations": {
+    "es": {
+      "description": "Verde bosque, superficies oscuras y detalles lima."
+    },
+    "pt": {
+      "description": "Verde floresta, superfícies escuras e detalhes lima."
+    },
+    "fr": {
+      "description": "Vert forêt, surfaces sombres et accents citron vert."
+    },
+    "de": {
+      "description": "Waldgrün, dunkle Oberflächen und limettengrüne Akzente."
+    },
+    "it": {
+      "description": "Verde foresta, superfici scure e dettagli lime."
+    },
+    "ca": {
+      "description": "Verd bosc, superfícies fosques i accents llima."
+    },
+    "hu": {
+      "description": "Erdőzöld, sötét felületek és limezöld kiemelések."
+    },
+    "ru": {
+      "description": "Лесной зелёный, тёмные поверхности и лаймовые акценты."
+    },
+    "ar": {
+      "description": "أخضر الغابة وأسطح داكنة ولمسات بلون الليمون الأخضر."
+    },
+    "ja": {
+      "description": "深い森の緑、暗い背景、ライムグリーンのアクセント。"
+    },
+    "zh": {
+      "description": "森林绿、深色界面与青柠绿点缀。"
+    }
+  },
+  "format": 2,
+  "colors": {
+    "Window": "#122121",
+    "WindowText": "#E4ECE7",
+    "Base": "#0B1717",
+    "AlternateBase": "#172827",
+    "Text": "#E4ECE7",
+    "Button": "#203431",
+    "ButtonText": "#E4ECE7",
+    "Highlight": "#A1C124",
+    "HighlightedText": "#17210B",
+    "ToolTipBase": "#233833",
+    "ToolTipText": "#F1F5EB",
+    "Link": "#B9D95B",
+    "LinkVisited": "#80C9B8",
+    "BrightText": "#FFFFFF",
+    "Light": "#4F6861",
+    "Midlight": "#324B45",
+    "Mid": "#344D46",
+    "Dark": "#091313",
+    "Shadow": "#040909",
+    "PlaceholderText": "#94ADA3",
+    "DisabledText": "#82948B"
+  },
+  "decoration": {
+    "title_height": 34,
+    "border": 2,
+    "corner_radius": 10,
+    "buttons": "right",
+    "style": "luvarek-essora"
+  },
+  "icons": "Luvarek-Essora",
+  "cursor": "Neon-Luvarek",
+  "menu": {
+    "name": "Luvarek Essora",
+    "layout": {
+      "mode": "luvarek-outline"
+    },
+    "window": {
+      "height": 540,
+      "width": 600,
+      "icon_size": 32
+    },
+    "colors": {
+      "background": "#122121",
+      "button_normal_background": "#203431",
+      "button_text": "#E4ECE7",
+      "categories_background": "#172827",
+      "selected_background": "#A1C124",
+      "selected_text": "#17210B",
+      "text_normal": "#E4ECE7",
+      "use_gtk_theme": false
+    }
+  },
+  "panel": {
+    "height": 44,
+    "icon_size": 28,
+    "position": "bottom",
+    "style": "essora",
+    "menu_icon_size": 28
+  },
+  "notifications": "luvarek",
+  "gtk_theme": "Luvarek-Essora"
+}

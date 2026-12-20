@@ -1,0 +1,1 @@
+Based on adw-gtk3 by Lassekongo83 and contributors, and the GNOME Project. LGPL-2.1-or-later. Essora Project: colour and headerbar changes. Source SCSS and original CSS are included in the accompanying source archive (third_party/adw-gtk3 in LUVAREK, or gtk-source in the standalone archive). See LICENSE.adw-gtk3 and UPSTREAM.md.

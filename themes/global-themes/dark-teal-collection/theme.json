@@ -2,7 +2,7 @@
   "format": 2,
   "id": "dark-teal-collection",
   "name": "Dark Teal Collection",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Essora Project",
   "license": "GPL-3.0-only",
   "description": "Dark teal palette of the Essora/Luvarek documentation; a new adaptation, not the older Dark Teal 1.1.",
@@ -30,7 +30,8 @@
     "DisabledText": "#5a6d7d"
   },
   "decoration": {
-    "buttons": "right"
+    "buttons": "right",
+    "style": "dark-teal"
   },
   "menu": {
     "name": "Dark Teal Collection",

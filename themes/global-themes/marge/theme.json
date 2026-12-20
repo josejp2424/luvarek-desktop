@@ -2,10 +2,10 @@
   "format": 2,
   "id": "marge",
   "name": "Marge",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Essora Project",
   "license": "GPL-3.0-only",
-  "description": "Colours derived from the original Marge.colors by jomada, with Neon icons in Marge's colour.",
+  "description": "Colours derived from the original Marge.colors by jomada, with Neon icons in Marge's colour and accent-dot window buttons.",
   "colors": {
     "Window": "#2c3746",
     "WindowText": "#fdfdfd",
@@ -30,7 +30,8 @@
     "DisabledText": "#80868f"
   },
   "decoration": {
-    "buttons": "right"
+    "buttons": "right",
+    "style": "marge"
   },
   "menu": {
     "name": "Marge",
@@ -67,7 +68,7 @@
   },
   "translations": {
     "es": {
-      "description": "Colores derivados del Marge.colors original de jomada, con los íconos Neon en el color de Marge."
+      "description": "Colores derivados del Marge.colors original de jomada, con los íconos Neon en el color de Marge y botones de ventana con puntos de acento."
     }
   }
 }

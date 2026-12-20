@@ -4,12 +4,40 @@
 <context>
     <name>Luvarek</name>
     <message>
+        <source>
+
+It belongs to another user: administrator authorization will be requested.</source>
+        <translation>
+
+別のユーザーのプロセスです。管理者の認証が求められます。</translation>
+    </message>
+    <message>
+        <source>
+
+SIGKILL gives the process no chance to save data or clean up. Use it only if SIGTERM did not work.</source>
+        <translation>
+
+SIGKILL ではプロセスがデータの保存や後始末を行えません。SIGTERM で終了しない場合にのみ使用してください。</translation>
+    </message>
+    <message>
+        <source>
+
+This is a system process: ending it may leave the session unstable.</source>
+        <translation>
+
+システムプロセスです。終了させるとセッションが不安定になる可能性があります。</translation>
+    </message>
+    <message>
         <source>  (not GPL-3: it cannot go to the Luvarek catalog)</source>
         <translation>  (GPL-3 ではないため Luvarek のカタログには入れられません)</translation>
     </message>
     <message>
         <source>  (recommended)</source>
         <translation>  (推奨)</translation>
+    </message>
+    <message>
+        <source> (limits unavailable)</source>
+        <translation> (しきい値を取得できません)</translation>
     </message>
     <message>
         <source> (not installed)</source>
@@ -44,6 +72,14 @@
         <translation>%1 を適用しました。Luvarek と Qt プログラムはすぐに変わります。GTK プログラムは再起動時に変わります (すぐに変えるには xsettingsd をインストールしてください)。</translation>
     </message>
     <message>
+        <source>%1 bytes</source>
+        <translation>%1 バイト</translation>
+    </message>
+    <message>
+        <source>%1 h (≈ %2 days)</source>
+        <translation>%1 時間(≈ %2 日)</translation>
+    </message>
+    <message>
         <source>%1 is not installed</source>
         <translation>%1 はインストールされていません</translation>
     </message>
@@ -56,16 +92,60 @@
         <translation>残り %1</translation>
     </message>
     <message>
+        <source>%1 link CRC errors (usually a cable or connector)</source>
+        <translation>リンク CRC エラー %1 件(多くはケーブルまたはコネクタが原因)</translation>
+    </message>
+    <message>
+        <source>%1 media or data integrity errors</source>
+        <translation>メディアまたはデータ整合性エラー: %1 件</translation>
+    </message>
+    <message>
         <source>%1 min</source>
         <translation>%1 分前</translation>
+    </message>
+    <message>
+        <source>%1 reallocated sectors: the drive is remapping damaged areas</source>
+        <translation>再割り当て済みセクタ %1 個: ディスクが損傷領域を再マップしています</translation>
+    </message>
+    <message>
+        <source>%1 reported uncorrectable errors</source>
+        <translation>報告された訂正不能エラー %1 件</translation>
+    </message>
+    <message>
+        <source>%1 sectors pending reallocation</source>
+        <translation>再割り当て待ちセクタ %1 個</translation>
+    </message>
+    <message>
+        <source>%1 sent to process %2</source>
+        <translation>%1 をプロセス %2 に送信しました</translation>
+    </message>
+    <message>
+        <source>%1 uncorrectable offline sectors</source>
+        <translation>訂正不能なオフラインセクタ %1 個</translation>
     </message>
     <message>
         <source>%1 until full</source>
         <translation>満充電まで %1</translation>
     </message>
     <message>
+        <source>%1 was not found</source>
+        <translation>%1 が見つかりません</translation>
+    </message>
+    <message>
+        <source>%1 · %2 compressed to %3 (%4:1) · actual RAM used: %5</source>
+        <translation>%1 · %2 を %3 に圧縮 (%4:1) · 実際の RAM 使用量: %5</translation>
+    </message>
+    <message>
+        <source>%1 · empty for now</source>
+        <translation>%1 · 現在は空です</translation>
+    </message>
+    <message>
         <source>%1% left. Connect the charger.</source>
         <translation>残り %1%。充電器を接続してください。</translation>
+    </message>
+    <message>
+        <source>%1% life</source>
+        <translation>寿命 %1%</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -88,6 +168,18 @@
         <translation>(現在の色は GPL-3.0-only のテーマから来ているため、このテーマも同じライセンスになります)</translation>
     </message>
     <message>
+        <source>100 − percentage used (ATA Device Statistics)</source>
+        <translation>100 − 使用率（ATA デバイス統計）</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (NVMe)</source>
+        <translation>100 − 使用率(NVMe)</translation>
+    </message>
+    <message>
+        <source>100 − percentage used (SCSI)</source>
+        <translation>100 − 使用率（SCSI）</translation>
+    </message>
+    <message>
         <source>3 updates available</source>
         <translation>3 件の更新があります</translation>
     </message>
@@ -100,8 +192,16 @@
         <translation>右に 90°</translation>
     </message>
     <message>
+        <source>A decoration draws the title bar and its buttons, the same with or without the compositor. Choosing one also puts its buttons on the side it was designed for; the switch above can still move them.</source>
+        <translation>装飾はタイトルバーとそのボタンを描画し、コンポジターの有無にかかわらず同じに見えます。装飾を選ぶと、ボタンはその装飾が想定する側に移ります。上のスイッチで引き続き移動できます。</translation>
+    </message>
+    <message>
         <source>A global theme changes everything at once: colours (Qt and a matching GTK3 theme), window frames, menu, icons, cursor and notifications. Themes made with Luvarek are GPL-3 and can be shared as .luvarek-theme files.</source>
         <translation>グローバルテーマはすべてを一度に変更します: 色 (Qt と対応する GTK3 テーマ)、ウィンドウ枠、メニュー、アイコン、カーソル、通知。Luvarek で作ったテーマは GPL-3 で、.luvarek-theme ファイルとして共有できます。</translation>
+    </message>
+    <message>
+        <source>A healthy SMART status does not guarantee the disk will not fail.</source>
+        <translation>SMART が正常でも、ディスクが故障しないとは限りません。</translation>
     </message>
     <message>
         <source>A launcher needs a command.</source>
@@ -118,6 +218,10 @@
     <message>
         <source>About LUVAREK</source>
         <translation>LUVAREK について</translation>
+    </message>
+    <message>
+        <source>Acting on process 1 (init) is not allowed</source>
+        <translation>プロセス 1 (init) には操作できません</translation>
     </message>
     <message>
         <source>Action</source>
@@ -142,6 +246,10 @@
     <message>
         <source>Add to panel</source>
         <translation>パネルに追加</translation>
+    </message>
+    <message>
+        <source>Administrator permissions are needed to read SMART</source>
+        <translation>SMART の読み取りには管理者権限が必要です</translation>
     </message>
     <message>
         <source>After</source>
@@ -184,8 +292,24 @@
         <translation>常に</translation>
     </message>
     <message>
+        <source>Always visible</source>
+        <translation>常に表示</translation>
+    </message>
+    <message>
         <source>An independent desktop environment</source>
         <translation>独立したデスクトップ環境</translation>
+    </message>
+    <message>
+        <source>Animate icons (needs the compositor, XRender or OpenGL)</source>
+        <translation>アイコンをアニメーション（コンポジターが必要、XRender または OpenGL）</translation>
+    </message>
+    <message>
+        <source>Animation duration</source>
+        <translation>アニメーションの時間</translation>
+    </message>
+    <message>
+        <source>Animations</source>
+        <translation>アニメーション</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -224,16 +348,52 @@
         <translation>適用してテスト通知を送る</translation>
     </message>
     <message>
+        <source>Apply theme wallpaper</source>
+        <translation>テーマの壁紙を適用</translation>
+    </message>
+    <message>
+        <source>Arc</source>
+        <translation>円弧</translation>
+    </message>
+    <message>
+        <source>Architecture</source>
+        <translation>アーキテクチャ</translation>
+    </message>
+    <message>
         <source>As the scale (sharp)</source>
         <translation>スケールと同じ (くっきり)</translation>
+    </message>
+    <message>
+        <source>Asks the process to end cleanly (Delete key)</source>
+        <translation>プロセスに正常終了を要求します(Delete キー)</translation>
     </message>
     <message>
         <source>At least one screen has to stay on.</source>
         <translation>少なくとも 1 つの画面はオンのままにする必要があります。</translation>
     </message>
     <message>
+        <source>Attribute</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>attribute %1 %2 (normalized value)</source>
+        <translation>属性 %1 %2(正規化値)</translation>
+    </message>
+    <message>
+        <source>Attribute %1 fell below its threshold in the past</source>
+        <translation>属性 %1 は過去にしきい値を下回りました</translation>
+    </message>
+    <message>
+        <source>Attribute %1 is failing now</source>
+        <translation>属性 %1 が現在故障状態です</translation>
+    </message>
+    <message>
         <source>Audio mixer</source>
         <translation>オーディオミキサー</translation>
+    </message>
+    <message>
+        <source>Aura intensity</source>
+        <translation>Aura の強さ</translation>
     </message>
     <message>
         <source>Authenticate</source>
@@ -269,8 +429,20 @@
         <translation>自動: xsecurelock、i3lock または slock</translation>
     </message>
     <message>
+        <source>Automatically when the pointer leaves</source>
+        <translation>ポインターが離れたら自動で</translation>
+    </message>
+    <message>
         <source>Autostart</source>
         <translation>自動起動</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>利用可能</translation>
+    </message>
+    <message>
+        <source>Available spare</source>
+        <translation>予備領域</translation>
     </message>
     <message>
         <source>Back</source>
@@ -283,6 +455,18 @@
     <message>
         <source>Background</source>
         <translation>背景</translation>
+    </message>
+    <message>
+        <source>Background and frame</source>
+        <translation>背景と枠</translation>
+    </message>
+    <message>
+        <source>Background only</source>
+        <translation>背景のみ</translation>
+    </message>
+    <message>
+        <source>Background opacity</source>
+        <translation>背景の不透明度</translation>
     </message>
     <message>
         <source>Based on: </source>
@@ -321,12 +505,20 @@
         <translation>右下</translation>
     </message>
     <message>
+        <source>Bounce</source>
+        <translation>跳ね返り</translation>
+    </message>
+    <message>
         <source>Bright</source>
         <translation>ブライト</translation>
     </message>
     <message>
         <source>Browse</source>
         <translation>参照</translation>
+    </message>
+    <message>
+        <source>Browse categories with arrows or the mouse wheel.</source>
+        <translation>矢印またはマウスホイールでカテゴリを移動します。</translation>
     </message>
     <message>
         <source>buttons on the left</source>
@@ -339,6 +531,10 @@
     <message>
         <source>By schedule</source>
         <translation>スケジュールに従う</translation>
+    </message>
+    <message>
+        <source>Cache + buffers</source>
+        <translation>キャッシュ + バッファ</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -361,6 +557,14 @@
         <translation>撮影モード</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>カテゴリ</translation>
+    </message>
+    <message>
+        <source>Category layout</source>
+        <translation>カテゴリの配置</translation>
+    </message>
+    <message>
         <source>Center</source>
         <translation>中央</translation>
     </message>
@@ -371,6 +575,14 @@
     <message>
         <source>charging</source>
         <translation>充電中</translation>
+    </message>
+    <message>
+        <source>Choose a feed in the calendar. RSS is disabled by default; selected feeds are cached for offline reading.</source>
+        <translation>カレンダーでフィードを選択します。RSS は既定で無効です。選択したフィードはオフライン閲覧用に保存されます。</translation>
+    </message>
+    <message>
+        <source>Choose file</source>
+        <translation>ファイルを選択</translation>
     </message>
     <message>
         <source>Choose file…</source>
@@ -401,8 +613,16 @@
         <translation>選択…</translation>
     </message>
     <message>
+        <source>Circular indicators</source>
+        <translation>円形インジケーター</translation>
+    </message>
+    <message>
         <source>City</source>
         <translation>都市</translation>
+    </message>
+    <message>
+        <source>Classic panel</source>
+        <translation>クラシックパネル</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -461,8 +681,20 @@
         <translation>すべて閉じる</translation>
     </message>
     <message>
+        <source>Close category popups</source>
+        <translation>カテゴリのポップアップを閉じる</translation>
+    </message>
+    <message>
+        <source>Close delay</source>
+        <translation>閉じるまでの遅延</translation>
+    </message>
+    <message>
         <source>Close window</source>
         <translation>ウィンドウを閉じる</translation>
+    </message>
+    <message>
+        <source>Closing animation</source>
+        <translation>閉じるアニメーション</translation>
     </message>
     <message>
         <source>Colours and GTK</source>
@@ -475,6 +707,14 @@
     <message>
         <source>Command shortcut</source>
         <translation>コマンドのショートカット</translation>
+    </message>
+    <message>
+        <source>Complete Dock</source>
+        <translation>一体型ドック</translation>
+    </message>
+    <message>
+        <source>Compositor</source>
+        <translation>コンポジター</translation>
     </message>
     <message>
         <source>Configure panel</source>
@@ -493,8 +733,16 @@
         <translation>寒色寄り</translation>
     </message>
     <message>
+        <source>Copied to clipboard</source>
+        <translation>クリップボードにコピーしました</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Cores: %1 · Threads: %2</source>
+        <translation>コア: %1 · スレッド: %2</translation>
     </message>
     <message>
         <source>Corner radius</source>
@@ -521,6 +769,10 @@
         <translation>クリップボード履歴を削除できませんでした</translation>
     </message>
     <message>
+        <source>Could not determine the physical disk</source>
+        <translation>物理ディスクを特定できませんでした</translation>
+    </message>
+    <message>
         <source>Could not find the system audio source</source>
         <translation>システム音声の入力元が見つかりませんでした</translation>
     </message>
@@ -531,6 +783,10 @@
     <message>
         <source>Could not open screenshot folder</source>
         <translation>スクリーンショットフォルダーを開けませんでした</translation>
+    </message>
+    <message>
+        <source>Could not read SMART (authorization cancelled?) %1</source>
+        <translation>SMART を読み取れませんでした（認証がキャンセルされましたか？）%1</translation>
     </message>
     <message>
         <source>Could not save autostart settings</source>
@@ -565,12 +821,36 @@
         <translation>録画を保存できませんでした</translation>
     </message>
     <message>
+        <source>Could not send %1 to process %2 (authorization cancelled?) %3</source>
+        <translation>%1 をプロセス %2 に送信できませんでした(認証が取り消された?)%3</translation>
+    </message>
+    <message>
+        <source>Could not send %1 to process %2: %3</source>
+        <translation>%1 をプロセス %2 に送信できませんでした: %3</translation>
+    </message>
+    <message>
         <source>CPU and memory</source>
         <translation>CPU とメモリー</translation>
     </message>
     <message>
+        <source>CPU frequency unavailable</source>
+        <translation>CPU周波数を取得できません</translation>
+    </message>
+    <message>
+        <source>CPU frequency: %1 MHz</source>
+        <translation>CPU 周波数: %1 MHz</translation>
+    </message>
+    <message>
         <source>CPU monitor</source>
         <translation>CPU モニター</translation>
+    </message>
+    <message>
+        <source>CPU temperature</source>
+        <translation>CPU 温度</translation>
+    </message>
+    <message>
+        <source>CPU usage history</source>
+        <translation>CPU使用率の履歴</translation>
     </message>
     <message>
         <source>CPU: %1 %</source>
@@ -583,6 +863,18 @@
     <message>
         <source>Create from my desktop…</source>
         <translation>自分のデスクトップから作成…</translation>
+    </message>
+    <message>
+        <source>CRITICAL</source>
+        <translation>危険</translation>
+    </message>
+    <message>
+        <source>Critical space</source>
+        <translation>空き容量が危険</translation>
+    </message>
+    <message>
+        <source>Critical warning</source>
+        <translation>重大な警告</translation>
     </message>
     <message>
         <source>Current desktop wallpaper</source>
@@ -625,6 +917,10 @@
         <translation>時計の下に日付</translation>
     </message>
     <message>
+        <source>Default</source>
+        <translation>既定</translation>
+    </message>
+    <message>
         <source>Default cursor (default)</source>
         <translation>既定のカーソル (default)</translation>
     </message>
@@ -657,16 +953,68 @@
         <translation>デスクトップ %1</translation>
     </message>
     <message>
+        <source>Desktop mode</source>
+        <translation>デスクトップモード</translation>
+    </message>
+    <message>
         <source>Desktop Settings</source>
         <translation>デスクトップ設定</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>詳細</translation>
     </message>
     <message>
         <source>Detect screens</source>
         <translation>画面を検出</translation>
     </message>
     <message>
+        <source>Device</source>
+        <translation>デバイス</translation>
+    </message>
+    <message>
         <source>Dimensions and position</source>
         <translation>サイズと位置</translation>
+    </message>
+    <message>
+        <source>Direct full-screen display</source>
+        <translation>合成なしの全画面表示</translation>
+    </message>
+    <message>
+        <source>Disk</source>
+        <translation>ディスク</translation>
+    </message>
+    <message>
+        <source>disk %1 (%2)</source>
+        <translation>ディスク %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Disk activity</source>
+        <translation>ディスクのアクティビティ</translation>
+    </message>
+    <message>
+        <source>Disk details</source>
+        <translation>ディスクの詳細</translation>
+    </message>
+    <message>
+        <source>Disk health is read with luvarek-smart, Luvarek&apos;s own library: no smartctl or hdsentinel.</source>
+        <translation>ディスクの健康状態は Luvarek 独自のライブラリ luvarek-smart で読み取ります（smartctl や hdsentinel は不要）。</translation>
+    </message>
+    <message>
+        <source>Disk health, memory, swap/zram and process monitor for Luvarek.</source>
+        <translation>Luvarek 用のディスク健康状態・メモリ・swap/zram・プロセスモニター。</translation>
+    </message>
+    <message>
+        <source>Disk status</source>
+        <translation>ディスクの状態</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation>ディスク</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <translation>ディストリビューション</translation>
     </message>
     <message>
         <source>Do not disturb</source>
@@ -689,6 +1037,18 @@
         <translation>何もしない</translation>
     </message>
     <message>
+        <source>Dock only</source>
+        <translation>ドックのみ</translation>
+    </message>
+    <message>
+        <source>Dock overflow</source>
+        <translation>ドックのオーバーフロー</translation>
+    </message>
+    <message>
+        <source>Dock presentation</source>
+        <translation>ドックの配置</translation>
+    </message>
+    <message>
         <source>Documents</source>
         <translation>ドキュメント</translation>
     </message>
@@ -697,8 +1057,20 @@
         <translation>ドキュメント — ROX</translation>
     </message>
     <message>
+        <source>does not wear an SSD</source>
+        <translation>SSD を摩耗させません</translation>
+    </message>
+    <message>
+        <source>Donate</source>
+        <translation>寄付する</translation>
+    </message>
+    <message>
         <source>Double-click a shortcut to change it. Changes work as soon as you press Apply, without logging out.</source>
         <translation>ショートカットをダブルクリックして変更します。変更は「適用」を押すとすぐに有効になり、ログアウトは不要です。</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
     </message>
     <message>
         <source>Downloads</source>
@@ -709,8 +1081,24 @@
         <translation>画面をドラッグして配置します。Luvarek はモニターの組み合わせごとに設定を記憶し、再び接続したときに適用します。</translation>
     </message>
     <message>
+        <source>Drag to rotate, release to select, Escape to cancel. Unvisited workspaces show the wallpaper.</source>
+        <translation>ドラッグで回転し、ボタンを離して選択、Escでキャンセルします。未訪問のワークスペースには壁紙が表示されます。</translation>
+    </message>
+    <message>
         <source>Drag to select an area · Esc cancels</source>
         <translation>ドラッグして範囲を選択 · Esc でキャンセル</translation>
+    </message>
+    <message>
+        <source>Drives</source>
+        <translation>ドライブ</translation>
+    </message>
+    <message>
+        <source>Drop floating icons with gravity and bounce. Without animation, show two rows.</source>
+        <translation>浮遊アイコンを重力と反発で落下させます。アニメーションなしでは2行で表示します。</translation>
+    </message>
+    <message>
+        <source>Dust</source>
+        <translation>ダスト</translation>
     </message>
     <message>
         <source>e.g. es,us — empty: keep the system&apos;s layout</source>
@@ -741,6 +1129,18 @@
         <translation>エディター</translation>
     </message>
     <message>
+        <source>Effect compatibility</source>
+        <translation>エフェクトの互換性</translation>
+    </message>
+    <message>
+        <source>Elastic strength</source>
+        <translation>弾性の強さ</translation>
+    </message>
+    <message>
+        <source>eMMC life time estimate</source>
+        <translation>eMMC 寿命推定</translation>
+    </message>
+    <message>
         <source>Empty: just NEWS</source>
         <translation>空欄: NEWS のみ</translation>
     </message>
@@ -753,8 +1153,30 @@
         <translation>次回ログイン時の XDG エントリーを有効/無効にします。システムファイルは変更されません。</translation>
     </message>
     <message>
+        <source>Enable RSS news</source>
+        <translation>RSS ニュースを有効にする</translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>有効</translation>
+    </message>
+    <message>
+        <source>Enabling %1 requires disabling or resetting these options:
+%2
+
+Continue?</source>
+        <translation>%1 を有効にするには、次の設定を無効化またはリセットする必要があります。
+%2
+
+続行しますか？</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>End (SIGTERM)</source>
+        <translation>終了 (SIGTERM)</translation>
     </message>
     <message>
         <source>English, Spanish, Portuguese, French, German, Italian, Catalan, Hungarian, Russian, Arabic, Japanese and Chinese. English is the default. Full right-to-left desktop layout for Arabic still needs work.</source>
@@ -769,6 +1191,10 @@
         <translation>プログラムと引数を入力してください:</translation>
     </message>
     <message>
+        <source>Enter a valid HTTP or HTTPS RSS URL.</source>
+        <translation>有効な HTTP または HTTPS の RSS URL を入力してください。</translation>
+    </message>
+    <message>
         <source>Enter or click: copy · Ctrl+P: pin · Delete: remove</source>
         <translation>Enter またはクリック: コピー · Ctrl+P: 固定 · Delete: 削除</translation>
     </message>
@@ -777,8 +1203,20 @@
         <translation>履歴の項目数</translation>
     </message>
     <message>
+        <source>Error log entries</source>
+        <translation>エラーログのエントリ数</translation>
+    </message>
+    <message>
         <source>Essora</source>
         <translation>Essora</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>推定</translation>
+    </message>
+    <message>
+        <source>Estimated remaining lifetime</source>
+        <translation>推定残り寿命</translation>
     </message>
     <message>
         <source>Export the theme</source>
@@ -801,8 +1239,20 @@
         <translation>デスクトップを拡張する</translation>
     </message>
     <message>
+        <source>Fade</source>
+        <translation>フェード</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>扇形</translation>
+    </message>
+    <message>
         <source>Favorites</source>
         <translation>お気に入り</translation>
+    </message>
+    <message>
+        <source>file</source>
+        <translation>ファイル</translation>
     </message>
     <message>
         <source>File name</source>
@@ -811,6 +1261,18 @@
     <message>
         <source>Files</source>
         <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Filesystem</source>
+        <translation>ファイルシステム</translation>
+    </message>
+    <message>
+        <source>Filter by name, user or PID…</source>
+        <translation>名前・ユーザー・PID で絞り込み…</translation>
+    </message>
+    <message>
+        <source>Firmware</source>
+        <translation>ファームウェア</translation>
     </message>
     <message>
         <source>Fixed: the window switcher ends when Alt is released.</source>
@@ -823,6 +1285,14 @@
     <message>
         <source>Flexible space</source>
         <translation>可変スペース</translation>
+    </message>
+    <message>
+        <source>Flow duration</source>
+        <translation>Flow の継続時間</translation>
+    </message>
+    <message>
+        <source>Fold</source>
+        <translation>折りたたみ</translation>
     </message>
     <message>
         <source>Folder</source>
@@ -849,8 +1319,24 @@
         <translation>スナップするにはタイトルバーをドラッグします。左右の端では画面の半分、四隅では4分の1、上端では最大化します。枠線で配置先を確認できます。引き離すと元のサイズに戻り、共有境界を動かすと隣接するウィンドウを一緒に調整できます。Alt+Tab で切替、Super+D でデスクトップ表示、Super+Shift+左右キーでモニター間を移動します。</translation>
     </message>
     <message>
-        <source>Frame changes apply at the next login. Rounded corners and shadows are under Picom.</source>
-        <translation>枠の変更は次回ログイン時に適用されます。角の丸みと影は Picom にあります。</translation>
+        <source>Forces the process to die immediately</source>
+        <translation>プロセスを直ちに強制終了します</translation>
+    </message>
+    <message>
+        <source>Frame changes apply at the next login. Rounded corners and shadows are under Compositor.</source>
+        <translation>枠の変更は次回ログイン時に適用されます。角の丸みと影は コンポジター にあります。</translation>
+    </message>
+    <message>
+        <source>Frame color</source>
+        <translation>枠の色</translation>
+    </message>
+    <message>
+        <source>Frame only</source>
+        <translation>枠のみ</translation>
+    </message>
+    <message>
+        <source>Frame opacity</source>
+        <translation>枠の不透明度</translation>
     </message>
     <message>
         <source>Frame rate</source>
@@ -861,12 +1347,48 @@
         <translation>枠の幅</translation>
     </message>
     <message>
+        <source>Free layout</source>
+        <translation>自由配置</translation>
+    </message>
+    <message>
+        <source>Free space</source>
+        <translation>空き容量</translation>
+    </message>
+    <message>
+        <source>Free: %1 of %2 (%3%)</source>
+        <translation>空き: %1 / %2 (%3%)</translation>
+    </message>
+    <message>
+        <source>Frequency: %1 / %2 MHz (current / maximum)</source>
+        <translation>周波数: %1 / %2 MHz (現在 / 最大)</translation>
+    </message>
+    <message>
         <source>From</source>
         <translation>開始</translation>
     </message>
     <message>
+        <source>Frost blur radius</source>
+        <translation>Frost のぼかし半径</translation>
+    </message>
+    <message>
+        <source>Frost intensity</source>
+        <translation>Frost の強度</translation>
+    </message>
+    <message>
+        <source>Frost normal window opacity</source>
+        <translation>通常ウィンドウの不透明度 (Frost)</translation>
+    </message>
+    <message>
+        <source>Frost panel and menu opacity</source>
+        <translation>パネルとメニューの不透明度 (Frost)</translation>
+    </message>
+    <message>
         <source>fully charged</source>
         <translation>満充電</translation>
+    </message>
+    <message>
+        <source>Fully transparent</source>
+        <translation>完全に透明</translation>
     </message>
     <message>
         <source>Global themes</source>
@@ -881,8 +1403,24 @@
         <translation>元に戻す</translation>
     </message>
     <message>
+        <source>Good space</source>
+        <translation>十分な空き容量</translation>
+    </message>
+    <message>
+        <source>Google News</source>
+        <translation>Google ニュース</translation>
+    </message>
+    <message>
         <source>Google News headlines under the calendar</source>
         <translation>カレンダーの下に Google ニュースの見出し</translation>
+    </message>
+    <message>
+        <source>Gravity</source>
+        <translation>重力</translation>
+    </message>
+    <message>
+        <source>Grid</source>
+        <translation>グリッド</translation>
     </message>
     <message>
         <source>GTK animations</source>
@@ -901,8 +1439,52 @@
         <translation>GTK3 モードでは GTK3 があるときにテーマの色を取得します。Qt は独自のコントロール描画を保ちます。GTK の CSS は Qt のスタイルではありません。互換プラットフォームプラグインは任意です。</translation>
     </message>
     <message>
-        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off and the clock makes no network requests.</source>
-        <translation>見出しはカレンダーを開いたときにだけ news.google.com からダウンロードされ (最大 30 分に 1 回)、オフライン用に保存されます。オフにすると時計はネットワークにアクセスしません。</translation>
+        <source>Hardware critical limit: %1°C</source>
+        <translation>ハードウェアの危険温度: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware high limit: %1°C</source>
+        <translation>ハードウェアの高温しきい値: %1°C</translation>
+    </message>
+    <message>
+        <source>Hardware limits: high %1°C · critical %2°C</source>
+        <translation>ハードウェアのしきい値: 高温 %1°C · 危険 %2°C</translation>
+    </message>
+    <message>
+        <source>Hardware sensors</source>
+        <translation>ハードウェアセンサー</translation>
+    </message>
+    <message>
+        <source>Hardware temperature limits unavailable</source>
+        <translation>ハードウェアの温度しきい値を取得できません</translation>
+    </message>
+    <message>
+        <source>HDD: no wear data</source>
+        <translation>HDD: 摩耗データなし</translation>
+    </message>
+    <message>
+        <source>Headlines are downloaded from news.google.com only when the calendar is opened, at most every 30 minutes, and kept for offline use. Turn this off to disable Google News.</source>
+        <translation>見出しはカレンダーを開いたときに最大30分に1回 news.google.com から取得され、オフライン閲覧用に保存されます。この設定をオフにすると Google ニュースが無効になります。</translation>
+    </message>
+    <message>
+        <source>Health</source>
+        <translation>健康状態</translation>
+    </message>
+    <message>
+        <source>health %1%</source>
+        <translation>健康状態 %1%</translation>
+    </message>
+    <message>
+        <source>HEALTHY</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>ヘルプ</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>非表示</translation>
     </message>
     <message>
         <source>Hidden files</source>
@@ -913,8 +1495,20 @@
         <translation>非表示までの時間</translation>
     </message>
     <message>
+        <source>Hide when empty</source>
+        <translation>空のときは隠す</translation>
+    </message>
+    <message>
         <source>High contrast</source>
         <translation>ハイコントラスト</translation>
+    </message>
+    <message>
+        <source>High temperature: %1 °C</source>
+        <translation>温度が高い: %1 °C</translation>
+    </message>
+    <message>
+        <source>Hold Alt and press Tab to use Flow; release Alt to select, or Escape to cancel.</source>
+        <translation>Alt を押しながら Tab を押すと Flow が起動します。Alt を離して選択、Escape でキャンセルします。</translation>
     </message>
     <message>
         <source>Home</source>
@@ -934,6 +1528,10 @@
         <translation>アイコンとテキスト</translation>
     </message>
     <message>
+        <source>Icon magnification</source>
+        <translation>アイコンの拡大</translation>
+    </message>
+    <message>
         <source>Icon name or file</source>
         <translation>アイコン名またはファイル</translation>
     </message>
@@ -949,6 +1547,14 @@
         <source>Icon only</source>
         <comment>open windows</comment>
         <translation>アイコンのみ</translation>
+    </message>
+    <message>
+        <source>Icon shape</source>
+        <translation>アイコンの形</translation>
+    </message>
+    <message>
+        <source>Icon spacing</source>
+        <translation>アイコン間隔</translation>
     </message>
     <message>
         <source>Icon theme</source>
@@ -991,6 +1597,14 @@
         <translation>画像 (*.png *.jpg *.jpeg *.webp *.bmp *.svg *.xpm)</translation>
     </message>
     <message>
+        <source>In</source>
+        <translation>入</translation>
+    </message>
+    <message>
+        <source>In use (excluding cache)</source>
+        <translation>使用中(キャッシュを除く)</translation>
+    </message>
+    <message>
         <source>Inactive opacity</source>
         <translation>非アクティブ時の不透明度</translation>
     </message>
@@ -1001,6 +1615,10 @@
     <message>
         <source>Includes: </source>
         <translation>含まれるもの: </translation>
+    </message>
+    <message>
+        <source>Independent</source>
+        <translation>独立</translation>
     </message>
     <message>
         <source>Install</source>
@@ -1031,8 +1649,24 @@
         <translation>インストール済み: </translation>
     </message>
     <message>
+        <source>Integrated</source>
+        <translation>統合</translation>
+    </message>
+    <message>
         <source>Integration</source>
         <translation>統合</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit (Ctrl+Alt+left mouse button)</source>
+        <translation>インタラクティブ Orbit (Ctrl+Alt+マウス左ボタン)</translation>
+    </message>
+    <message>
+        <source>Interactive Orbit requires four workspaces. The number will be increased automatically.</source>
+        <translation>インタラクティブOrbitには4つのワークスペースが必要です。数は自動的に増やされます。</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>インターフェース</translation>
     </message>
     <message>
         <source>Invalid logout background image</source>
@@ -1071,6 +1705,10 @@
         <translation>この画面設定を維持しますか? %1 秒後に元に戻ります。</translation>
     </message>
     <message>
+        <source>Kernel</source>
+        <translation>カーネル</translation>
+    </message>
+    <message>
         <source>Keyboard</source>
         <translation>キーボード</translation>
     </message>
@@ -1081,6 +1719,14 @@
     <message>
         <source>Keyboard: %1 — click for the next layout</source>
         <translation>キーボード: %1 — クリックで次の配列</translation>
+    </message>
+    <message>
+        <source>Kill</source>
+        <translation>強制終了</translation>
+    </message>
+    <message>
+        <source>Kill (SIGKILL)</source>
+        <translation>強制終了 (SIGKILL)</translation>
     </message>
     <message>
         <source>L — Liberty
@@ -1097,6 +1743,10 @@ A — Autonomy（自律）
 R — Respect（尊重）
 E — Exploration（探求）
 K — Knowledge（知識）</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>言語</translation>
     </message>
     <message>
         <source>Languages and future</source>
@@ -1135,6 +1785,10 @@ K — Knowledge（知識）</translation>
         <translation>左半分</translation>
     </message>
     <message>
+        <source>Left module</source>
+        <translation>左モジュール</translation>
+    </message>
+    <message>
         <source>Left to right, as on the panel. Drag them to change the order.</source>
         <translation>パネルと同じく左から右へ。ドラッグして順序を変えます。</translation>
     </message>
@@ -1149,6 +1803,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Licence: </source>
         <translation>ライセンス: </translation>
+    </message>
+    <message>
+        <source>Life remaining</source>
+        <translation>残り寿命</translation>
     </message>
     <message>
         <source>List</source>
@@ -1167,6 +1825,10 @@ K — Knowledge（知識）</translation>
         <translation>サスペンド前にロックする</translation>
     </message>
     <message>
+        <source>Lock dock</source>
+        <translation>ドックをロック</translation>
+    </message>
+    <message>
         <source>Lock program</source>
         <translation>ロックプログラム</translation>
     </message>
@@ -1177,6 +1839,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Lock the screen when the computer is idle</source>
         <translation>コンピューターがアイドル状態のときに画面をロックする</translation>
+    </message>
+    <message>
+        <source>Lock this module</source>
+        <translation>このモジュールをロック</translation>
     </message>
     <message>
         <source>Lock, power &amp; keyboard</source>
@@ -1203,12 +1869,28 @@ K — Knowledge（知識）</translation>
         <translation>ログアウトダイアログ</translation>
     </message>
     <message>
+        <source>Logout icon</source>
+        <translation>ログアウトアイコン</translation>
+    </message>
+    <message>
+        <source>Low space</source>
+        <translation>空き容量が少ない</translation>
+    </message>
+    <message>
         <source>Lower values give higher video quality.</source>
         <translation>値が小さいほど高画質になります。</translation>
     </message>
     <message>
+        <source>Luvarek (built-in)</source>
+        <translation>Luvarek（内蔵）</translation>
+    </message>
+    <message>
         <source>Luvarek (desktop theme colours)</source>
         <translation>Luvarek (テーマの色)</translation>
+    </message>
+    <message>
+        <source>Luvarek Aura - active window glow</source>
+        <translation>Luvarek Aura - アクティブウィンドウの発光</translation>
     </message>
     <message>
         <source>LUVAREK began in the early days of Essora as the idea of building our own desktop environment. It remained unpublished because the desktop layer was not complete. The progress of ROX-Filer2-Qt made this release possible: it manages the wallpaper, desktop icons and files as an independent project.</source>
@@ -1217,6 +1899,30 @@ K — Knowledge（知識）</translation>
     <message>
         <source>LUVAREK currently runs on X11. Native Wayland support is not available yet; it is being considered for the future. Our priority is to improve stability, performance, accessibility and customization without losing the simplicity of the desktop.</source>
         <translation>LUVAREK は現在 X11 で動作します。ネイティブの Wayland 対応はまだありませんが、将来に向けて検討しています。デスクトップのシンプルさを保ちながら、安定性、性能、アクセシビリティ、カスタマイズ性を向上させることを優先します。</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust</source>
+        <translation>Luvarek Dust</translation>
+    </message>
+    <message>
+        <source>Luvarek Dust - closing particles</source>
+        <translation>Luvarek Dust - ウィンドウを閉じるときの粒子</translation>
+    </message>
+    <message>
+        <source>Luvarek Elastic - elastic windows</source>
+        <translation>Luvarek Elastic - 弾性ウィンドウ</translation>
+    </message>
+    <message>
+        <source>Luvarek Flow - 3D window switcher</source>
+        <translation>Luvarek Flow - 3D ウィンドウ切り替え</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost</source>
+        <translation>Luvarek Frost</translation>
+    </message>
+    <message>
+        <source>Luvarek Frost - background blur</source>
+        <translation>Luvarek Frost - 背景ぼかし</translation>
     </message>
     <message>
         <source>LUVAREK has its own window manager, session supervisor, panel, application menu, settings service, configuration center, notification daemon and authentication agent. It is not a fork of a larger desktop. The design favors small native components and event-driven updates over constant polling. Optional tools are used for tasks such as compositing, locking and audio rather than reinventing those functions.</source>
@@ -1235,8 +1941,32 @@ K — Knowledge（知識）</translation>
         <translation>LUVAREK は Essora GNU/Linux で開発されていますが、それに限定されません。Qt 6.4 以降を /opt/essora/qt6、システム Qt、任意のプレフィックスから選びビルドできます。現在は X11 で、ネイティブ Wayland には新たなコンポジターと統合作業が必要なため、時期は未定です。テスト、翻訳、アクセシビリティ、効率、コミュニティテーマが重要な方向性です。</translation>
     </message>
     <message>
+        <source>Luvarek Motion FX - window animations</source>
+        <translation>Luvarek Motion FX - ウィンドウアニメーション</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit</source>
+        <translation>Luvarek Orbit</translation>
+    </message>
+    <message>
+        <source>Luvarek Orbit - 3D workspace transition</source>
+        <translation>Luvarek Orbit - 3Dワークスペース切り替え</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama</source>
+        <translation>Luvarek Panorama</translation>
+    </message>
+    <message>
+        <source>Luvarek Panorama - all workspaces</source>
+        <translation>Luvarek Panorama - すべてのワークスペース</translation>
+    </message>
+    <message>
         <source>Luvarek settings</source>
         <translation>Luvarek の設定</translation>
+    </message>
+    <message>
+        <source>Luvarek System Monitor</source>
+        <translation>Luvarek システムモニター</translation>
     </message>
     <message>
         <source>Luvarek themes (*.luvarek-theme *.tar.gz)</source>
@@ -1251,8 +1981,16 @@ K — Knowledge（知識）</translation>
         <translation>最大化(&amp;X)</translation>
     </message>
     <message>
+        <source>Magic lamp</source>
+        <translation>魔法のランプ</translation>
+    </message>
+    <message>
         <source>Main menu button</source>
         <translation>メインメニューボタン</translation>
+    </message>
+    <message>
+        <source>Marbles</source>
+        <translation>ビー玉</translation>
     </message>
     <message>
         <source>Maximize</source>
@@ -1261,6 +1999,22 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Maximize / top quarter</source>
         <translation>最大化 / 上 1/4</translation>
+    </message>
+    <message>
+        <source>Media and data integrity errors</source>
+        <translation>メディアおよびデータ整合性エラー</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>メモリ</translation>
+    </message>
+    <message>
+        <source>Memory details</source>
+        <translation>メモリの詳細</translation>
+    </message>
+    <message>
+        <source>Memory usage</source>
+        <translation>メモリ使用量</translation>
     </message>
     <message>
         <source>Menu</source>
@@ -1315,6 +2069,10 @@ K — Knowledge（知識）</translation>
         <translation>すべて最小化</translation>
     </message>
     <message>
+        <source>Minimizing animation</source>
+        <translation>最小化アニメーション</translation>
+    </message>
+    <message>
         <source>Mirror all</source>
         <translation>すべてミラー</translation>
     </message>
@@ -1327,12 +2085,48 @@ K — Knowledge（知識）</translation>
         <translation>上下反転</translation>
     </message>
     <message>
+        <source>Model</source>
+        <translation>モデル</translation>
+    </message>
+    <message>
+        <source>Modular Dock</source>
+        <translation>モジュール型ドック</translation>
+    </message>
+    <message>
+        <source>Module</source>
+        <translation>モジュール</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>モジュール</translation>
+    </message>
+    <message>
         <source>Monitor</source>
         <translation>モニター</translation>
     </message>
     <message>
         <source>Monitor with the mouse pointer</source>
         <translation>マウスポインターのあるモニター</translation>
+    </message>
+    <message>
+        <source>more than %1 days of use</source>
+        <translation>%1 日以上の使用</translation>
+    </message>
+    <message>
+        <source>Motion FX closing style</source>
+        <translation>Motion FX の閉じる効果</translation>
+    </message>
+    <message>
+        <source>Motion FX uses fade on XRender or when shaders are unavailable. Dust takes priority over the fade when closing. Other effects remain available.</source>
+        <translation>Motion FX は XRender またはシェーダーが利用できない場合にフェードを使用します。閉じるときは Dust がフェードより優先されます。他の効果は引き続き利用できます。</translation>
+    </message>
+    <message>
+        <source>Motor spin retries: %1</source>
+        <translation>モーター起動リトライ回数: %1</translation>
+    </message>
+    <message>
+        <source>Mounted on</source>
+        <translation>マウント先</translation>
     </message>
     <message>
         <source>Move down</source>
@@ -1363,6 +2157,10 @@ K — Knowledge（知識）</translation>
         <translation>ミュート</translation>
     </message>
     <message>
+        <source>n/a</source>
+        <translation>なし</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>名前</translation>
     </message>
@@ -1375,8 +2173,24 @@ K — Knowledge（知識）</translation>
         <translation>ナレーター</translation>
     </message>
     <message>
-        <source>Needs a compositor (Picom).</source>
-        <translation>コンポジター (Picom) が必要です。</translation>
+        <source>Needs a compositor.</source>
+        <translation>コンポジターが必要です。</translation>
+    </message>
+    <message>
+        <source>Needs a dock and animated icons, with the compositor running. Save the settings first.</source>
+        <translation>ドックとアニメーションアイコンが必要で、コンポジターが動作している必要があります。先に設定を保存してください。</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>ネットワーク</translation>
+    </message>
+    <message>
+        <source>Network activity</source>
+        <translation>ネットワークの動作</translation>
+    </message>
+    <message>
+        <source>Network: %1</source>
+        <translation>ネットワーク: %1</translation>
     </message>
     <message>
         <source>Never</source>
@@ -1399,6 +2213,10 @@ K — Knowledge（知識）</translation>
         <translation>次へ</translation>
     </message>
     <message>
+        <source>Next categories</source>
+        <translation>次のカテゴリ</translation>
+    </message>
+    <message>
         <source>Next workspace</source>
         <translation>次のワークスペース</translation>
     </message>
@@ -1407,8 +2225,24 @@ K — Knowledge（知識）</translation>
         <translation>夜間モード</translation>
     </message>
     <message>
+        <source>no active swap</source>
+        <translation>有効なスワップなし</translation>
+    </message>
+    <message>
         <source>No applications found</source>
         <translation>アプリがありません</translation>
+    </message>
+    <message>
+        <source>No disks found.</source>
+        <translation>ディスクが見つかりません。</translation>
+    </message>
+    <message>
+        <source>no flash wear</source>
+        <translation>フラッシュ摩耗なし</translation>
+    </message>
+    <message>
+        <source>No gksu, pkexec or sudo available to ask for authorization</source>
+        <translation>認証を求めるための gksu・pkexec・sudo がありません</translation>
     </message>
     <message>
         <source>No global themes installed yet. Create one from your desktop, install a .luvarek-theme file, or install the luvarek-extra-themes package.</source>
@@ -1427,12 +2261,28 @@ K — Knowledge（知識）</translation>
         <translation>通知はありません。</translation>
     </message>
     <message>
+        <source>No problems detected by SMART.</source>
+        <translation>SMART は問題を検出していません。</translation>
+    </message>
+    <message>
         <source>No screen locker is installed: install i3lock or xsecurelock.</source>
         <translation>画面ロックプログラムがインストールされていません: i3lock または xsecurelock をインストールしてください。</translation>
     </message>
     <message>
         <source>No screenshot yet</source>
         <translation>スクリーンショットはまだありません</translation>
+    </message>
+    <message>
+        <source>NO SMART DATA</source>
+        <translation>SMART データなし</translation>
+    </message>
+    <message>
+        <source>No SMART data for this disk.</source>
+        <translation>このディスクには SMART データがありません。</translation>
+    </message>
+    <message>
+        <source>no wear data</source>
+        <translation>摩耗データなし</translation>
     </message>
     <message>
         <source>No window matches. Enter searches “%1” in the launcher.</source>
@@ -1453,6 +2303,14 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Normal</source>
         <translation>標準</translation>
+    </message>
+    <message>
+        <source>Normal space</source>
+        <translation>通常の空き容量</translation>
+    </message>
+    <message>
+        <source>not mounted</source>
+        <translation>未マウント</translation>
     </message>
     <message>
         <source>Nothing copied yet.</source>
@@ -1503,12 +2361,28 @@ K — Knowledge（知識）</translation>
         <translation>オン</translation>
     </message>
     <message>
+        <source>on %1 (%2): remaining life %3 %</source>
+        <translation>%1 上 (%2): 残り寿命 %3 %</translation>
+    </message>
+    <message>
+        <source>on %1 (%2): remaining life unknown (read SMART in Disk)</source>
+        <translation>%1 上 (%2): 残り寿命は不明(「ディスク」で SMART を読み取ってください)</translation>
+    </message>
+    <message>
+        <source>on %1 (HDD): no wear from writes</source>
+        <translation>%1 上 (HDD): 書き込みによる摩耗なし</translation>
+    </message>
+    <message>
         <source>On &amp;all desktops</source>
         <translation>すべてのデスクトップに表示(&amp;L)</translation>
     </message>
     <message>
         <source>on battery</source>
         <translation>バッテリー駆動</translation>
+    </message>
+    <message>
+        <source>Only by click or Escape</source>
+        <translation>クリックまたは Esc のみ</translation>
     </message>
     <message>
         <source>Opacity</source>
@@ -1523,12 +2397,24 @@ K — Knowledge（知識）</translation>
         <translation>%1 を開く</translation>
     </message>
     <message>
+        <source>Open applications module</source>
+        <translation>開いているアプリのモジュール</translation>
+    </message>
+    <message>
         <source>Open autostart folder</source>
         <translation>自動起動フォルダーを開く</translation>
     </message>
     <message>
         <source>Open folder</source>
         <translation>フォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Open link</source>
+        <translation>リンクを開く</translation>
+    </message>
+    <message>
+        <source>Open Panorama with Super+W; drag windows between workspaces.</source>
+        <translation>Super+W で Panorama を開き、ワークスペース間でウィンドウをドラッグします。</translation>
     </message>
     <message>
         <source>Open ROX-Filer2-Qt</source>
@@ -1551,12 +2437,32 @@ K — Knowledge（知識）</translation>
         <translation>音量アイコンから開きます (右クリックまたはウィンドウ内のボタン)。空欄: essora-audio。インストールされていなければ pavucontrol-qt または pavucontrol。</translation>
     </message>
     <message>
-        <source>Optional Picom executable. Active windows remain opaque; default inactive opacity is 100%. No blur or animations.</source>
-        <translation>Picom の実行ファイルは任意です。アクティブなウィンドウは不透明のままで、非アクティブ時の既定の不透明度は 100% です。ぼかしやアニメーションはありません。</translation>
+        <source>OpenGL (experimental)</source>
+        <translation>OpenGL（実験的）</translation>
+    </message>
+    <message>
+        <source>Opening animation</source>
+        <translation>開くアニメーション</translation>
     </message>
     <message>
         <source>Optional voice engine</source>
         <translation>オプションの音声エンジン</translation>
+    </message>
+    <message>
+        <source>Orbit duration</source>
+        <translation>Orbit の継続時間</translation>
+    </message>
+    <message>
+        <source>Orbit mouse sensitivity</source>
+        <translation>Orbit のマウス感度</translation>
+    </message>
+    <message>
+        <source>Orbit requires OpenGL and at least two workspaces. Interactive Orbit automatically expands to four if needed.</source>
+        <translation>OrbitにはOpenGLと2つ以上のワークスペースが必要です。インタラクティブOrbitは必要に応じて自動的に4つに増やします。</translation>
+    </message>
+    <message>
+        <source>Original icons</source>
+        <translation>元のアイコン</translation>
     </message>
     <message>
         <source>Original Luvarek background</source>
@@ -1565,6 +2471,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Our goal is a modern, lightweight and configurable GNU/Linux desktop, built in C++20, Qt6 and XCB. It is designed for Essora and other distributions, without requiring KDE Frameworks or systemd.</source>
         <translation>目標は C++20、Qt6、XCB で構築した、モダンで軽量かつ設定可能な GNU/Linux デスクトップです。Essora や他のディストリビューション向けで、KDE Frameworks や systemd を必須としません。</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>出</translation>
     </message>
     <message>
         <source>Outline uses three visible categories with arrows, a horizontal slider and mouse wheel. The existing XDG catalog is preserved.</source>
@@ -1583,12 +2493,24 @@ K — Knowledge（知識）</translation>
         <translation>出力形式</translation>
     </message>
     <message>
+        <source>Overall SMART: FAILED. The drive predicts a failure; back up your data now</source>
+        <translation>SMART 総合判定: 故障。ドライブは故障を予測しています。今すぐバックアップしてください</translation>
+    </message>
+    <message>
         <source>Overview of windows and desktops</source>
         <translation>ウィンドウとデスクトップの概要</translation>
     </message>
     <message>
         <source>Panel</source>
         <translation>パネル</translation>
+    </message>
+    <message>
+        <source>Panel and dock</source>
+        <translation>パネルとドック</translation>
+    </message>
+    <message>
+        <source>Panel dimensions and position are set on the Panel settings page.</source>
+        <translation>パネルの寸法と位置はパネル設定ページで設定します。</translation>
     </message>
     <message>
         <source>Panel height</source>
@@ -1615,6 +2537,10 @@ K — Knowledge（知識）</translation>
         <translation>各モニターにパネル</translation>
     </message>
     <message>
+        <source>Panel only</source>
+        <translation>パネルのみ</translation>
+    </message>
+    <message>
         <source>Panel pieces</source>
         <translation>パネルの部品</translation>
     </message>
@@ -1623,8 +2549,48 @@ K — Knowledge（知識）</translation>
         <translation>パネルの設定</translation>
     </message>
     <message>
+        <source>Panel style, position, height and icon sizes, if provided by the theme.</source>
+        <translation>テーマで指定されている場合、パネルのスタイル、位置、高さ、アイコンサイズを適用します。</translation>
+    </message>
+    <message>
+        <source>Panel theme</source>
+        <translation>パネルテーマ</translation>
+    </message>
+    <message>
         <source>Panel width</source>
         <translation>パネルの幅</translation>
+    </message>
+    <message>
+        <source>Panorama duration</source>
+        <translation>Panorama の時間</translation>
+    </message>
+    <message>
+        <source>Particle count</source>
+        <translation>粒子の数</translation>
+    </message>
+    <message>
+        <source>Particle duration</source>
+        <translation>粒子の持続時間</translation>
+    </message>
+    <message>
+        <source>Particle size</source>
+        <translation>粒子のサイズ</translation>
+    </message>
+    <message>
+        <source>Particle speed</source>
+        <translation>粒子の速度</translation>
+    </message>
+    <message>
+        <source>Particle style</source>
+        <translation>粒子のスタイル</translation>
+    </message>
+    <message>
+        <source>partition</source>
+        <translation>パーティション</translation>
+    </message>
+    <message>
+        <source>Partitions and free space</source>
+        <translation>パーティションと空き容量</translation>
     </message>
     <message>
         <source>Password</source>
@@ -1637,6 +2603,18 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Pausing recording</source>
         <translation>録画を一時停止中</translation>
+    </message>
+    <message>
+        <source>PayPal (open in browser)</source>
+        <translation>PayPal（ブラウザーで開く）</translation>
+    </message>
+    <message>
+        <source>PayPal QR</source>
+        <translation>PayPal の QR コード</translation>
+    </message>
+    <message>
+        <source>Percentage used</source>
+        <translation>使用率</translation>
     </message>
     <message>
         <source>Pictures</source>
@@ -1655,6 +2633,10 @@ K — Knowledge（知識）</translation>
         <translation>固定したランチャーにウィンドウを表示</translation>
     </message>
     <message>
+        <source>Pixel</source>
+        <translation>ピクセル</translation>
+    </message>
+    <message>
         <source>Places</source>
         <translation>場所</translation>
     </message>
@@ -1667,6 +2649,10 @@ K — Knowledge（知識）</translation>
         <translation>録画を再生</translation>
     </message>
     <message>
+        <source>Plays Genesis with the saved settings.</source>
+        <translation>保存済みの設定で Genesis を再生します。</translation>
+    </message>
+    <message>
         <source>Please wait…</source>
         <translation>お待ちください…</translation>
     </message>
@@ -1675,16 +2661,24 @@ K — Knowledge（知識）</translation>
         <translation>位置</translation>
     </message>
     <message>
-        <source>Position, height and icon size of the panel, if the theme has them.</source>
-        <translation>テーマに含まれている場合、パネルの位置、高さ、アイコンサイズ。</translation>
-    </message>
-    <message>
         <source>Power</source>
         <translation>電源</translation>
     </message>
     <message>
         <source>Power actions are disabled in the test session.</source>
         <translation>テストセッションでは電源操作が無効です。</translation>
+    </message>
+    <message>
+        <source>Power cycles</source>
+        <translation>電源投入回数</translation>
+    </message>
+    <message>
+        <source>Power-on hours</source>
+        <translation>稼働時間</translation>
+    </message>
+    <message>
+        <source>Power-on time</source>
+        <translation>通電時間</translation>
     </message>
     <message>
         <source>Preparing recording</source>
@@ -1699,12 +2693,30 @@ K — Knowledge（知識）</translation>
         <translation>キーの組み合わせを押してください。Super 単独も使えます。Esc でキャンセル。</translation>
     </message>
     <message>
+        <source>Press “Read SMART” to check the status (asks for administrator permissions).</source>
+        <translation>「SMART を読み取る」を押して状態を確認してください(管理者権限を求めます)。</translation>
+    </message>
+    <message>
         <source>Preview</source>
         <translation>プレビュー</translation>
     </message>
     <message>
+        <source>Preview Genesis</source>
+        <translation>Genesis のプレビュー</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>前へ</translation>
+    </message>
+    <message>
+        <source>Previous categories</source>
+        <translation>前のカテゴリ</translation>
+    </message>
+    <message>
+        <source>Previous settings contained incompatible effects. Orbit and Dust were kept when possible. These options were disabled or reset:
+%1</source>
+        <translation>以前の設定に互換性のない効果がありました。可能な限り Orbit と Dust を維持しました。次の設定を無効化またはリセットしました。
+%1</translation>
     </message>
     <message>
         <source>Previous workspace</source>
@@ -1725,6 +2737,24 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Print — whole screen · Alt+Print — active window · Shift+Print — choose an area. The image is also copied to the clipboard.</source>
         <translation>Print — 画面全体 · Alt+Print — アクティブなウィンドウ · Shift+Print — 範囲を選択。画像はクリップボードにもコピーされます。</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>優先度</translation>
+    </message>
+    <message>
+        <source>Process: %1
+User: %2</source>
+        <translation>プロセス: %1
+ユーザー: %2</translation>
+    </message>
+    <message>
+        <source>Processes</source>
+        <translation>プロセス</translation>
+    </message>
+    <message>
+        <source>Processor: %1</source>
+        <translation>プロセッサ: %1</translation>
     </message>
     <message>
         <source>Program</source>
@@ -1751,8 +2781,52 @@ K — Knowledge（知識）</translation>
         <translation>Qt テーマ</translation>
     </message>
     <message>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <source>RAM memory</source>
+        <translation>RAM メモリ</translation>
+    </message>
+    <message>
+        <source>Raw</source>
+        <translation>生データ</translation>
+    </message>
+    <message>
         <source>Re&amp;size</source>
         <translation>サイズ変更(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Read</source>
+        <translation>読み出し</translation>
+    </message>
+    <message>
+        <source>Read (total)</source>
+        <translation>読み出し量(合計)</translation>
+    </message>
+    <message>
+        <source>Read SMART</source>
+        <translation>SMART を読み取る</translation>
+    </message>
+    <message>
+        <source>read SMART in Disk</source>
+        <translation>「ディスク」で SMART を読み取り</translation>
+    </message>
+    <message>
+        <source>Read-only</source>
+        <translation>読み取り専用</translation>
+    </message>
+    <message>
+        <source>Reads the SMART status with administrator privileges</source>
+        <translation>管理者権限で SMART の状態を読み取ります</translation>
+    </message>
+    <message>
+        <source>Received</source>
+        <translation>受信</translation>
+    </message>
+    <message>
+        <source>Recent CPU and temperature history</source>
+        <translation>CPUと温度の最近の履歴</translation>
     </message>
     <message>
         <source>Recent notifications</source>
@@ -1819,6 +2893,22 @@ K — Knowledge（知識）</translation>
         <translation>リフレッシュレート</translation>
     </message>
     <message>
+        <source>remaining</source>
+        <translation>残り</translation>
+    </message>
+    <message>
+        <source>remaining life</source>
+        <translation>残り寿命</translation>
+    </message>
+    <message>
+        <source>Remaining life is low: %1 %</source>
+        <translation>残り寿命が少なくなっています: %1 %</translation>
+    </message>
+    <message>
+        <source>Remaining life is very low: %1 %</source>
+        <translation>残り寿命が非常に少なくなっています: %1 %</translation>
+    </message>
+    <message>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
@@ -1836,8 +2926,16 @@ K — Knowledge（知識）</translation>
         <translation>パネルから削除</translation>
     </message>
     <message>
+        <source>Rendering backend</source>
+        <translation>描画エンジン</translation>
+    </message>
+    <message>
         <source>Resolution</source>
         <translation>解像度</translation>
+    </message>
+    <message>
+        <source>Resolve incompatible effects before applying.</source>
+        <translation>適用する前にエフェクトの競合を解消してください。</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -1852,6 +2950,10 @@ K — Knowledge（知識）</translation>
         <translation>元に戻す</translation>
     </message>
     <message>
+        <source>Restore default layout</source>
+        <translation>既定の配置に戻す</translation>
+    </message>
+    <message>
         <source>Restore the default shortcuts? Your command shortcuts stay.</source>
         <translation>既定のショートカットに戻しますか? コマンドのショートカットは残ります。</translation>
     </message>
@@ -1862,6 +2964,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Restore, minimize / bottom quarter</source>
         <translation>元に戻す、最小化 / 下 1/4</translation>
+    </message>
+    <message>
+        <source>Restoring animation</source>
+        <translation>復元アニメーション</translation>
     </message>
     <message>
         <source>Result — Enter copies it</source>
@@ -1884,16 +2990,36 @@ K — Knowledge（知識）</translation>
         <translation>右半分</translation>
     </message>
     <message>
+        <source>Rotate icons</source>
+        <translation>アイコンを回転</translation>
+    </message>
+    <message>
         <source>Rotation</source>
         <translation>回転</translation>
+    </message>
+    <message>
+        <source>Rounded icons</source>
+        <translation>角丸アイコン</translation>
     </message>
     <message>
         <source>ROX-Filer2-Qt manages wallpaper and desktop icons. Its existing desktop preferences remain authoritative.</source>
         <translation>ROX-Filer2-Qt が壁紙とデスクトップアイコンを管理します。既存のデスクトップ設定が引き続き優先されます。</translation>
     </message>
     <message>
-        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Picom can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
-        <translation>ROX-Filer2-Qt が背景とストレージアイコンを担当します。LUVAREK は背景の上、通常のウィンドウの下に軽量な時計またはシステムモニターを表示します。位置、幅、更新間隔、CPU・メモリー情報、任意の天気、個別の色を設定できます。Picom は角丸、柔らかい影、透明度を追加できる任意の機能で、既定のウィンドウは不透明です。</translation>
+        <source>ROX-Filer2-Qt supplies the desktop background and storage icons. LUVAREK adds a lightweight clock or system-monitor widget above that background and below normal windows. Choose its position, width, refresh interval, CPU and memory information, optional weather and independent colors. Luvarek Compositor can add rounded corners, soft shadows and transparency; it is optional and windows are opaque by default.</source>
+        <translation>ROX-Filer2-Qt が背景とストレージアイコンを担当します。LUVAREK は背景の上、通常のウィンドウの下に軽量な時計またはシステムモニターを表示します。位置、幅、更新間隔、CPU・メモリー情報、任意の天気、個別の色を設定できます。Luvarek Compositor は角丸、柔らかい影、透明度を追加できる任意の機能で、既定のウィンドウは不透明です。</translation>
+    </message>
+    <message>
+        <source>RSS feed</source>
+        <translation>RSS フィード</translation>
+    </message>
+    <message>
+        <source>RSS feeds</source>
+        <translation>RSS フィード</translation>
+    </message>
+    <message>
+        <source>RSS URL</source>
+        <translation>RSS URL</translation>
     </message>
     <message>
         <source>Run</source>
@@ -1916,8 +3042,8 @@ K — Knowledge（知識）</translation>
         <translation>続行する前に作業を保存してください。</translation>
     </message>
     <message>
-        <source>Saved, but Picom is not installed.</source>
-        <translation>保存しましたが、Picom がインストールされていません。</translation>
+        <source>Saved, but the native compositor is missing.</source>
+        <translation>保存しましたが、ネイティブコンポジターがありません。</translation>
     </message>
     <message>
         <source>Saved. Appearance and window changes need a new login.</source>
@@ -1930,6 +3056,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Scale</source>
         <translation>スケール</translation>
+    </message>
+    <message>
+        <source>Scan the code with your phone to donate with PayPal.</source>
+        <translation>スマートフォンでコードを読み取って PayPal で寄付できます。</translation>
     </message>
     <message>
         <source>Screen</source>
@@ -1988,6 +3118,10 @@ K — Knowledge（知識）</translation>
         <translation>スクリーンショット</translation>
     </message>
     <message>
+        <source>Scroll to see more categories</source>
+        <translation>スクロールして他のカテゴリを表示</translation>
+    </message>
+    <message>
         <source>Search applications…</source>
         <translation>アプリを検索…</translation>
     </message>
@@ -2012,6 +3146,10 @@ K — Knowledge（知識）</translation>
         <translation>ランチャーを選択してアイコンを変更するか、ダブルクリックしてプロパティを編集します。</translation>
     </message>
     <message>
+        <source>Select a process first</source>
+        <translation>先にプロセスを選択してください</translation>
+    </message>
+    <message>
         <source>Select font…</source>
         <translation>フォントを選択…</translation>
     </message>
@@ -2020,12 +3158,36 @@ K — Knowledge（知識）</translation>
         <translation>アイコンを選択</translation>
     </message>
     <message>
+        <source>Send %1 to process %2?</source>
+        <translation>%1 をプロセス %2 に送信しますか?</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Sent to swap since boot</source>
+        <translation>起動後にスワップへ書き出した量</translation>
+    </message>
+    <message>
         <source>Separator</source>
         <translation>区切り</translation>
     </message>
     <message>
+        <source>Serial number</source>
+        <translation>シリアル番号</translation>
+    </message>
+    <message>
+        <source>Session min: %1°C · max: %2°C</source>
+        <translation>セッション最小: %1°C · 最大: %2°C</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>設定</translation>
+    </message>
+    <message>
+        <source>Shared (shmem)</source>
+        <translation>共有 (shmem)</translation>
     </message>
     <message>
         <source>Shortcut</source>
@@ -2040,12 +3202,32 @@ K — Knowledge（知識）</translation>
         <translation>ポインターをタスクに置いたときにウィンドウの画像 (と再生コントロール) を表示する</translation>
     </message>
     <message>
+        <source>Show background</source>
+        <translation>背景を表示</translation>
+    </message>
+    <message>
+        <source>Show category names</source>
+        <translation>カテゴリ名を表示</translation>
+    </message>
+    <message>
         <source>Show desktop widget</source>
         <translation>デスクトップウィジェットを表示する</translation>
     </message>
     <message>
+        <source>Show frame</source>
+        <translation>枠を表示</translation>
+    </message>
+    <message>
+        <source>Show full-screen windows without composition (games, video)</source>
+        <translation>フルスクリーンのウィンドウを合成せずに表示する（ゲーム、動画）</translation>
+    </message>
+    <message>
         <source>Show hidden files</source>
         <translation>隠しファイルを表示</translation>
+    </message>
+    <message>
+        <source>Show more categories in two rows.</source>
+        <translation>より多くのカテゴリを2行で表示します。</translation>
     </message>
     <message>
         <source>Show on</source>
@@ -2080,12 +3262,36 @@ K — Knowledge（知識）</translation>
         <translation>コンピューターをシャットダウンしますか？</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>サイズ</translation>
+    </message>
+    <message>
         <source>Size of text and controls on every screen. Programs opened afterwards use it.</source>
         <translation>すべての画面の文字とコントロールの大きさです。この後に開いたプログラムに適用されます。</translation>
     </message>
     <message>
         <source>Size on this screen</source>
         <translation>この画面でのサイズ</translation>
+    </message>
+    <message>
+        <source>Slide</source>
+        <translation>スライド</translation>
+    </message>
+    <message>
+        <source>SMART attributes</source>
+        <translation>SMART 属性</translation>
+    </message>
+    <message>
+        <source>SMART data from %1</source>
+        <translation>SMART データ取得日時: %1</translation>
+    </message>
+    <message>
+        <source>SMART is disabled on this disk</source>
+        <translation>このディスクでは SMART が無効です</translation>
+    </message>
+    <message>
+        <source>SMART not read yet. Open Luvarek System Monitor to check disk health.</source>
+        <translation>SMART はまだ読み取られていません。Luvarek システムモニターを開いてディスクの健康状態を確認してください。</translation>
     </message>
     <message>
         <source>Smoke (dark, translucent)</source>
@@ -2100,8 +3306,24 @@ K — Knowledge（知識）</translation>
         <translation>ソフトな影</translation>
     </message>
     <message>
+        <source>Spare blocks running out: %1 % (minimum %2 %)</source>
+        <translation>予備ブロックが残り少なくなっています: %1 %(最小 %2 %)</translation>
+    </message>
+    <message>
+        <source>Square icons</source>
+        <translation>四角いアイコン</translation>
+    </message>
+    <message>
         <source>Start recording</source>
         <translation>録画を開始</translation>
+    </message>
+    <message>
+        <source>Startup animation duration (seconds)</source>
+        <translation>起動アニメーションの長さ（秒）</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
     </message>
     <message>
         <source>Status</source>
@@ -2124,8 +3346,16 @@ K — Knowledge（知識）</translation>
         <translation>アクティブなウィンドウの控えめな強調</translation>
     </message>
     <message>
+        <source>Summary</source>
+        <translation>概要</translation>
+    </message>
+    <message>
         <source>Super+L locks now. Luvarek uses a proven locker instead of drawing its own, and xss-lock to lock on idle and before suspend (with elogind). A custom program must not fork (i3lock --nofork).</source>
         <translation>Super+L ですぐにロックします。Luvarek は独自のロック画面を描かず実績のあるロックプログラムを使い、アイドル時とサスペンド前のロックには xss-lock を使います (elogind が必要)。カスタムプログラムはフォークしてはいけません (i3lock --nofork)。</translation>
+    </message>
+    <message>
+        <source>Support Essora</source>
+        <translation>Essora を支援する</translation>
     </message>
     <message>
         <source>Supported languages</source>
@@ -2142,6 +3372,26 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Suspend when idle, plugged in</source>
         <translation>アイドル時にサスペンド (電源接続時)</translation>
+    </message>
+    <message>
+        <source>Swap activity</source>
+        <translation>スワップのアクティビティ</translation>
+    </message>
+    <message>
+        <source>Swap and zram</source>
+        <translation>スワップと zram</translation>
+    </message>
+    <message>
+        <source>Swap file (wears like the disk it lives on)</source>
+        <translation>スワップファイル(置かれているディスクと同様に摩耗します)</translation>
+    </message>
+    <message>
+        <source>Swap used</source>
+        <translation>使用中のスワップ</translation>
+    </message>
+    <message>
+        <source>Swap wear</source>
+        <translation>スワップの摩耗</translation>
     </message>
     <message>
         <source>Switch windows</source>
@@ -2164,8 +3414,20 @@ K — Knowledge（知識）</translation>
         <translation>システム</translation>
     </message>
     <message>
+        <source>System indicators</source>
+        <translation>システムインジケーター</translation>
+    </message>
+    <message>
+        <source>System information</source>
+        <translation>システム情報</translation>
+    </message>
+    <message>
         <source>System monitor</source>
         <translation>システムモニター</translation>
+    </message>
+    <message>
+        <source>System RAM</source>
+        <translation>システムRAM</translation>
     </message>
     <message>
         <source>System refresh (seconds)</source>
@@ -2192,6 +3454,22 @@ K — Knowledge（知識）</translation>
         <translation>タスクバー</translation>
     </message>
     <message>
+        <source>Tasks: %1   ·   Load: %2 %3 %4   ·   Uptime: %5d %6h %7m</source>
+        <translation>タスク: %1   ·   負荷: %2 %3 %4   ·   稼働時間: %5日 %6時間 %7分</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>温度</translation>
+    </message>
+    <message>
+        <source>Temperature history</source>
+        <translation>温度の履歴</translation>
+    </message>
+    <message>
+        <source>Temperature unavailable</source>
+        <translation>温度を取得できません</translation>
+    </message>
+    <message>
         <source>Terminal</source>
         <translation>端末</translation>
     </message>
@@ -2200,8 +3478,20 @@ K — Knowledge（知識）</translation>
         <translation>テスト通知</translation>
     </message>
     <message>
+        <source>Text</source>
+        <translation>テキスト</translation>
+    </message>
+    <message>
         <source>Text only</source>
         <translation>テキストのみ</translation>
+    </message>
+    <message>
+        <source>The disk could not be opened</source>
+        <translation>ディスクを開けませんでした</translation>
+    </message>
+    <message>
+        <source>The drive predicts a failure (SCSI sense %1/%2)</source>
+        <translation>ドライブが故障を予測しています（SCSI センス %1/%2）</translation>
     </message>
     <message>
         <source>The history is kept by Luvarek&apos;s notification service, which is not running (another one, such as dunst, may be).</source>
@@ -2218,6 +3508,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>The notification service is not running.</source>
         <translation>通知サービスが動作していません。</translation>
+    </message>
+    <message>
+        <source>The NVMe drive reports a critical warning (0x%1)</source>
+        <translation>NVMe ドライブが重大な警告を報告しています(0x%1)</translation>
     </message>
     <message>
         <source>The operation could not be completed.</source>
@@ -2260,8 +3554,16 @@ K — Knowledge（知識）</translation>
         <translation>テーマ</translation>
     </message>
     <message>
+        <source>Theme accent</source>
+        <translation>テーマのアクセント色</translation>
+    </message>
+    <message>
         <source>Theme created. Use Export… to share it.</source>
         <translation>テーマを作成しました。共有するには「エクスポート…」を使います。</translation>
+    </message>
+    <message>
+        <source>Theme foreground</source>
+        <translation>テーマの前景色</translation>
     </message>
     <message>
         <source>Theme installed.</source>
@@ -2276,8 +3578,20 @@ K — Knowledge（知識）</translation>
         <translation>サードパーティのクレジットとライセンス</translation>
     </message>
     <message>
+        <source>This disk does not expose SMART data</source>
+        <translation>このディスクは SMART データを提供しません</translation>
+    </message>
+    <message>
+        <source>This disk does not support SMART</source>
+        <translation>このディスクは SMART に対応していません</translation>
+    </message>
+    <message>
         <source>This is how notifications look now.</source>
         <translation>現在の通知の見た目です。</translation>
+    </message>
+    <message>
+        <source>This RSS feed is already in the list.</source>
+        <translation>この RSS フィードは既に一覧にあります。</translation>
     </message>
     <message>
         <source>This screen at its recommended mode, not turned, mirrored or scaled.</source>
@@ -2286,6 +3600,14 @@ K — Knowledge（知識）</translation>
     <message>
         <source>This screen does not accept colour changes.</source>
         <translation>この画面は色の変更に対応していません。</translation>
+    </message>
+    <message>
+        <source>Threads: %1</source>
+        <translation>スレッド: %1</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>しきい値</translation>
     </message>
     <message>
         <source>Title bar buttons on the left</source>
@@ -2304,6 +3626,10 @@ K — Knowledge（知識）</translation>
         <translation>上</translation>
     </message>
     <message>
+        <source>Top CPU: %1 (%2%)   ·   Top RAM: %3 (%4%)</source>
+        <translation>CPU使用率最大: %1 (%2%)   ·   RAM使用率最大: %3 (%4%)</translation>
+    </message>
+    <message>
         <source>Top left</source>
         <translation>左上</translation>
     </message>
@@ -2314,6 +3640,22 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Top-left corner of the screen opens the overview of windows and desktops</source>
         <translation>画面の左上隅でウィンドウとデスクトップの概要を開く</translation>
+    </message>
+    <message>
+        <source>Total capacity</source>
+        <translation>合計容量</translation>
+    </message>
+    <message>
+        <source>Total CPU</source>
+        <translation>CPU 合計</translation>
+    </message>
+    <message>
+        <source>Total RAM</source>
+        <translation>RAM 合計</translation>
+    </message>
+    <message>
+        <source>Total swap</source>
+        <translation>スワップ合計</translation>
     </message>
     <message>
         <source>Transparent background (requires compositor)</source>
@@ -2328,6 +3670,14 @@ K — Knowledge（知識）</translation>
         <translation>5 秒試す</translation>
     </message>
     <message>
+        <source>Type</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Type to search applications while the pointer rests on the categories</source>
+        <translation>ポインターがカテゴリの上にあるとき、入力してアプリケーションを検索</translation>
+    </message>
+    <message>
         <source>Type to search windows…</source>
         <translation>入力してウィンドウを検索…</translation>
     </message>
@@ -2340,8 +3690,20 @@ K — Knowledge（知識）</translation>
         <translation>プログラムを起動できませんでした。</translation>
     </message>
     <message>
+        <source>Unavailable</source>
+        <translation>利用不可</translation>
+    </message>
+    <message>
         <source>unknown author</source>
         <translation>作者不明</translation>
+    </message>
+    <message>
+        <source>Unlock dock</source>
+        <translation>ドックのロックを解除</translation>
+    </message>
+    <message>
+        <source>Unlocked, the modules move from any point and resize from their edges and corners. Right-click a module for more options.</source>
+        <translation>ロック解除中は、モジュールのどこからでも移動でき、端と角からサイズを変更できます。モジュールを右クリックするとその他のオプションがあります。</translation>
     </message>
     <message>
         <source>Unmaximize</source>
@@ -2352,8 +3714,20 @@ K — Knowledge（知識）</translation>
         <translation>ミュート解除</translation>
     </message>
     <message>
+        <source>Unsafe shutdowns</source>
+        <translation>不正シャットダウン回数</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>アップロード</translation>
+    </message>
+    <message>
         <source>Upside down</source>
         <translation>上下逆さま</translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation>稼働時間</translation>
     </message>
     <message>
         <source>Use matching external themes</source>
@@ -2364,20 +3738,40 @@ K — Knowledge（知識）</translation>
         <translation>対応する Luvarek の GTK テーマとアイコンテーマを使う</translation>
     </message>
     <message>
+        <source>Used</source>
+        <translation>使用済み</translation>
+    </message>
+    <message>
         <source>User</source>
         <translation>ユーザー</translation>
+    </message>
+    <message>
+        <source>User manual</source>
+        <translation>ユーザーガイド</translation>
     </message>
     <message>
         <source>Uses the current ROX-Filer2-Qt wallpaper when opened. If no image is available, the original artwork is used.</source>
         <translation>開いたときに現在の ROX-Filer2-Qt の壁紙を使います。画像がない場合はオリジナルのアートワークを使います。</translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation>値</translation>
+    </message>
+    <message>
         <source>Version %1</source>
         <translation>バージョン %1</translation>
     </message>
     <message>
+        <source>Vertical list</source>
+        <translation>縦型リスト</translation>
+    </message>
+    <message>
         <source>Video quality (CRF)</source>
         <translation>動画品質 (CRF)</translation>
+    </message>
+    <message>
+        <source>Virtual desktops</source>
+        <translation>仮想デスクトップ</translation>
     </message>
     <message>
         <source>Visible elements</source>
@@ -2404,6 +3798,14 @@ K — Knowledge（知識）</translation>
         <translation>音量: ミュート</translation>
     </message>
     <message>
+        <source>Vortex</source>
+        <translation>渦</translation>
+    </message>
+    <message>
+        <source>Waiting for administrator authorization…</source>
+        <translation>管理者の認証を待っています…</translation>
+    </message>
+    <message>
         <source>Warmer</source>
         <translation>暖色寄り</translation>
     </message>
@@ -2414,6 +3816,10 @@ K — Knowledge（知識）</translation>
     <message>
         <source>Warmth</source>
         <translation>色温度</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>警告</translation>
     </message>
     <message>
         <source>Weather (wttr.in)</source>
@@ -2448,6 +3854,10 @@ K — Knowledge（知識）</translation>
         <translation>最小化、最大化、全画面、常に手前、別のワークスペースへの移動、全ワークスペースへの表示に対応します。タイトルバーの右クリックでウィンドウメニューが開きます。Super+矢印キーで半分、4分の1、最大化を切り替えます。Config で枠幅、タイトルバー高さ、アクセント、ボタンの左右を設定できます。配置とサイズはモニターとアプリの制約を考慮します。</translation>
     </message>
     <message>
+        <source>Window decoration</source>
+        <translation>ウィンドウの装飾</translation>
+    </message>
+    <message>
         <source>Window frames</source>
         <translation>ウィンドウ枠</translation>
     </message>
@@ -2480,6 +3890,18 @@ K — Knowledge（知識）</translation>
         <translation>ワークスペース</translation>
     </message>
     <message>
+        <source>Worst</source>
+        <translation>最悪値</translation>
+    </message>
+    <message>
+        <source>Write</source>
+        <translation>書き込み</translation>
+    </message>
+    <message>
+        <source>Written (total)</source>
+        <translation>書き込み量(合計)</translation>
+    </message>
+    <message>
         <source>X (-1: right)</source>
         <translation>X (-1: 右)</translation>
     </message>
@@ -2488,12 +3910,28 @@ K — Knowledge（知識）</translation>
         <translation>xrandr がインストールされていません (パッケージ x11-xserver-utils): 画面は表示できますが変更できません。</translation>
     </message>
     <message>
+        <source>XRender is the default renderer: it redraws only what changes. OpenGL and Orbit are optional. While Orbit is enabled, full-screen windows always go through the compositor.</source>
+        <translation>既定のレンダラーは XRender で、変化した部分だけを再描画します。OpenGL と Orbit は任意です。Orbit が有効な間は、フルスクリーンのウィンドウも常にコンポジターを経由します。</translation>
+    </message>
+    <message>
         <source>xss-lock is not installed: the screen locks on idle, but not before suspend.</source>
         <translation>xss-lock がインストールされていません: アイドル時には画面がロックされますが、サスペンド前にはロックされません。</translation>
     </message>
     <message>
         <source>Yours: </source>
         <translation>自分のもの: </translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>ズーム</translation>
+    </message>
+    <message>
+        <source>zram (no swap)</source>
+        <translation>zram(スワップ未使用)</translation>
+    </message>
+    <message>
+        <source>≈ %1 days of use at the current wear rate</source>
+        <translation>現在の摩耗ペースで約 %1 日の使用</translation>
     </message>
 </context>
 </TS>

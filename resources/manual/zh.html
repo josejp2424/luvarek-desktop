@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh" dir="ltr"><head><meta charset="UTF-8"><title>用户手册</title></head><body dir="ltr">
+<h1>用户手册</h1><p>LUVAREK Desktop Environment · @LUVAREK_RELEASE@。本手册可离线使用。截图展示的是此版本的默认主题界面，菜单中的应用仅为示例。</p><hr>
+<h2>1. 入门</h2><p>从面板菜单启动应用程序。Alt+Space 或 Alt+F2 打开命令启动器。使用 Luvarek Config 自定义桌面。点击应用保存设置；部分外观设置需要重新登录。</p>
+<p align="center"><img src="images/zh/01-menu.jpg" width="640" /></p>
+<h2>2. 面板与外观</h2><p>右键单击面板打开设置。可调整位置、宽度、高度、图标和启动器。在外观和全局主题中设置 Qt、图标和 GTK。ROX-Filer2-Qt 管理文件和桌面壁纸，请使用它的壁纸对话框。</p>
+<p align="center"><img src="images/zh/02-panel.jpg" width="640" /></p>
+<h2>3. 工作区与 Panorama</h2><p>Ctrl+Alt+左/右切换工作区。在合成器设置中启用 Panorama，按提示确认禁用 Orbit。应用设置后，按住 Super（Windows 键），按 W 并松开 W。单独按 Super 或使用已启用的左上热角也可打开概览。将窗口拖到其他工作区，输入文字搜索，点击或按 Enter 选择；Escape 退出（先清除搜索）。禁用 Panorama 时保留经典概览。</p>
+<p align="center"><img src="images/zh/03-overview.jpg" width="640" /></p>
+<h2>4. 合成器与特效</h2><p>内置合成器默认启用，使用只重绘变化部分的轻量 XRender 后端。支持 OpenGL（Config → 合成器）时可使用高级 GLSL 特效；Orbit、Elastic、Aura、Dust 和 Frost 需要 OpenGL，在 XRender 下这些选项保持禁用。Orbit 旋转工作区；交互式 Orbit 使用 Ctrl+Alt+鼠标左键拖动，作用于四个工作区（必要时 Config 会自动添加）。Elastic 使移动窗口产生弹性形变；Aura 照亮活动窗口；Dust 提供四种关闭粒子特效；Frost 模糊半透明背景。Flow 使 Alt+Tab 切换器具有透视效果。Panorama 和 Flow 也可在无 OpenGL 时运行。Motion FX 可分别选择打开、关闭、最小化和恢复动画；在 XRender 下使用淡入淡出。建议逐项测试特效。</p>
+<p align="center"><img src="images/zh/04-compositor.jpg" width="640" /></p>
+<h2>5. 兼容性与性能</h2><p>Orbit 与 Panorama 互斥；Orbit 与直接全屏显示冲突；Dust 与非淡出关闭动画冲突。确认或取消建议的更改。旧配置的冲突优先保留 Orbit 和 Dust。如果运行缓慢，请禁用高负载特效或选择 XRender。OpenGL 可能回退到 XRender。不透明的全屏窗口（游戏、视频）会不经合成直接显示以获得最高速度，启用 Orbit 时除外。</p>
+<p align="center"><img src="images/zh/05-compatibility.jpg" width="640" /></p>
+<h2>6. 键盘快捷键</h2><p>Alt+Tab 选择窗口（松开 Alt 确认），Alt+Shift+Tab 反向切换。Super+Space 打开菜单，Super+D 显示桌面，Print 截取全屏，Alt+Print 截取窗口，Shift+Print 截取区域。Super+L 锁定屏幕，Super+V 打开剪贴板历史，Super+方向键排列窗口，Alt+F4 关闭活动窗口，Ctrl+Alt+Escape 打开注销对话框。可在 Config 修改快捷键，实际分配可能不同。</p>
+<p align="center"><img src="images/zh/06-shortcuts.jpg" width="640" /></p>
+<h2>7. 故障排除</h2><p>如果 Super+W 无法打开概览，请松开 W 并在快捷键设置中检查概览操作。以当前桌面用户在终端运行 luvarek-panel --overview。确认面板正在运行且锁屏程序或其他应用未占用键盘。更新后注销并重新登录。遇到图形问题时选择 XRender 并关闭可选特效。</p>
+</body></html>

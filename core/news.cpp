@@ -77,6 +77,8 @@ FeedResult parseFeed(const QByteArray &data, int maxItems)
                 item.title = xml.readElementText(QXmlStreamReader::IncludeChildElements);
             else if (inItem && name == QLatin1String("link"))
                 item.link = safeLink(xml.readElementText(QXmlStreamReader::IncludeChildElements));
+            else if (inItem && name == QLatin1String("description"))
+                item.description = xml.readElementText(QXmlStreamReader::IncludeChildElements).left(4096);
             else if (inItem && name == QLatin1String("pubDate"))
                 item.published =
                     parseDate(xml.readElementText(QXmlStreamReader::IncludeChildElements));

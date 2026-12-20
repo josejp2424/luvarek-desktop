@@ -51,7 +51,7 @@ while IFS= read -r -d '' file; do
     if [[ $(od -An -tx1 -N4 "$file" | tr -d ' \n') == 7f454c46 ]]; then elfs+=("$file"); fi
 done < <(find "$stage" -type f -print0)
 ((${#elfs[@]})) || { echo 'No ELF binaries in install tree' >&2; exit 1; }
-for name in luvarek-studio luvarek-recorder luvarek-narrator luvarek-about luvarek-run luvarek-wm luvarek-menu luvarek-xdg luvarek-panel luvarek-session luvarek-autostart luvarek-logout luvarek-polkit luvarek-notifications startluvarek luvarek-test-session; do
+for name in luvarek-compositor luvarek-system-monitor luvarek-disk-probe luvarek-monitor-helper luvarek-studio luvarek-recorder luvarek-narrator luvarek-about luvarek-run luvarek-wm luvarek-menu luvarek-xdg luvarek-panel luvarek-session luvarek-autostart luvarek-logout luvarek-polkit luvarek-notifications startluvarek luvarek-test-session; do
     [[ -x $stage/usr/bin/$name ]] || { echo "Missing executable: $name" >&2; exit 1; }
 done
 out=$(cd "$work" && dpkg-shlibdeps "${opts[@]}" "${elfs[@]}")
@@ -72,6 +72,7 @@ install -m644 "$ROOT/README.md" "$stage/usr/share/doc/luvarek-desktop/README.md"
 install -m644 "$ROOT/ABOUT.md" "$stage/usr/share/doc/luvarek-desktop/ABOUT.md"
 install -m644 "$ROOT/ABOUT.es.md" "$stage/usr/share/doc/luvarek-desktop/ABOUT.es.md"
 install -m644 "$ROOT/CHANGELOG.md" "$stage/usr/share/doc/luvarek-desktop/CHANGELOG.md"
+install -m644 "$ROOT/compositor/README.md" "$stage/usr/share/doc/luvarek-desktop/COMPOSITOR.md"
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: luvarek-desktop
 Version: $VERSION
@@ -86,7 +87,7 @@ Provides: $provides
 Conflicts: $conflicts
 Replaces: $conflicts
 Description: LUVAREK Desktop Environment by Essora Project
- Native Qt6/X11 desktop with window manager, panel, menu, session,
+ Native Qt6/X11 desktop with window manager, compositor, panel, menu, session,
  authentication agent, notifications, autostart and Qt themes.
  Icon and GTK themes are in luvarek-artwork.
 CONTROL
@@ -97,10 +98,19 @@ CONTROL
 cat > "$stage/DEBIAN/triggers" <<'TRIGGERS'
 interest-noawait /usr/share/applications
 TRIGGERS
-cat > "$stage/DEBIAN/postinst" <<'POSTINST'
+# 0.1.6-dev9: luvarek-settingsd is started by luvarek-session. The old XDG autostart entry
+# was a conffile, so dpkg would keep it after an upgrade: remove it the Debian way (an edited
+# copy is kept as .dpkg-bak). luvarek-autostart ignores it anyway ("Managed by desktop").
+RM_CONFFILE='dpkg-maintscript-helper rm_conffile /etc/xdg/autostart/luvarek-settingsd.desktop 0.1.6-dev9~ -- "$@"'
+for script in preinst postrm; do
+    printf '#!/bin/sh\nset -e\n%s\nexit 0\n' "$RM_CONFFILE" > "$stage/DEBIAN/$script"
+    chmod 755 "$stage/DEBIAN/$script"
+done
+cat > "$stage/DEBIAN/postinst" <<POSTINST
 #!/bin/sh
 set -e
-case "$1" in
+$RM_CONFFILE
+case "\$1" in
     configure|triggered)
         if [ -x /usr/bin/luvarek-menu ]; then
             /usr/bin/luvarek-menu --update >/dev/null 2>&1 || true
@@ -112,8 +122,7 @@ POSTINST
 chmod 755 "$stage/DEBIAN/postinst"
 roots=(usr); [[ -d $stage/etc ]] && roots+=(etc)
 (cd "$stage" && find "${roots[@]}" -type f -print0 | sort -z | xargs -0 -r md5sum) > "$stage/DEBIAN/md5sums"
-# dev26: files in /etc (XDG autostart of luvarek-settingsd) are conffiles, so a
-# user's edit (e.g. Hidden=true) survives upgrades.
+# dev26: files in /etc are conffiles, so a user's edit survives upgrades.
 if [[ -d $stage/etc ]]; then (cd "$stage" && find etc -type f | sort | sed 's|^|/|') > "$stage/DEBIAN/conffiles"; fi
 
 # Artwork. Replaces (without Breaks) lets it take over the files that
@@ -128,8 +137,11 @@ Section: x11
 Priority: optional
 Maintainer: Essora Project
 Installed-Size: $(du -sk "$art" | cut -f1)
-Recommends: papirus-icon-theme, librsvg2-common
-Replaces: luvarek-desktop (<< $ARTWORK_SINCE), luvarek-extra-themes (<< 3.0.0)
+Depends: librsvg2-common
+Recommends: papirus-icon-theme
+Suggests: luvarek-essora-theme
+Replaces: luvarek-desktop (<< $ARTWORK_SINCE), luvarek-extra-themes (<< 3.0.0), luvarek-essence-cursor-themes (<= 1.0.0)
+Breaks: luvarek-essence-cursor-themes (<= 1.0.0)
 Description: LUVAREK desktop artwork: icons, GTK3 themes and global themes
  Neon-Luvarek icon and cursor theme, derived from Neon Icon Theme by Akrata
  (GPL-3.0), and the GTK3 themes Luvarek-Steel-Green and Luvarek-Outline,

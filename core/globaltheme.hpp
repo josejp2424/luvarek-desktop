@@ -21,8 +21,9 @@ struct GlobalTheme
     QString id, name, version = "1.0.0", author, license, description;
     QJsonObject basedOn;    // {name, author, license, url} of the work it adapts, if any
     QJsonObject colors;     // the palette roles of format 1: Window, WindowText, Base, …
-    QJsonObject decoration; // title_height, border, buttons ("left"/"right"), corner_radius
-    QJsonObject panel;      // position, height, icon_size (optional)
+    QJsonObject decoration; // title_height, border, buttons ("left"/"right"), corner_radius,
+                            // style (0.1.4-44: a window decoration id, see decorations.hpp)
+    QJsonObject panel;      // style, position, height, icon_size, menu_icon_size (optional)
     QJsonObject menu;       // a menu preset: name, layout, window, colors (optional)
     QString icons, cursor, gtkTheme, notifications;
     // dev29: {"es": {"name": "…", "description": "…"}, "pt_BR": {…}}; name and description
@@ -36,6 +37,7 @@ struct GlobalTheme
     bool gpl3() const; // GPL-3.0-only or GPL-3.0-or-later
     bool dark() const;
     QString gtkName() const; // GTK3 theme generated from the colours: "Luvarek-Global-Marge"
+    QString wallpaper() const;
     QString preview() const; // preview.png, empty if there is none
     QPalette palette() const;
     ColorScheme scheme() const;
@@ -55,7 +57,7 @@ std::optional<GlobalTheme> findGlobalTheme(const QString &id);
 struct ApplyOptions
 {
     bool colors = true, windows = true, menu = true, icons = true, notifications = true,
-         panel = false;
+         panel = false, wallpaper = false;
 };
 bool applyGlobalTheme(const GlobalTheme &theme, const ApplyOptions &options,
                       QString *error = nullptr);
@@ -64,9 +66,12 @@ QString currentGlobalThemeId();
 // 0.1.1: Luvarek is the default global theme. For a user who has never chosen an appearance
 // (no Appearance/Theme in desktop.conf), luvarek-settingsd applies it once at login and
 // writes Appearance/DefaultTheme so it never happens again; a user who already has a theme
-// is only marked. Returns what happened: "applied luverak", "kept <theme>", "already done",
+// is only marked. Returns what happened: "applied luvarek", "kept <theme>", "already done",
 // or "" when the default theme is not installed yet (then it is tried again at the next login).
-constexpr const char *DefaultGlobalTheme = "luverak";
+constexpr const char *DefaultGlobalTheme = "luvarek";
+// 0.1.6-dev7 renamed the official theme. Copies with the old ID are migrated, never listed
+// or installed, so they cannot hide the corrected palette.
+constexpr const char *LegacyDefaultGlobalTheme = "luverak";
 QString applyDefaultGlobalThemeOnce(QString *error = nullptr);
 
 // A .luvarek-theme archive or a theme folder. Archives are listed and checked before

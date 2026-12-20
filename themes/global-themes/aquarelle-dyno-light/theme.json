@@ -2,10 +2,10 @@
   "format": 2,
   "id": "aquarelle-dyno-light",
   "name": "Aquarelle Dyno Light",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "author": "Essora Project",
   "license": "GPL-3.0-only",
-  "description": "Light colours inspired by Aquarelle Dyno Light; buttons on the left as in the original.",
+  "description": "Light colours and the Aquarelle decoration inspired by Aquarelle Dyno Light; buttons on the left as in the original.",
   "colors": {
     "Window": "#eff0f1",
     "WindowText": "#1e1e1e",
@@ -30,7 +30,8 @@
     "DisabledText": "#9b9c9d"
   },
   "decoration": {
-    "buttons": "left"
+    "buttons": "left",
+    "style": "aquarelle"
   },
   "menu": {
     "name": "Aquarelle Dyno Light",
@@ -67,7 +68,7 @@
   },
   "translations": {
     "es": {
-      "description": "Colores claros inspirados en Aquarelle Dyno Light; botones a la izquierda como en el original."
+      "description": "Colores claros y la decoración Aquarelle inspirados en Aquarelle Dyno Light; botones a la izquierda como en el original."
     }
   }
 }

@@ -1,48 +1,89 @@
 # Changelog
 
-## 0.1.4-11 — Luvarek Studio, menu customization and narration reliability
+## 0.1.7 — Luvarek Dock and desktop integration
 
-Changes since the 0.1.3 release.
+LUVAREK remains a native C++20/Qt6 desktop for X11 and XLibre.
 
-### Application menu and configuration
+### Dock and panel
 
-- Added a lightweight visual gallery of 17 built-in menu presets, using bundled static illustrations instead of opening live menus or scanning applications in Config.
-- Expanded menu and icon sizing options and improved the pagination of the Windows Start and Outline grid layouts.
-- Added a redesigned Panoramic menu with categories, horizontal application tiles, and a search, profile, clock and places sidebar. Retained the previous grid design as Grid Sidebar.
-- Restored Panorama Smoke and Panorama GTK3 presets, including their original 800 × 600 dimensions and places column; honor the hidden-favorites setting.
-- Renamed visible cascade presets to Luvarek Cascade while preserving legacy preset IDs for existing configurations.
-- Improved menu resource lookup, preserving custom presets and preventing older installed presets from overriding explicitly selected resource directories.
-- Preserve saved menu settings when opening Config, load preset dimensions when switching layouts, and retain native Qt6 palette support with optional preset-specific colors.
-- Updated application launchers and added a dedicated Luvarek Config icon.
+- Add Panel only, Dock only and Panel + Dock modes, with Complete Dock, Modular Dock and Free Layout for Dock only.
+- In Modular Dock and Free Layout, system, categories, open applications and tray are independent native ARGB windows. Move and resize modules from their surfaces and edges, snap them to the screen and other modules, and save geometry, thickness and lock state per screen and layout.
+- Support top, bottom, left and right edges, with appropriate work-area reservations. Floating free-layout modules can act as desktop widgets without reserving space.
+- Add configurable independent module opacity, corner radius, spacing and theme-colored frames, as well as optional Frost exclusions and magnification controls. Modular and Free Layout share the Essora reference factory geometry, including transparent 50 px modules and preservation of explicit user preferences.
+- Add text, circular and Marbles CPU, RAM and temperature indicators; improve vertical arrangements for system, categories, tasks and tray. Add native, square, rounded and Marbles icon shapes.
+- Add continuous pointer-based magnification with non-overlapping icons, labels and click routing, compatible with the native XRender and OpenGL compositor backends. Horizontal magnification is suspended on vertical and multi-lane strips.
+- Add application-category popups with fan, grid, vertical list and arc arrangements, paging, optional automatic closing, and type-to-search. Luvarek Carousel, Expand and Nova handle category overflow.
+- Cache category lists and icons, avoid redundant rebuilding, improve popup opening and closing behavior, and preserve clicks during entrance animations.
+- Allow switching dock modes and configurations live; keep task previews and task buttons synchronized when windows close, reject stale window IDs, and hide empty locked task modules without losing their slots.
+- Remove internal divider widgets from Complete, Modular and Free layouts; retain traditional panel separators and theme frames. Improve XEmbed tray hosting, alpha visuals and selection handover.
+- Add the Luvarek Dock - Panel configuration dialog with scrollable options, dock lock and restore-defaults controls, and a custom logout icon option.
+- Restore the two-stage Genesis startup animation across dock layouts: independent surfaces settle first, then application, menu, category, workspace and task icons fall and bounce. Preserve opacity and configurable duration, gravity, bounce and rotation; wait for the compositor when necessary.
 
-### Luvarek Studio and screenshots
+### Themes, configuration and session
 
-- Introduced Luvarek Studio, combining screenshots, screen recording and video narration in a native Qt6 interface.
-- Added screenshot preview, capture modes, configurable delay, PNG saving, clipboard copying and opening the output folder. Existing Print, Alt+Print and Shift+Print shortcuts and direct capture modes remain available.
-- Added a screen recorder for the entire X11 desktop or a selected monitor, with MP4, MKV, WebM and AVI formats, configurable frame rate, quality, start delay, cursor visibility, optional system audio and output directory.
-- Run FFmpeg asynchronously, display the encoded duration, and support tray controls, pause/resume and joining recording segments without re-encoding. Preserve temporary recovery files when recording fails and prevent closing during recording.
-- Added direct handoff of completed recordings to Narrator, with protection for unsaved projects, and separate Studio, Recorder and Narrator launchers.
-- Adapted the Studio interface to smaller displays with scrollable content, responsive panels and the native Qt palette.
-- Screen recording retains the workflow of Essora Lumivio and Essora Screen Recorder by josejp2424 (GPL-3.0).
+- Apply the selected global theme from its own Apply button, by double-clicking, or from Config's main Apply and OK buttons. Save it after the other pages and reload the affected preferences.
+- Integrate bundled global-theme wallpapers with ROX-Filer2-Qt's settings and external refresh, preserving the scaling mode. The theme command supports `--no-wallpaper`.
+- Correct the official Luvarek theme palette and migrate the legacy `luverak` ID without listing obsolete duplicates. Retain existing user appearance settings; apply the official theme on first login.
+- Support JPEG and WebP wallpaper archives and preserve supplied theme data, artwork, cursors and native decorations.
+- Run and supervise luvarek-settingsd as part of the Luvarek session. Remove its obsolete XDG autostart entry on upgrades and avoid duplicate instances.
+- Improve work-area constraints for normal windows and dialogs, keeping fullscreen windows exempt.
+- Add a localized Logout desktop entry and a symbolic logout icon that follows the theme.
 
-### Video Narrator
+### About, translations and maintenance
 
-- Integrated Video Narrator 0.3.4, with video preview, script language selection, translation, voice configuration and export tools.
-- Added a video track, FFmpeg-decoded audio waveforms and timeline zoom. Waveforms appear once audio is available.
-- Added numbered narration segments, editable start times, a save-and-add-next workflow, and visible clip numbers. Preserve drafts when switching segments, playing, saving or exporting; keep dragged clips within the video.
-- Improved reliability for long narration scripts: split Edge TTS requests at sentence or word boundaries using a UTF-8 byte limit, generate blocks sequentially, use adaptive timeouts and retry failed blocks up to three times.
-- Join generated MP3 blocks automatically with FFmpeg without re-encoding, keeping a single timeline clip and the existing voice-cache keys. Show block and retry progress in supported UI languages.
-- Replace existing exports atomically on Linux, and retain standalone Narrator operation.
-- Edge TTS remains optional and is detected on demand. Piper and eSpeak NG remain optional alternatives. FFmpeg is required for recording and audio rendering; no automatic pip installation is performed.
+- Add Donate in the standalone About application and Config's About page, with PayPal browser and QR options and the project's configured cryptocurrency addresses.
+- Retain English and all eleven translated languages, including the new dock, theme and donation strings.
+- Repair 42 broken icon aliases in the bundled Neon-Luvarek and Luvarek-Dark-Teal icon themes.
+- Add regression checks for dock geometry, category interactions, window cleanup, wallpaper refresh, tray handover, Genesis startup and dock dividers.
 
-### Localization, build and testing
+### Validation
 
-- Added localized Studio and Narrator launchers and controls. Narrator has English and Spanish catalogs and translations of main controls in the other ten supported desktop languages, with English fallback for unfinished messages.
-- Added GUI and menu regression tests and an offline long-narration regression test using a simulated Edge CLI, real FFmpeg and an injected transient failure.
-- Corrected the packaged Narrator virtual version and improved the menu and waveform build paths.
-- Updated the dependency helper for Essora, Debian/Devuan and Void Linux, including Vulkan and X11/XCB development headers, Polkit, Qt6 Multimedia, translation tools and test utilities. Essora's Qt SDK can be reused without installing Debian's Qt development packages.
+## 0.1.5 — Native compositor, desktop effects and system integration
 
-This release remains X11/XLibre-based. Native Wayland support is not included. Live Edge TTS synthesis and the Void Linux build still require verification.
+Changes since the public 0.1.4 release (which included development revision 0.1.4-11).
+
+### Native compositor and desktop effects
+
+- Replaced external compositor integration with Luvarek's own C++20/X11 compositor, enabled by default using XRender. Includes rounded corners, soft shadows, inactive-window opacity and event-driven partial redraw of visible damaged regions.
+- Added optional native OpenGL/GLSL rendering, antialiased corners and analytic shadows, with fixed-function and XRender fallback and automatic recovery from transient rendering failures.
+- Added Luvarek Orbit: animated 3D workspace transitions and an interactive cube (Ctrl+Alt+left mouse button), with wallpaper on unvisited faces, adjustable sensitivity and duration, and automatic expansion to four workspaces when required.
+- Added optional Elastic window movement, Aura focus glow, Dust close particles (Dust, Pixel, Gravity and Vortex), and Frost backdrop blur with independent window and panel/menu opacity. These effects require OpenGL shaders.
+- Added Flow, an animated perspective Alt+Tab switcher, and Panorama, a searchable all-workspace overview with drag-and-drop window movement. Both support XRender and OpenGL; classic modes remain available.
+- Added Motion FX with independent open, close, minimize and restore styles: Fade, Zoom, Slide, Fold and Magic Lamp. XRender uses fade fallback.
+- Added centralized effect compatibility handling, confirmation before conflicting changes, and repair of incompatible saved settings. Direct fullscreen display bypasses composition for suitable games and video; Orbit and direct fullscreen are mutually exclusive.
+- Reworked compositor controls with theme-aware sliders; fixed inactive-window opacity for managed frames and improved overview shortcut handling and XKB autorepeat compatibility.
+
+### Appearance and panel
+
+- Added native Emerald-style, data-driven window decorations, with SVG/PNG button images, configurable layouts, title backgrounds, active/inactive colors and frame geometry. Six decorations are included with the global themes; no external window decorator is required.
+- Added compatibility with Luvarek Theme Creator 1.1.0, including fixed-color decorations and preferred frame dimensions; adaptive decorations continue to follow the active palette.
+- Added Classic and Luvarek Essora panel styles, live schematic previews, rounded forest-green controls and compact numbered workspaces. Classic remains the default.
+- Unified native tray applet and StatusNotifier button dimensions, using a shared icon extent bounded by panel height. XEmbed clients retain their own drawing.
+- Kept the independent Luvarek Essora theme package separate from luvarek-artwork to avoid duplicate file ownership. Install luvarek-essora-theme before upgrading if you want to retain that theme.
+
+### System monitor and calendar
+
+- Added a native Qt6 system monitor with CPU, memory, processes, sensors, storage and network views, based on the Essora Monitor design.
+- Added the original read-only luvarek-smart library for ATA/SATA, NVMe, SCSI/SAS and eMMC diagnostics, with health and estimated remaining lifetime where supported. Privileged disk reads and confirmed process signals use dedicated helpers.
+- Added an optional system monitor tray applet with original Essora status icons and a live hover tooltip showing CPU, RAM, temperatures, mounted-drive free space and available disk health data.
+- Added optional RSS feeds in the calendar, with Essora News preconfigured, up to 20 custom channels, individual caches and article links. RSS remains disabled by default.
+
+### Documentation, reliability and packaging
+
+- Added an offline illustrated user guide in all 12 supported languages, with 72 real screenshots, accessible from Config → Help.
+- Isolated panel control sockets per session and restricted access to the owning user; fixed orphaned settings daemons after X server shutdown.
+- Expanded automated coverage for rendering, effects, decorations, theme validation, panel isolation, overview shortcuts, disk diagnostics and localized documentation.
+- Updated build requirements for the native compositor and Qt6 SVG decorations. Existing application and user settings remain supported.
+
+LUVAREK remains an X11/XLibre desktop. Advanced OpenGL effects are experimental and depend on driver capabilities. The final release source still requires a full Qt6 build and session validation, including real GPU and storage hardware testing.
+
+## 0.1.4 — Luvarek Studio and menu customization
+
+- Added a static visual gallery of menu layouts, redesigned Panoramic menu and native Qt palette support.
+- Introduced Luvarek Studio with screenshot capture, screen recording and video narration in one Qt6 interface.
+- Added recording controls, waveform timeline, numbered narration segments, optional Edge TTS and improved long-script reliability.
+- Improved localization, dependency setup and regression coverage.
+- See the [original 0.1.4 release notes](https://github.com/josejp2424/luvarek-desktop/releases/tag/v0.1.4) for the complete historical details.
 
 ## 0.1.3 — Theme and application icon fixes
 

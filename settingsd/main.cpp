@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // luvarek-settingsd (dev26): screen lock, idle suspend, screensaver inhibition and
-// keyboard layouts for a Luvarek session. Started through XDG autostart
-// (/etc/xdg/autostart/luvarek-settingsd.desktop), so the session itself is unchanged.
+// keyboard layouts for a Luvarek session. Since 0.1.6-dev9 started and supervised by
+// luvarek-session (before: XDG autostart, which users could switch off in Config).
 //
 //   luvarek-settingsd               the daemon (one per session, D-Bus name
 //                                   org.luvarek.SettingsDaemon)
@@ -32,6 +32,7 @@
 #include <QJsonObject>
 #include <QProcess>
 #include <QSettings>
+#include <QSocketNotifier>
 #include <QStandardPaths>
 #include <QTimer>
 #include <cstdlib>
@@ -446,7 +447,7 @@ int main(int argc, char **argv)
     if (!bus.isConnected() || !bus.registerService(kService))
     {
         std::cerr << "luvarek-settingsd: already running or no session bus\n";
-        return 0;
+        return 2; // 0.1.6-dev9: the session supervisor does not restart it
     }
     int screenNumber = 0;
     xcb_connection_t *x = xcb_connect(nullptr, &screenNumber);
@@ -549,6 +550,18 @@ int main(int argc, char **argv)
     QObject::connect(&app, &QCoreApplication::aboutToQuit, [&appliedKelvin] {
         if (appliedKelvin >= 0 && appliedKelvin != 6500)
             display::setTemperature(6500);
+    });
+    // 0.1.4-41: settingsd is started by D-Bus activation, not by the session, so nothing stops
+    // it when the X server goes away (crash, killed X, a session bus left by dbus-launch). It
+    // used to stay alive forever, one more per login. Watch the connection and leave with it.
+    QSocketNotifier xWatch(xcb_get_file_descriptor(x), QSocketNotifier::Read);
+    QObject::connect(&xWatch, &QSocketNotifier::activated, &app, [x, &xWatch] {
+        while (auto *event = xcb_poll_for_event(x)) std::free(event); // nothing else reads this connection
+        if (xcb_connection_has_error(x)) {
+            xWatch.setEnabled(false);
+            std::cerr << "luvarek-settingsd: X server connection lost; exiting\n";
+            QCoreApplication::exit(0);
+        }
     });
     const int code = app.exec();
     xcb_disconnect(x);

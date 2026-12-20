@@ -83,7 +83,7 @@ NotificationsPage::NotificationsPage(QWidget *parent) : ExtraPage(parent)
     opacity = new QSpinBox;
     opacity->setRange(30, 100);
     opacity->setSuffix(" %");
-    opacity->setToolTip(luvarek::ltr("Needs a compositor (Picom)."));
+    opacity->setToolTip(luvarek::ltr("Needs a compositor."));
     f->addRow(luvarek::ltr("Opacity"), opacity);
     previewHost = new QWidget;
     auto *ph = new QHBoxLayout(previewHost);

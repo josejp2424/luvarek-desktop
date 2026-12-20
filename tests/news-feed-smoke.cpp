@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Offline tests of RSS parsing and feed selection.
 #include "news.hpp"
+#include "rsssettings.hpp"
 using namespace luvarek::news;
 #include <QFile>
 #include <iostream>
@@ -52,6 +53,17 @@ int main(int argc, char **argv)
               read("/etc/hostname").trimmed().isEmpty());
     CHECK(!parseFeed(read(dir + "/html.html")).error.isEmpty());
     CHECK(!parseFeed(QByteArray()).error.isEmpty());
+    // Custom RSS settings and summary, no network.
+    using namespace luvarek;
+    const auto defaults = defaultRssFeeds();
+    CHECK(defaults.size() == 1 && defaults[0].url == "https://www.essora.org/blog/rss.xml");
+    CHECK(decodeRssFeeds(encodeRssFeeds(defaults)) == defaults);
+    CHECK(decodeRssFeeds(encodeRssFeeds({})).isEmpty());
+    CHECK(validRssUrl("file:///etc/passwd").isEmpty());
+    CHECK(validRssUrl("https://user:secret@example.org/rss").isEmpty());
+    CHECK(cleanRssFeeds({{"One", "https://example.org/rss"}, {"Duplicate", "https://example.org/rss#top"}, {"Bad", "javascript:alert(1)"}}).size() == 1);
+    const auto custom = parseFeed("<rss version='2.0'><channel><item><title>Essora</title><description>Release news</description><link>https://essora.org/</link></item></channel></rss>");
+    CHECK(custom.error.isEmpty() && custom.items[0].description == "Release news");
     // Feed selection.
     CHECK(normalizeLocale("es_AR.UTF-8") == "es_AR");
     CHECK(normalizeLocale("pt-BR@euro") == "pt_BR");

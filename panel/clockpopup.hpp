@@ -3,6 +3,7 @@
 // News · Essora 3.0.0 by josejp2424 (Essora Project) into the panel.
 #pragma once
 #include "news.hpp"
+#include "rsssettings.hpp"
 #include <QDate>
 #include <QElapsedTimer>
 #include <QFrame>
@@ -11,6 +12,7 @@
 #include <QTimer>
 
 class QLabel;
+class QComboBox;
 class QNetworkAccessManager;
 class QNetworkReply;
 class QPushButton;
@@ -63,6 +65,8 @@ class ClockPopup : public QFrame
     void setNews(bool enabled, const QString &region);
     // dev31: "Pop" shows "POP / NEWS"; empty shows "NEWS".
     void setNewsName(const QString &name);
+    void setRssFeeds(bool enabled, const QList<RssFeed> &feeds);
+    void setNewsSources(bool google, const QString &region, bool rss, const QList<RssFeed> &feeds);
     QString newsHeader() const;
     // Opens next to the clock: above it for a bottom panel, below for a top one,
     // right edges aligned, kept inside the clock's screen.
@@ -100,6 +104,11 @@ class ClockPopup : public QFrame
     void stepMonth(int delta);
     void goToday();
     void updateNews();
+    void syncSources();
+    void selectSource();
+    bool hasNews() const;
+    bool customSource() const;
+    void cancelRequest();
     void stepNews(int delta);
     void openNews();
     void refresh();
@@ -108,6 +117,10 @@ class ClockPopup : public QFrame
     QColor brandColor() const;
 
     bool newsEnabled = true;
+    bool rssEnabled = false;
+    QList<RssFeed> rssFeeds;
+    QString activeSource; // google:<locale> or the selected RSS URL
+    QComboBox *sourceSelector = nullptr;
     QString region = "auto";
     QString feedFile; // tests: LUVAREK_NEWS_FEED_FILE instead of the network
     QList<news::NewsItem> items;
@@ -121,7 +134,7 @@ class ClockPopup : public QFrame
     QWidget *newsFrame = nullptr, *accentBar = nullptr;
     QString newsName = QStringLiteral("Luvarek");
     QLabel *brand = nullptr, *subtitle = nullptr, *monthLabel = nullptr, *headline = nullptr,
-           *meta = nullptr, *status = nullptr, *counter = nullptr;
+           *meta = nullptr, *status = nullptr, *counter = nullptr, *summary = nullptr;
     CalendarView *calendar = nullptr;
     QToolButton *refreshButton = nullptr, *settingsButton = nullptr, *prevMonth = nullptr,
                 *nextMonth = nullptr, *prevNews = nullptr, *nextNews = nullptr,
