@@ -32,7 +32,17 @@ Horizontal magnification is suspended on vertical and multi-lane strips. Autohid
 
 ## LUVAREK 0.1.5 — Desktop in motion
 
-<p align="center"><img src="resources/about/cubo-htop.webp" width="1000" alt="Luvarek Orbit interactive desktop cube with htop running on Essora"></p>
+<p align="center">
+  <a href="https://www.essora.org/blog/screenshots/luvarek/video/luvarek-3d-20261214-003327-narrado-en.mp4">
+    <img src="resources/about/cubo-htop.webp" width="1000" alt="Watch LUVAREK in action">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.essora.org/blog/screenshots/luvarek/video/luvarek-3d-20261214-003327-narrado-en.mp4">
+    ▶ Watch LUVAREK in action — English narration
+  </a>
+</p>
 
 *Luvarek Orbit running on Essora GNU/Linux with htop visible during a workspace transition. This is a real session capture, not a benchmark.*
 
