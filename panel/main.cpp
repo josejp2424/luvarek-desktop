@@ -511,6 +511,11 @@ class Tray : public QWidget
         setFixedSize(1, extent + 2 * padding);
         argb=luvarek::dock::argbVisual(x.c,x.screen);
         createHost();hide();
+        // Take the selection back once another tray has released it, or if it
+        // was busy at startup. start() never steals it from a live owner.
+        auto *retry = new QTimer(this);
+        connect(retry, &QTimer::timeout, this, [this] { if (!owner) start(); });
+        retry->start(2000);
     }
     bool prepareTransfer(bool module)
     {
@@ -1104,6 +1109,36 @@ class HoverTipButton final : public QToolButton
         QToolTip::showText(QCursor::pos(), toolTip(), this, rect());
         shown = true;
     }
+};
+
+// The same tooltip for widgets that are not a HoverTipButton (applets and clock).
+class HoverTipFilter final : public QObject
+{
+  public:
+    explicit HoverTipFilter(QWidget *w) : QObject(w), widget(w)
+    {
+        rest.setSingleShot(true);
+        rest.setInterval(500);
+        connect(&rest, &QTimer::timeout, this, [this] {
+            if (widget->underMouse() && !widget->toolTip().isEmpty())
+                QToolTip::showText(QCursor::pos(), widget->toolTip(), widget, widget->rect());
+        });
+    }
+    bool eventFilter(QObject *, QEvent *e) override
+    {
+        if (e->type() == QEvent::Enter)
+            rest.start();
+        else if (e->type() == QEvent::Leave || e->type() == QEvent::MouseButtonPress)
+        {
+            rest.stop();
+            QToolTip::hideText();
+        }
+        return e->type() == QEvent::ToolTip; // ours replaces Qt's
+    }
+
+  private:
+    QWidget *widget;
+    QTimer rest;
 };
 
 // Task group or launcher: draws a window-count badge and a running indicator.
@@ -2309,6 +2344,11 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
         bar->addWidget(trayBox);
     }
     clock = new ClockButton;
+    for (QWidget *w : {static_cast<QWidget *>(clipboard), static_cast<QWidget *>(keyboard),
+                       static_cast<QWidget *>(volume), static_cast<QWidget *>(battery),
+                       static_cast<QWidget *>(clock)})
+        if (w)
+            w->installEventFilter(new HoverTipFilter(w));
     clockPopup = new luvarek::ClockPopup(this);
     flat(clock, "clock");
     bar->addWidget(clock);
