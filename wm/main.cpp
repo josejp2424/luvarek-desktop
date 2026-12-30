@@ -146,8 +146,12 @@ int main(int argc, char **argv)
         cfg.sync();
         const bool cube=cfg.value("Compositor/Enabled",false).toBool()&&cfg.value("Compositor/Backend","xrender").toString()=="opengl"&&cfg.value("Compositor/Orbit",false).toBool()&&cfg.value("Compositor/OrbitDrag",false).toBool();
         if(cube)wm.ensureDesktopCount(4);
-        const int next = cfg.value("Picom/Enabled", false).toBool() && wm.compositorActive()
-                             ? qBound(0, cfg.value("Picom/Radius", 12).toInt(), 30)
+        // The frame must round with the same radius as the compositor that clips it.
+        // The Picom keys remain only for setups that run Picom instead.
+        const bool picom = cfg.value("Picom/Enabled", false).toBool();
+        const bool native = cfg.value("Compositor/Enabled", true).toBool();
+        const int next = wm.compositorActive() && (picom || native)
+                             ? qBound(0, cfg.value(picom ? "Picom/Radius" : "Compositor/Radius", 12).toInt(), 30)
                              : 0;
         const bool left = cfg.value("Windows/ButtonsLeft", false).toBool();
         const bool newDecoration = refreshDecoration();

@@ -32,7 +32,7 @@ signals:
  void StatusNotifierHostRegistered();
  void StatusNotifierHostUnregistered();
 private:
- struct Item {QString service,path; QToolButton* button=nullptr;bool pending=false;};
+ struct Item {QString service,path; QToolButton* button=nullptr;bool pending=false;QString menu;bool itemIsMenu=false;};
  QDBusConnection bus;
  QHash<QString,Item> items;
  QHBoxLayout* row;
@@ -44,4 +44,6 @@ private:
  void refresh();
  void fetch(const QString& key);
  void call(const QString& key,const QString& method,int x,int y);
+ // com.canonical.dbusmenu: the host draws the menu the application exports.
+ void showMenu(const QString& key,const QPoint& position);
 };

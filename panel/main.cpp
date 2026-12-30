@@ -511,6 +511,11 @@ class Tray : public QWidget
         setFixedSize(1, extent + 2 * padding);
         argb=luvarek::dock::argbVisual(x.c,x.screen);
         createHost();hide();
+        // Take the selection back once another tray has released it, or if it
+        // was busy at startup. start() never steals it from a live owner.
+        auto *retry = new QTimer(this);
+        connect(retry, &QTimer::timeout, this, [this] { if (!owner) start(); });
+        retry->start(2000);
     }
     bool prepareTransfer(bool module)
     {
@@ -1104,6 +1109,36 @@ class HoverTipButton final : public QToolButton
         QToolTip::showText(QCursor::pos(), toolTip(), this, rect());
         shown = true;
     }
+};
+
+// The same tooltip for widgets that are not a HoverTipButton (applets and clock).
+class HoverTipFilter final : public QObject
+{
+  public:
+    explicit HoverTipFilter(QWidget *w) : QObject(w), widget(w)
+    {
+        rest.setSingleShot(true);
+        rest.setInterval(500);
+        connect(&rest, &QTimer::timeout, this, [this] {
+            if (widget->underMouse() && !widget->toolTip().isEmpty())
+                QToolTip::showText(QCursor::pos(), widget->toolTip(), widget, widget->rect());
+        });
+    }
+    bool eventFilter(QObject *, QEvent *e) override
+    {
+        if (e->type() == QEvent::Enter)
+            rest.start();
+        else if (e->type() == QEvent::Leave || e->type() == QEvent::MouseButtonPress)
+        {
+            rest.stop();
+            QToolTip::hideText();
+        }
+        return e->type() == QEvent::ToolTip; // ours replaces Qt's
+    }
+
+  private:
+    QWidget *widget;
+    QTimer rest;
 };
 
 // Task group or launcher: draws a window-count badge and a running indicator.
@@ -2309,6 +2344,11 @@ Panel::Panel(PanelManager &manager, QScreen *screen, bool isPrimary, int panelIn
         bar->addWidget(trayBox);
     }
     clock = new ClockButton;
+    for (QWidget *w : {static_cast<QWidget *>(clipboard), static_cast<QWidget *>(keyboard),
+                       static_cast<QWidget *>(volume), static_cast<QWidget *>(battery),
+                       static_cast<QWidget *>(clock)})
+        if (w)
+            w->installEventFilter(new HoverTipFilter(w));
     clockPopup = new luvarek::ClockPopup(this);
     flat(clock, "clock");
     bar->addWidget(clock);
@@ -4226,6 +4266,28 @@ void Panel::arrangePieces()
     }
 }
 } // namespace
+// The compositor rounds tooltips. The straight line the Qt style draws around them
+// would be cut at the corners, so tooltips are shown without it.
+class TooltipBorder final : public QObject
+{
+  public:
+    using QObject::QObject;
+    bool eventFilter(QObject *object, QEvent *event) override
+    {
+        if (event->type() != QEvent::Show || !object->inherits("QTipLabel"))
+            return false;
+        const QString sheet =
+            QStringLiteral("border:0; background:palette(tooltip-base); color:palette(tooltip-text);");
+        auto *tip = static_cast<QWidget *>(object);
+        if (tip->styleSheet() != sheet)
+        {
+            tip->setStyleSheet(sheet);
+            tip->adjustSize(); // the text was measured with the old frame
+        }
+        return false;
+    }
+};
+
 int main(int argc, char **argv)
 {
     // 0.1.6-dev13: only the XEmbed tray host and its ancestors are native X windows.
@@ -4235,6 +4297,7 @@ int main(int argc, char **argv)
     QCoreApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);
     QApplication app(argc, argv);
     luvarek::setupApplication();
+    app.installEventFilter(new TooltipBorder(&app));
     // dev29: `luvarek-panel --clipboard` (Super+V) asks the running panel to open the
     // clipboard history.
     // 0.1.4-41: the session's private socket directory (0700, one per session), like the menu
