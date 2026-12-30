@@ -31,4 +31,4 @@ config dock modular; "$panel" --reload
 b=$(owner "$a"); [[ $a != "$b" ]]; sleep .4; "$client"
 config panel complete; "$panel" --reload
 c=$(owner "$b"); [[ $b != "$c" ]]; sleep .4; "$client"
-echo 'PASS: ARGB selection host replaced on both transitions; synthetic clients dock after each change'
+echo 'PASS: selection host replaced on both transitions; synthetic clients dock after each change'

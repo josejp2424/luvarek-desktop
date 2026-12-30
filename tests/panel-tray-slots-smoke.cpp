@@ -25,7 +25,7 @@ int main(int argc,char **argv){
         auto g=R(xcb_get_geometry_reply_t,xcb_get_geometry_reply(c,xcb_get_geometry(c,host),nullptr));
         auto a=R(xcb_get_window_attributes_reply_t,xcb_get_window_attributes_reply(c,xcb_get_window_attributes(c,host),nullptr));
         auto v=R(xcb_get_property_reply_t,xcb_get_property_reply(c,xcb_get_property(c,0,host,atom(c,"_NET_SYSTEM_TRAY_VISUAL"),XCB_ATOM_VISUALID,0,1),nullptr));
-        if(!g||!a||!v||g->depth!=32||v->format!=32||xcb_get_property_value_length(v.get())!=4||*static_cast<uint32_t*>(xcb_get_property_value(v.get()))!=a->visual)return 10;
+        if(!g||!a||!v||(g->depth!=32&&g->depth!=screen->root_depth)||v->format!=32||xcb_get_property_value_length(v.get())!=4||*static_cast<uint32_t*>(xcb_get_property_value(v.get()))!=a->visual)return 10;
         std::cout<<host<<'\n';xcb_disconnect(c);return 0;
     }
     std::vector<xcb_window_t> clients;

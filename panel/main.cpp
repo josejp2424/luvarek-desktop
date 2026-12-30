@@ -252,9 +252,34 @@ class Tray : public QWidget
     {
         return qRound(value * devicePixelRatioF());
     }
+    // Old-style (XEmbed) icons sit on an opaque slot. Give it the colour the panel
+    // really shows there: the panel style often differs from the window colour.
+    // What the panel itself paints under the tray, as premultiplied ARGB.
+    QRgb panelPixel() const
+    {
+        QWidget *panel = window();
+        if (panel == this || !isVisible())
+            return 0;
+        QImage sample(1, 1, QImage::Format_ARGB32_Premultiplied);
+        sample.fill(Qt::transparent);
+        panel->render(&sample, QPoint(), QRegion(QRect(mapTo(panel, rect().center()), QSize(1, 1))),
+                      QWidget::DrawWindowBackground);
+        return *reinterpret_cast<const QRgb *>(sample.constBits());
+    }
+    QColor panelColor() const
+    {
+        const QColor base = palette().color(QPalette::Window);
+        QImage flat(1, 1, QImage::Format_RGB32);
+        flat.fill(base);
+        QImage top(1, 1, QImage::Format_ARGB32_Premultiplied);
+        *reinterpret_cast<QRgb *>(top.bits()) = panelPixel();
+        QPainter(&flat).drawImage(0, 0, top);
+        return flat.pixelColor(0, 0);
+    }
+    QRgb slotColor = 0;
     uint32_t background(xcb_visualid_t visual, int depth) const
     {
-        const auto color = palette().color(QPalette::Window);
+        const auto color = panelColor();
         for (auto d = xcb_screen_allowed_depths_iterator(x.s); d.rem; xcb_depth_next(&d))
             for (auto v = xcb_depth_visuals_iterator(d.data); v.rem; xcb_visualtype_next(&v))
                 if (v.data->visual_id == visual)
@@ -272,7 +297,8 @@ class Tray : public QWidget
                     const auto r = v.data->red_mask, g = v.data->green_mask, b = v.data->blue_mask;
                     if (!(r | g | b))
                         return x.s->black_pixel;
-                    if(depth==32)return 0; // transparent ARGB; legacy 24-bit clients keep a theme-colored slot
+                    // A transparent ARGB slot would cut a hole through the panel.
+                    if(depth==32)return panelPixel();
                     return channel(color.red(), r) | channel(color.green(), g) | channel(color.blue(), b);
                 }
         return x.s->black_pixel;
@@ -487,8 +513,13 @@ class Tray : public QWidget
     void createHost()
     {
         const auto container=xcb_window_t(winId());QGuiApplication::sync();
-        hostSlot=createSlot(container,argb?argb:x.s->root_visual,argb?32:x.s->root_depth,1,native(extent+2*padding));
-        if(!hostSlot.window&&argb)hostSlot=createSlot(container,x.s->root_visual,x.s->root_depth,1,native(extent+2*padding));
+        // A dock module keeps the ARGB visual for its glass. On the ordinary panel
+        // offer the opaque root visual: ARGB icons clear their own window to nothing,
+        // which shows the desktop through the panel, while opaque icons inherit the
+        // slot's panel-coloured background.
+        const bool glass=moduleHost&&argb;
+        hostSlot=createSlot(container,glass?argb:x.s->root_visual,glass?32:x.s->root_depth,1,native(extent+2*padding));
+        if(!hostSlot.window&&glass)hostSlot=createSlot(container,x.s->root_visual,x.s->root_depth,1,native(extent+2*padding));
         host=hostSlot.window;
         if(host)xcb_map_window(x.c,host);
         xcb_flush(x.c);
@@ -514,7 +545,22 @@ class Tray : public QWidget
         // Take the selection back once another tray has released it, or if it
         // was busy at startup. start() never steals it from a live owner.
         auto *retry = new QTimer(this);
-        connect(retry, &QTimer::timeout, this, [this] { if (!owner) start(); });
+        connect(retry, &QTimer::timeout, this, [this] {
+            if (!owner)
+                start();
+            // The panel may have been restyled or laid out since the slots were painted.
+            const QRgb now = panelPixel();
+            if (now != slotColor && !iconSlots.isEmpty())
+            {
+                slotColor = now;
+                paintBackground(hostSlot);
+                for (const auto &slot : iconSlots)
+                    paintBackground(slot);
+                for (auto it = iconSlots.cbegin(); it != iconSlots.cend(); ++it)
+                    xcb_clear_area(x.c, 1, it.key(), 0, 0, 0, 0); // let the icon redraw
+                xcb_flush(x.c);
+            }
+        });
         retry->start(2000);
     }
     bool prepareTransfer(bool module)
