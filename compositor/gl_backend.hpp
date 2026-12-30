@@ -175,6 +175,27 @@ public:
         // The binding is released once per frame in releaseBound(), after a single glFinish().
         glDisable(GL_TEXTURE_2D);return Draw::ok;
     }
+    // Continues a window frame's 2 px edge around the two rounded bottom corners.
+    // The colour is the frame's own left edge, so it follows the theme and focus.
+    void frameCorners(Pixmap pix,VisualID visual,bool alpha,int x,int y,int w,int h,int radius,double opacity){
+        if(failed||radius<2||w<2*radius||h<2*radius)return;
+        bool unsupported=false;auto* t=texture(pix,visual,alpha,unsupported);
+        if(!t||!t->bound)return;
+        glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,t->name);
+        const float o=float(opacity);glColor4f(o,o,o,o);
+        glTexCoord2f(.5f/w,.5f); // one texel of the side edge, half way down
+        const float cy=float(y+h-radius),outer=float(radius),inner=outer-2.f;
+        for(int side=0;side<2;++side){
+            const float cx=float(side?x+w-radius:x+radius),dir=side?1.f:-1.f;
+            glBegin(GL_QUAD_STRIP);
+            for(int i=0;i<=16;++i){
+                const float a=float(i)*1.5707963f/16.f,c=std::cos(a)*dir,s=std::sin(a);
+                glVertex2f(cx+c*outer,cy+s*outer);glVertex2f(cx+c*inner,cy+s*inner);
+            }
+            glEnd();
+        }
+        glDisable(GL_TEXTURE_2D);
+    }
     // A single textured batch; original UVs keep rounded clipping and alpha intact.
     bool dust(Pixmap pix,VisualID visual,bool alpha,int x,int y,int w,int h,int radius,double opacity,
               int count,int size,int speed,luvarek_dust::Style style,double progress){

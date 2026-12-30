@@ -4266,6 +4266,28 @@ void Panel::arrangePieces()
     }
 }
 } // namespace
+// The compositor rounds tooltips. The straight line the Qt style draws around them
+// would be cut at the corners, so tooltips are shown without it.
+class TooltipBorder final : public QObject
+{
+  public:
+    using QObject::QObject;
+    bool eventFilter(QObject *object, QEvent *event) override
+    {
+        if (event->type() != QEvent::Show || !object->inherits("QTipLabel"))
+            return false;
+        const QString sheet =
+            QStringLiteral("border:0; background:palette(tooltip-base); color:palette(tooltip-text);");
+        auto *tip = static_cast<QWidget *>(object);
+        if (tip->styleSheet() != sheet)
+        {
+            tip->setStyleSheet(sheet);
+            tip->adjustSize(); // the text was measured with the old frame
+        }
+        return false;
+    }
+};
+
 int main(int argc, char **argv)
 {
     // 0.1.6-dev13: only the XEmbed tray host and its ancestors are native X windows.
@@ -4275,6 +4297,7 @@ int main(int argc, char **argv)
     QCoreApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);
     QApplication app(argc, argv);
     luvarek::setupApplication();
+    app.installEventFilter(new TooltipBorder(&app));
     // dev29: `luvarek-panel --clipboard` (Super+V) asks the running panel to open the
     // clipboard history.
     // 0.1.4-41: the session's private socket directory (0700, one per session), like the menu

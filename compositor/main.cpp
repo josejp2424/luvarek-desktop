@@ -57,7 +57,7 @@ inline Box box(int x,int y,int w,int h){return {x,y,x+w,y+h};}
 struct Surface {
     // Cached from events.
     int gx=0,gy=0,gw=0,gh=0,bw=0; bool viewable=false, inputOnly=false, overrideRedirect=false; Visual* xvisual=nullptr;
-    bool desktopType=false, dockType=false, menuType=false, managedFrame=false, squareProp=false, bareProp=false, noFrost=false, fullState=false; unsigned long opacityProp=0xffffffffUL;
+    bool desktopType=false, dockType=false, menuType=false, tooltipType=false, managedFrame=false, squareProp=false, bareProp=false, noFrost=false, fullState=false; unsigned long opacityProp=0xffffffffUL;
     // Render state.
     Damage damage=0; Pixmap pix=0; Picture picture=0; int width=0,height=0; VisualID visual=0; bool alpha=false;
     int x=0,y=0,radius=0,glRetries=0; bool shadow=false, eligible=false, seen=false, aura=false, closing=false, everShown=false; luvarek_motion::Style entranceStyle{};
@@ -68,7 +68,7 @@ struct Surface {
 struct Ghost { Window window=0; Surface surface; Clock::time_point start; std::vector<Window> above; bool drawn=false, dust=false; luvarek_motion::Style style{}; Box drawnBox; };
 class Engine {
     Display* d=nullptr; int screen=0, damageEvent=0, randrEvent=-1; Window root=0, owner=0, overlay=0;
-    Atom selection=0, activeAtom=0, opacityAtom=0, typeAtom=0, dockAtom=0, desktopAtom=0, menuAtom=0, popupMenuAtom=0, dropdownMenuAtom=0, squareAtom=0, bareAtom=0, noFrostAtom=0, stateAtom=0, fullAtom=0, rootPixmapAtom=0, currentDesktopAtom=0, desktopCountAtom=0, auraColorAtom=0, closeEffectAtom=0;
+    Atom selection=0, activeAtom=0, opacityAtom=0, typeAtom=0, dockAtom=0, desktopAtom=0, menuAtom=0, popupMenuAtom=0, dropdownMenuAtom=0, tooltipAtom=0, squareAtom=0, bareAtom=0, noFrostAtom=0, stateAtom=0, fullAtom=0, rootPixmapAtom=0, currentDesktopAtom=0, desktopCountAtom=0, auraColorAtom=0, closeEffectAtom=0;
     unsigned auraColor=0xa1c124;
     bool redirected=false, owns=false; int width=0,height=0,rootDepth=0; Pixmap back=0; Picture output=0, buffer=0, black=0;
     XRenderPictFormat* a8=nullptr; XRenderPictFormat* rootFormat=nullptr;
@@ -196,7 +196,7 @@ class Engine {
     bool has(Window w,Atom a,Atom value){auto p=property(w,a,XA_ATOM);return std::find(p.begin(),p.end(),value)!=p.end();}
     unsigned long first(Window w,Atom a,Atom type,unsigned long def=0){auto p=property(w,a,type);return p.empty()?def:p.front();}
     void readProperty(Window w,Surface& s,Atom a){
-        if(a==typeAtom||a==None){auto t=property(w,typeAtom,XA_ATOM);s.desktopType=std::find(t.begin(),t.end(),desktopAtom)!=t.end();s.dockType=std::find(t.begin(),t.end(),dockAtom)!=t.end();s.menuType=std::find(t.begin(),t.end(),menuAtom)!=t.end()||std::find(t.begin(),t.end(),popupMenuAtom)!=t.end()||std::find(t.begin(),t.end(),dropdownMenuAtom)!=t.end();}
+        if(a==typeAtom||a==None){auto t=property(w,typeAtom,XA_ATOM);s.tooltipType=std::find(t.begin(),t.end(),tooltipAtom)!=t.end();s.desktopType=std::find(t.begin(),t.end(),desktopAtom)!=t.end();s.dockType=std::find(t.begin(),t.end(),dockAtom)!=t.end();s.menuType=std::find(t.begin(),t.end(),menuAtom)!=t.end()||std::find(t.begin(),t.end(),popupMenuAtom)!=t.end()||std::find(t.begin(),t.end(),dropdownMenuAtom)!=t.end();}
         if(a==opacityAtom||a==None)s.opacityProp=first(w,opacityAtom,XA_CARDINAL,0xffffffffUL)&0xffffffffUL;
         if(a==squareAtom||a==None){
             // WM state() writes this property even when its value is zero.
@@ -352,6 +352,8 @@ class Engine {
             // A visual GLX can never texture is a capability problem: fail the frame
             // (repeated failures lead to XRender) rather than leaving the window invisible.
             if(r==NativeGL::Draw::unsupported)gl->markFailed();
+            if(r==NativeGL::Draw::ok&&roundedFrame(s)&&!motion.active()&&!bend.active())
+                gl->frameCorners(s.pix,s.visual,s.alpha,s.x,s.y,s.width,s.height,s.radius,s.opacity*visibility);
             return r==NativeGL::Draw::ok;
         }
 #endif
@@ -362,7 +364,30 @@ class Engine {
         const double a=s.opacity*visibility;
         m=attenuate(m,s.width,s.height,a);
         XRenderComposite(d,(!m&&!s.alpha)?PictOpSrc:PictOpOver,s.picture,m,buffer,0,0,0,0,s.x,s.y,s.width,s.height);
+        if(roundedFrame(s))frameCorners(s,a);
         return true;
+    }
+    // Rounding cuts the straight edges of a WM frame at the corners. The title bar
+    // draws its own upper arc; the lower one has to be added here.
+    static bool roundedFrame(const Surface& s){
+        return s.managedFrame&&!s.squareProp&&!s.bareProp&&s.radius>1&&s.width>=2*s.radius&&s.height>=2*s.radius;
+    }
+    void frameCorners(const Surface& s,double opacity){
+        const int r=s.radius,w=s.width,h=s.height;
+        Pixmap colourPixmap=XCreatePixmap(d,root,1,1,32);
+        XRenderPictureAttributes pa{};pa.repeat=True;
+        Picture colour=XRenderCreatePicture(d,colourPixmap,XRenderFindStandardFormat(d,PictStandardARGB32),CPRepeat,&pa);
+        XRenderComposite(d,PictOpSrc,s.picture,None,colour,0,h/2,0,0,0,0,1,1);
+        // A 2 px ring: the rounded shape minus the same shape shrunk by two pixels.
+        Pixmap ringPixmap=XCreatePixmap(d,root,w,h,8);
+        Picture ring=XRenderCreatePicture(d,ringPixmap,a8,0,nullptr);
+        XRenderColor zero{};XRenderFillRectangle(d,PictOpSrc,ring,&zero,0,0,w,h);
+        rounded(ring,0,0,w,h,r,static_cast<unsigned short>(std::clamp(opacity,0.,1.)*65535),PictOpSrc);
+        rounded(ring,2,2,w-4,h-4,r-2,0,PictOpSrc);
+        for(int left:{0,w-r})
+            XRenderComposite(d,PictOpOver,colour,ring,buffer,0,0,left,h-r,s.x+left,s.y+h-r,r,r);
+        XRenderFreePicture(d,ring);XFreePixmap(d,ringPixmap);
+        XRenderFreePicture(d,colour);XFreePixmap(d,colourPixmap);
     }
     // A closing image that cannot be drawn is simply dropped from the fade.
     double ghostProgress(const Ghost& g,Clock::time_point now)const{
@@ -447,7 +472,9 @@ class Engine {
             const bool background=s.desktopType||s.dockType;
             const bool square=background||s.squareProp||s.bareProp||s.fullState;
             const bool entire=s.gx<=0&&s.gy<=0&&ww>=width&&hh>=height;
-            s.x=s.gx;s.y=s.gy;s.radius=(square||entire)?0:opt.radius;s.shadow=opt.shadow&&!square&&!entire;
+            s.x=s.gx;s.y=s.gy;s.radius=(square||entire)?0:opt.radius;
+            // Tooltips are small: a large radius would cut into their text.
+            if(s.tooltipType)s.radius=std::min(s.radius,8);s.shadow=opt.shadow&&!square&&!entire;
             double opacity=double(s.opacityProp)/4294967295.;
             // Luvarek WM frames are override-redirect: managed frames still get inactive opacity,
             // unmanaged popups and menus do not (same rule as elasticEligible).
@@ -717,7 +744,7 @@ public:
         if(!XCompositeQueryExtension(d,&event,&error)||!XCompositeQueryVersion(d,&major,&minor)||(major==0&&minor<3)||!XDamageQueryExtension(d,&damageEvent,&error)||!XDamageQueryVersion(d,&major,&minor)||!XFixesQueryExtension(d,&event,&error)||!XFixesQueryVersion(d,&major,&minor)||major<2||!XRenderQueryExtension(d,&event,&error)){std::cerr<<"Required X11 composition extensions unavailable\n";return 1;}
         a8=XRenderFindStandardFormat(d,PictStandardA8);rootFormat=XRenderFindVisualFormat(d,DefaultVisual(d,screen));if(!a8||!rootFormat)return 1;
         selection=atom(("_NET_WM_CM_S"+std::to_string(screen)).c_str());owner=XCreateSimpleWindow(d,root,0,0,1,1,0,0,0);
-        activeAtom=atom("_NET_ACTIVE_WINDOW");opacityAtom=atom("_NET_WM_WINDOW_OPACITY");typeAtom=atom("_NET_WM_WINDOW_TYPE");dockAtom=atom("_NET_WM_WINDOW_TYPE_DOCK");desktopAtom=atom("_NET_WM_WINDOW_TYPE_DESKTOP");menuAtom=atom("_NET_WM_WINDOW_TYPE_MENU");popupMenuAtom=atom("_NET_WM_WINDOW_TYPE_POPUP_MENU");dropdownMenuAtom=atom("_NET_WM_WINDOW_TYPE_DROPDOWN_MENU");squareAtom=atom("_LUVAREK_SQUARE");bareAtom=atom("_LUVAREK_BARE");noFrostAtom=atom("_LUVAREK_NO_FROST");stateAtom=atom("_NET_WM_STATE");fullAtom=atom("_NET_WM_STATE_FULLSCREEN");rootPixmapAtom=atom("_XROOTPMAP_ID");currentDesktopAtom=atom("_NET_CURRENT_DESKTOP");desktopCountAtom=atom("_NET_NUMBER_OF_DESKTOPS");auraColorAtom=atom("_LUVAREK_AURA_COLOR");closeEffectAtom=atom("_LUVAREK_CLOSE_EFFECT");
+        activeAtom=atom("_NET_ACTIVE_WINDOW");opacityAtom=atom("_NET_WM_WINDOW_OPACITY");typeAtom=atom("_NET_WM_WINDOW_TYPE");dockAtom=atom("_NET_WM_WINDOW_TYPE_DOCK");desktopAtom=atom("_NET_WM_WINDOW_TYPE_DESKTOP");menuAtom=atom("_NET_WM_WINDOW_TYPE_MENU");popupMenuAtom=atom("_NET_WM_WINDOW_TYPE_POPUP_MENU");dropdownMenuAtom=atom("_NET_WM_WINDOW_TYPE_DROPDOWN_MENU");tooltipAtom=atom("_NET_WM_WINDOW_TYPE_TOOLTIP");squareAtom=atom("_LUVAREK_SQUARE");bareAtom=atom("_LUVAREK_BARE");noFrostAtom=atom("_LUVAREK_NO_FROST");stateAtom=atom("_NET_WM_STATE");fullAtom=atom("_NET_WM_STATE_FULLSCREEN");rootPixmapAtom=atom("_XROOTPMAP_ID");currentDesktopAtom=atom("_NET_CURRENT_DESKTOP");desktopCountAtom=atom("_NET_NUMBER_OF_DESKTOPS");auraColorAtom=atom("_LUVAREK_AURA_COLOR");closeEffectAtom=atom("_LUVAREK_CLOSE_EFFECT");
         XGrabServer(d);if(XGetSelectionOwner(d,selection)!=None){XUngrabServer(d);std::cerr<<"Another compositor owns this display\n";return 2;}
         XSetSelectionOwner(d,selection,owner,CurrentTime);owns=XGetSelectionOwner(d,selection)==owner;if(!owns){XUngrabServer(d);return 2;}
         {luvarek_x::Trap trap(d);XCompositeRedirectSubwindows(d,root,CompositeRedirectManual);redirected=!trap.failed();}
